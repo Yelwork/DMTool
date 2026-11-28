@@ -469,9 +469,21 @@ if (window.caches) {
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語 · DM 出題</h2>
-        <p class="text-sm text-gray-500 mt-0.5">自由輸入提示詞 → 語意相似度 % → Firebase 即時推去玩家頁。玩家頁：<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a></p>
+        <p class="text-sm text-gray-500 mt-0.5">詞庫＋同義詞預計算排名（雪櫃＝冰箱同分）→ Firebase 推去玩家頁。<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a> · <a class="text-indigo-600 font-bold underline" href="./data/hidden-words/README.md" target="_blank">詞庫說明</a></p>
       </div>
       <div id="hw-fb-status" class="text-xs font-bold text-gray-400">Firebase：—</div>
+    </div>
+
+    <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 space-y-2">
+      <div class="flex flex-wrap items-end gap-2">
+        <div class="flex-1 min-w-[200px]">
+          <label class="text-xs font-black text-indigo-800">每日／預計算排名包</label>
+          <input id="hw-puzzle-url" class="w-full min-h-[40px] border rounded-lg px-3 text-sm font-bold" value="./data/hidden-words/puzzles/latest.json" />
+        </div>
+        <button type="button" onclick="hwLoadPuzzle()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">載入排名</button>
+        <button type="button" onclick="hwUsePuzzleTarget()" class="min-h-[40px] px-3 rounded-lg border border-indigo-300 bg-white text-indigo-800 text-xs font-black">用謎底作隱藏詞</button>
+      </div>
+      <p id="hw-puzzle-status" class="text-xs text-indigo-700/80">未載入。載入後提示／猜測會優先走 O(1) 排名（含 aliases）。</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -4327,7 +4339,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261128-hw1"></script>
+<script src="./js/hidden-words.js?v=20261129-hw2"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
@@ -4382,24 +4394,71 @@ const db = window.db;
     setStatus('已儲存 Score API', 'text-emerald-700');
   };
 
+  function setPuzzleStatus(msg, cls) {
+    const el = document.getElementById('hw-puzzle-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (cls || 'text-indigo-700/80'); }
+  }
+
+  window.hwLoadPuzzle = async () => {
+    const url = (document.getElementById('hw-puzzle-url')?.value || '').trim()
+      || './data/hidden-words/puzzles/latest.json';
+    try {
+      setPuzzleStatus('載入排名包…', 'text-indigo-700');
+      const pack = await HiddenWords.loadPuzzle(url);
+      const nAlias = Object.keys(pack.aliases || {}).length;
+      setPuzzleStatus(
+        `已載入 ${pack.puzzle_date || '—'} · 謎底「${pack.target_word}」· 詞庫 ${pack.vocab_size} · aliases ${nAlias}`,
+        'text-emerald-700'
+      );
+      localStorage.setItem('hw_puzzle_url', url);
+      if (hwRoom && hwDb()) {
+        await HiddenWords.roomRef(hwDb(), hwRoom).update({
+          puzzleDate: pack.puzzle_date || null,
+          puzzleUrl: url,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+      }
+    } catch (e) {
+      setPuzzleStatus('載入失敗：' + e.message, 'text-red-600');
+    }
+  };
+
+  window.hwUsePuzzleTarget = () => {
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack?.target_word) {
+      alert('請先載入排名包');
+      return;
+    }
+    const el = document.getElementById('hw-target');
+    if (el) el.value = pack.target_word;
+    setStatus(`已填入謎底「${pack.target_word}」`, 'text-emerald-700');
+  };
+
   window.hwLoadEmbed = async () => {
     try {
       setStatus('載入語意模型…', 'text-indigo-700');
       await HiddenWords.ensureEmbedder((m) => setStatus(m, 'text-indigo-700'));
-      setStatus('語意模型就緒（embed）', 'text-emerald-700');
+      setStatus('語意模型就緒（embed／OOV）', 'text-emerald-700');
     } catch (e) {
-      setStatus('模型載入失敗：' + e.message + '（可用 Score API 或字面 fallback）', 'text-red-600');
+      setStatus('模型載入失敗：' + e.message + '（可用排名包／Score API／字面 fallback）', 'text-red-600');
     }
   };
 
   window.hwOnShow = () => {
     const api = document.getElementById('hw-score-api');
     if (api) api.value = HiddenWords.getScoreApi();
+    const puzzleUrl = document.getElementById('hw-puzzle-url');
+    if (puzzleUrl && !puzzleUrl.dataset.touched) {
+      puzzleUrl.value = localStorage.getItem('hw_puzzle_url') || puzzleUrl.value;
+    }
     if (hwRoom) {
       document.getElementById('hw-room').value = hwRoom;
       const t = localStorage.getItem(targetKey(hwRoom));
       if (t) document.getElementById('hw-target').value = t;
       hwListen(hwRoom);
+    }
+    if (!HiddenWords.HW.puzzle) {
+      hwLoadPuzzle().catch(() => {});
     }
     const _db = hwDb();
     if (_db) {
@@ -4437,16 +4496,19 @@ const db = window.db;
     const tp = hwState.targetPercent || 95;
     hintsEl.innerHTML = hwState.hints.length ? hwState.hints.map((h, i) => {
       const hot = (h.percent || 0) >= tp;
+      const rankBit = h.rank != null ? ` · #${h.rank}` : '';
+      const show = h.display || h.text || '';
       return `<div class="flex justify-between gap-2 rounded-lg border px-2 py-1.5 ${hot ? 'border-amber-400 bg-amber-50' : 'border-gray-200 bg-white'}">
-        <span class="text-sm font-bold truncate"><span class="text-gray-400">#${i+1}</span> ${escapeHtml(h.text||'')}</span>
-        <span class="font-black tabular-nums ${hot ? 'text-amber-700' : 'text-emerald-700'}">${h.percent}%</span>
+        <span class="text-sm font-bold truncate"><span class="text-gray-400">#${i+1}</span> ${escapeHtml(show)}</span>
+        <span class="font-black tabular-nums ${hot ? 'text-amber-700' : 'text-emerald-700'}">${h.percent}%${rankBit}</span>
       </div>`;
     }).join('') : '<div class="text-sm text-gray-400">未有提示</div>';
 
     guessesEl.innerHTML = hwState.guesses.length ? hwState.guesses.map(g => {
       const mark = g.correct === true ? '✅' : g.correct === false ? '❌' : '⏳';
+      const show = g.display || g.text || '';
       return `<div class="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-sm flex justify-between gap-2">
-        <span><b>${escapeHtml(g.name||g.playerId||'?')}</b>：${escapeHtml(g.text||'')}</span><span>${mark}</span>
+        <span><b>${escapeHtml(g.name||g.playerId||'?')}</b>：${escapeHtml(show)}</span><span>${mark}</span>
       </div>`;
     }).join('') : '<div class="text-sm text-gray-400">未有猜測</div>';
 
@@ -4471,6 +4533,8 @@ const db = window.db;
     localStorage.setItem(targetKey(code), target);
 
     const ref = HiddenWords.roomRef(hwDb(), code);
+    const pack = HiddenWords.HW.puzzle;
+    const puzzleUrl = (document.getElementById('hw-puzzle-url')?.value || '').trim() || null;
     await ref.set({
       code,
       phase: 'hinting',
@@ -4487,6 +4551,8 @@ const db = window.db;
       revealWord: null,
       secret: { target },
       scoreMode: null,
+      puzzleDate: pack?.puzzle_date || null,
+      puzzleUrl: puzzleUrl,
     });
     hwListen(code);
     setStatus('房間 ' + code + ' 已開，階段：出題中', 'text-emerald-700');
@@ -4517,23 +4583,29 @@ const db = window.db;
     localStorage.setItem(targetKey(hwRoom), target);
 
     const manual = document.getElementById('hw-manual-pct').value;
-    let percent, mode;
+    let percent, mode, rank = null, display = hint, score = null;
     if (manual !== '' && Number.isFinite(Number(manual))) {
       percent = Math.max(0, Math.min(100, Math.round(Number(manual))));
       mode = 'manual';
     } else {
-      setStatus('計算相似度中…', 'text-indigo-700');
+      setStatus('計算相似度／排名中…', 'text-indigo-700');
       const res = await HiddenWords.scoreSimilarity(hint, target, {
         onProgress: (m) => setStatus(m, 'text-indigo-700'),
       });
       percent = res.percent;
       mode = res.mode;
+      rank = res.rank != null ? res.rank : null;
+      display = res.display || hint;
+      score = res.score != null ? res.score : null;
     }
 
     const hintRef = HiddenWords.roomRef(hwDb(), hwRoom).child('hints').push();
     await hintRef.set({
       text: hint,
+      display,
       percent,
+      rank,
+      score,
       mode,
       at: firebase.database.ServerValue.TIMESTAMP,
     });
@@ -4542,7 +4614,7 @@ const db = window.db;
       scoreMode: mode,
       phase: 'hinting',
     };
-    if (percent >= (hwState?.targetPercent || 95)) {
+    if (percent >= (hwState?.targetPercent || 95) || rank === 1) {
       updates.phase = 'guessing';
     }
     // auto guessing if max hints
@@ -4555,8 +4627,21 @@ const db = window.db;
 
     document.getElementById('hw-hint').value = '';
     document.getElementById('hw-manual-pct').value = '';
-    setStatus(`已送出「${hint}」→ ${percent}%（${mode}）`, percent >= 95 ? 'text-amber-700 font-bold' : 'text-emerald-700');
+    const rankMsg = rank != null ? ` · 排名 #${rank}` : '';
+    setStatus(`已送出「${display}」→ ${percent}%${rankMsg}（${mode}）`, percent >= 95 ? 'text-amber-700 font-bold' : 'text-emerald-700');
   };
+
+  function hwGuessMatchesTarget(guessText, target) {
+    if (HiddenWords.normalizeText(guessText) === HiddenWords.normalizeText(target)) return true;
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack) return false;
+    const g = HiddenWords.resolveWord(guessText, pack);
+    const t = HiddenWords.resolveWord(target, pack);
+    if (g && t && g.wordId === t.wordId) return true;
+    // 猜到 alias／canonical 任一即可
+    if (g && g.canonical && HiddenWords.normalizeText(g.canonical) === HiddenWords.normalizeText(target)) return true;
+    return false;
+  }
 
   window.hwReveal = async () => {
     if (!hwRoom) return;
@@ -4568,16 +4653,18 @@ const db = window.db;
     const updates = {};
     Object.keys(guesses).forEach((id) => {
       const g = guesses[id];
-      const ok = HiddenWords.normalizeText(g.text) === HiddenWords.normalizeText(target);
+      const ok = hwGuessMatchesTarget(g.text, target);
+      const resolved = HiddenWords.resolveWord(g.text);
       updates[`guesses/${id}/correct`] = ok;
-      if (ok) winners.push({ playerId: g.playerId, name: g.name, text: g.text });
+      if (resolved?.display) updates[`guesses/${id}/display`] = resolved.display;
+      if (ok) winners.push({ playerId: g.playerId, name: g.name, text: g.text, display: resolved?.display || g.text });
     });
     updates.phase = 'reveal';
     updates.revealWord = target;
     updates.winners = winners;
     updates.updatedAt = firebase.database.ServerValue.TIMESTAMP;
     await HiddenWords.roomRef(hwDb(), hwRoom).update(updates);
-    setStatus(winners.length ? `揭曉完成，猜中 ${winners.length} 人` : '揭曉完成，無人猜中', 'text-amber-800');
+    setStatus(winners.length ? `揭曉完成，猜中 ${winners.length} 人（含同義詞）` : '揭曉完成，無人猜中', 'text-amber-800');
   };
 
   window.hwResetRound = async () => {
