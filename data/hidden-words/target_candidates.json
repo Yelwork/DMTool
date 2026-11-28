@@ -1,0 +1,631 @@
+{
+  "version": 2,
+  "policy": "hk_written_default",
+  "description": "register=written＝香港書面／港刊常用詞（含雪櫃、的士等港式詞彙）；colloquial＝純口語",
+  "candidates": [
+    {
+      "word": "茶餐廳",
+      "pos": "名詞",
+      "definition": "香港平民化西式餐廳，提供奶茶、菠蘿油、常餐",
+      "register": "written"
+    },
+    {
+      "word": "冰室",
+      "pos": "名詞",
+      "definition": "香港傳統飲冰及小食店，茶餐廳的前身",
+      "register": "written"
+    },
+    {
+      "word": "絲襪奶茶",
+      "pos": "名詞",
+      "definition": "香港特色飲品，以茶袋沖泡錫蘭紅茶加淡奶",
+      "register": "written"
+    },
+    {
+      "word": "菠蘿油",
+      "pos": "名詞",
+      "definition": "香港經典麵包，熱菠蘿包夾冰凍牛油",
+      "register": "written"
+    },
+    {
+      "word": "埋單",
+      "pos": "動詞",
+      "definition": "廣東話口語，在餐廳結帳付款",
+      "register": "colloquial"
+    },
+    {
+      "word": "伙記",
+      "pos": "名詞",
+      "definition": "茶餐廳或傳統店舖的侍應生",
+      "register": "colloquial"
+    },
+    {
+      "word": "地鐵",
+      "pos": "名詞",
+      "definition": "香港港鐵地下鐵路交通工具",
+      "register": "written"
+    },
+    {
+      "word": "的士",
+      "pos": "名詞",
+      "definition": "香港計程車，紅的綠的藍的",
+      "register": "written"
+    },
+    {
+      "word": "巴士",
+      "pos": "名詞",
+      "definition": "香港公共巴士，紅巴綠巴專線",
+      "register": "written"
+    },
+    {
+      "word": "電腦",
+      "pos": "名詞",
+      "definition": "電子計算機，處理數據與上網的設備",
+      "register": "written"
+    },
+    {
+      "word": "打機",
+      "pos": "動詞",
+      "definition": "廣東話口語，玩電子遊戲",
+      "register": "colloquial"
+    },
+    {
+      "word": "雪櫃",
+      "pos": "名詞",
+      "definition": "香港口語，用來冷藏食物的電器",
+      "register": "written"
+    },
+    {
+      "word": "冷氣",
+      "pos": "名詞",
+      "definition": "香港口語，空調冷氣機",
+      "register": "written"
+    },
+    {
+      "word": "電梯",
+      "pos": "名詞",
+      "definition": "樓宇升降機",
+      "register": "written"
+    },
+    {
+      "word": "屋企",
+      "pos": "名詞",
+      "definition": "廣東話口語，家、住所",
+      "register": "colloquial"
+    },
+    {
+      "word": "返工",
+      "pos": "動詞",
+      "definition": "廣東話口語，上班工作",
+      "register": "colloquial"
+    },
+    {
+      "word": "放工",
+      "pos": "動詞",
+      "definition": "廣東話口語，下班",
+      "register": "colloquial"
+    },
+    {
+      "word": "傾偈",
+      "pos": "動詞",
+      "definition": "廣東話口語，聊天說話",
+      "register": "colloquial"
+    },
+    {
+      "word": "飲茶",
+      "pos": "動詞",
+      "definition": "香港文化，上酒樓吃點心喝茶",
+      "register": "written"
+    },
+    {
+      "word": "點心",
+      "pos": "名詞",
+      "definition": "粵式小食，蝦餃燒賣等",
+      "register": "written"
+    },
+    {
+      "word": "叉燒包",
+      "pos": "名詞",
+      "definition": "粵式點心，叉燒餡包子",
+      "register": "written"
+    },
+    {
+      "word": "燒賣",
+      "pos": "名詞",
+      "definition": "粵式點心，豬肉蝦米餡",
+      "register": "written"
+    },
+    {
+      "word": "腸粉",
+      "pos": "名詞",
+      "definition": "粵式點心，米漿蒸皮配醬汁",
+      "register": "written"
+    },
+    {
+      "word": "魚蛋",
+      "pos": "名詞",
+      "definition": "香港街頭小食，魚漿製成的丸",
+      "register": "written"
+    },
+    {
+      "word": "蛋撻",
+      "pos": "名詞",
+      "definition": "港式西餅，酥皮或牛油皮蛋撻",
+      "register": "written"
+    },
+    {
+      "word": "奶茶",
+      "pos": "名詞",
+      "definition": "香港茶餐廳經典奶茶",
+      "register": "written"
+    },
+    {
+      "word": "鴛鴦",
+      "pos": "名詞",
+      "definition": "香港特飲，咖啡加奶茶",
+      "register": "written"
+    },
+    {
+      "word": "菠蘿包",
+      "pos": "名詞",
+      "definition": "港式麵包，表面酥皮如菠蘿紋",
+      "register": "written"
+    },
+    {
+      "word": "西多士",
+      "pos": "名詞",
+      "definition": "茶餐廳法式多士夾花生醬",
+      "register": "colloquial"
+    },
+    {
+      "word": "公仔麵",
+      "pos": "名詞",
+      "definition": "即食麵，香港常用叫法",
+      "register": "colloquial"
+    },
+    {
+      "word": "手機",
+      "pos": "名詞",
+      "definition": "手提電話智能電話",
+      "register": "written"
+    },
+    {
+      "word": "電視",
+      "pos": "名詞",
+      "definition": "電視機收看節目",
+      "register": "written"
+    },
+    {
+      "word": "醫院",
+      "pos": "名詞",
+      "definition": "治病就醫的地方",
+      "register": "written"
+    },
+    {
+      "word": "學校",
+      "pos": "名詞",
+      "definition": "讀書上課的地方",
+      "register": "written"
+    },
+    {
+      "word": "公園",
+      "pos": "名詞",
+      "definition": "公眾休閒綠地",
+      "register": "written"
+    },
+    {
+      "word": "市場",
+      "pos": "名詞",
+      "definition": "買菜買肉的市集",
+      "register": "written"
+    },
+    {
+      "word": "超市",
+      "pos": "名詞",
+      "definition": "超級市場自助購物",
+      "register": "written"
+    },
+    {
+      "word": "銀行",
+      "pos": "名詞",
+      "definition": "存取款金融機構",
+      "register": "written"
+    },
+    {
+      "word": "郵局",
+      "pos": "名詞",
+      "definition": "寄信郵政服務",
+      "register": "written"
+    },
+    {
+      "word": "機場",
+      "pos": "名詞",
+      "definition": "飛機起飛降落的地方",
+      "register": "written"
+    },
+    {
+      "word": "碼頭",
+      "pos": "名詞",
+      "definition": "渡輪天星碼頭等",
+      "register": "written"
+    },
+    {
+      "word": "天橋",
+      "pos": "名詞",
+      "definition": "行人過馬路的橋",
+      "register": "written"
+    },
+    {
+      "word": "燈籠",
+      "pos": "名詞",
+      "definition": "中秋或裝飾用的燈",
+      "register": "written"
+    },
+    {
+      "word": "雨傘",
+      "pos": "名詞",
+      "definition": "遮雨用具",
+      "register": "written"
+    },
+    {
+      "word": "太陽",
+      "pos": "名詞",
+      "definition": "天空發光的恆星",
+      "register": "written"
+    },
+    {
+      "word": "月亮",
+      "pos": "名詞",
+      "definition": "夜間天空的衛星",
+      "register": "written"
+    },
+    {
+      "word": "蘋果",
+      "pos": "名詞",
+      "definition": "常見水果",
+      "register": "written"
+    },
+    {
+      "word": "香蕉",
+      "pos": "名詞",
+      "definition": "常見黃色水果",
+      "register": "written"
+    },
+    {
+      "word": "西瓜",
+      "pos": "名詞",
+      "definition": "夏季常見水果",
+      "register": "written"
+    },
+    {
+      "word": "芒果",
+      "pos": "名詞",
+      "definition": "香港常見熱帶水果",
+      "register": "written"
+    },
+    {
+      "word": "士多啤梨",
+      "pos": "名詞",
+      "definition": "草莓的港式音譯",
+      "register": "written"
+    },
+    {
+      "word": "芝士",
+      "pos": "名詞",
+      "definition": "乳酪乾酪的港式音譯",
+      "register": "written"
+    },
+    {
+      "word": "牛油",
+      "pos": "名詞",
+      "definition": "奶油黃油",
+      "register": "written"
+    },
+    {
+      "word": "雞蛋",
+      "pos": "名詞",
+      "definition": "雞生的蛋",
+      "register": "written"
+    },
+    {
+      "word": "雞肉",
+      "pos": "名詞",
+      "definition": "雞的肉",
+      "register": "written"
+    },
+    {
+      "word": "牛肉",
+      "pos": "名詞",
+      "definition": "牛的肉",
+      "register": "written"
+    },
+    {
+      "word": "豬肉",
+      "pos": "名詞",
+      "definition": "豬的肉",
+      "register": "written"
+    },
+    {
+      "word": "魚生",
+      "pos": "名詞",
+      "definition": "生魚片刺身",
+      "register": "written"
+    },
+    {
+      "word": "壽司",
+      "pos": "名詞",
+      "definition": "日本飯團壽司",
+      "register": "written"
+    },
+    {
+      "word": "火鍋",
+      "pos": "名詞",
+      "definition": "邊煮邊吃的鍋食",
+      "register": "written"
+    },
+    {
+      "word": "燒臘",
+      "pos": "名詞",
+      "definition": "粵式燒肉乳豬叉燒",
+      "register": "written"
+    },
+    {
+      "word": "煲劇",
+      "pos": "動詞",
+      "definition": "連續追看電視劇",
+      "register": "colloquial"
+    },
+    {
+      "word": "着數",
+      "pos": "形容詞",
+      "definition": "划算有好處",
+      "register": "colloquial"
+    },
+    {
+      "word": "嘢食",
+      "pos": "名詞",
+      "definition": "廣東話口語，食物",
+      "register": "colloquial"
+    },
+    {
+      "word": "執笠",
+      "pos": "動詞",
+      "definition": "商店結業倒閉",
+      "register": "colloquial"
+    },
+    {
+      "word": "屈機",
+      "pos": "動詞",
+      "definition": "遊戲或比賽大勝碾壓",
+      "register": "colloquial"
+    },
+    {
+      "word": "花生",
+      "pos": "名詞",
+      "definition": "既指食物亦指看熱鬧",
+      "register": "written"
+    },
+    {
+      "word": "水魚",
+      "pos": "名詞",
+      "definition": "廣東話，冤大頭被騙的人",
+      "register": "colloquial"
+    },
+    {
+      "word": "擦鞋",
+      "pos": "動詞",
+      "definition": "拍馬屁奉承",
+      "register": "colloquial"
+    },
+    {
+      "word": "放飛機",
+      "pos": "動詞",
+      "definition": "爽約不赴約",
+      "register": "colloquial"
+    },
+    {
+      "word": "拍拖",
+      "pos": "動詞",
+      "definition": "談戀愛約會",
+      "register": "colloquial"
+    },
+    {
+      "word": "結婚",
+      "pos": "動詞",
+      "definition": "結成夫妻",
+      "register": "written"
+    },
+    {
+      "word": "朋友",
+      "pos": "名詞",
+      "definition": "互相認識的人",
+      "register": "written"
+    },
+    {
+      "word": "同事",
+      "pos": "名詞",
+      "definition": "一起工作的人",
+      "register": "written"
+    },
+    {
+      "word": "老闆",
+      "pos": "名詞",
+      "definition": "公司老闆店主",
+      "register": "written"
+    },
+    {
+      "word": "學生",
+      "pos": "名詞",
+      "definition": "在學校讀書的人",
+      "register": "written"
+    },
+    {
+      "word": "老師",
+      "pos": "名詞",
+      "definition": "教書的人",
+      "register": "written"
+    },
+    {
+      "word": "醫生",
+      "pos": "名詞",
+      "definition": "診症治病的人",
+      "register": "written"
+    },
+    {
+      "word": "警察",
+      "pos": "名詞",
+      "definition": "執法維持治安的人",
+      "register": "written"
+    },
+    {
+      "word": "司機",
+      "pos": "名詞",
+      "definition": "駕駛車輛的人",
+      "register": "written"
+    },
+    {
+      "word": "飛機",
+      "pos": "名詞",
+      "definition": "航空器",
+      "register": "written"
+    },
+    {
+      "word": "輪船",
+      "pos": "名詞",
+      "definition": "海上大型船隻",
+      "register": "written"
+    },
+    {
+      "word": "單車",
+      "pos": "名詞",
+      "definition": "腳踏車自行車",
+      "register": "written"
+    },
+    {
+      "word": "電車",
+      "pos": "名詞",
+      "definition": "香港叮叮電車",
+      "register": "written"
+    },
+    {
+      "word": "港鐵",
+      "pos": "名詞",
+      "definition": "香港鐵路系統",
+      "register": "written"
+    },
+    {
+      "word": "八達通",
+      "pos": "名詞",
+      "definition": "香港電子收費卡",
+      "register": "written"
+    },
+    {
+      "word": "信用卡",
+      "pos": "名詞",
+      "definition": "銀行簽帳卡",
+      "register": "written"
+    },
+    {
+      "word": "現金",
+      "pos": "名詞",
+      "definition": "現鈔實體錢",
+      "register": "written"
+    },
+    {
+      "word": "錢包",
+      "pos": "名詞",
+      "definition": "放錢的皮夾",
+      "register": "written"
+    },
+    {
+      "word": "鑰匙",
+      "pos": "名詞",
+      "definition": "開門用的匙",
+      "register": "written"
+    },
+    {
+      "word": "窗戶",
+      "pos": "名詞",
+      "definition": "房間的窗",
+      "register": "written"
+    },
+    {
+      "word": "大門",
+      "pos": "名詞",
+      "definition": "屋的正門",
+      "register": "written"
+    },
+    {
+      "word": "廚房",
+      "pos": "名詞",
+      "definition": "煮食的地方",
+      "register": "written"
+    },
+    {
+      "word": "睡房",
+      "pos": "名詞",
+      "definition": "睡覺的房間",
+      "register": "written"
+    },
+    {
+      "word": "廁所",
+      "pos": "名詞",
+      "definition": "洗手間",
+      "register": "written"
+    },
+    {
+      "word": "浴缸",
+      "pos": "名詞",
+      "definition": "沖涼泡澡用",
+      "register": "written"
+    },
+    {
+      "word": "毛巾",
+      "pos": "名詞",
+      "definition": "抹身抹手布",
+      "register": "written"
+    },
+    {
+      "word": "牙膏",
+      "pos": "名詞",
+      "definition": "刷牙用的膏",
+      "register": "written"
+    },
+    {
+      "word": "牙刷",
+      "pos": "名詞",
+      "definition": "刷牙用具",
+      "register": "written"
+    },
+    {
+      "word": "洗頭水",
+      "pos": "名詞",
+      "definition": "洗頭髮的液體",
+      "register": "written"
+    },
+    {
+      "word": "足球",
+      "pos": "名詞",
+      "definition": "用腳踢的圓形球類運動",
+      "register": "written"
+    },
+    {
+      "word": "籃球",
+      "pos": "名詞",
+      "definition": "用手投籃的球類運動",
+      "register": "written"
+    },
+    {
+      "word": "排球",
+      "pos": "名詞",
+      "definition": "隔網對打的球類運動",
+      "register": "written"
+    },
+    {
+      "word": "波鞋",
+      "pos": "名詞",
+      "definition": "香港口語，運動鞋",
+      "register": "written"
+    }
+  ]
+}

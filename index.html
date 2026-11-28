@@ -466,47 +466,60 @@ if (window.caches) {
 <!-- 隱藏詞語（廣東話／DM 出題） -->
 <div id="tab-hiddenwords" class="tab-content max-w-4xl mx-auto pb-16">
   <div class="bg-white rounded-xl shadow border p-4 sm:p-5 space-y-4">
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語 · DM 出題</h2>
-        <p class="text-sm text-gray-500 mt-0.5">詞庫＋同義詞＋稀疏俚語邊（波↔乳房 ≥95%）→ Firebase。<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a> · <a class="text-indigo-600 font-bold underline" href="./data/hidden-words/README.md" target="_blank">詞庫說明</a></p>
-      </div>
-      <div id="hw-fb-status" class="text-xs font-bold text-gray-400">Firebase：—</div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語</h2>
+      <a class="text-xs font-bold text-indigo-600 underline" href="./hw-player.html" target="_blank">玩家頁</a>
     </div>
+    <div id="hw-fb-status" class="sr-only" aria-live="polite">Firebase：—</div>
 
-    <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 space-y-2">
-      <div class="flex flex-wrap items-end gap-2">
-        <div class="flex-1 min-w-[200px]">
-          <label class="text-xs font-black text-indigo-800">每日／預計算排名包</label>
-          <input id="hw-puzzle-url" class="w-full min-h-[40px] border rounded-lg px-3 text-sm font-bold" value="./data/hidden-words/puzzles/latest.json" />
-        </div>
-        <button type="button" onclick="hwLoadPuzzle()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">載入排名</button>
-        <button type="button" onclick="hwUsePuzzleTarget()" class="min-h-[40px] px-3 rounded-lg border border-indigo-300 bg-white text-indigo-800 text-xs font-black">用謎底作隱藏詞</button>
+    <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="text-xs font-black text-amber-900">建議隱藏詞</label>
+        <button type="button" onclick="hwRefreshSuggestions()" class="min-h-[32px] px-2.5 rounded-lg border border-amber-300 bg-white text-amber-900 text-xs font-bold">換 5 個</button>
       </div>
-      <p id="hw-puzzle-status" class="text-xs text-indigo-700/80">未載入。載入後提示／猜測會優先走 O(1) 排名（含 aliases）。</p>
+      <label class="flex items-center gap-2 text-xs font-bold text-amber-950">
+        <input type="checkbox" id="hw-written-only" checked onchange="hwOnWrittenOnlyChange()" />
+        只用香港書面語
+      </label>
+      <div id="hw-suggest-list" class="flex flex-wrap gap-2"></div>
+      <p id="hw-suggest-status" class="sr-only">載入候選中…</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div class="rounded-xl border bg-slate-50 p-3 space-y-2">
         <label class="text-xs font-black text-gray-500">房間碼</label>
         <div class="flex gap-2">
-          <input id="hw-room" class="flex-1 min-h-[40px] border rounded-lg px-3 font-black tracking-widest uppercase" maxlength="6" placeholder="自動產生" />
+          <input id="hw-room" class="flex-1 min-h-[40px] border rounded-lg px-3 font-black tracking-widest uppercase" maxlength="6" placeholder="自動產生" autocomplete="off" />
           <button type="button" onclick="hwCreateRoom()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">開房</button>
         </div>
         <button type="button" onclick="hwCopyPlayerLink()" class="text-xs font-bold text-indigo-700 underline">複製玩家連結</button>
       </div>
       <div class="rounded-xl border bg-amber-50 border-amber-200 p-3 space-y-2">
-        <label class="text-xs font-black text-amber-800">隱藏詞（只存本機 + Firebase secret；玩家 UI 唔顯示）</label>
-        <input id="hw-target" type="password" class="w-full min-h-[40px] border rounded-lg px-3 font-bold" placeholder="例如：雪櫃" />
-        <label class="flex items-center gap-2 text-xs text-amber-900 font-bold"><input type="checkbox" id="hw-show-target" onchange="hwToggleTargetVisible()" /> 顯示隱藏詞</label>
+        <label class="text-xs font-black text-amber-800">隱藏詞</label>
+        <!-- 唔用 type=password：會令中文輸入法失效；改用 CSS 遮罩 -->
+        <input id="hw-target" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="hw-target-input w-full min-h-[40px] border rounded-lg px-3 font-bold" placeholder="例如：雪櫃" />
+        <label class="flex items-center gap-2 text-xs text-amber-900 font-bold"><input type="checkbox" id="hw-show-target" checked onchange="hwToggleTargetVisible()" /> 顯示</label>
       </div>
     </div>
+
+    <details class="rounded-xl border border-gray-200 bg-gray-50 p-3">
+      <summary class="text-sm font-black cursor-pointer text-gray-700">進階</summary>
+      <div class="flex flex-wrap items-end gap-2 mt-2">
+        <div class="flex-1 min-w-[200px]">
+          <label class="text-xs font-black text-gray-500">排名包</label>
+          <input id="hw-puzzle-url" class="w-full min-h-[40px] border rounded-lg px-3 text-sm font-bold" value="./data/hidden-words/puzzles/latest.json" />
+        </div>
+        <button type="button" onclick="hwLoadPuzzle()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">載入</button>
+        <button type="button" onclick="hwUsePuzzleTarget()" class="min-h-[40px] px-3 rounded-lg border bg-white text-xs font-black">用謎底</button>
+      </div>
+      <p id="hw-puzzle-status" class="sr-only"></p>
+    </details>
 
     <div class="rounded-xl border p-3 space-y-2">
       <div class="flex flex-wrap gap-2 items-end">
         <div class="flex-1 min-w-[180px]">
           <label class="text-xs font-black text-gray-500">提示詞（自由輸入）</label>
-          <input id="hw-hint" class="w-full min-h-[44px] border rounded-lg px-3 font-bold outline-none focus:ring-2 focus:ring-indigo-300" placeholder="例如：入面好凍、擺嘢食…" />
+          <input id="hw-hint" type="text" lang="zh-HK" inputmode="text" autocomplete="off" class="w-full min-h-[44px] border rounded-lg px-3 font-bold outline-none focus:ring-2 focus:ring-indigo-300" placeholder="例如：入面好凍、擺嘢食…" />
         </div>
         <div class="w-24">
           <label class="text-xs font-black text-gray-500">手動 %</label>
@@ -4339,7 +4352,14 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw3"></script>
+<script src="./js/hidden-words.js?v=20261129-hw5"></script>
+<style>
+  /* password type 會斷中文 IME；用 text + CSS 遮罩 */
+  .hw-target-input.hw-masked {
+    -webkit-text-security: disc;
+    text-security: disc;
+  }
+</style>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
@@ -4385,7 +4405,122 @@ const db = window.db;
   window.hwToggleTargetVisible = () => {
     const el = document.getElementById('hw-target');
     const show = document.getElementById('hw-show-target')?.checked;
-    if (el) el.type = show ? 'text' : 'password';
+    // 永遠保持 type=text，避免 password 令中文輸入法失效
+    if (el) {
+      el.type = 'text';
+      el.classList.toggle('hw-masked', !show);
+    }
+  };
+
+  let hwCandidatePool = [];
+
+  function hwWrittenOnly() {
+    const el = document.getElementById('hw-written-only');
+    return !el || el.checked;
+  }
+
+  function hwFilteredPool() {
+    const fallback = [
+      { word: '茶餐廳', register: 'written' },
+      { word: '雪櫃', register: 'written' },
+      { word: '的士', register: 'written' },
+      { word: '八達通', register: 'written' },
+      { word: '港鐵', register: 'written' },
+      { word: '點心', register: 'written' },
+      { word: '冷氣', register: 'written' },
+      { word: '電腦', register: 'written' },
+      { word: '醫院', register: 'written' },
+      { word: '埋單', register: 'colloquial' },
+      { word: '打機', register: 'colloquial' },
+    ];
+    const pool = hwCandidatePool.length ? hwCandidatePool : fallback;
+    if (!hwWrittenOnly()) return pool.slice();
+    const written = pool.filter((c) => (c.register || 'written') === 'written');
+    return written.length ? written : pool.filter((c) => c.word);
+  }
+
+  function hwIsAllowedTarget(word) {
+    const w = String(word || '').trim();
+    if (!w) return false;
+    if (!hwWrittenOnly()) return true;
+    const hit = hwCandidatePool.find((c) => c.word === w);
+    if (hit) return (hit.register || 'written') === 'written';
+    // 唔喺候選表：書面語模式下仍允許人手輸入，但會提示
+    return true;
+  }
+
+  function hwPickN(arr, n) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, n);
+  }
+
+  function hwRenderSuggestions(list) {
+    const box = document.getElementById('hw-suggest-list');
+    const st = document.getElementById('hw-suggest-status');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '';
+      if (st) st.textContent = '未有候選詞';
+      return;
+    }
+    box.innerHTML = list.map((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const tip = typeof c === 'string' ? '' : (c.definition || '');
+      const reg = typeof c === 'string' ? '' : (c.register === 'colloquial' ? ' · 口語' : ' · 書面');
+      return `<button type="button" data-hw-word="${escapeHtml(w)}" class="hw-suggest-btn min-h-[40px] px-3 rounded-lg bg-white border border-amber-300 text-amber-950 font-black text-sm hover:bg-amber-100" title="${escapeHtml(tip + reg)}">${escapeHtml(w)}</button>`;
+    }).join('');
+    box.querySelectorAll('.hw-suggest-btn').forEach((btn) => {
+      btn.addEventListener('click', () => hwPickSuggestion(btn.getAttribute('data-hw-word') || ''));
+    });
+    if (st) st.textContent = `${list.length} 個建議`;
+  }
+
+  window.hwOnWrittenOnlyChange = () => {
+    const on = hwWrittenOnly();
+    try { localStorage.setItem('hw_written_only', on ? '1' : '0'); } catch (_) {}
+    hwRefreshSuggestions();
+  };
+
+  window.hwPickSuggestion = (word) => {
+    const el = document.getElementById('hw-target');
+    const show = document.getElementById('hw-show-target');
+    if (show) show.checked = true;
+    hwToggleTargetVisible();
+    if (el) {
+      el.value = word;
+      el.focus();
+    }
+    if (hwRoom) localStorage.setItem(targetKey(hwRoom), word);
+    setStatus(`已選隱藏詞「${word}」`, 'text-emerald-700');
+  };
+
+  window.hwRefreshSuggestions = () => {
+    const pool = hwFilteredPool();
+    const picks = hwPickN(pool, 5);
+    hwRenderSuggestions(picks);
+    try { sessionStorage.setItem('hw_suggest_batch', JSON.stringify(picks.map((c) => c.word || c))); } catch (_) {}
+  };
+
+  window.hwLoadCandidates = async () => {
+    const st = document.getElementById('hw-suggest-status');
+    try {
+      const res = await fetch('./data/hidden-words/target_candidates.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      hwCandidatePool = (data.candidates || []).filter((c) => c && c.word);
+      const saved = localStorage.getItem('hw_written_only');
+      const box = document.getElementById('hw-written-only');
+      if (box && (saved === '0' || saved === '1')) box.checked = saved === '1';
+      hwRefreshSuggestions();
+    } catch (e) {
+      if (st) st.textContent = '候選載入失敗，用內建清單';
+      hwCandidatePool = [];
+      hwRefreshSuggestions();
+    }
   };
 
   window.hwSaveScoreApi = () => {
@@ -4412,10 +4547,8 @@ const db = window.db;
       const pack = await HiddenWords.loadPuzzle(url);
       const nAlias = Object.keys(pack.aliases || {}).length;
       const nCulture = HiddenWords.HW.culture?.raw?.edges?.length || 0;
-      setPuzzleStatus(
-        `已載入 ${pack.puzzle_date || '—'} · 謎底「${pack.target_word}」· 詞庫 ${pack.vocab_size} · aliases ${nAlias} · culture ${nCulture}`,
-        'text-emerald-700'
-      );
+      setPuzzleStatus('已載入', 'sr-only');
+      setStatus(`排名已載入「${pack.target_word || '—'}」`, 'text-emerald-700');
       localStorage.setItem('hw_puzzle_url', url);
       if (hwRoom && hwDb()) {
         await HiddenWords.roomRef(hwDb(), hwRoom).update({
@@ -4457,17 +4590,15 @@ const db = window.db;
     if (puzzleUrl && !puzzleUrl.dataset.touched) {
       puzzleUrl.value = localStorage.getItem('hw_puzzle_url') || puzzleUrl.value;
     }
+    hwToggleTargetVisible();
+    if (!hwCandidatePool.length) hwLoadCandidates();
     if (hwRoom) {
       document.getElementById('hw-room').value = hwRoom;
       const t = localStorage.getItem(targetKey(hwRoom));
       if (t) document.getElementById('hw-target').value = t;
       hwListen(hwRoom);
     }
-    if (!HiddenWords.HW.puzzle) {
-      hwLoadPuzzle().catch(() => {});
-    } else if (!HiddenWords.HW.culture) {
-      HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => {});
-    }
+    // 排名包改為按需載入（進階），唔再自動塞俚語謎底
     const _db = hwDb();
     if (_db) {
       _db.ref('.info/connected').on('value', (snap) => {
@@ -4535,6 +4666,13 @@ const db = window.db;
     if (!code) code = HiddenWords.roomCode(4);
     const target = getTarget();
     if (!target) { alert('請先輸入隱藏詞'); return; }
+    if (hwWrittenOnly()) {
+      const hit = hwCandidatePool.find((c) => c.word === target);
+      if (hit && hit.register === 'colloquial') {
+        alert(`「${target}」偏口語。已開「隱藏詞限香港書面語」——請換書面詞，或取消該選項。`);
+        return;
+      }
+    }
     hwRoom = code;
     document.getElementById('hw-room').value = code;
     localStorage.setItem('hw_dm_room', code);
@@ -4698,7 +4836,21 @@ const db = window.db;
     const room = document.getElementById('hw-room');
     if (room && hwRoom) room.value = hwRoom;
     const hint = document.getElementById('hw-hint');
-    if (hint) hint.addEventListener('keydown', (e) => { if (e.key === 'Enter') hwSubmitHint(); });
+    if (hint) {
+      hint.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) hwSubmitHint();
+      });
+    }
+    const target = document.getElementById('hw-target');
+    if (target) {
+      target.type = 'text';
+      target.addEventListener('keydown', (e) => {
+        // 組成中文時唔好觸發其他快捷鍵邏輯
+        if (e.isComposing || e.keyCode === 229) e.stopPropagation();
+      });
+    }
+    hwToggleTargetVisible();
+    hwLoadCandidates();
   });
 })();
 </script>
