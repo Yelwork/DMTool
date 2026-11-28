@@ -479,6 +479,10 @@ if (window.caches) {
         <label class="text-xs font-black text-amber-900">今次建議 5 個隱藏詞（每次重新整理會換一批）</label>
         <button type="button" onclick="hwRefreshSuggestions()" class="min-h-[32px] px-2.5 rounded-lg border border-amber-300 bg-white text-amber-900 text-xs font-bold">換 5 個</button>
       </div>
+      <label class="flex items-center gap-2 text-xs font-bold text-amber-950">
+        <input type="checkbox" id="hw-written-only" checked onchange="hwOnWrittenOnlyChange()" />
+        隱藏詞限<strong>香港書面語</strong>（預設開；關掉先會抽口語如「埋單」「打機」）
+      </label>
       <div id="hw-suggest-list" class="flex flex-wrap gap-2"></div>
       <p id="hw-suggest-status" class="text-[11px] text-amber-800/70">載入候選中…</p>
     </div>
@@ -4350,7 +4354,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw4"></script>
+<script src="./js/hidden-words.js?v=20261129-hw5"></script>
 <style>
   /* password type 會斷中文 IME；用 text + CSS 遮罩 */
   .hw-target-input.hw-masked {
@@ -4412,6 +4416,41 @@ const db = window.db;
 
   let hwCandidatePool = [];
 
+  function hwWrittenOnly() {
+    const el = document.getElementById('hw-written-only');
+    return !el || el.checked;
+  }
+
+  function hwFilteredPool() {
+    const fallback = [
+      { word: '茶餐廳', register: 'written' },
+      { word: '雪櫃', register: 'written' },
+      { word: '的士', register: 'written' },
+      { word: '八達通', register: 'written' },
+      { word: '港鐵', register: 'written' },
+      { word: '點心', register: 'written' },
+      { word: '冷氣', register: 'written' },
+      { word: '電腦', register: 'written' },
+      { word: '醫院', register: 'written' },
+      { word: '埋單', register: 'colloquial' },
+      { word: '打機', register: 'colloquial' },
+    ];
+    const pool = hwCandidatePool.length ? hwCandidatePool : fallback;
+    if (!hwWrittenOnly()) return pool.slice();
+    const written = pool.filter((c) => (c.register || 'written') === 'written');
+    return written.length ? written : pool.filter((c) => c.word);
+  }
+
+  function hwIsAllowedTarget(word) {
+    const w = String(word || '').trim();
+    if (!w) return false;
+    if (!hwWrittenOnly()) return true;
+    const hit = hwCandidatePool.find((c) => c.word === w);
+    if (hit) return (hit.register || 'written') === 'written';
+    // 唔喺候選表：書面語模式下仍允許人手輸入，但會提示
+    return true;
+  }
+
   function hwPickN(arr, n) {
     const copy = arr.slice();
     for (let i = copy.length - 1; i > 0; i--) {
@@ -4433,13 +4472,21 @@ const db = window.db;
     box.innerHTML = list.map((c) => {
       const w = typeof c === 'string' ? c : c.word;
       const tip = typeof c === 'string' ? '' : (c.definition || '');
-      return `<button type="button" data-hw-word="${escapeHtml(w)}" class="hw-suggest-btn min-h-[40px] px-3 rounded-lg bg-white border border-amber-300 text-amber-950 font-black text-sm hover:bg-amber-100" title="${escapeHtml(tip)}">${escapeHtml(w)}</button>`;
+      const reg = typeof c === 'string' ? '' : (c.register === 'colloquial' ? ' · 口語' : ' · 書面');
+      return `<button type="button" data-hw-word="${escapeHtml(w)}" class="hw-suggest-btn min-h-[40px] px-3 rounded-lg bg-white border border-amber-300 text-amber-950 font-black text-sm hover:bg-amber-100" title="${escapeHtml(tip + reg)}">${escapeHtml(w)}</button>`;
     }).join('');
     box.querySelectorAll('.hw-suggest-btn').forEach((btn) => {
       btn.addEventListener('click', () => hwPickSuggestion(btn.getAttribute('data-hw-word') || ''));
     });
-    if (st) st.textContent = `已抽出 ${list.length} 個 · 撳一下填入隱藏詞`;
+    const mode = hwWrittenOnly() ? '香港書面語' : '書面＋口語';
+    if (st) st.textContent = `已抽出 ${list.length} 個（${mode}）· 撳一下填入隱藏詞`;
   }
+
+  window.hwOnWrittenOnlyChange = () => {
+    const on = hwWrittenOnly();
+    try { localStorage.setItem('hw_written_only', on ? '1' : '0'); } catch (_) {}
+    hwRefreshSuggestions();
+  };
 
   window.hwPickSuggestion = (word) => {
     const el = document.getElementById('hw-target');
@@ -4455,9 +4502,7 @@ const db = window.db;
   };
 
   window.hwRefreshSuggestions = () => {
-    const pool = hwCandidatePool.length ? hwCandidatePool : [
-      '茶餐廳', '雪櫃', '菠蘿油', '的士', '八達通', '絲襪奶茶', '埋單', '港鐵', '點心', '冷氣'
-    ];
+    const pool = hwFilteredPool();
     const picks = hwPickN(pool, 5);
     hwRenderSuggestions(picks);
     try { sessionStorage.setItem('hw_suggest_batch', JSON.stringify(picks.map((c) => c.word || c))); } catch (_) {}
@@ -4470,7 +4515,9 @@ const db = window.db;
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       hwCandidatePool = (data.candidates || []).filter((c) => c && c.word);
-      // 每次 refresh：新抽 5 個（唔重用舊 session batch）
+      const saved = localStorage.getItem('hw_written_only');
+      const box = document.getElementById('hw-written-only');
+      if (box && (saved === '0' || saved === '1')) box.checked = saved === '1';
       hwRefreshSuggestions();
     } catch (e) {
       if (st) st.textContent = '候選載入失敗，用內建清單';
@@ -4624,6 +4671,13 @@ const db = window.db;
     if (!code) code = HiddenWords.roomCode(4);
     const target = getTarget();
     if (!target) { alert('請先輸入隱藏詞'); return; }
+    if (hwWrittenOnly()) {
+      const hit = hwCandidatePool.find((c) => c.word === target);
+      if (hit && hit.register === 'colloquial') {
+        alert(`「${target}」偏口語。已開「隱藏詞限香港書面語」——請換書面詞，或取消該選項。`);
+        return;
+      }
+    }
     hwRoom = code;
     document.getElementById('hw-room').value = code;
     localStorage.setItem('hw_dm_room', code);
