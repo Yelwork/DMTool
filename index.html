@@ -469,7 +469,7 @@ if (window.caches) {
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語 · DM 出題</h2>
-        <p class="text-sm text-gray-500 mt-0.5">詞庫＋同義詞預計算排名（雪櫃＝冰箱同分）→ Firebase 推去玩家頁。<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a> · <a class="text-indigo-600 font-bold underline" href="./data/hidden-words/README.md" target="_blank">詞庫說明</a></p>
+        <p class="text-sm text-gray-500 mt-0.5">詞庫＋同義詞＋稀疏俚語邊（波↔乳房 ≥95%）→ Firebase。<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a> · <a class="text-indigo-600 font-bold underline" href="./data/hidden-words/README.md" target="_blank">詞庫說明</a></p>
       </div>
       <div id="hw-fb-status" class="text-xs font-bold text-gray-400">Firebase：—</div>
     </div>
@@ -4339,7 +4339,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw2"></script>
+<script src="./js/hidden-words.js?v=20261129-hw3"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
@@ -4404,10 +4404,16 @@ const db = window.db;
       || './data/hidden-words/puzzles/latest.json';
     try {
       setPuzzleStatus('載入排名包…', 'text-indigo-700');
+      if (!HiddenWords.HW.culture) {
+        try {
+          await HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json');
+        } catch (_) { /* optional */ }
+      }
       const pack = await HiddenWords.loadPuzzle(url);
       const nAlias = Object.keys(pack.aliases || {}).length;
+      const nCulture = HiddenWords.HW.culture?.raw?.edges?.length || 0;
       setPuzzleStatus(
-        `已載入 ${pack.puzzle_date || '—'} · 謎底「${pack.target_word}」· 詞庫 ${pack.vocab_size} · aliases ${nAlias}`,
+        `已載入 ${pack.puzzle_date || '—'} · 謎底「${pack.target_word}」· 詞庫 ${pack.vocab_size} · aliases ${nAlias} · culture ${nCulture}`,
         'text-emerald-700'
       );
       localStorage.setItem('hw_puzzle_url', url);
@@ -4459,6 +4465,8 @@ const db = window.db;
     }
     if (!HiddenWords.HW.puzzle) {
       hwLoadPuzzle().catch(() => {});
+    } else if (!HiddenWords.HW.culture) {
+      HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => {});
     }
     const _db = hwDb();
     if (_db) {

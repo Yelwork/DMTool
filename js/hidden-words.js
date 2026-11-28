@@ -1,11 +1,12 @@
 /**
- * 隱藏詞語（廣東話）— 共用：正規化、同義詞解析、預計算排名查詢、相似度、Firebase helpers
+ * 隱藏詞語（廣東話）— 共用：正規化、同義詞、稀疏 culture 邊、預計算排名、相似度、Firebase
  *
  * 查分優先序：
- *  1) 預計算 puzzle rankings（aliases → word_id → O(1) 排名）
- *  2) 自訂 Score API
- *  3) 瀏覽器 embedding
- *  4) 字面 fallback
+ *  1) 稀疏 culture_links：final = max(base, culture_edge)（港式俚語，如 波↔乳房 ≥95）
+ *  2) 預計算 puzzle rankings（aliases → word_id → O(1) 排名）
+ *  3) 自訂 Score API
+ *  4) 瀏覽器 embedding
+ *  5) 字面 fallback
  * 詞庫外（OOV）：embedding vs 謎底 → 二分搜尋近似排名
  */
 (function (global) {
@@ -15,8 +16,9 @@
     MAX_HINTS: 10,
     embedder: null,
     embedCache: new Map(),
-    scoreMode: 'fallback', // rankings | api | embed | fallback | oov
-    puzzle: null, // loaded daily / room puzzle pack
+    scoreMode: 'fallback',
+    puzzle: null,
+    culture: null, // { by_pair, edges }
   };
 
   function normalizeText(s) {
@@ -47,7 +49,6 @@
     return dot / (Math.sqrt(na) * Math.sqrt(nb));
   }
 
-  /** Map cosine ~[-1,1] (typical 0.1–0.9) to show-like 0–100 */
   function calibratePercent(cos) {
     const x = Math.max(0, Math.min(1, (cos - 0.12) / 0.78));
     return Math.round(100 * Math.pow(x, 0.9));
@@ -83,13 +84,14 @@
   }
 
   function getScoreApi() {
-    return (localStorage.getItem('hw_score_api') || '').trim();
+    try {
+      if (typeof localStorage === 'undefined') return '';
+      return (localStorage.getItem('hw_score_api') || '').trim();
+    } catch (_) {
+      return '';
+    }
   }
 
-  /**
-   * 載入預計算謎題包（data/hidden-words/puzzles/*.json）
-   * @returns {Promise<object|null>}
-   */
   async function loadPuzzle(url) {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('puzzle ' + res.status);
@@ -104,19 +106,83 @@
   }
 
   /**
-   * 標準化輸入：aliases → word_id；否則查 canonical。
-   * @returns {{ wordId: number|null, canonical: string|null, input: string, display: string }|null}
+   * 載入稀疏俚語／文化聯想邊
    */
+  async function loadCultureLinks(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('culture_links ' + res.status);
+    const data = await res.json();
+    return setCultureLinks(data);
+  }
+
+  function setCultureLinks(data) {
+    if (!data) {
+      HW.culture = null;
+      return null;
+    }
+    // 額外建 normalize key 索引，容許輕微字形差異
+    const byNorm = new Map();
+    const pairs = data.by_pair || {};
+    Object.keys(pairs).forEach((k) => {
+      const e = pairs[k];
+      const a = normalizeText(e.from || k.split('\t')[0]);
+      const b = normalizeText(e.to || k.split('\t')[1]);
+      if (!a || !b) return;
+      const key = a + '\t' + b;
+      const prev = byNorm.get(key);
+      if (!prev || Number(e.score) > Number(prev.score)) byNorm.set(key, e);
+    });
+    (data.edges || []).forEach((e) => {
+      const a = normalizeText(e.from);
+      const b = normalizeText(e.to);
+      if (!a || !b) return;
+      const score = Number(e.score);
+      const put = (x, y) => {
+        const key = x + '\t' + y;
+        const prev = byNorm.get(key);
+        if (!prev || score > Number(prev.score)) {
+          byNorm.set(key, { ...e, from: e.from, to: e.to, score });
+        }
+      };
+      put(a, b);
+      if (e.bidirectional !== false && e.bidirectional !== 0) put(b, a);
+    });
+    HW.culture = { raw: data, byNorm };
+    return HW.culture;
+  }
+
+  /**
+   * 查稀疏 culture 邊（雙向已展開）。無邊 → null（唔抬權重）。
+   */
+  function lookupCultureEdge(a, b, culture = HW.culture) {
+    if (!culture?.byNorm) return null;
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb || na === nb) return null;
+    const e = culture.byNorm.get(na + '\t' + nb);
+    if (!e) return null;
+    const score = Number(e.score);
+    const percent = Math.round(
+      Number.isFinite(e.percent) ? e.percent : score <= 1 ? score * 100 : score
+    );
+    return {
+      score,
+      percent: Math.max(0, Math.min(100, percent)),
+      tag: e.tag || 'cantonese_slang',
+      note: e.note || '',
+      from: e.from,
+      to: e.to,
+    };
+  }
+
   function resolveWord(input, puzzle = HW.puzzle) {
     const raw = String(input || '').trim();
     const key = normalizeText(raw);
     if (!key || !puzzle) return null;
 
     const aliases = puzzle.aliases || {};
-    // exact then case-folded keys（aliases 檔通常已是原文）
     let wordId = aliases[raw] ?? aliases[key];
     if (wordId == null) {
-      // 掃一遍 NFKC 對照（詞庫不大時可接受）
       for (const [alias, wid] of Object.entries(aliases)) {
         if (normalizeText(alias) === key) {
           wordId = wid;
@@ -136,9 +202,6 @@
     return { wordId: Number(wordId), canonical, input: raw, display };
   }
 
-  /**
-   * O(1) 查排名。同義詞（雪櫃／冰箱）同分同排名。
-   */
   function lookupRanking(input, puzzle = HW.puzzle) {
     const resolved = resolveWord(input, puzzle);
     if (!resolved) return null;
@@ -153,10 +216,6 @@
     };
   }
 
-  /**
-   * 依 similarity 分數在已排序分數陣列中二分，推算近似排名（OOV fallback）。
-   * scoresDesc：由高到低的 similarity_score
-   */
   function estimateRankFromScore(score, scoresDesc) {
     if (!scoresDesc || !scoresDesc.length) return null;
     let lo = 0;
@@ -166,9 +225,7 @@
       if (scoresDesc[mid] >= score) lo = mid + 1;
       else hi = mid;
     }
-    // lo = 第一個 < score 的位置 → rank = lo（1-based 時，若 score 等於第 0 則 rank 1）
-    const rank = Math.max(1, Math.min(scoresDesc.length, lo + 1));
-    return rank;
+    return Math.max(1, Math.min(scoresDesc.length, lo + 1));
   }
 
   function scoresDescending(puzzle = HW.puzzle) {
@@ -228,17 +285,36 @@
   }
 
   /**
-   * @returns {{
-   *   percent: number,
-   *   mode: string,
-   *   rank?: number|null,
-   *   display?: string,
-   *   canonical?: string,
-   *   score?: number,
-   *   vocabSize?: number,
-   *   oov?: boolean
-   * }}
+   * 將 base 結果同 culture 邊取 max（稀疏；無邊＝唔改）。
    */
+  function applyCultureMax(base, hint, target) {
+    const edge = lookupCultureEdge(hint, target);
+    if (!edge) return base;
+    if (edge.percent <= (base.percent || 0)) {
+      return { ...base, culture: edge, cultureApplied: false };
+    }
+    const puzzle = HW.puzzle;
+    let rank = base.rank != null ? base.rank : null;
+    if (puzzle) {
+      const est = estimateRankFromScore(edge.score, scoresDescending(puzzle));
+      if (est != null) rank = est;
+    }
+    return {
+      percent: edge.percent,
+      mode: 'culture',
+      rank,
+      display: base.display || hint,
+      canonical: base.canonical,
+      score: edge.score,
+      vocabSize: base.vocabSize,
+      oov: base.oov,
+      culture: edge,
+      cultureApplied: true,
+      basePercent: base.percent,
+      baseMode: base.mode,
+    };
+  }
+
   async function scoreSimilarity(hint, target, opts = {}) {
     const na = normalizeText(hint);
     const nb = normalizeText(target);
@@ -255,7 +331,6 @@
     }
 
     const puzzle = opts.puzzle || HW.puzzle;
-    // 僅當本局謎底＝預計算包的 target（或同 word_id）才用排名表
     const puzzleMatchesTarget = (() => {
       if (!puzzle?.target_word) return false;
       if (normalizeText(puzzle.target_word) === nb) return true;
@@ -263,12 +338,12 @@
       return !!(t && Number(t.wordId) === Number(puzzle.target_word_id));
     })();
 
-    // 1) 預計算排名（含同義詞：雪櫃／冰箱同分同排名）
+    let base = null;
+
     if (puzzle && puzzleMatchesTarget && opts.preferRankings !== false) {
       const hit = lookupRanking(hint, puzzle);
       if (hit) {
-        HW.scoreMode = 'rankings';
-        return {
+        base = {
           percent: hit.percent,
           mode: 'rankings',
           rank: hit.rank,
@@ -278,16 +353,12 @@
           vocabSize: hit.vocabSize,
           oov: false,
         };
-      }
-
-      // OOV：即時 embedding + 二分推算排名
-      if (opts.allowOov !== false) {
+      } else if (opts.allowOov !== false) {
         try {
           const emb = await scoreViaEmbed(hint, puzzle.target_word || target, opts.onProgress);
           const scores = scoresDescending(puzzle);
           const estRank = estimateRankFromScore(emb.cos, scores);
-          HW.scoreMode = 'oov';
-          return {
+          base = {
             percent: emb.percent,
             mode: 'oov',
             rank: estRank,
@@ -302,30 +373,37 @@
       }
     }
 
-    if (getScoreApi()) {
+    if (!base && getScoreApi()) {
       try {
         const percent = await scoreViaApi(hint, target);
-        if (percent != null) {
-          HW.scoreMode = 'api';
-          return { percent, mode: 'api' };
-        }
+        if (percent != null) base = { percent, mode: 'api' };
       } catch (e) {
         console.warn('HW score API failed', e);
       }
     }
 
-    if (opts.preferEmbed !== false) {
+    if (!base && opts.preferEmbed !== false) {
       try {
         const emb = await scoreViaEmbed(hint, target, opts.onProgress);
-        HW.scoreMode = 'embed';
-        return { percent: emb.percent, mode: 'embed', score: emb.cos };
+        base = { percent: emb.percent, mode: 'embed', score: emb.cos };
       } catch (e) {
         console.warn('HW embed failed', e);
       }
     }
 
-    HW.scoreMode = 'fallback';
-    return { percent: lexicalPercent(hint, target), mode: 'fallback' };
+    if (!base) {
+      base = { percent: lexicalPercent(hint, target), mode: 'fallback' };
+    }
+
+    // 稀疏 culture：max(base, edge)；無邊唔抬權重
+    if (opts.preferCulture !== false) {
+      const merged = applyCultureMax(base, hint, target);
+      HW.scoreMode = merged.mode;
+      return merged;
+    }
+
+    HW.scoreMode = base.mode;
+    return base;
   }
 
   function roomRef(db, code) {
@@ -362,10 +440,17 @@
     roomCode,
     getScoreApi,
     setScoreApi(url) {
-      localStorage.setItem('hw_score_api', String(url || '').trim());
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('hw_score_api', String(url || '').trim());
+        }
+      } catch (_) { /* ignore */ }
     },
     loadPuzzle,
     setPuzzle,
+    loadCultureLinks,
+    setCultureLinks,
+    lookupCultureEdge,
     resolveWord,
     lookupRanking,
     estimateRankFromScore,

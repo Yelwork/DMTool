@@ -1,0 +1,872 @@
+{
+  "version": 1,
+  "description": "稀疏港式俚語／文化聯想邊；計分 final=max(semantic, culture)",
+  "edges": [
+    {
+      "from": "波",
+      "to": "乳房",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語：波≈乳房"
+    },
+    {
+      "from": "波",
+      "to": "胸部",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語聯想"
+    },
+    {
+      "from": "波",
+      "to": "波波",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "親暱／俚語重疊"
+    },
+    {
+      "from": "波波",
+      "to": "乳房",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "同語意圈"
+    },
+    {
+      "from": "蜜瓜",
+      "to": "胸部",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    {
+      "from": "蜜瓜",
+      "to": "乳房",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    {
+      "from": "身材",
+      "to": "胸部",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "相關但非等同"
+    },
+    {
+      "from": "波",
+      "to": "足球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類（刻意低於俚語邊）"
+    },
+    {
+      "from": "波",
+      "to": "籃球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    {
+      "from": "波",
+      "to": "排球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    {
+      "from": "波",
+      "to": "波鞋",
+      "score": 0.5,
+      "percent": 50.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "波字相關但非身體"
+    },
+    {
+      "from": "着數",
+      "to": "便宜",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式：着數≈划算／便宜"
+    },
+    {
+      "from": "執笠",
+      "to": "倒閉",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "商店結業"
+    },
+    {
+      "from": "屈機",
+      "to": "碾壓",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "遊戲大勝"
+    },
+    {
+      "from": "放飛機",
+      "to": "爽約",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "約會失約"
+    },
+    {
+      "from": "擦鞋",
+      "to": "拍馬屁",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "奉承"
+    },
+    {
+      "from": "水魚",
+      "to": "冤大頭",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "被騙的人"
+    },
+    {
+      "from": "花生",
+      "to": "看熱鬧",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "食花生睇戲"
+    },
+    {
+      "from": "打機",
+      "to": "玩遊戲",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    {
+      "from": "傾偈",
+      "to": "聊天",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    {
+      "from": "屋企",
+      "to": "家",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    {
+      "from": "返工",
+      "to": "上班",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    {
+      "from": "放工",
+      "to": "下班",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    {
+      "from": "埋單",
+      "to": "結帳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語（亦可能在 aliases）"
+    },
+    {
+      "from": "的士",
+      "to": "計程車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    {
+      "from": "巴士",
+      "to": "公車",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    {
+      "from": "雪櫃",
+      "to": "冰箱",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式（亦在 aliases；雙保險）"
+    },
+    {
+      "from": "冷氣",
+      "to": "空調",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    {
+      "from": "士多啤梨",
+      "to": "草莓",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    {
+      "from": "芝士",
+      "to": "起司",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    {
+      "from": "煲劇",
+      "to": "追劇",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    {
+      "from": "嘢食",
+      "to": "食物",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    }
+  ],
+  "by_pair": {
+    "波\t乳房": {
+      "from": "波",
+      "to": "乳房",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語：波≈乳房"
+    },
+    "乳房\t波": {
+      "from": "乳房",
+      "to": "波",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語：波≈乳房"
+    },
+    "波\t胸部": {
+      "from": "波",
+      "to": "胸部",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語聯想"
+    },
+    "胸部\t波": {
+      "from": "胸部",
+      "to": "波",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式俚語聯想"
+    },
+    "波\t波波": {
+      "from": "波",
+      "to": "波波",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "親暱／俚語重疊"
+    },
+    "波波\t波": {
+      "from": "波波",
+      "to": "波",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "親暱／俚語重疊"
+    },
+    "波波\t乳房": {
+      "from": "波波",
+      "to": "乳房",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "同語意圈"
+    },
+    "乳房\t波波": {
+      "from": "乳房",
+      "to": "波波",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "同語意圈"
+    },
+    "蜜瓜\t胸部": {
+      "from": "蜜瓜",
+      "to": "胸部",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    "胸部\t蜜瓜": {
+      "from": "胸部",
+      "to": "蜜瓜",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    "蜜瓜\t乳房": {
+      "from": "蜜瓜",
+      "to": "乳房",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    "乳房\t蜜瓜": {
+      "from": "乳房",
+      "to": "蜜瓜",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "身材比喻"
+    },
+    "身材\t胸部": {
+      "from": "身材",
+      "to": "胸部",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "相關但非等同"
+    },
+    "胸部\t身材": {
+      "from": "胸部",
+      "to": "身材",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "相關但非等同"
+    },
+    "波\t足球": {
+      "from": "波",
+      "to": "足球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類（刻意低於俚語邊）"
+    },
+    "足球\t波": {
+      "from": "足球",
+      "to": "波",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類（刻意低於俚語邊）"
+    },
+    "波\t籃球": {
+      "from": "波",
+      "to": "籃球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    "籃球\t波": {
+      "from": "籃球",
+      "to": "波",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    "波\t排球": {
+      "from": "波",
+      "to": "排球",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    "排球\t波": {
+      "from": "排球",
+      "to": "波",
+      "score": 0.55,
+      "percent": 55.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "字面球類"
+    },
+    "波\t波鞋": {
+      "from": "波",
+      "to": "波鞋",
+      "score": 0.5,
+      "percent": 50.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "波字相關但非身體"
+    },
+    "波鞋\t波": {
+      "from": "波鞋",
+      "to": "波",
+      "score": 0.5,
+      "percent": 50.0,
+      "tag": "hk_culture",
+      "bidirectional": true,
+      "note": "波字相關但非身體"
+    },
+    "着數\t便宜": {
+      "from": "着數",
+      "to": "便宜",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式：着數≈划算／便宜"
+    },
+    "便宜\t着數": {
+      "from": "便宜",
+      "to": "着數",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式：着數≈划算／便宜"
+    },
+    "執笠\t倒閉": {
+      "from": "執笠",
+      "to": "倒閉",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "商店結業"
+    },
+    "倒閉\t執笠": {
+      "from": "倒閉",
+      "to": "執笠",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "商店結業"
+    },
+    "屈機\t碾壓": {
+      "from": "屈機",
+      "to": "碾壓",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "遊戲大勝"
+    },
+    "碾壓\t屈機": {
+      "from": "碾壓",
+      "to": "屈機",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "遊戲大勝"
+    },
+    "放飛機\t爽約": {
+      "from": "放飛機",
+      "to": "爽約",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "約會失約"
+    },
+    "爽約\t放飛機": {
+      "from": "爽約",
+      "to": "放飛機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "約會失約"
+    },
+    "擦鞋\t拍馬屁": {
+      "from": "擦鞋",
+      "to": "拍馬屁",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "奉承"
+    },
+    "拍馬屁\t擦鞋": {
+      "from": "拍馬屁",
+      "to": "擦鞋",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "奉承"
+    },
+    "水魚\t冤大頭": {
+      "from": "水魚",
+      "to": "冤大頭",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "被騙的人"
+    },
+    "冤大頭\t水魚": {
+      "from": "冤大頭",
+      "to": "水魚",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "被騙的人"
+    },
+    "花生\t看熱鬧": {
+      "from": "花生",
+      "to": "看熱鬧",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "食花生睇戲"
+    },
+    "看熱鬧\t花生": {
+      "from": "看熱鬧",
+      "to": "花生",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "食花生睇戲"
+    },
+    "打機\t玩遊戲": {
+      "from": "打機",
+      "to": "玩遊戲",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "玩遊戲\t打機": {
+      "from": "玩遊戲",
+      "to": "打機",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "傾偈\t聊天": {
+      "from": "傾偈",
+      "to": "聊天",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "聊天\t傾偈": {
+      "from": "聊天",
+      "to": "傾偈",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "屋企\t家": {
+      "from": "屋企",
+      "to": "家",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "家\t屋企": {
+      "from": "家",
+      "to": "屋企",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "返工\t上班": {
+      "from": "返工",
+      "to": "上班",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "上班\t返工": {
+      "from": "上班",
+      "to": "返工",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "放工\t下班": {
+      "from": "放工",
+      "to": "下班",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "下班\t放工": {
+      "from": "下班",
+      "to": "放工",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "埋單\t結帳": {
+      "from": "埋單",
+      "to": "結帳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語（亦可能在 aliases）"
+    },
+    "結帳\t埋單": {
+      "from": "結帳",
+      "to": "埋單",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語（亦可能在 aliases）"
+    },
+    "的士\t計程車": {
+      "from": "的士",
+      "to": "計程車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "計程車\t的士": {
+      "from": "計程車",
+      "to": "的士",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "巴士\t公車": {
+      "from": "巴士",
+      "to": "公車",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "公車\t巴士": {
+      "from": "公車",
+      "to": "巴士",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "雪櫃\t冰箱": {
+      "from": "雪櫃",
+      "to": "冰箱",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式（亦在 aliases；雙保險）"
+    },
+    "冰箱\t雪櫃": {
+      "from": "冰箱",
+      "to": "雪櫃",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式（亦在 aliases；雙保險）"
+    },
+    "冷氣\t空調": {
+      "from": "冷氣",
+      "to": "空調",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "空調\t冷氣": {
+      "from": "空調",
+      "to": "冷氣",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "士多啤梨\t草莓": {
+      "from": "士多啤梨",
+      "to": "草莓",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    "草莓\t士多啤梨": {
+      "from": "草莓",
+      "to": "士多啤梨",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    "芝士\t起司": {
+      "from": "芝士",
+      "to": "起司",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    "起司\t芝士": {
+      "from": "起司",
+      "to": "芝士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "音譯"
+    },
+    "煲劇\t追劇": {
+      "from": "煲劇",
+      "to": "追劇",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "追劇\t煲劇": {
+      "from": "追劇",
+      "to": "煲劇",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "港式"
+    },
+    "嘢食\t食物": {
+      "from": "嘢食",
+      "to": "食物",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    },
+    "食物\t嘢食": {
+      "from": "食物",
+      "to": "嘢食",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "cantonese_slang",
+      "bidirectional": true,
+      "note": "口語"
+    }
+  }
+}

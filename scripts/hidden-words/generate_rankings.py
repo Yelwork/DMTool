@@ -64,6 +64,30 @@ def read_aliases_csv(path: Path) -> dict[str, int]:
     return {r["alias_word"].strip(): int(r["word_id"]) for r in rows if r.get("alias_word")}
 
 
+def read_culture_links(path: Path) -> dict[tuple[str, str], float]:
+    """(a,b) → score；雙向邊會寫兩向。"""
+    if not path.exists():
+        return {}
+    out: dict[tuple[str, str], float] = {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            a = (row.get("from_word") or "").strip()
+            b = (row.get("to_word") or "").strip()
+            if not a or not b or a == b:
+                continue
+            score = max(0.0, min(1.0, float(row.get("score") or 0)))
+            bi = str(row.get("bidirectional", "1")).strip() in {
+                "1",
+                "TRUE",
+                "true",
+                "yes",
+            }
+            out[(a, b)] = max(out.get((a, b), 0.0), score)
+            if bi:
+                out[(b, a)] = max(out.get((b, a), 0.0), score)
+    return out
+
+
 def lexical_embeddings(vocab: list[dict]) -> list[list[float]]:
     vocab_index: dict[str, int] = {}
     docs: list[set[str]] = []
@@ -113,6 +137,7 @@ def generate_ranking(
     target_word: str,
     vocab: list[dict],
     embeddings: list[list[float]],
+    culture_links: dict[tuple[str, str], float] | None = None,
 ) -> list[dict]:
     target_idx = next(
         (i for i, r in enumerate(vocab) if r["canonical_word"] == target_word), None
@@ -120,21 +145,40 @@ def generate_ranking(
     if target_idx is None:
         raise ValueError(f"謎底 '{target_word}' 不在詞庫中！")
     target_vec = embeddings[target_idx]
+    culture_links = culture_links or {}
     scored = []
     for i, row in enumerate(vocab):
-        sim = 1.0 if row["canonical_word"] == target_word else round(dot(embeddings[i], target_vec), 6)
+        word = row["canonical_word"]
+        if word == target_word:
+            sim = 1.0
+            culture = None
+        else:
+            sem = round(dot(embeddings[i], target_vec), 6)
+            culture = culture_links.get((word, target_word))
+            # final = max(semantic, culture_edge)；無邊則純語意
+            sim = max(sem, culture) if culture is not None else sem
+            sim = round(sim, 6)
         scored.append(
             {
                 "word_id": row["word_id"],
-                "canonical_word": row["canonical_word"],
+                "canonical_word": word,
                 "similarity_score": sim,
+                "culture_boost": culture is not None
+                and word != target_word
+                and culture >= (culture_links.get((word, target_word)) or 0)
+                and sim == round(culture or 0, 6),
             }
         )
     scored.sort(key=lambda r: (-r["similarity_score"], r["word_id"]))
     n = len(scored)
     for i, row in enumerate(scored):
         row["rank"] = i + 1
-        row["display_percent"] = percentile_display(row["rank"], n)
+        # 高置信俚語邊：熱度條直接用 edge 分數，避免被百分位壓低
+        edge = culture_links.get((row["canonical_word"], target_word))
+        if edge is not None and row["canonical_word"] != target_word and edge >= 0.9:
+            row["display_percent"] = round(edge * 100, 2)
+        else:
+            row["display_percent"] = percentile_display(row["rank"], n)
     return scored
 
 
@@ -229,6 +273,8 @@ def main() -> int:
 
     vocab = read_words_csv(words_csv)
     aliases = read_aliases_csv(aliases_csv)
+    culture_csv = data_dir / "seed_culture_links.csv"
+    culture_links = read_culture_links(culture_csv)
     words_set = {r["canonical_word"] for r in vocab}
 
     if args.target not in words_set:
@@ -252,7 +298,9 @@ def main() -> int:
             print(f"模型載入失敗（{exc}），改用 lexical-only...", file=sys.stderr)
             embeddings = lexical_embeddings(vocab)
 
-    ranking = generate_ranking(args.target, vocab, embeddings)
+    if culture_links:
+        print(f"已載入 culture_links：{len(culture_links)} 向")
+    ranking = generate_ranking(args.target, vocab, embeddings, culture_links)
     print(f"\n=== 謎底：【{args.target}】前 15 名 ===")
     print(f"{'rank':>4} {'id':>4} {'word':<10} {'score':>8} {'%':>7}")
     for row in ranking[:15]:
@@ -271,7 +319,9 @@ def main() -> int:
                 "canonical_word",
                 "similarity_score",
                 "display_percent",
+                "culture_boost",
             ],
+            extrasaction="ignore",
         )
         w.writeheader()
         w.writerows(ranking)

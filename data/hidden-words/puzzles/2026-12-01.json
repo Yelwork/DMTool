@@ -3,7 +3,7 @@
   "target_word": "茶餐廳",
   "target_word_id": 1,
   "hint_text": "呢度有菠蘿油同絲襪奶茶，伙記幫你埋單",
-  "vocab_size": 100,
+  "vocab_size": 110,
   "aliases": {
     "冰箱": 12,
     "雪柜": 12,
@@ -186,7 +186,17 @@
     "毛巾": 97,
     "牙膏": 98,
     "牙刷": 99,
-    "洗頭水": 100
+    "洗頭水": 100,
+    "波": 101,
+    "乳房": 102,
+    "胸部": 103,
+    "波波": 104,
+    "足球": 105,
+    "籃球": 106,
+    "排球": 107,
+    "波鞋": 108,
+    "蜜瓜": 109,
+    "身材": 110
   },
   "rankings_by_word_id": {
     "1": {
@@ -198,593 +208,653 @@
     "26": {
       "rank": 2,
       "score": 0.604494,
-      "percent": 80.23,
+      "percent": 80.62,
       "canonical": "奶茶"
     },
     "29": {
       "rank": 3,
       "score": 0.533114,
-      "percent": 69.22,
+      "percent": 69.81,
       "canonical": "西多士"
     },
     "53": {
       "rank": 4,
       "score": 0.507833,
-      "percent": 61.66,
+      "percent": 62.39,
       "canonical": "牛油"
     },
     "84": {
       "rank": 5,
       "score": 0.491919,
-      "percent": 55.96,
+      "percent": 56.79,
       "canonical": "電車"
     },
     "55": {
       "rank": 6,
       "score": 0.484322,
-      "percent": 51.41,
+      "percent": 52.31,
       "canonical": "雞肉"
     },
     "56": {
       "rank": 7,
       "score": 0.484322,
-      "percent": 47.65,
+      "percent": 48.6,
       "canonical": "牛肉"
     },
     "57": {
       "rank": 8,
       "score": 0.484322,
-      "percent": 44.45,
+      "percent": 45.45,
       "canonical": "豬肉"
     },
     "85": {
       "rank": 9,
       "score": 0.483651,
-      "percent": 41.67,
+      "percent": 42.72,
       "canonical": "港鐵"
     },
     "27": {
       "rank": 10,
       "score": 0.481682,
-      "percent": 39.23,
+      "percent": 40.31,
       "canonical": "鴛鴦"
     },
     "6": {
       "rank": 11,
       "score": 0.477949,
-      "percent": 37.05,
+      "percent": 38.16,
       "canonical": "伙記"
     },
     "47": {
       "rank": 12,
       "score": 0.475786,
-      "percent": 35.09,
+      "percent": 36.23,
       "canonical": "蘋果"
     },
     "4": {
       "rank": 13,
       "score": 0.473047,
-      "percent": 33.32,
+      "percent": 34.47,
       "canonical": "菠蘿油"
     },
     "48": {
       "rank": 14,
       "score": 0.470162,
-      "percent": 31.69,
+      "percent": 32.86,
       "canonical": "香蕉"
     },
     "54": {
       "rank": 15,
       "score": 0.467323,
-      "percent": 30.2,
+      "percent": 31.39,
       "canonical": "雞蛋"
     },
     "49": {
       "rank": 16,
       "score": 0.463586,
-      "percent": 28.82,
+      "percent": 30.02,
       "canonical": "西瓜"
     },
     "50": {
       "rank": 17,
       "score": 0.463586,
-      "percent": 27.54,
+      "percent": 28.76,
       "canonical": "芒果"
     },
     "72": {
       "rank": 18,
       "score": 0.459468,
-      "percent": 26.35,
+      "percent": 27.57,
       "canonical": "結婚"
     },
     "81": {
       "rank": 19,
       "score": 0.459468,
-      "percent": 25.24,
+      "percent": 26.47,
       "canonical": "飛機"
     },
     "95": {
       "rank": 20,
       "score": 0.459468,
-      "percent": 24.19,
+      "percent": 25.43,
       "canonical": "廁所"
     },
     "99": {
       "rank": 21,
       "score": 0.459468,
-      "percent": 23.2,
+      "percent": 24.45,
       "canonical": "牙刷"
     },
     "2": {
       "rank": 22,
       "score": 0.454846,
-      "percent": 22.28,
+      "percent": 23.53,
       "canonical": "冰室"
     },
     "31": {
       "rank": 23,
       "score": 0.454311,
-      "percent": 21.4,
+      "percent": 22.66,
       "canonical": "手機"
     },
     "44": {
       "rank": 24,
       "score": 0.451997,
-      "percent": 20.57,
+      "percent": 21.83,
       "canonical": "雨傘"
     },
     "91": {
       "rank": 25,
       "score": 0.451997,
-      "percent": 19.78,
+      "percent": 21.04,
       "canonical": "窗戶"
     },
     "92": {
       "rank": 26,
       "score": 0.451997,
-      "percent": 19.02,
+      "percent": 20.29,
       "canonical": "大門"
     },
     "94": {
       "rank": 27,
       "score": 0.451997,
-      "percent": 18.31,
+      "percent": 19.58,
       "canonical": "睡房"
     },
     "28": {
       "rank": 28,
       "score": 0.449171,
-      "percent": 17.62,
+      "percent": 18.9,
       "canonical": "菠蘿包"
     },
-    "58": {
+    "108": {
       "rank": 29,
+      "score": 0.447774,
+      "percent": 18.25,
+      "canonical": "波鞋"
+    },
+    "58": {
+      "rank": 30,
       "score": 0.444878,
-      "percent": 16.97,
+      "percent": 17.62,
       "canonical": "魚生"
     },
     "77": {
-      "rank": 30,
+      "rank": 31,
       "score": 0.444878,
-      "percent": 16.35,
+      "percent": 17.03,
       "canonical": "老師"
     },
     "88": {
-      "rank": 31,
+      "rank": 32,
       "score": 0.444878,
-      "percent": 15.75,
+      "percent": 16.45,
       "canonical": "現金"
     },
     "98": {
-      "rank": 32,
+      "rank": 33,
       "score": 0.444878,
-      "percent": 15.18,
+      "percent": 15.9,
       "canonical": "牙膏"
     },
     "5": {
-      "rank": 33,
+      "rank": 34,
       "score": 0.439298,
-      "percent": 14.63,
+      "percent": 15.37,
       "canonical": "埋單"
     },
     "25": {
-      "rank": 34,
+      "rank": 35,
       "score": 0.439298,
-      "percent": 14.1,
+      "percent": 14.86,
       "canonical": "蛋撻"
     },
     "59": {
-      "rank": 35,
+      "rank": 36,
       "score": 0.438086,
-      "percent": 13.59,
+      "percent": 14.37,
       "canonical": "壽司"
     },
     "64": {
-      "rank": 36,
+      "rank": 37,
       "score": 0.438086,
-      "percent": 13.1,
+      "percent": 13.9,
       "canonical": "嘢食"
     },
     "75": {
-      "rank": 37,
+      "rank": 38,
       "score": 0.438086,
-      "percent": 12.63,
+      "percent": 13.44,
       "canonical": "老闆"
     },
     "89": {
-      "rank": 38,
+      "rank": 39,
       "score": 0.438086,
-      "percent": 12.17,
+      "percent": 13.0,
       "canonical": "錢包"
     },
     "90": {
-      "rank": 39,
+      "rank": 40,
       "score": 0.438086,
-      "percent": 11.73,
+      "percent": 12.57,
       "canonical": "鑰匙"
     },
     "97": {
-      "rank": 40,
+      "rank": 41,
       "score": 0.438086,
-      "percent": 11.31,
+      "percent": 12.16,
       "canonical": "毛巾"
     },
     "13": {
-      "rank": 41,
+      "rank": 42,
       "score": 0.435504,
-      "percent": 10.9,
+      "percent": 11.76,
       "canonical": "冷氣"
     },
     "86": {
-      "rank": 42,
+      "rank": 43,
       "score": 0.435504,
-      "percent": 10.5,
+      "percent": 11.37,
       "canonical": "八達通"
     },
     "19": {
-      "rank": 43,
+      "rank": 44,
       "score": 0.434389,
-      "percent": 10.12,
+      "percent": 11.0,
       "canonical": "飲茶"
     },
     "14": {
-      "rank": 44,
+      "rank": 45,
       "score": 0.431595,
-      "percent": 9.75,
+      "percent": 10.64,
       "canonical": "電梯"
     },
     "17": {
-      "rank": 45,
+      "rank": 46,
       "score": 0.431595,
-      "percent": 9.39,
+      "percent": 10.28,
       "canonical": "放工"
     },
     "32": {
-      "rank": 46,
+      "rank": 47,
       "score": 0.431595,
-      "percent": 9.04,
+      "percent": 9.94,
       "canonical": "電視"
     },
     "35": {
-      "rank": 47,
+      "rank": 48,
       "score": 0.431595,
-      "percent": 8.71,
+      "percent": 9.61,
       "canonical": "公園"
     },
     "63": {
-      "rank": 48,
+      "rank": 49,
       "score": 0.431595,
-      "percent": 8.38,
+      "percent": 9.29,
       "canonical": "着數"
     },
     "69": {
-      "rank": 49,
+      "rank": 50,
       "score": 0.431595,
-      "percent": 8.06,
+      "percent": 8.98,
       "canonical": "擦鞋"
     },
     "71": {
-      "rank": 50,
+      "rank": 51,
       "score": 0.431595,
-      "percent": 7.76,
+      "percent": 8.68,
       "canonical": "拍拖"
     },
     "83": {
-      "rank": 51,
+      "rank": 52,
       "score": 0.431595,
-      "percent": 7.46,
+      "percent": 8.38,
       "canonical": "單車"
     },
     "93": {
-      "rank": 52,
+      "rank": 53,
       "score": 0.431595,
-      "percent": 7.17,
+      "percent": 8.1,
       "canonical": "廚房"
     },
     "96": {
-      "rank": 53,
+      "rank": 54,
       "score": 0.431595,
-      "percent": 6.89,
+      "percent": 7.82,
       "canonical": "浴缸"
     },
     "100": {
-      "rank": 54,
+      "rank": 55,
       "score": 0.431595,
-      "percent": 6.62,
+      "percent": 7.55,
       "canonical": "洗頭水"
     },
+    "103": {
+      "rank": 56,
+      "score": 0.431595,
+      "percent": 7.28,
+      "canonical": "胸部"
+    },
+    "110": {
+      "rank": 57,
+      "score": 0.431595,
+      "percent": 7.03,
+      "canonical": "身材"
+    },
     "61": {
-      "rank": 55,
+      "rank": 58,
       "score": 0.429735,
-      "percent": 6.35,
+      "percent": 6.78,
       "canonical": "燒臘"
     },
     "39": {
-      "rank": 56,
+      "rank": 59,
       "score": 0.425385,
-      "percent": 6.1,
+      "percent": 6.53,
       "canonical": "郵局"
     },
     "41": {
-      "rank": 57,
+      "rank": 60,
       "score": 0.425385,
-      "percent": 5.85,
+      "percent": 6.3,
       "canonical": "碼頭"
     },
     "70": {
-      "rank": 58,
+      "rank": 61,
       "score": 0.425385,
-      "percent": 5.6,
+      "percent": 6.07,
       "canonical": "放飛機"
     },
     "82": {
-      "rank": 59,
+      "rank": 62,
       "score": 0.425385,
-      "percent": 5.37,
+      "percent": 5.84,
       "canonical": "輪船"
     },
     "87": {
-      "rank": 60,
+      "rank": 63,
       "score": 0.425385,
-      "percent": 5.14,
+      "percent": 5.62,
       "canonical": "信用卡"
     },
     "36": {
-      "rank": 61,
+      "rank": 64,
       "score": 0.419435,
-      "percent": 4.91,
+      "percent": 5.41,
       "canonical": "市場"
     },
     "60": {
-      "rank": 62,
+      "rank": 65,
       "score": 0.419435,
-      "percent": 4.7,
+      "percent": 5.2,
       "canonical": "火鍋"
     },
     "65": {
-      "rank": 63,
+      "rank": 66,
       "score": 0.419435,
-      "percent": 4.49,
+      "percent": 5.0,
       "canonical": "執笠"
     },
     "73": {
-      "rank": 64,
+      "rank": 67,
       "score": 0.419435,
-      "percent": 4.28,
+      "percent": 4.8,
       "canonical": "朋友"
     },
     "74": {
-      "rank": 65,
+      "rank": 68,
       "score": 0.419435,
-      "percent": 4.08,
+      "percent": 4.61,
       "canonical": "同事"
     },
     "78": {
-      "rank": 66,
+      "rank": 69,
       "score": 0.419435,
-      "percent": 3.89,
+      "percent": 4.42,
       "canonical": "醫生"
     },
     "80": {
-      "rank": 67,
+      "rank": 70,
       "score": 0.419435,
-      "percent": 3.7,
+      "percent": 4.24,
       "canonical": "司機"
     },
     "52": {
-      "rank": 68,
+      "rank": 71,
       "score": 0.418854,
-      "percent": 3.52,
+      "percent": 4.06,
       "canonical": "芝士"
     },
     "15": {
-      "rank": 69,
+      "rank": 72,
       "score": 0.413728,
-      "percent": 3.34,
+      "percent": 3.88,
       "canonical": "屋企"
     },
     "16": {
-      "rank": 70,
+      "rank": 73,
       "score": 0.413728,
-      "percent": 3.16,
+      "percent": 3.71,
       "canonical": "返工"
     },
     "18": {
-      "rank": 71,
+      "rank": 74,
       "score": 0.413728,
-      "percent": 2.99,
+      "percent": 3.55,
       "canonical": "傾偈"
     },
     "33": {
-      "rank": 72,
+      "rank": 75,
       "score": 0.413728,
-      "percent": 2.83,
+      "percent": 3.39,
       "canonical": "醫院"
     },
     "37": {
-      "rank": 73,
+      "rank": 76,
       "score": 0.413728,
-      "percent": 2.67,
+      "percent": 3.23,
       "canonical": "超市"
     },
     "42": {
-      "rank": 74,
+      "rank": 77,
       "score": 0.413728,
-      "percent": 2.52,
+      "percent": 3.08,
       "canonical": "天橋"
     },
     "62": {
-      "rank": 75,
+      "rank": 78,
       "score": 0.413728,
-      "percent": 2.37,
+      "percent": 2.93,
       "canonical": "煲劇"
     },
     "76": {
-      "rank": 76,
+      "rank": 79,
       "score": 0.413728,
-      "percent": 2.22,
+      "percent": 2.78,
       "canonical": "學生"
     },
     "7": {
-      "rank": 77,
+      "rank": 80,
       "score": 0.413714,
-      "percent": 2.08,
+      "percent": 2.64,
       "canonical": "地鐵"
     },
     "8": {
-      "rank": 78,
+      "rank": 81,
       "score": 0.413714,
-      "percent": 1.94,
+      "percent": 2.5,
       "canonical": "的士"
     },
     "9": {
-      "rank": 79,
+      "rank": 82,
       "score": 0.413714,
-      "percent": 1.81,
+      "percent": 2.37,
       "canonical": "巴士"
     },
     "21": {
-      "rank": 80,
+      "rank": 83,
       "score": 0.413714,
-      "percent": 1.68,
+      "percent": 2.24,
       "canonical": "叉燒包"
     },
     "30": {
-      "rank": 81,
+      "rank": 84,
       "score": 0.413714,
-      "percent": 1.55,
+      "percent": 2.11,
       "canonical": "公仔麵"
     },
     "51": {
-      "rank": 82,
+      "rank": 85,
       "score": 0.413714,
-      "percent": 1.43,
+      "percent": 1.99,
       "canonical": "士多啤梨"
     },
     "34": {
-      "rank": 83,
+      "rank": 86,
       "score": 0.408248,
-      "percent": 1.32,
+      "percent": 1.87,
       "canonical": "學校"
     },
     "38": {
-      "rank": 84,
+      "rank": 87,
       "score": 0.408248,
-      "percent": 1.2,
+      "percent": 1.75,
       "canonical": "銀行"
     },
     "45": {
-      "rank": 85,
+      "rank": 88,
       "score": 0.408248,
-      "percent": 1.09,
+      "percent": 1.63,
       "canonical": "太陽"
     },
     "46": {
-      "rank": 86,
+      "rank": 89,
       "score": 0.408248,
-      "percent": 0.99,
+      "percent": 1.52,
       "canonical": "月亮"
     },
     "20": {
-      "rank": 87,
+      "rank": 90,
       "score": 0.403979,
-      "percent": 0.89,
+      "percent": 1.42,
       "canonical": "點心"
     },
     "22": {
-      "rank": 88,
+      "rank": 91,
       "score": 0.403979,
-      "percent": 0.79,
+      "percent": 1.31,
       "canonical": "燒賣"
     },
     "43": {
-      "rank": 89,
+      "rank": 92,
       "score": 0.40298,
-      "percent": 0.7,
+      "percent": 1.21,
       "canonical": "燈籠"
     },
     "11": {
-      "rank": 90,
+      "rank": 93,
       "score": 0.397911,
-      "percent": 0.61,
+      "percent": 1.11,
       "canonical": "打機"
     },
     "40": {
-      "rank": 91,
+      "rank": 94,
       "score": 0.397911,
-      "percent": 0.53,
+      "percent": 1.02,
       "canonical": "機場"
     },
     "68": {
-      "rank": 92,
+      "rank": 95,
       "score": 0.397911,
-      "percent": 0.44,
+      "percent": 0.93,
       "canonical": "水魚"
     },
     "79": {
-      "rank": 93,
+      "rank": 96,
       "score": 0.397911,
-      "percent": 0.37,
+      "percent": 0.84,
       "canonical": "警察"
     },
+    "106": {
+      "rank": 97,
+      "score": 0.397911,
+      "percent": 0.75,
+      "canonical": "籃球"
+    },
     "3": {
-      "rank": 94,
+      "rank": 98,
       "score": 0.396611,
-      "percent": 0.3,
+      "percent": 0.67,
       "canonical": "絲襪奶茶"
     },
     "24": {
-      "rank": 95,
+      "rank": 99,
       "score": 0.394899,
-      "percent": 0.23,
+      "percent": 0.59,
       "canonical": "魚蛋"
     },
     "67": {
-      "rank": 96,
+      "rank": 100,
       "score": 0.393029,
-      "percent": 0.17,
+      "percent": 0.52,
       "canonical": "花生"
     },
+    "107": {
+      "rank": 101,
+      "score": 0.393029,
+      "percent": 0.45,
+      "canonical": "排球"
+    },
     "66": {
-      "rank": 97,
+      "rank": 102,
       "score": 0.388322,
-      "percent": 0.11,
+      "percent": 0.38,
       "canonical": "屈機"
     },
+    "102": {
+      "rank": 103,
+      "score": 0.388322,
+      "percent": 0.31,
+      "canonical": "乳房"
+    },
     "23": {
-      "rank": 98,
+      "rank": 104,
       "score": 0.386406,
-      "percent": 0.07,
+      "percent": 0.25,
       "canonical": "腸粉"
     },
+    "105": {
+      "rank": 105,
+      "score": 0.38378,
+      "percent": 0.2,
+      "canonical": "足球"
+    },
     "12": {
-      "rank": 99,
+      "rank": 106,
       "score": 0.38236,
-      "percent": 0.03,
+      "percent": 0.14,
       "canonical": "雪櫃"
     },
+    "104": {
+      "rank": 107,
+      "score": 0.375154,
+      "percent": 0.1,
+      "canonical": "波波"
+    },
+    "109": {
+      "rank": 108,
+      "score": 0.375154,
+      "percent": 0.06,
+      "canonical": "蜜瓜"
+    },
+    "101": {
+      "rank": 109,
+      "score": 0.359516,
+      "percent": 0.02,
+      "canonical": "波"
+    },
     "10": {
-      "rank": 100,
+      "rank": 110,
       "score": 0.345683,
       "percent": 0.0,
       "canonical": "電腦"
@@ -800,593 +870,653 @@
     "奶茶": {
       "rank": 2,
       "score": 0.604494,
-      "percent": 80.23,
+      "percent": 80.62,
       "canonical": "奶茶"
     },
     "西多士": {
       "rank": 3,
       "score": 0.533114,
-      "percent": 69.22,
+      "percent": 69.81,
       "canonical": "西多士"
     },
     "牛油": {
       "rank": 4,
       "score": 0.507833,
-      "percent": 61.66,
+      "percent": 62.39,
       "canonical": "牛油"
     },
     "電車": {
       "rank": 5,
       "score": 0.491919,
-      "percent": 55.96,
+      "percent": 56.79,
       "canonical": "電車"
     },
     "雞肉": {
       "rank": 6,
       "score": 0.484322,
-      "percent": 51.41,
+      "percent": 52.31,
       "canonical": "雞肉"
     },
     "牛肉": {
       "rank": 7,
       "score": 0.484322,
-      "percent": 47.65,
+      "percent": 48.6,
       "canonical": "牛肉"
     },
     "豬肉": {
       "rank": 8,
       "score": 0.484322,
-      "percent": 44.45,
+      "percent": 45.45,
       "canonical": "豬肉"
     },
     "港鐵": {
       "rank": 9,
       "score": 0.483651,
-      "percent": 41.67,
+      "percent": 42.72,
       "canonical": "港鐵"
     },
     "鴛鴦": {
       "rank": 10,
       "score": 0.481682,
-      "percent": 39.23,
+      "percent": 40.31,
       "canonical": "鴛鴦"
     },
     "伙記": {
       "rank": 11,
       "score": 0.477949,
-      "percent": 37.05,
+      "percent": 38.16,
       "canonical": "伙記"
     },
     "蘋果": {
       "rank": 12,
       "score": 0.475786,
-      "percent": 35.09,
+      "percent": 36.23,
       "canonical": "蘋果"
     },
     "菠蘿油": {
       "rank": 13,
       "score": 0.473047,
-      "percent": 33.32,
+      "percent": 34.47,
       "canonical": "菠蘿油"
     },
     "香蕉": {
       "rank": 14,
       "score": 0.470162,
-      "percent": 31.69,
+      "percent": 32.86,
       "canonical": "香蕉"
     },
     "雞蛋": {
       "rank": 15,
       "score": 0.467323,
-      "percent": 30.2,
+      "percent": 31.39,
       "canonical": "雞蛋"
     },
     "西瓜": {
       "rank": 16,
       "score": 0.463586,
-      "percent": 28.82,
+      "percent": 30.02,
       "canonical": "西瓜"
     },
     "芒果": {
       "rank": 17,
       "score": 0.463586,
-      "percent": 27.54,
+      "percent": 28.76,
       "canonical": "芒果"
     },
     "結婚": {
       "rank": 18,
       "score": 0.459468,
-      "percent": 26.35,
+      "percent": 27.57,
       "canonical": "結婚"
     },
     "飛機": {
       "rank": 19,
       "score": 0.459468,
-      "percent": 25.24,
+      "percent": 26.47,
       "canonical": "飛機"
     },
     "廁所": {
       "rank": 20,
       "score": 0.459468,
-      "percent": 24.19,
+      "percent": 25.43,
       "canonical": "廁所"
     },
     "牙刷": {
       "rank": 21,
       "score": 0.459468,
-      "percent": 23.2,
+      "percent": 24.45,
       "canonical": "牙刷"
     },
     "冰室": {
       "rank": 22,
       "score": 0.454846,
-      "percent": 22.28,
+      "percent": 23.53,
       "canonical": "冰室"
     },
     "手機": {
       "rank": 23,
       "score": 0.454311,
-      "percent": 21.4,
+      "percent": 22.66,
       "canonical": "手機"
     },
     "雨傘": {
       "rank": 24,
       "score": 0.451997,
-      "percent": 20.57,
+      "percent": 21.83,
       "canonical": "雨傘"
     },
     "窗戶": {
       "rank": 25,
       "score": 0.451997,
-      "percent": 19.78,
+      "percent": 21.04,
       "canonical": "窗戶"
     },
     "大門": {
       "rank": 26,
       "score": 0.451997,
-      "percent": 19.02,
+      "percent": 20.29,
       "canonical": "大門"
     },
     "睡房": {
       "rank": 27,
       "score": 0.451997,
-      "percent": 18.31,
+      "percent": 19.58,
       "canonical": "睡房"
     },
     "菠蘿包": {
       "rank": 28,
       "score": 0.449171,
-      "percent": 17.62,
+      "percent": 18.9,
       "canonical": "菠蘿包"
     },
-    "魚生": {
+    "波鞋": {
       "rank": 29,
+      "score": 0.447774,
+      "percent": 18.25,
+      "canonical": "波鞋"
+    },
+    "魚生": {
+      "rank": 30,
       "score": 0.444878,
-      "percent": 16.97,
+      "percent": 17.62,
       "canonical": "魚生"
     },
     "老師": {
-      "rank": 30,
+      "rank": 31,
       "score": 0.444878,
-      "percent": 16.35,
+      "percent": 17.03,
       "canonical": "老師"
     },
     "現金": {
-      "rank": 31,
+      "rank": 32,
       "score": 0.444878,
-      "percent": 15.75,
+      "percent": 16.45,
       "canonical": "現金"
     },
     "牙膏": {
-      "rank": 32,
+      "rank": 33,
       "score": 0.444878,
-      "percent": 15.18,
+      "percent": 15.9,
       "canonical": "牙膏"
     },
     "埋單": {
-      "rank": 33,
+      "rank": 34,
       "score": 0.439298,
-      "percent": 14.63,
+      "percent": 15.37,
       "canonical": "埋單"
     },
     "蛋撻": {
-      "rank": 34,
+      "rank": 35,
       "score": 0.439298,
-      "percent": 14.1,
+      "percent": 14.86,
       "canonical": "蛋撻"
     },
     "壽司": {
-      "rank": 35,
+      "rank": 36,
       "score": 0.438086,
-      "percent": 13.59,
+      "percent": 14.37,
       "canonical": "壽司"
     },
     "嘢食": {
-      "rank": 36,
+      "rank": 37,
       "score": 0.438086,
-      "percent": 13.1,
+      "percent": 13.9,
       "canonical": "嘢食"
     },
     "老闆": {
-      "rank": 37,
+      "rank": 38,
       "score": 0.438086,
-      "percent": 12.63,
+      "percent": 13.44,
       "canonical": "老闆"
     },
     "錢包": {
-      "rank": 38,
+      "rank": 39,
       "score": 0.438086,
-      "percent": 12.17,
+      "percent": 13.0,
       "canonical": "錢包"
     },
     "鑰匙": {
-      "rank": 39,
+      "rank": 40,
       "score": 0.438086,
-      "percent": 11.73,
+      "percent": 12.57,
       "canonical": "鑰匙"
     },
     "毛巾": {
-      "rank": 40,
+      "rank": 41,
       "score": 0.438086,
-      "percent": 11.31,
+      "percent": 12.16,
       "canonical": "毛巾"
     },
     "冷氣": {
-      "rank": 41,
+      "rank": 42,
       "score": 0.435504,
-      "percent": 10.9,
+      "percent": 11.76,
       "canonical": "冷氣"
     },
     "八達通": {
-      "rank": 42,
+      "rank": 43,
       "score": 0.435504,
-      "percent": 10.5,
+      "percent": 11.37,
       "canonical": "八達通"
     },
     "飲茶": {
-      "rank": 43,
+      "rank": 44,
       "score": 0.434389,
-      "percent": 10.12,
+      "percent": 11.0,
       "canonical": "飲茶"
     },
     "電梯": {
-      "rank": 44,
+      "rank": 45,
       "score": 0.431595,
-      "percent": 9.75,
+      "percent": 10.64,
       "canonical": "電梯"
     },
     "放工": {
-      "rank": 45,
+      "rank": 46,
       "score": 0.431595,
-      "percent": 9.39,
+      "percent": 10.28,
       "canonical": "放工"
     },
     "電視": {
-      "rank": 46,
+      "rank": 47,
       "score": 0.431595,
-      "percent": 9.04,
+      "percent": 9.94,
       "canonical": "電視"
     },
     "公園": {
-      "rank": 47,
+      "rank": 48,
       "score": 0.431595,
-      "percent": 8.71,
+      "percent": 9.61,
       "canonical": "公園"
     },
     "着數": {
-      "rank": 48,
+      "rank": 49,
       "score": 0.431595,
-      "percent": 8.38,
+      "percent": 9.29,
       "canonical": "着數"
     },
     "擦鞋": {
-      "rank": 49,
+      "rank": 50,
       "score": 0.431595,
-      "percent": 8.06,
+      "percent": 8.98,
       "canonical": "擦鞋"
     },
     "拍拖": {
-      "rank": 50,
+      "rank": 51,
       "score": 0.431595,
-      "percent": 7.76,
+      "percent": 8.68,
       "canonical": "拍拖"
     },
     "單車": {
-      "rank": 51,
+      "rank": 52,
       "score": 0.431595,
-      "percent": 7.46,
+      "percent": 8.38,
       "canonical": "單車"
     },
     "廚房": {
-      "rank": 52,
+      "rank": 53,
       "score": 0.431595,
-      "percent": 7.17,
+      "percent": 8.1,
       "canonical": "廚房"
     },
     "浴缸": {
-      "rank": 53,
+      "rank": 54,
       "score": 0.431595,
-      "percent": 6.89,
+      "percent": 7.82,
       "canonical": "浴缸"
     },
     "洗頭水": {
-      "rank": 54,
+      "rank": 55,
       "score": 0.431595,
-      "percent": 6.62,
+      "percent": 7.55,
       "canonical": "洗頭水"
     },
+    "胸部": {
+      "rank": 56,
+      "score": 0.431595,
+      "percent": 7.28,
+      "canonical": "胸部"
+    },
+    "身材": {
+      "rank": 57,
+      "score": 0.431595,
+      "percent": 7.03,
+      "canonical": "身材"
+    },
     "燒臘": {
-      "rank": 55,
+      "rank": 58,
       "score": 0.429735,
-      "percent": 6.35,
+      "percent": 6.78,
       "canonical": "燒臘"
     },
     "郵局": {
-      "rank": 56,
+      "rank": 59,
       "score": 0.425385,
-      "percent": 6.1,
+      "percent": 6.53,
       "canonical": "郵局"
     },
     "碼頭": {
-      "rank": 57,
+      "rank": 60,
       "score": 0.425385,
-      "percent": 5.85,
+      "percent": 6.3,
       "canonical": "碼頭"
     },
     "放飛機": {
-      "rank": 58,
+      "rank": 61,
       "score": 0.425385,
-      "percent": 5.6,
+      "percent": 6.07,
       "canonical": "放飛機"
     },
     "輪船": {
-      "rank": 59,
+      "rank": 62,
       "score": 0.425385,
-      "percent": 5.37,
+      "percent": 5.84,
       "canonical": "輪船"
     },
     "信用卡": {
-      "rank": 60,
+      "rank": 63,
       "score": 0.425385,
-      "percent": 5.14,
+      "percent": 5.62,
       "canonical": "信用卡"
     },
     "市場": {
-      "rank": 61,
+      "rank": 64,
       "score": 0.419435,
-      "percent": 4.91,
+      "percent": 5.41,
       "canonical": "市場"
     },
     "火鍋": {
-      "rank": 62,
+      "rank": 65,
       "score": 0.419435,
-      "percent": 4.7,
+      "percent": 5.2,
       "canonical": "火鍋"
     },
     "執笠": {
-      "rank": 63,
+      "rank": 66,
       "score": 0.419435,
-      "percent": 4.49,
+      "percent": 5.0,
       "canonical": "執笠"
     },
     "朋友": {
-      "rank": 64,
+      "rank": 67,
       "score": 0.419435,
-      "percent": 4.28,
+      "percent": 4.8,
       "canonical": "朋友"
     },
     "同事": {
-      "rank": 65,
+      "rank": 68,
       "score": 0.419435,
-      "percent": 4.08,
+      "percent": 4.61,
       "canonical": "同事"
     },
     "醫生": {
-      "rank": 66,
+      "rank": 69,
       "score": 0.419435,
-      "percent": 3.89,
+      "percent": 4.42,
       "canonical": "醫生"
     },
     "司機": {
-      "rank": 67,
+      "rank": 70,
       "score": 0.419435,
-      "percent": 3.7,
+      "percent": 4.24,
       "canonical": "司機"
     },
     "芝士": {
-      "rank": 68,
+      "rank": 71,
       "score": 0.418854,
-      "percent": 3.52,
+      "percent": 4.06,
       "canonical": "芝士"
     },
     "屋企": {
-      "rank": 69,
+      "rank": 72,
       "score": 0.413728,
-      "percent": 3.34,
+      "percent": 3.88,
       "canonical": "屋企"
     },
     "返工": {
-      "rank": 70,
+      "rank": 73,
       "score": 0.413728,
-      "percent": 3.16,
+      "percent": 3.71,
       "canonical": "返工"
     },
     "傾偈": {
-      "rank": 71,
+      "rank": 74,
       "score": 0.413728,
-      "percent": 2.99,
+      "percent": 3.55,
       "canonical": "傾偈"
     },
     "醫院": {
-      "rank": 72,
+      "rank": 75,
       "score": 0.413728,
-      "percent": 2.83,
+      "percent": 3.39,
       "canonical": "醫院"
     },
     "超市": {
-      "rank": 73,
+      "rank": 76,
       "score": 0.413728,
-      "percent": 2.67,
+      "percent": 3.23,
       "canonical": "超市"
     },
     "天橋": {
-      "rank": 74,
+      "rank": 77,
       "score": 0.413728,
-      "percent": 2.52,
+      "percent": 3.08,
       "canonical": "天橋"
     },
     "煲劇": {
-      "rank": 75,
+      "rank": 78,
       "score": 0.413728,
-      "percent": 2.37,
+      "percent": 2.93,
       "canonical": "煲劇"
     },
     "學生": {
-      "rank": 76,
+      "rank": 79,
       "score": 0.413728,
-      "percent": 2.22,
+      "percent": 2.78,
       "canonical": "學生"
     },
     "地鐵": {
-      "rank": 77,
+      "rank": 80,
       "score": 0.413714,
-      "percent": 2.08,
+      "percent": 2.64,
       "canonical": "地鐵"
     },
     "的士": {
-      "rank": 78,
+      "rank": 81,
       "score": 0.413714,
-      "percent": 1.94,
+      "percent": 2.5,
       "canonical": "的士"
     },
     "巴士": {
-      "rank": 79,
+      "rank": 82,
       "score": 0.413714,
-      "percent": 1.81,
+      "percent": 2.37,
       "canonical": "巴士"
     },
     "叉燒包": {
-      "rank": 80,
+      "rank": 83,
       "score": 0.413714,
-      "percent": 1.68,
+      "percent": 2.24,
       "canonical": "叉燒包"
     },
     "公仔麵": {
-      "rank": 81,
+      "rank": 84,
       "score": 0.413714,
-      "percent": 1.55,
+      "percent": 2.11,
       "canonical": "公仔麵"
     },
     "士多啤梨": {
-      "rank": 82,
+      "rank": 85,
       "score": 0.413714,
-      "percent": 1.43,
+      "percent": 1.99,
       "canonical": "士多啤梨"
     },
     "學校": {
-      "rank": 83,
+      "rank": 86,
       "score": 0.408248,
-      "percent": 1.32,
+      "percent": 1.87,
       "canonical": "學校"
     },
     "銀行": {
-      "rank": 84,
+      "rank": 87,
       "score": 0.408248,
-      "percent": 1.2,
+      "percent": 1.75,
       "canonical": "銀行"
     },
     "太陽": {
-      "rank": 85,
+      "rank": 88,
       "score": 0.408248,
-      "percent": 1.09,
+      "percent": 1.63,
       "canonical": "太陽"
     },
     "月亮": {
-      "rank": 86,
+      "rank": 89,
       "score": 0.408248,
-      "percent": 0.99,
+      "percent": 1.52,
       "canonical": "月亮"
     },
     "點心": {
-      "rank": 87,
+      "rank": 90,
       "score": 0.403979,
-      "percent": 0.89,
+      "percent": 1.42,
       "canonical": "點心"
     },
     "燒賣": {
-      "rank": 88,
+      "rank": 91,
       "score": 0.403979,
-      "percent": 0.79,
+      "percent": 1.31,
       "canonical": "燒賣"
     },
     "燈籠": {
-      "rank": 89,
+      "rank": 92,
       "score": 0.40298,
-      "percent": 0.7,
+      "percent": 1.21,
       "canonical": "燈籠"
     },
     "打機": {
-      "rank": 90,
+      "rank": 93,
       "score": 0.397911,
-      "percent": 0.61,
+      "percent": 1.11,
       "canonical": "打機"
     },
     "機場": {
-      "rank": 91,
+      "rank": 94,
       "score": 0.397911,
-      "percent": 0.53,
+      "percent": 1.02,
       "canonical": "機場"
     },
     "水魚": {
-      "rank": 92,
+      "rank": 95,
       "score": 0.397911,
-      "percent": 0.44,
+      "percent": 0.93,
       "canonical": "水魚"
     },
     "警察": {
-      "rank": 93,
+      "rank": 96,
       "score": 0.397911,
-      "percent": 0.37,
+      "percent": 0.84,
       "canonical": "警察"
     },
+    "籃球": {
+      "rank": 97,
+      "score": 0.397911,
+      "percent": 0.75,
+      "canonical": "籃球"
+    },
     "絲襪奶茶": {
-      "rank": 94,
+      "rank": 98,
       "score": 0.396611,
-      "percent": 0.3,
+      "percent": 0.67,
       "canonical": "絲襪奶茶"
     },
     "魚蛋": {
-      "rank": 95,
+      "rank": 99,
       "score": 0.394899,
-      "percent": 0.23,
+      "percent": 0.59,
       "canonical": "魚蛋"
     },
     "花生": {
-      "rank": 96,
+      "rank": 100,
       "score": 0.393029,
-      "percent": 0.17,
+      "percent": 0.52,
       "canonical": "花生"
     },
+    "排球": {
+      "rank": 101,
+      "score": 0.393029,
+      "percent": 0.45,
+      "canonical": "排球"
+    },
     "屈機": {
-      "rank": 97,
+      "rank": 102,
       "score": 0.388322,
-      "percent": 0.11,
+      "percent": 0.38,
       "canonical": "屈機"
     },
+    "乳房": {
+      "rank": 103,
+      "score": 0.388322,
+      "percent": 0.31,
+      "canonical": "乳房"
+    },
     "腸粉": {
-      "rank": 98,
+      "rank": 104,
       "score": 0.386406,
-      "percent": 0.07,
+      "percent": 0.25,
       "canonical": "腸粉"
     },
+    "足球": {
+      "rank": 105,
+      "score": 0.38378,
+      "percent": 0.2,
+      "canonical": "足球"
+    },
     "雪櫃": {
-      "rank": 99,
+      "rank": 106,
       "score": 0.38236,
-      "percent": 0.03,
+      "percent": 0.14,
       "canonical": "雪櫃"
     },
+    "波波": {
+      "rank": 107,
+      "score": 0.375154,
+      "percent": 0.1,
+      "canonical": "波波"
+    },
+    "蜜瓜": {
+      "rank": 108,
+      "score": 0.375154,
+      "percent": 0.06,
+      "canonical": "蜜瓜"
+    },
+    "波": {
+      "rank": 109,
+      "score": 0.359516,
+      "percent": 0.02,
+      "canonical": "波"
+    },
     "電腦": {
-      "rank": 100,
+      "rank": 110,
       "score": 0.345683,
       "percent": 0.0,
       "canonical": "電腦"

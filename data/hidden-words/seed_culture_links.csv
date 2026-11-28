@@ -1,0 +1,33 @@
+from_word,to_word,score,tag,bidirectional,note
+波,乳房,0.97,cantonese_slang,1,港式俚語：波≈乳房
+波,胸部,0.96,cantonese_slang,1,港式俚語聯想
+波,波波,0.95,cantonese_slang,1,親暱／俚語重疊
+波波,乳房,0.96,cantonese_slang,1,同語意圈
+蜜瓜,胸部,0.95,cantonese_slang,1,身材比喻
+蜜瓜,乳房,0.95,cantonese_slang,1,身材比喻
+身材,胸部,0.9,cantonese_slang,1,相關但非等同
+波,足球,0.55,hk_culture,1,字面球類（刻意低於俚語邊）
+波,籃球,0.55,hk_culture,1,字面球類
+波,排球,0.55,hk_culture,1,字面球類
+波,波鞋,0.5,hk_culture,1,波字相關但非身體
+着數,便宜,0.93,cantonese_slang,1,港式：着數≈划算／便宜
+執笠,倒閉,0.94,cantonese_slang,1,商店結業
+屈機,碾壓,0.93,cantonese_slang,1,遊戲大勝
+放飛機,爽約,0.94,cantonese_slang,1,約會失約
+擦鞋,拍馬屁,0.94,cantonese_slang,1,奉承
+水魚,冤大頭,0.94,cantonese_slang,1,被騙的人
+花生,看熱鬧,0.9,cantonese_slang,1,食花生睇戲
+打機,玩遊戲,0.93,cantonese_slang,1,口語
+傾偈,聊天,0.93,cantonese_slang,1,口語
+屋企,家,0.93,cantonese_slang,1,口語
+返工,上班,0.93,cantonese_slang,1,口語
+放工,下班,0.93,cantonese_slang,1,口語
+埋單,結帳,0.94,cantonese_slang,1,口語（亦可能在 aliases）
+的士,計程車,0.94,cantonese_slang,1,港式
+巴士,公車,0.9,cantonese_slang,1,港式
+雪櫃,冰箱,0.98,cantonese_slang,1,港式（亦在 aliases；雙保險）
+冷氣,空調,0.94,cantonese_slang,1,港式
+士多啤梨,草莓,0.97,cantonese_slang,1,音譯
+芝士,起司,0.95,cantonese_slang,1,音譯
+煲劇,追劇,0.94,cantonese_slang,1,港式
+嘢食,食物,0.93,cantonese_slang,1,口語
