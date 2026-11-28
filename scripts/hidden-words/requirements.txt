@@ -1,0 +1,5 @@
+# 可選：有 GPU／正式語意排名時安裝
+# 煙測可用：python3 generate_rankings.py --lexical-only（純標準庫，無需 pip）
+numpy>=1.24
+pandas>=2.0
+sentence-transformers>=2.2.2

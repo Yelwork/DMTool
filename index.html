@@ -9,14 +9,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="戰役助手">
-    <link rel="manifest" href="manifest.json?v=20261111-storyhandoff1">
-    <link rel="apple-touch-icon" href="icon-192.png?v=20261111-storyhandoff1">
+    <link rel="manifest" href="manifest.json?v=20261128-hw1">
+    <link rel="apple-touch-icon" href="icon-192.png?v=20261128-hw1">
     <title>TRPG 戰役助手</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script>
-    // cache-bust: 20261111-storyhandoff1 — clear old SW/cache, then install self-destructing SW
+    // cache-bust: 20261128-hw1 — clear old SW/cache, then install self-destructing SW
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => {
     regs.forEach(r => r.unregister());
@@ -200,6 +200,7 @@ if (window.caches) {
     <button onclick="switchTab('tab-houserules')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-scroll mr-2"></i>House Rules</button>
     <button onclick="switchTab('tab-ref')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-book-bookmark mr-2"></i>5e 規則速查</button>
 	<button onclick="switchTab('tab-minigames')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-gamepad mr-2"></i>採集小遊戲</button>
+    <button onclick="switchTab('tab-hiddenwords')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-eye-slash mr-2"></i>隱藏詞語</button>
 </nav>
     </header>
 
@@ -460,6 +461,91 @@ if (window.caches) {
                 <div class="overflow-x-auto max-h-[600px] border rounded custom-scrollbar shadow-inner"><table class="w-full text-sm text-left"><thead class="bg-gray-800 text-white sticky top-0 z-10"><tr><th class="px-3 py-2">物品名稱</th><th class="px-3 py-2 text-yellow-400">價格</th><th class="px-2 py-2 text-center text-xs">村莊</th><th class="px-2 py-2 text-center text-xs">城鎮</th><th class="px-2 py-2 text-center text-xs">城市</th><th class="px-3 py-2 text-xs text-gray-400">分類</th></tr></thead><tbody id="store-table-body" class="bg-white divide-y"></tbody></table></div>
             </div>
         </div>
+
+
+<!-- 隱藏詞語（廣東話／DM 出題） -->
+<div id="tab-hiddenwords" class="tab-content max-w-4xl mx-auto pb-16">
+  <div class="bg-white rounded-xl shadow border p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語 · DM 出題</h2>
+        <p class="text-sm text-gray-500 mt-0.5">詞庫＋同義詞＋稀疏俚語邊（波↔乳房 ≥95%）→ Firebase。<a class="text-indigo-600 font-bold underline" href="./hw-player.html" target="_blank">hw-player.html</a> · <a class="text-indigo-600 font-bold underline" href="./data/hidden-words/README.md" target="_blank">詞庫說明</a></p>
+      </div>
+      <div id="hw-fb-status" class="text-xs font-bold text-gray-400">Firebase：—</div>
+    </div>
+
+    <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 space-y-2">
+      <div class="flex flex-wrap items-end gap-2">
+        <div class="flex-1 min-w-[200px]">
+          <label class="text-xs font-black text-indigo-800">每日／預計算排名包</label>
+          <input id="hw-puzzle-url" class="w-full min-h-[40px] border rounded-lg px-3 text-sm font-bold" value="./data/hidden-words/puzzles/latest.json" />
+        </div>
+        <button type="button" onclick="hwLoadPuzzle()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">載入排名</button>
+        <button type="button" onclick="hwUsePuzzleTarget()" class="min-h-[40px] px-3 rounded-lg border border-indigo-300 bg-white text-indigo-800 text-xs font-black">用謎底作隱藏詞</button>
+      </div>
+      <p id="hw-puzzle-status" class="text-xs text-indigo-700/80">未載入。載入後提示／猜測會優先走 O(1) 排名（含 aliases）。</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="rounded-xl border bg-slate-50 p-3 space-y-2">
+        <label class="text-xs font-black text-gray-500">房間碼</label>
+        <div class="flex gap-2">
+          <input id="hw-room" class="flex-1 min-h-[40px] border rounded-lg px-3 font-black tracking-widest uppercase" maxlength="6" placeholder="自動產生" />
+          <button type="button" onclick="hwCreateRoom()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">開房</button>
+        </div>
+        <button type="button" onclick="hwCopyPlayerLink()" class="text-xs font-bold text-indigo-700 underline">複製玩家連結</button>
+      </div>
+      <div class="rounded-xl border bg-amber-50 border-amber-200 p-3 space-y-2">
+        <label class="text-xs font-black text-amber-800">隱藏詞（只存本機 + Firebase secret；玩家 UI 唔顯示）</label>
+        <input id="hw-target" type="password" class="w-full min-h-[40px] border rounded-lg px-3 font-bold" placeholder="例如：雪櫃" />
+        <label class="flex items-center gap-2 text-xs text-amber-900 font-bold"><input type="checkbox" id="hw-show-target" onchange="hwToggleTargetVisible()" /> 顯示隱藏詞</label>
+      </div>
+    </div>
+
+    <div class="rounded-xl border p-3 space-y-2">
+      <div class="flex flex-wrap gap-2 items-end">
+        <div class="flex-1 min-w-[180px]">
+          <label class="text-xs font-black text-gray-500">提示詞（自由輸入）</label>
+          <input id="hw-hint" class="w-full min-h-[44px] border rounded-lg px-3 font-bold outline-none focus:ring-2 focus:ring-indigo-300" placeholder="例如：入面好凍、擺嘢食…" />
+        </div>
+        <div class="w-24">
+          <label class="text-xs font-black text-gray-500">手動 %</label>
+          <input id="hw-manual-pct" type="number" min="0" max="100" class="w-full min-h-[44px] border rounded-lg px-2 text-center font-black" placeholder="自動" />
+        </div>
+        <button type="button" id="hw-btn-hint" onclick="hwSubmitHint()" class="min-h-[44px] px-4 rounded-lg bg-gray-900 text-white font-black">送出提示</button>
+      </div>
+      <p id="hw-score-status" class="text-xs text-gray-500">計分：未開始。可選載入語意模型，或設定外部 Score API。</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="hwLoadEmbed()" class="min-h-[36px] px-3 rounded-lg border bg-white text-xs font-bold">載入語意模型</button>
+        <button type="button" onclick="hwSetPhase('hinting')" class="min-h-[36px] px-3 rounded-lg border bg-indigo-50 text-indigo-800 text-xs font-bold">開始出題</button>
+        <button type="button" onclick="hwSetPhase('guessing')" class="min-h-[36px] px-3 rounded-lg border bg-emerald-50 text-emerald-800 text-xs font-bold">進入猜詞</button>
+        <button type="button" onclick="hwReveal()" class="min-h-[36px] px-3 rounded-lg border bg-amber-50 text-amber-900 text-xs font-bold">揭曉並評分</button>
+        <button type="button" onclick="hwResetRound()" class="min-h-[36px] px-3 rounded-lg border bg-gray-50 text-xs font-bold">新一局</button>
+      </div>
+    </div>
+
+    <details class="rounded-xl border p-3 bg-gray-50">
+      <summary class="text-sm font-black cursor-pointer">進階：Score API（可選）</summary>
+      <p class="text-xs text-gray-500 mt-2">POST JSON <code>{"hint","target"}</code> → <code>{"percent":0-100}</code>。有設定就優先用 API，唔使靠瀏覽器模型。</p>
+      <div class="flex gap-2 mt-2">
+        <input id="hw-score-api" class="flex-1 min-h-[36px] border rounded-lg px-2 text-sm" placeholder="https://…/score" />
+        <button type="button" onclick="hwSaveScoreApi()" class="min-h-[36px] px-3 rounded-lg bg-white border text-xs font-bold">儲存</button>
+      </div>
+    </details>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div>
+        <h3 class="text-sm font-black mb-2">提示板</h3>
+        <div id="hw-hint-board" class="space-y-1.5 max-h-80 overflow-y-auto"></div>
+      </div>
+      <div>
+        <h3 class="text-sm font-black mb-2">玩家猜測</h3>
+        <div id="hw-guess-board" class="space-y-1.5 max-h-80 overflow-y-auto"></div>
+        <div id="hw-players" class="mt-3 text-xs text-gray-500"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- 採集小遊戲 -->
 <div id="tab-minigames" class="tab-content max-w-6xl mx-auto pb-10">
@@ -1960,6 +2046,7 @@ function switchTab(t) {
         renderCmbLog();
     }
     if (t === 'tab-music') renderMusicLibrary();
+    if (t === 'tab-hiddenwords') hwOnShow();
 }
 
 let savedQuests = JSON.parse(localStorage.getItem('dm_saved_quests') || '{}');
@@ -3308,7 +3395,7 @@ function generateWebDungeon() {
 }
 
 // ===== 跑團音樂庫（本機 MP3 + 頂欄迷你控） =====
-        const MUSIC_API = './data/music.json?v=20261111-storyhandoff1';
+        const MUSIC_API = './data/music.json?v=20261128-hw1';
         let musicCatalog = { categories: [], scenes: [], tracks: [] };
         let musicReady = false;
         let musicCat = 'all';
@@ -3812,7 +3899,7 @@ function generateWebDungeon() {
 
 
         // ===== 怪物速查卡（API / JSON 載入）=====
-        const MONSTER_API = './data/monsters.json?v=20261111-storyhandoff1';
+        const MONSTER_API = './data/monsters.json?v=20261128-hw1';
         let monsterData = { monsters: [], modules: [] };
         let monstersLoaded = false;
         let monstersLoading = false;
@@ -3845,8 +3932,8 @@ function generateWebDungeon() {
         window.reloadMonsters = (force) => loadMonsters(!!force);
 
         // ===== 法術庫 / 萬物商店（Google Sheet API GET）=====
-        const DEFAULT_SPELLS_API = './data/spells.json?v=20261111-storyhandoff1';
-        const DEFAULT_STORE_API = './data/store.json?v=20261111-storyhandoff1';
+        const DEFAULT_SPELLS_API = './data/spells.json?v=20261128-hw1';
+        const DEFAULT_STORE_API = './data/store.json?v=20261128-hw1';
         let spellsLoaded = false, spellsLoading = false;
         let storeLoaded = false, storeLoading = false;
 
@@ -4235,7 +4322,7 @@ window.onload = () => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     // Register self-destructing SW so any old caching SW is replaced and cleared
-    navigator.serviceWorker.register('./sw.js?v=20261111-storyhandoff1')
+    navigator.serviceWorker.register('./sw.js?v=20261128-hw1')
       .then(reg => console.log('SW clear registered', reg.scope))
       .catch(err => console.log('SW clear failed', err));
   });
@@ -4251,6 +4338,8 @@ if ('serviceWorker' in navigator) {
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script src="./js/hidden-words.js?v=20261129-hw3"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
@@ -4261,9 +4350,359 @@ const firebaseConfig = {
   messagingSenderId: "7240565044",
   appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
 };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+try {
+  firebase.initializeApp(firebaseConfig);
+  window.db = firebase.database();
+} catch (err) {
+  console.error('Firebase init failed', err);
+  window.db = null;
+}
+const db = window.db;
 </script>
+
+<script>
+// === 隱藏詞語 DM ===
+(function () {
+  let hwUnsub = null;
+  let hwState = null;
+  let hwRoom = localStorage.getItem('hw_dm_room') || '';
+  function hwDb() {
+    return window.db || null;
+  }
+
+  function targetKey(code) { return 'hw_dm_target_' + code; }
+
+  function getTarget() {
+    const el = document.getElementById('hw-target');
+    return (el && el.value) ? el.value.trim() : (localStorage.getItem(targetKey(hwRoom)) || '');
+  }
+
+  function setStatus(msg, cls) {
+    const el = document.getElementById('hw-score-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (cls || 'text-gray-500'); }
+  }
+
+  window.hwToggleTargetVisible = () => {
+    const el = document.getElementById('hw-target');
+    const show = document.getElementById('hw-show-target')?.checked;
+    if (el) el.type = show ? 'text' : 'password';
+  };
+
+  window.hwSaveScoreApi = () => {
+    const url = document.getElementById('hw-score-api')?.value || '';
+    HiddenWords.setScoreApi(url);
+    setStatus('已儲存 Score API', 'text-emerald-700');
+  };
+
+  function setPuzzleStatus(msg, cls) {
+    const el = document.getElementById('hw-puzzle-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (cls || 'text-indigo-700/80'); }
+  }
+
+  window.hwLoadPuzzle = async () => {
+    const url = (document.getElementById('hw-puzzle-url')?.value || '').trim()
+      || './data/hidden-words/puzzles/latest.json';
+    try {
+      setPuzzleStatus('載入排名包…', 'text-indigo-700');
+      if (!HiddenWords.HW.culture) {
+        try {
+          await HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json');
+        } catch (_) { /* optional */ }
+      }
+      const pack = await HiddenWords.loadPuzzle(url);
+      const nAlias = Object.keys(pack.aliases || {}).length;
+      const nCulture = HiddenWords.HW.culture?.raw?.edges?.length || 0;
+      setPuzzleStatus(
+        `已載入 ${pack.puzzle_date || '—'} · 謎底「${pack.target_word}」· 詞庫 ${pack.vocab_size} · aliases ${nAlias} · culture ${nCulture}`,
+        'text-emerald-700'
+      );
+      localStorage.setItem('hw_puzzle_url', url);
+      if (hwRoom && hwDb()) {
+        await HiddenWords.roomRef(hwDb(), hwRoom).update({
+          puzzleDate: pack.puzzle_date || null,
+          puzzleUrl: url,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+      }
+    } catch (e) {
+      setPuzzleStatus('載入失敗：' + e.message, 'text-red-600');
+    }
+  };
+
+  window.hwUsePuzzleTarget = () => {
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack?.target_word) {
+      alert('請先載入排名包');
+      return;
+    }
+    const el = document.getElementById('hw-target');
+    if (el) el.value = pack.target_word;
+    setStatus(`已填入謎底「${pack.target_word}」`, 'text-emerald-700');
+  };
+
+  window.hwLoadEmbed = async () => {
+    try {
+      setStatus('載入語意模型…', 'text-indigo-700');
+      await HiddenWords.ensureEmbedder((m) => setStatus(m, 'text-indigo-700'));
+      setStatus('語意模型就緒（embed／OOV）', 'text-emerald-700');
+    } catch (e) {
+      setStatus('模型載入失敗：' + e.message + '（可用排名包／Score API／字面 fallback）', 'text-red-600');
+    }
+  };
+
+  window.hwOnShow = () => {
+    const api = document.getElementById('hw-score-api');
+    if (api) api.value = HiddenWords.getScoreApi();
+    const puzzleUrl = document.getElementById('hw-puzzle-url');
+    if (puzzleUrl && !puzzleUrl.dataset.touched) {
+      puzzleUrl.value = localStorage.getItem('hw_puzzle_url') || puzzleUrl.value;
+    }
+    if (hwRoom) {
+      document.getElementById('hw-room').value = hwRoom;
+      const t = localStorage.getItem(targetKey(hwRoom));
+      if (t) document.getElementById('hw-target').value = t;
+      hwListen(hwRoom);
+    }
+    if (!HiddenWords.HW.puzzle) {
+      hwLoadPuzzle().catch(() => {});
+    } else if (!HiddenWords.HW.culture) {
+      HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => {});
+    }
+    const _db = hwDb();
+    if (_db) {
+      _db.ref('.info/connected').on('value', (snap) => {
+        const el = document.getElementById('hw-fb-status');
+        if (!el) return;
+        el.textContent = snap.val() ? 'Firebase：已連線' : 'Firebase：斷線';
+        el.className = 'text-xs font-bold ' + (snap.val() ? 'text-emerald-600' : 'text-red-600');
+      });
+    }
+  };
+
+  function hwListen(code) {
+    if (hwUnsub) { hwUnsub(); hwUnsub = null; }
+    if (!code || !hwDb()) return;
+    const ref = HiddenWords.roomRef(hwDb(), code);
+    const handler = ref.on('value', (snap) => {
+      hwState = HiddenWords.publicStateFromSnap(snap.val());
+      if (hwState) hwState.code = code;
+      hwRenderBoards();
+    });
+    hwUnsub = () => ref.off('value', handler);
+  }
+
+  function hwRenderBoards() {
+    const hintsEl = document.getElementById('hw-hint-board');
+    const guessesEl = document.getElementById('hw-guess-board');
+    const playersEl = document.getElementById('hw-players');
+    if (!hintsEl || !guessesEl) return;
+    if (!hwState) {
+      hintsEl.innerHTML = '<div class="text-sm text-gray-400">尚未開房</div>';
+      guessesEl.innerHTML = '';
+      return;
+    }
+    const tp = hwState.targetPercent || 95;
+    hintsEl.innerHTML = hwState.hints.length ? hwState.hints.map((h, i) => {
+      const hot = (h.percent || 0) >= tp;
+      const rankBit = h.rank != null ? ` · #${h.rank}` : '';
+      const show = h.display || h.text || '';
+      return `<div class="flex justify-between gap-2 rounded-lg border px-2 py-1.5 ${hot ? 'border-amber-400 bg-amber-50' : 'border-gray-200 bg-white'}">
+        <span class="text-sm font-bold truncate"><span class="text-gray-400">#${i+1}</span> ${escapeHtml(show)}</span>
+        <span class="font-black tabular-nums ${hot ? 'text-amber-700' : 'text-emerald-700'}">${h.percent}%${rankBit}</span>
+      </div>`;
+    }).join('') : '<div class="text-sm text-gray-400">未有提示</div>';
+
+    guessesEl.innerHTML = hwState.guesses.length ? hwState.guesses.map(g => {
+      const mark = g.correct === true ? '✅' : g.correct === false ? '❌' : '⏳';
+      const show = g.display || g.text || '';
+      return `<div class="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-sm flex justify-between gap-2">
+        <span><b>${escapeHtml(g.name||g.playerId||'?')}</b>：${escapeHtml(show)}</span><span>${mark}</span>
+      </div>`;
+    }).join('') : '<div class="text-sm text-gray-400">未有猜測</div>';
+
+    if (playersEl) {
+      playersEl.textContent = `階段：${hwState.phase} · 提示 ${hwState.hintCount}/${hwState.maxHints}` + (hwState.scoreMode ? ` · 計分 ${hwState.scoreMode}` : '');
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  window.hwCreateRoom = async () => {
+    if (!hwDb()) { alert('Firebase 未就緒'); return; }
+    let code = (document.getElementById('hw-room').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!code) code = HiddenWords.roomCode(4);
+    const target = getTarget();
+    if (!target) { alert('請先輸入隱藏詞'); return; }
+    hwRoom = code;
+    document.getElementById('hw-room').value = code;
+    localStorage.setItem('hw_dm_room', code);
+    localStorage.setItem(targetKey(code), target);
+
+    const ref = HiddenWords.roomRef(hwDb(), code);
+    const pack = HiddenWords.HW.puzzle;
+    const puzzleUrl = (document.getElementById('hw-puzzle-url')?.value || '').trim() || null;
+    await ref.set({
+      code,
+      phase: 'hinting',
+      round: 1,
+      hostName: 'DM',
+      maxHints: HiddenWords.HW.MAX_HINTS,
+      targetPercent: HiddenWords.HW.TARGET_PERCENT,
+      createdAt: firebase.database.ServerValue.TIMESTAMP,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      hints: {},
+      guesses: {},
+      players: {},
+      winners: [],
+      revealWord: null,
+      secret: { target },
+      scoreMode: null,
+      puzzleDate: pack?.puzzle_date || null,
+      puzzleUrl: puzzleUrl,
+    });
+    hwListen(code);
+    setStatus('房間 ' + code + ' 已開，階段：出題中', 'text-emerald-700');
+  };
+
+  window.hwCopyPlayerLink = () => {
+    const code = (document.getElementById('hw-room').value || hwRoom || '').toUpperCase();
+    const url = new URL('./hw-player.html', location.href);
+    if (code) url.searchParams.set('room', code);
+    navigator.clipboard.writeText(url.href).then(() => setStatus('已複製：' + url.href, 'text-emerald-700'))
+      .catch(() => prompt('複製玩家連結', url.href));
+  };
+
+  window.hwSetPhase = async (phase) => {
+    if (!hwRoom) return alert('請先開房');
+    await HiddenWords.roomRef(hwDb(), hwRoom).update({
+      phase,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+    });
+  };
+
+  window.hwSubmitHint = async () => {
+    if (!hwRoom) return alert('請先開房');
+    const hint = (document.getElementById('hw-hint').value || '').trim();
+    const target = getTarget();
+    if (!hint) return;
+    if (!target) return alert('缺少隱藏詞');
+    localStorage.setItem(targetKey(hwRoom), target);
+
+    const manual = document.getElementById('hw-manual-pct').value;
+    let percent, mode, rank = null, display = hint, score = null;
+    if (manual !== '' && Number.isFinite(Number(manual))) {
+      percent = Math.max(0, Math.min(100, Math.round(Number(manual))));
+      mode = 'manual';
+    } else {
+      setStatus('計算相似度／排名中…', 'text-indigo-700');
+      const res = await HiddenWords.scoreSimilarity(hint, target, {
+        onProgress: (m) => setStatus(m, 'text-indigo-700'),
+      });
+      percent = res.percent;
+      mode = res.mode;
+      rank = res.rank != null ? res.rank : null;
+      display = res.display || hint;
+      score = res.score != null ? res.score : null;
+    }
+
+    const hintRef = HiddenWords.roomRef(hwDb(), hwRoom).child('hints').push();
+    await hintRef.set({
+      text: hint,
+      display,
+      percent,
+      rank,
+      score,
+      mode,
+      at: firebase.database.ServerValue.TIMESTAMP,
+    });
+    const updates = {
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      scoreMode: mode,
+      phase: 'hinting',
+    };
+    if (percent >= (hwState?.targetPercent || 95) || rank === 1) {
+      updates.phase = 'guessing';
+    }
+    // auto guessing if max hints
+    const count = (hwState?.hintCount || 0) + 1;
+    if (count >= (hwState?.maxHints || 10)) updates.phase = 'guessing';
+
+    await HiddenWords.roomRef(hwDb(), hwRoom).update(updates);
+    // keep secret in sync if changed
+    await HiddenWords.roomRef(hwDb(), hwRoom).child('secret/target').set(target);
+
+    document.getElementById('hw-hint').value = '';
+    document.getElementById('hw-manual-pct').value = '';
+    const rankMsg = rank != null ? ` · 排名 #${rank}` : '';
+    setStatus(`已送出「${display}」→ ${percent}%${rankMsg}（${mode}）`, percent >= 95 ? 'text-amber-700 font-bold' : 'text-emerald-700');
+  };
+
+  function hwGuessMatchesTarget(guessText, target) {
+    if (HiddenWords.normalizeText(guessText) === HiddenWords.normalizeText(target)) return true;
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack) return false;
+    const g = HiddenWords.resolveWord(guessText, pack);
+    const t = HiddenWords.resolveWord(target, pack);
+    if (g && t && g.wordId === t.wordId) return true;
+    // 猜到 alias／canonical 任一即可
+    if (g && g.canonical && HiddenWords.normalizeText(g.canonical) === HiddenWords.normalizeText(target)) return true;
+    return false;
+  }
+
+  window.hwReveal = async () => {
+    if (!hwRoom) return;
+    const target = getTarget();
+    if (!target) return alert('缺少隱藏詞');
+    const snap = await HiddenWords.roomRef(hwDb(), hwRoom).child('guesses').once('value');
+    const guesses = snap.val() || {};
+    const winners = [];
+    const updates = {};
+    Object.keys(guesses).forEach((id) => {
+      const g = guesses[id];
+      const ok = hwGuessMatchesTarget(g.text, target);
+      const resolved = HiddenWords.resolveWord(g.text);
+      updates[`guesses/${id}/correct`] = ok;
+      if (resolved?.display) updates[`guesses/${id}/display`] = resolved.display;
+      if (ok) winners.push({ playerId: g.playerId, name: g.name, text: g.text, display: resolved?.display || g.text });
+    });
+    updates.phase = 'reveal';
+    updates.revealWord = target;
+    updates.winners = winners;
+    updates.updatedAt = firebase.database.ServerValue.TIMESTAMP;
+    await HiddenWords.roomRef(hwDb(), hwRoom).update(updates);
+    setStatus(winners.length ? `揭曉完成，猜中 ${winners.length} 人（含同義詞）` : '揭曉完成，無人猜中', 'text-amber-800');
+  };
+
+  window.hwResetRound = async () => {
+    if (!hwRoom) return;
+    if (!confirm('清空提示／猜測，開始新一局？（房間碼不變）')) return;
+    const target = getTarget();
+    await HiddenWords.roomRef(hwDb(), hwRoom).update({
+      phase: 'hinting',
+      hints: {},
+      guesses: {},
+      winners: [],
+      revealWord: null,
+      round: (hwState?.round || 1) + 1,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      secret: { target },
+    });
+    setStatus('新一局已開始', 'text-emerald-700');
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const api = document.getElementById('hw-score-api');
+    if (api) api.value = HiddenWords.getScoreApi();
+    const room = document.getElementById('hw-room');
+    if (room && hwRoom) room.value = hwRoom;
+    const hint = document.getElementById('hw-hint');
+    if (hint) hint.addEventListener('keydown', (e) => { if (e.key === 'Enter') hwSubmitHint(); });
+  });
+})();
+</script>
+
 
 
     
