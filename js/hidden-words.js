@@ -71,10 +71,25 @@
    */
   function calibratePercent(cos, bonus = 0) {
     const raw = Math.max(0, Math.min(1, (Number(cos) || 0) + (Number(bonus) || 0)));
-    const k = 12;
-    const center = 0.46;
+    // 無表語意路徑：中心下移，中高 cosine 更容易接近停關門檻
+    const k = 11;
+    const center = 0.38;
     const sigmoid = 1 / (1 + Math.exp(-k * (raw - center)));
     return Math.min(98, Math.max(1, Math.round(sigmoid * 98)));
+  }
+
+  /**
+   * 無 culture／neighbor／cross_ref 時，釋義／字面／embedding 再抬高關鍵度。
+   * 低分噪音少動；中高段明顯升高，令相關詞更容易接近 95%。
+   */
+  function boostSemanticPercent(percent) {
+    const p = Number(percent) || 0;
+    if (p <= 0) return 0;
+    if (p < 20) return Math.round(p);
+    const stretched = 100 * Math.pow(Math.min(1, p / 100), 0.62);
+    const mixed = 0.35 * p + 0.65 * stretched;
+    const extra = p >= 50 ? 7 : 4;
+    return Math.min(98, Math.round(Math.max(p, mixed + extra)));
   }
 
   function bigrams(s) {
@@ -174,11 +189,12 @@
   }
 
   function mapDefCosine(c) {
-    if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
-    if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
-    if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
-    if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
-    return Math.round(Math.max(0, c * 200));
+    // 釋義特徵更易進入高相關帶
+    if (c >= 0.36) return Math.min(100, Math.round(95 + ((c - 0.36) / 0.64) * 5));
+    if (c >= 0.24) return Math.round(82 + ((c - 0.24) / 0.12) * 13);
+    if (c >= 0.15) return Math.round(60 + ((c - 0.15) / 0.09) * 22);
+    if (c >= 0.08) return Math.round(35 + ((c - 0.08) / 0.07) * 25);
+    return Math.round(Math.max(0, c * 280));
   }
 
   function getSenses(word) {
@@ -201,8 +217,8 @@
     const da = sa?.yue || '';
     const db = sb?.yue || '';
     let best = 0;
-    if (defContainsWord(db, ha)) best = Math.max(best, 93);
-    if (defContainsWord(da, hb)) best = Math.max(best, 58);
+    if (defContainsWord(db, ha)) best = Math.max(best, 95);
+    if (defContainsWord(da, hb)) best = Math.max(best, 68);
     const hintVsTargetDef = db ? setCosine(featureGrams(ha), featureGrams(db)) : 0;
     const targetVsHintDef = da ? setCosine(featureGrams(hb), featureGrams(da)) : 0;
     best = Math.max(best, mapDefCosine(Math.max(hintVsTargetDef, targetVsHintDef)));
@@ -809,21 +825,24 @@
       }
     }
 
-    // Layer 1：多義項釋義 max-pool + 字面
+    // Layer 1：多義項釋義 max-pool + 字面（無表路徑再 boost）
     {
       const defPct = definitionPercent(hint, target);
       const lexPct = lexicalPercent(hint, target);
-      const localPct = Math.max(defPct, lexPct);
+      const localRaw = Math.max(defPct, lexPct);
+      const localPct = boostSemanticPercent(localRaw);
       take({
         percent: localPct,
         mode: defPct >= lexPct ? 'definition' : 'fallback',
         display: hint,
         canonical: canonicalize(target),
         score: localPct / 100,
+        rawPercent: localRaw,
+        semanticBoost: localPct - localRaw,
       });
     }
 
-    // Layer 2：雙語卡片 embedding（+ 近音 bonus）
+    // Layer 2：雙語卡片 embedding（+ 近音 bonus；無表路徑再 boost）
     const wantEmbed = opts.preferEmbed !== false && opts.allowEmbed !== false;
     if (wantEmbed) {
       try {
@@ -833,12 +852,15 @@
           opts.onProgress,
           { jyutpingBonus: jpSig?.mode === 'jyutping_near' ? jpSig.bonus : 0 },
         );
+        const embBoosted = boostSemanticPercent(emb.percent);
         take({
-          percent: emb.percent,
+          percent: embBoosted,
           mode: jpSig?.mode === 'jyutping_near' ? 'embed_jyutping' : 'embed',
           score: emb.cos,
           display: hint,
           jyutpingBonus: emb.bonus,
+          rawPercent: emb.percent,
+          semanticBoost: embBoosted - emb.percent,
         });
       } catch (e) {
         console.warn('HW embed failed', e);
@@ -846,7 +868,8 @@
     }
 
     if (!base) {
-      base = { percent: lexicalPercent(hint, target), mode: 'fallback' };
+      const raw = lexicalPercent(hint, target);
+      base = { percent: boostSemanticPercent(raw), mode: 'fallback', rawPercent: raw };
     }
 
     // 再走一次 culture max（低於 95 嘅邊）
@@ -1247,6 +1270,7 @@
     getSenses,
     jyutpingSignal,
     calibratePercent,
+    boostSemanticPercent,
     rebuildNounSet,
     nounPool,
     isNounWord,
