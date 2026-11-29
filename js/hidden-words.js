@@ -12,6 +12,7 @@
 (function (global) {
   const HW = {
     FB_ROOT: 'hiddenWords',
+    DEFAULT_ROOM: 'HW1', // 預設共用房：玩家只需輸入名稱
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
     embedder: null,

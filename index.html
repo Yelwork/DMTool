@@ -468,7 +468,7 @@ if (window.caches) {
   <div class="bg-white rounded-xl shadow border p-4 sm:p-5 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語</h2>
-      <a class="text-xs font-bold text-indigo-600 underline" href="./hw-player.html" target="_blank">玩家頁</a>
+      <button type="button" onclick="hwOpenPlayerPage()" class="text-xs font-bold text-indigo-600 underline">開玩家頁</button>
     </div>
     <div id="hw-fb-status" class="sr-only" aria-live="polite">Firebase：—</div>
 
@@ -487,12 +487,13 @@ if (window.caches) {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div class="rounded-xl border bg-slate-50 p-3 space-y-2">
-        <label class="text-xs font-black text-gray-500">房間碼</label>
-        <div class="flex gap-2">
-          <input id="hw-room" class="flex-1 min-h-[40px] border rounded-lg px-3 font-black tracking-widest uppercase" maxlength="6" placeholder="自動產生" autocomplete="off" />
-          <button type="button" onclick="hwCreateRoom()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">開房</button>
+        <label class="text-xs font-black text-gray-500">房間</label>
+        <div class="flex items-center gap-2">
+          <input id="hw-room" type="hidden" value="HW1" />
+          <div class="flex-1 min-h-[40px] border rounded-lg px-3 flex items-center font-black tracking-widest bg-white text-gray-800">HW1</div>
+          <button type="button" onclick="hwEnsureDefaultRoom({ openPlayer: true })" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">同步</button>
         </div>
-        <button type="button" onclick="hwCopyPlayerLink()" class="text-xs font-bold text-indigo-700 underline">複製玩家連結</button>
+        <p class="text-[11px] text-gray-500">預設一間房；玩家頁只需輸入名稱。</p>
       </div>
       <div class="rounded-xl border bg-amber-50 border-amber-200 p-3 space-y-2">
         <label class="text-xs font-black text-amber-800">隱藏詞</label>
@@ -4352,7 +4353,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw5"></script>
+<script src="./js/hidden-words.js?v=20261129-hw6"></script>
 <style>
   /* password type 會斷中文 IME；用 text + CSS 遮罩 */
   .hw-target-input.hw-masked {
@@ -4385,7 +4386,8 @@ const db = window.db;
 (function () {
   let hwUnsub = null;
   let hwState = null;
-  let hwRoom = localStorage.getItem('hw_dm_room') || '';
+  let hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+  let hwPlayerWin = null;
   function hwDb() {
     return window.db || null;
   }
@@ -4494,8 +4496,9 @@ const db = window.db;
       el.value = word;
       el.focus();
     }
-    if (hwRoom) localStorage.setItem(targetKey(hwRoom), word);
+    localStorage.setItem(targetKey(hwRoom), word);
     setStatus(`已選隱藏詞「${word}」`, 'text-emerald-700');
+    hwEnsureDefaultRoom({ quiet: true }).catch(() => {});
   };
 
   window.hwRefreshSuggestions = () => {
@@ -4590,22 +4593,23 @@ const db = window.db;
     if (puzzleUrl && !puzzleUrl.dataset.touched) {
       puzzleUrl.value = localStorage.getItem('hw_puzzle_url') || puzzleUrl.value;
     }
+    hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const roomEl = document.getElementById('hw-room');
+    if (roomEl) roomEl.value = hwRoom;
     hwToggleTargetVisible();
     if (!hwCandidatePool.length) hwLoadCandidates();
-    if (hwRoom) {
-      document.getElementById('hw-room').value = hwRoom;
-      const t = localStorage.getItem(targetKey(hwRoom));
-      if (t) document.getElementById('hw-target').value = t;
-      hwListen(hwRoom);
-    }
-    // 排名包改為按需載入（進階），唔再自動塞俚語謎底
+    const t = localStorage.getItem(targetKey(hwRoom));
+    if (t && document.getElementById('hw-target')) document.getElementById('hw-target').value = t;
     const _db = hwDb();
     if (_db) {
       _db.ref('.info/connected').on('value', (snap) => {
         const el = document.getElementById('hw-fb-status');
         if (!el) return;
         el.textContent = snap.val() ? 'Firebase：已連線' : 'Firebase：斷線';
-        el.className = 'text-xs font-bold ' + (snap.val() ? 'text-emerald-600' : 'text-red-600');
+        el.className = snap.val() ? 'sr-only text-emerald-600' : 'sr-only text-red-600';
+      });
+      hwEnsureDefaultRoom({ openPlayer: !sessionStorage.getItem('hw_player_opened') }).catch((e) => {
+        setStatus('房間同步失敗：' + e.message, 'text-red-600');
       });
     }
   };
@@ -4660,55 +4664,87 @@ const db = window.db;
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  window.hwCreateRoom = async () => {
-    if (!hwDb()) { alert('Firebase 未就緒'); return; }
-    let code = (document.getElementById('hw-room').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!code) code = HiddenWords.roomCode(4);
-    const target = getTarget();
-    if (!target) { alert('請先輸入隱藏詞'); return; }
-    if (hwWrittenOnly()) {
+  window.hwOpenPlayerPage = () => {
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const url = new URL('./hw-player.html', location.href);
+    url.searchParams.set('room', code);
+    try {
+      if (hwPlayerWin && !hwPlayerWin.closed) {
+        hwPlayerWin.focus();
+      } else {
+        hwPlayerWin = window.open(url.href, 'hw-player');
+      }
+      sessionStorage.setItem('hw_player_opened', '1');
+    } catch (_) {
+      window.open(url.href, '_blank');
+    }
+  };
+
+  window.hwEnsureDefaultRoom = async (opts = {}) => {
+    if (!hwDb()) throw new Error('Firebase 未就緒');
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    hwRoom = code;
+    const roomEl = document.getElementById('hw-room');
+    if (roomEl) roomEl.value = code;
+    localStorage.setItem('hw_dm_room', code);
+
+    let target = getTarget();
+    if (hwWrittenOnly() && target) {
       const hit = hwCandidatePool.find((c) => c.word === target);
       if (hit && hit.register === 'colloquial') {
-        alert(`「${target}」偏口語。已開「隱藏詞限香港書面語」——請換書面詞，或取消該選項。`);
-        return;
+        if (!opts.quiet) alert(`「${target}」偏口語。請換書面詞，或取消「只用香港書面語」。`);
+        throw new Error('colloquial target blocked');
       }
     }
-    hwRoom = code;
-    document.getElementById('hw-room').value = code;
-    localStorage.setItem('hw_dm_room', code);
-    localStorage.setItem(targetKey(code), target);
+    if (target) localStorage.setItem(targetKey(code), target);
 
     const ref = HiddenWords.roomRef(hwDb(), code);
     const pack = HiddenWords.HW.puzzle;
     const puzzleUrl = (document.getElementById('hw-puzzle-url')?.value || '').trim() || null;
-    await ref.set({
-      code,
-      phase: 'hinting',
-      round: 1,
-      hostName: 'DM',
-      maxHints: HiddenWords.HW.MAX_HINTS,
-      targetPercent: HiddenWords.HW.TARGET_PERCENT,
-      createdAt: firebase.database.ServerValue.TIMESTAMP,
-      updatedAt: firebase.database.ServerValue.TIMESTAMP,
-      hints: {},
-      guesses: {},
-      players: {},
-      winners: [],
-      revealWord: null,
-      secret: { target },
-      scoreMode: null,
-      puzzleDate: pack?.puzzle_date || null,
-      puzzleUrl: puzzleUrl,
-    });
+    const snap = await ref.once('value');
+    if (!snap.exists()) {
+      await ref.set({
+        code,
+        phase: 'hinting',
+        round: 1,
+        hostName: 'DM',
+        maxHints: HiddenWords.HW.MAX_HINTS,
+        targetPercent: HiddenWords.HW.TARGET_PERCENT,
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        hints: {},
+        guesses: {},
+        players: {},
+        winners: [],
+        revealWord: null,
+        secret: { target: target || '' },
+        scoreMode: null,
+        puzzleDate: pack?.puzzle_date || null,
+        puzzleUrl: puzzleUrl,
+        defaultRoom: true,
+      });
+    } else {
+      const updates = {
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        defaultRoom: true,
+      };
+      if (puzzleUrl) updates.puzzleUrl = puzzleUrl;
+      if (pack?.puzzle_date) updates.puzzleDate = pack.puzzle_date;
+      await ref.update(updates);
+      if (target) await ref.child('secret/target').set(target);
+    }
     hwListen(code);
-    setStatus('房間 ' + code + ' 已開，階段：出題中', 'text-emerald-700');
+    if (!opts.quiet) setStatus('預設房間 HW1 已就緒', 'text-emerald-700');
+    if (opts.openPlayer) hwOpenPlayerPage();
   };
 
+  window.hwCreateRoom = () => hwEnsureDefaultRoom({ openPlayer: true });
+
   window.hwCopyPlayerLink = () => {
-    const code = (document.getElementById('hw-room').value || hwRoom || '').toUpperCase();
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
     const url = new URL('./hw-player.html', location.href);
-    if (code) url.searchParams.set('room', code);
-    navigator.clipboard.writeText(url.href).then(() => setStatus('已複製：' + url.href, 'text-emerald-700'))
+    url.searchParams.set('room', code);
+    navigator.clipboard.writeText(url.href).then(() => setStatus('已複製玩家連結', 'text-emerald-700'))
       .catch(() => prompt('複製玩家連結', url.href));
   };
 
@@ -4721,11 +4757,15 @@ const db = window.db;
   };
 
   window.hwSubmitHint = async () => {
-    if (!hwRoom) return alert('請先開房');
     const hint = (document.getElementById('hw-hint').value || '').trim();
     const target = getTarget();
     if (!hint) return;
     if (!target) return alert('缺少隱藏詞');
+    try {
+      await hwEnsureDefaultRoom({ quiet: true });
+    } catch (e) {
+      return alert('房間未就緒：' + e.message);
+    }
     localStorage.setItem(targetKey(hwRoom), target);
 
     const manual = document.getElementById('hw-manual-pct').value;
@@ -4833,8 +4873,9 @@ const db = window.db;
   document.addEventListener('DOMContentLoaded', () => {
     const api = document.getElementById('hw-score-api');
     if (api) api.value = HiddenWords.getScoreApi();
+    hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
     const room = document.getElementById('hw-room');
-    if (room && hwRoom) room.value = hwRoom;
+    if (room) room.value = hwRoom;
     const hint = document.getElementById('hw-hint');
     if (hint) {
       hint.addEventListener('keydown', (e) => {
@@ -4845,8 +4886,12 @@ const db = window.db;
     if (target) {
       target.type = 'text';
       target.addEventListener('keydown', (e) => {
-        // 組成中文時唔好觸發其他快捷鍵邏輯
         if (e.isComposing || e.keyCode === 229) e.stopPropagation();
+      });
+      target.addEventListener('change', () => {
+        const w = target.value.trim();
+        if (w) localStorage.setItem(targetKey(hwRoom), w);
+        hwEnsureDefaultRoom({ quiet: true }).catch(() => {});
       });
     }
     hwToggleTargetVisible();
