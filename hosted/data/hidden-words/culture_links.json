@@ -1594,6 +1594,123 @@
       "tag": "hk_brand",
       "bidirectional": true,
       "note": "品牌：無印良品↔超級市場"
+    },
+    {
+      "from": "迷因",
+      "to": "網站",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網站）"
+    },
+    {
+      "from": "迷因",
+      "to": "網頁",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網頁）"
+    },
+    {
+      "from": "迷因",
+      "to": "科技",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔科技）"
+    },
+    {
+      "from": "黃仁勳",
+      "to": "科技",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔科技）"
+    },
+    {
+      "from": "黃仁勳",
+      "to": "電腦",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔電腦）"
+    },
+    {
+      "from": "黃仁勳",
+      "to": "老闆",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔老闆）"
+    },
+    {
+      "from": "谷歌",
+      "to": "網站",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網站）"
+    },
+    {
+      "from": "谷歌",
+      "to": "網頁",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網頁）"
+    },
+    {
+      "from": "谷歌",
+      "to": "科技",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔科技）"
+    },
+    {
+      "from": "谷歌",
+      "to": "電腦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔電腦）"
+    },
+    {
+      "from": "雅虎",
+      "to": "網站",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網站）"
+    },
+    {
+      "from": "雅虎",
+      "to": "網頁",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網頁）"
+    },
+    {
+      "from": "雅虎",
+      "to": "科技",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔科技）"
     }
   ],
   "by_pair": {
@@ -4746,6 +4863,240 @@
       "tag": "hk_brand",
       "bidirectional": true,
       "note": "品牌：無印良品↔超級市場"
+    },
+    "迷因\t網站": {
+      "from": "迷因",
+      "to": "網站",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網站）"
+    },
+    "網站\t迷因": {
+      "from": "網站",
+      "to": "迷因",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網站）"
+    },
+    "迷因\t網頁": {
+      "from": "迷因",
+      "to": "網頁",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網頁）"
+    },
+    "網頁\t迷因": {
+      "from": "網頁",
+      "to": "迷因",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔網頁）"
+    },
+    "迷因\t科技": {
+      "from": "迷因",
+      "to": "科技",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔科技）"
+    },
+    "科技\t迷因": {
+      "from": "科技",
+      "to": "迷因",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "流行語：迷因↔互聯網文化（迷因↔科技）"
+    },
+    "黃仁勳\t科技": {
+      "from": "黃仁勳",
+      "to": "科技",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔科技）"
+    },
+    "科技\t黃仁勳": {
+      "from": "科技",
+      "to": "黃仁勳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔科技）"
+    },
+    "黃仁勳\t電腦": {
+      "from": "黃仁勳",
+      "to": "電腦",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔電腦）"
+    },
+    "電腦\t黃仁勳": {
+      "from": "電腦",
+      "to": "黃仁勳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔電腦）"
+    },
+    "黃仁勳\t老闆": {
+      "from": "黃仁勳",
+      "to": "老闆",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔老闆）"
+    },
+    "老闆\t黃仁勳": {
+      "from": "老闆",
+      "to": "黃仁勳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "名人：黃仁勳↔科技（黃仁勳↔老闆）"
+    },
+    "谷歌\t網站": {
+      "from": "谷歌",
+      "to": "網站",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網站）"
+    },
+    "網站\t谷歌": {
+      "from": "網站",
+      "to": "谷歌",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網站）"
+    },
+    "谷歌\t網頁": {
+      "from": "谷歌",
+      "to": "網頁",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網頁）"
+    },
+    "網頁\t谷歌": {
+      "from": "網頁",
+      "to": "谷歌",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔網頁）"
+    },
+    "谷歌\t科技": {
+      "from": "谷歌",
+      "to": "科技",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔科技）"
+    },
+    "科技\t谷歌": {
+      "from": "科技",
+      "to": "谷歌",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔科技）"
+    },
+    "谷歌\t電腦": {
+      "from": "谷歌",
+      "to": "電腦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔電腦）"
+    },
+    "電腦\t谷歌": {
+      "from": "電腦",
+      "to": "谷歌",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：谷歌↔科技／網站（谷歌↔電腦）"
+    },
+    "雅虎\t網站": {
+      "from": "雅虎",
+      "to": "網站",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網站）"
+    },
+    "網站\t雅虎": {
+      "from": "網站",
+      "to": "雅虎",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網站）"
+    },
+    "雅虎\t網頁": {
+      "from": "雅虎",
+      "to": "網頁",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網頁）"
+    },
+    "網頁\t雅虎": {
+      "from": "網頁",
+      "to": "雅虎",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔網頁）"
+    },
+    "雅虎\t科技": {
+      "from": "雅虎",
+      "to": "科技",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔科技）"
+    },
+    "科技\t雅虎": {
+      "from": "科技",
+      "to": "雅虎",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：雅虎↔網站（雅虎↔科技）"
     }
   }
 }

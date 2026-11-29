@@ -2,38 +2,255 @@
   "version": 1,
   "description": "港式／常見品牌 → 品類；提示詞↔隱藏詞品牌關係抬至 ≥92%",
   "brands": {
-    "惠康": { "categories": ["超級市場"], "percent": 96 },
-    "百佳": { "categories": ["超級市場"], "percent": 96 },
-    "吉之島": { "categories": ["超級市場"], "percent": 95 },
-    "一田": { "categories": ["超級市場"], "percent": 95 },
-    "華潤": { "categories": ["超級市場"], "percent": 94 },
-    "七十一": { "categories": ["超級市場"], "percent": 92 },
-    "大家樂": { "categories": ["茶餐廳"], "percent": 96 },
-    "大快活": { "categories": ["茶餐廳"], "percent": 96 },
-    "美心": { "categories": ["茶餐廳"], "percent": 94 },
-    "麥當勞": { "categories": ["茶餐廳"], "percent": 95 },
-    "肯德基": { "categories": ["茶餐廳"], "percent": 95 },
-    "譚仔": { "categories": ["茶餐廳"], "percent": 95 },
-    "星巴克": { "categories": ["咖啡", "茶餐廳"], "percent": 95 },
-    "萬寧": { "categories": ["藥品", "醫藥", "藥物"], "percent": 94 },
-    "屈臣氏": { "categories": ["藥品", "醫藥", "藥物"], "percent": 94 },
-    "匯豐": { "categories": ["銀行", "信用卡"], "percent": 96 },
-    "恒生": { "categories": ["銀行", "信用卡"], "percent": 96 },
-    "中銀": { "categories": ["銀行", "信用卡"], "percent": 96 },
-    "渣打": { "categories": ["銀行", "信用卡"], "percent": 95 },
-    "國泰": { "categories": ["機場"], "percent": 95 },
-    "國泰航空": { "categories": ["機場"], "percent": 96 },
-    "迪士尼": { "categories": ["公園"], "percent": 95 },
-    "海洋公園": { "categories": ["公園"], "percent": 96 },
-    "八達通": { "categories": ["港鐵", "地鐵", "巴士", "電車", "渡輪"], "percent": 95 },
-    "維他奶": { "categories": ["奶茶"], "percent": 92 },
-    "三星": { "categories": ["手機", "電話", "電視"], "percent": 94 },
-    "華為": { "categories": ["手機", "電話"], "percent": 94 },
-    "小米": { "categories": ["手機", "電話"], "percent": 93 },
-    "豐田": { "categories": ["汽車", "的士", "巴士"], "percent": 94 },
-    "本田": { "categories": ["汽車"], "percent": 94 },
-    "日產": { "categories": ["汽車"], "percent": 94 },
-    "宜家": { "categories": ["超級市場"], "percent": 90 },
-    "無印良品": { "categories": ["超級市場"], "percent": 90 }
+    "惠康": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 96
+    },
+    "百佳": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 96
+    },
+    "吉之島": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 95
+    },
+    "一田": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 95
+    },
+    "華潤": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 94
+    },
+    "七十一": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 92
+    },
+    "大家樂": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 96
+    },
+    "大快活": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 96
+    },
+    "美心": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 94
+    },
+    "麥當勞": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 95
+    },
+    "肯德基": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 95
+    },
+    "譚仔": {
+      "categories": [
+        "茶餐廳"
+      ],
+      "percent": 95
+    },
+    "星巴克": {
+      "categories": [
+        "咖啡",
+        "茶餐廳"
+      ],
+      "percent": 95
+    },
+    "萬寧": {
+      "categories": [
+        "藥品",
+        "醫藥",
+        "藥物"
+      ],
+      "percent": 94
+    },
+    "屈臣氏": {
+      "categories": [
+        "藥品",
+        "醫藥",
+        "藥物"
+      ],
+      "percent": 94
+    },
+    "匯豐": {
+      "categories": [
+        "銀行",
+        "信用卡"
+      ],
+      "percent": 96
+    },
+    "恒生": {
+      "categories": [
+        "銀行",
+        "信用卡"
+      ],
+      "percent": 96
+    },
+    "中銀": {
+      "categories": [
+        "銀行",
+        "信用卡"
+      ],
+      "percent": 96
+    },
+    "渣打": {
+      "categories": [
+        "銀行",
+        "信用卡"
+      ],
+      "percent": 95
+    },
+    "國泰": {
+      "categories": [
+        "機場"
+      ],
+      "percent": 95
+    },
+    "國泰航空": {
+      "categories": [
+        "機場"
+      ],
+      "percent": 96
+    },
+    "迪士尼": {
+      "categories": [
+        "公園"
+      ],
+      "percent": 95
+    },
+    "海洋公園": {
+      "categories": [
+        "公園"
+      ],
+      "percent": 96
+    },
+    "八達通": {
+      "categories": [
+        "港鐵",
+        "地鐵",
+        "巴士",
+        "電車",
+        "渡輪"
+      ],
+      "percent": 95
+    },
+    "維他奶": {
+      "categories": [
+        "奶茶"
+      ],
+      "percent": 92
+    },
+    "三星": {
+      "categories": [
+        "手機",
+        "電話",
+        "電視"
+      ],
+      "percent": 94
+    },
+    "華為": {
+      "categories": [
+        "手機",
+        "電話"
+      ],
+      "percent": 94
+    },
+    "小米": {
+      "categories": [
+        "手機",
+        "電話"
+      ],
+      "percent": 93
+    },
+    "豐田": {
+      "categories": [
+        "汽車",
+        "的士",
+        "巴士"
+      ],
+      "percent": 94
+    },
+    "本田": {
+      "categories": [
+        "汽車"
+      ],
+      "percent": 94
+    },
+    "日產": {
+      "categories": [
+        "汽車"
+      ],
+      "percent": 94
+    },
+    "宜家": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 90
+    },
+    "無印良品": {
+      "categories": [
+        "超級市場"
+      ],
+      "percent": 90
+    },
+    "迷因": {
+      "categories": [
+        "網站",
+        "網頁",
+        "科技"
+      ],
+      "percent": 92
+    },
+    "黃仁勳": {
+      "categories": [
+        "科技",
+        "電腦",
+        "老闆"
+      ],
+      "percent": 94
+    },
+    "谷歌": {
+      "categories": [
+        "網站",
+        "網頁",
+        "科技",
+        "電腦"
+      ],
+      "percent": 96
+    },
+    "雅虎": {
+      "categories": [
+        "網站",
+        "網頁",
+        "科技"
+      ],
+      "percent": 95
+    }
   }
 }

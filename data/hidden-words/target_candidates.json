@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "policy": "nouns_only_written_fullform",
   "pos": "名詞",
   "candidates": [
@@ -7165,6 +7165,30 @@
       "word": "高速鐵路",
       "pos": "名詞",
       "definition": "高速鐵路",
+      "register": "written"
+    },
+    {
+      "word": "迷因",
+      "pos": "名詞",
+      "definition": "喺互聯網快速傳播嘅笑話、改圖或者流行梗；英文 meme",
+      "register": "written"
+    },
+    {
+      "word": "黃仁勳",
+      "pos": "名詞",
+      "definition": "輝達（NVIDIA）創辦人兼行政總裁，科技界名人",
+      "register": "written"
+    },
+    {
+      "word": "谷歌",
+      "pos": "名詞",
+      "definition": "跨國科技公司，以搜尋引擎同互聯網服務聞名；Google",
+      "register": "written"
+    },
+    {
+      "word": "雅虎",
+      "pos": "名詞",
+      "definition": "早期互聯網入口網站同電郵服務品牌；Yahoo",
       "register": "written"
     }
   ],
