@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw44"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw45"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -766,7 +766,7 @@
         if (shown && localSecret !== shown) localSecret = shown;
         document.getElementById('secret-word').textContent = shown || '—';
         document.getElementById('secret-stage').textContent = shown
-          ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · 時限 ${HINT_SECS / 60} 分鐘（每提示 +${HINT_EXTEND_SECS / 60} 分）`
+          ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · 時限 ${HINT_SECS / 60} 分鐘`
           : '隱藏詞載入中…若一直係 —，請撳下方重試';
         let retry = document.getElementById('secret-retry');
         if (!shown) {
@@ -836,7 +836,7 @@
       document.getElementById('btn-hint').disabled = !canHint || scoringBusy;
       document.getElementById('hint-input').disabled = !canHint || scoringBusy;
       document.getElementById('hint-status').textContent = canHint
-        ? `時限 ${HINT_SECS / 60} 分鐘（每送出一個提示 +${HINT_EXTEND_SECS / 60} 分鐘）。最多 ${MAX_HINTS} 個（名／動／形均可）。≥${TARGET}% 即停並開猜；逾時或滿 ${MAX_HINTS} 仍未達標 → 出題者 −1 分。`
+        ? `時限 ${HINT_SECS / 60} 分鐘（唔會因提示延長）。最多 ${MAX_HINTS} 個（名／動／形均可）。≥${TARGET}% 即停並開猜；逾時或滿 ${MAX_HINTS} 仍未達標 → 出題者 −1 分。`
         : '';
 
       // guess UI — not for hinter
@@ -1800,14 +1800,10 @@
           rank: scored.rank ?? null, mode: scored.mode || 'fallback',
           by: playerId, at: firebase.database.ServerValue.TIMESTAMP,
         });
-        // 每送出一個提示：時限 +2 分鐘
-        const prevDeadline = Number(raw?.hintDeadline) || Date.now();
-        const base = Math.max(prevDeadline, Date.now());
-        const nextDeadline = base + HINT_EXTEND_SECS * 1000;
+        // 時限固定最多 2 分鐘，送提示唔延長
         await ref().update({
           bestHintPercent: best,
           bestHintText: bestText,
-          hintDeadline: nextDeadline,
           updatedAt: firebase.database.ServerValue.TIMESTAMP,
         });
         document.getElementById('hint-input').value = '';

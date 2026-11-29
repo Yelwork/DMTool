@@ -17,8 +17,8 @@
     MAX_STAGES: 3, // 每出題者最多 3 個提示階段
     BIG_ROUNDS: 2, // 兩大回合
     ENVELOPE_SIZE: 5, // 每人信封詞數
-    HINT_SECONDS: 2 * 60, // 每階段提供詞時限（送出提示可再 +2 分鐘）
-    HINT_EXTEND_SECONDS: 2 * 60, // 每送出一個提示延長時限
+    HINT_SECONDS: 2 * 60, // 每階段提供詞時限（固定上限，送提示唔延長）
+    HINT_EXTEND_SECONDS: 0, // 已停用：提示唔再疊加時間
     GUESS_SECONDS: 2 * 60, // 猜題時限
     START_PIECES: 3, // 開局皮斯
     MIN_PLAYERS: 2,
