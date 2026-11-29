@@ -51,8 +51,12 @@
   }
 
   function calibratePercent(cos) {
-    const x = Math.max(0, Math.min(1, (cos - 0.12) / 0.78));
-    return Math.round(100 * Math.pow(x, 0.9));
+    const c = Math.max(0, Math.min(1, Number(cos) || 0));
+    if (c >= 0.92) return 100;
+    if (c >= 0.78) return Math.round(95 + ((c - 0.78) / 0.14) * 4);
+    if (c >= 0.55) return Math.round(55 + ((c - 0.55) / 0.23) * 39);
+    const x = Math.max(0, Math.min(1, (c - 0.12) / 0.43));
+    return Math.round(55 * Math.pow(x, 0.85));
   }
 
   function bigrams(s) {

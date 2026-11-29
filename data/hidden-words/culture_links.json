@@ -289,6 +289,501 @@
       "tag": "cantonese_slang",
       "bidirectional": true,
       "note": "口語"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "冰室",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔冰室"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "奶茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔奶茶"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "絲襪奶茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔絲襪奶茶"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "菠蘿油",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿油"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "菠蘿包",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿包"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "西多士",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔西多士"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "鴛鴦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔鴛鴦"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "凍檸茶",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔凍檸茶"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "熱檸茶",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔熱檸茶"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "常餐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔常餐"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "伙記",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔伙記"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "埋單",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔埋單"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "多士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔多士"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "牛油多士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔牛油多士"
+    },
+    {
+      "from": "茶餐廳",
+      "to": "咖啡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔咖啡"
+    },
+    {
+      "from": "奶茶",
+      "to": "絲襪奶茶",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔絲襪奶茶"
+    },
+    {
+      "from": "奶茶",
+      "to": "鴛鴦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔鴛鴦"
+    },
+    {
+      "from": "菠蘿油",
+      "to": "菠蘿包",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔菠蘿包"
+    },
+    {
+      "from": "菠蘿油",
+      "to": "牛油",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔牛油"
+    },
+    {
+      "from": "雪櫃",
+      "to": "冷凍庫",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷凍庫"
+    },
+    {
+      "from": "雪櫃",
+      "to": "冷氣",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷氣"
+    },
+    {
+      "from": "雪櫃",
+      "to": "洗衣機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔洗衣機"
+    },
+    {
+      "from": "雪櫃",
+      "to": "微波爐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔微波爐"
+    },
+    {
+      "from": "雪櫃",
+      "to": "電飯煲",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔電飯煲"
+    },
+    {
+      "from": "雪櫃",
+      "to": "廚房",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔廚房"
+    },
+    {
+      "from": "冷氣",
+      "to": "風扇",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔風扇"
+    },
+    {
+      "from": "冷氣",
+      "to": "暖爐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔暖爐"
+    },
+    {
+      "from": "地鐵",
+      "to": "港鐵",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔港鐵"
+    },
+    {
+      "from": "地鐵",
+      "to": "地鐵站",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔地鐵站"
+    },
+    {
+      "from": "巴士",
+      "to": "小巴",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔小巴"
+    },
+    {
+      "from": "巴士",
+      "to": "巴士站",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔巴士站"
+    },
+    {
+      "from": "的士",
+      "to": "司機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：的士↔司機"
+    },
+    {
+      "from": "電車",
+      "to": "叮叮車",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電車↔叮叮車"
+    },
+    {
+      "from": "渡輪",
+      "to": "天星小輪",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：渡輪↔天星小輪"
+    },
+    {
+      "from": "機場",
+      "to": "機場快線",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔機場快線"
+    },
+    {
+      "from": "機場",
+      "to": "飛機",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔飛機"
+    },
+    {
+      "from": "八達通",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔地鐵"
+    },
+    {
+      "from": "八達通",
+      "to": "巴士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔巴士"
+    },
+    {
+      "from": "點心",
+      "to": "蝦餃",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔蝦餃"
+    },
+    {
+      "from": "點心",
+      "to": "燒賣",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔燒賣"
+    },
+    {
+      "from": "點心",
+      "to": "鳳爪",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔鳳爪"
+    },
+    {
+      "from": "點心",
+      "to": "腸粉",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔腸粉"
+    },
+    {
+      "from": "點心",
+      "to": "叉燒包",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔叉燒包"
+    },
+    {
+      "from": "點心",
+      "to": "飲茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔飲茶"
+    },
+    {
+      "from": "飲茶",
+      "to": "茶樓",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：飲茶↔茶樓"
+    },
+    {
+      "from": "魚蛋",
+      "to": "魚蛋粉",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔魚蛋粉"
+    },
+    {
+      "from": "魚蛋",
+      "to": "咖喱魚蛋",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔咖喱魚蛋"
+    },
+    {
+      "from": "車仔麵",
+      "to": "魚蛋",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：車仔麵↔魚蛋"
+    },
+    {
+      "from": "手機",
+      "to": "短訊",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔短訊"
+    },
+    {
+      "from": "手機",
+      "to": "應用程式",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔應用程式"
+    },
+    {
+      "from": "電腦",
+      "to": "鍵盤",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔鍵盤"
+    },
+    {
+      "from": "電腦",
+      "to": "螢幕",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔螢幕"
+    },
+    {
+      "from": "電腦",
+      "to": "筆記簿電腦",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔筆記簿電腦"
+    },
+    {
+      "from": "WiFi",
+      "to": "寬頻",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔寬頻"
+    },
+    {
+      "from": "WiFi",
+      "to": "路由器",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔路由器"
     }
   ],
   "by_pair": {
@@ -867,6 +1362,996 @@
       "tag": "cantonese_slang",
       "bidirectional": true,
       "note": "口語"
+    },
+    "茶餐廳\t冰室": {
+      "from": "茶餐廳",
+      "to": "冰室",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔冰室"
+    },
+    "冰室\t茶餐廳": {
+      "from": "冰室",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔冰室"
+    },
+    "茶餐廳\t奶茶": {
+      "from": "茶餐廳",
+      "to": "奶茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔奶茶"
+    },
+    "奶茶\t茶餐廳": {
+      "from": "奶茶",
+      "to": "茶餐廳",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔奶茶"
+    },
+    "茶餐廳\t絲襪奶茶": {
+      "from": "茶餐廳",
+      "to": "絲襪奶茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔絲襪奶茶"
+    },
+    "絲襪奶茶\t茶餐廳": {
+      "from": "絲襪奶茶",
+      "to": "茶餐廳",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔絲襪奶茶"
+    },
+    "茶餐廳\t菠蘿油": {
+      "from": "茶餐廳",
+      "to": "菠蘿油",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿油"
+    },
+    "菠蘿油\t茶餐廳": {
+      "from": "菠蘿油",
+      "to": "茶餐廳",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿油"
+    },
+    "茶餐廳\t菠蘿包": {
+      "from": "茶餐廳",
+      "to": "菠蘿包",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿包"
+    },
+    "菠蘿包\t茶餐廳": {
+      "from": "菠蘿包",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔菠蘿包"
+    },
+    "茶餐廳\t西多士": {
+      "from": "茶餐廳",
+      "to": "西多士",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔西多士"
+    },
+    "西多士\t茶餐廳": {
+      "from": "西多士",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔西多士"
+    },
+    "茶餐廳\t鴛鴦": {
+      "from": "茶餐廳",
+      "to": "鴛鴦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔鴛鴦"
+    },
+    "鴛鴦\t茶餐廳": {
+      "from": "鴛鴦",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔鴛鴦"
+    },
+    "茶餐廳\t凍檸茶": {
+      "from": "茶餐廳",
+      "to": "凍檸茶",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔凍檸茶"
+    },
+    "凍檸茶\t茶餐廳": {
+      "from": "凍檸茶",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔凍檸茶"
+    },
+    "茶餐廳\t熱檸茶": {
+      "from": "茶餐廳",
+      "to": "熱檸茶",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔熱檸茶"
+    },
+    "熱檸茶\t茶餐廳": {
+      "from": "熱檸茶",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔熱檸茶"
+    },
+    "茶餐廳\t常餐": {
+      "from": "茶餐廳",
+      "to": "常餐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔常餐"
+    },
+    "常餐\t茶餐廳": {
+      "from": "常餐",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔常餐"
+    },
+    "茶餐廳\t伙記": {
+      "from": "茶餐廳",
+      "to": "伙記",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔伙記"
+    },
+    "伙記\t茶餐廳": {
+      "from": "伙記",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔伙記"
+    },
+    "茶餐廳\t埋單": {
+      "from": "茶餐廳",
+      "to": "埋單",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔埋單"
+    },
+    "埋單\t茶餐廳": {
+      "from": "埋單",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔埋單"
+    },
+    "茶餐廳\t多士": {
+      "from": "茶餐廳",
+      "to": "多士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔多士"
+    },
+    "多士\t茶餐廳": {
+      "from": "多士",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔多士"
+    },
+    "茶餐廳\t牛油多士": {
+      "from": "茶餐廳",
+      "to": "牛油多士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔牛油多士"
+    },
+    "牛油多士\t茶餐廳": {
+      "from": "牛油多士",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔牛油多士"
+    },
+    "茶餐廳\t咖啡": {
+      "from": "茶餐廳",
+      "to": "咖啡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔咖啡"
+    },
+    "咖啡\t茶餐廳": {
+      "from": "咖啡",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：茶餐廳↔咖啡"
+    },
+    "奶茶\t絲襪奶茶": {
+      "from": "奶茶",
+      "to": "絲襪奶茶",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔絲襪奶茶"
+    },
+    "絲襪奶茶\t奶茶": {
+      "from": "絲襪奶茶",
+      "to": "奶茶",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔絲襪奶茶"
+    },
+    "奶茶\t鴛鴦": {
+      "from": "奶茶",
+      "to": "鴛鴦",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔鴛鴦"
+    },
+    "鴛鴦\t奶茶": {
+      "from": "鴛鴦",
+      "to": "奶茶",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：奶茶↔鴛鴦"
+    },
+    "菠蘿油\t菠蘿包": {
+      "from": "菠蘿油",
+      "to": "菠蘿包",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔菠蘿包"
+    },
+    "菠蘿包\t菠蘿油": {
+      "from": "菠蘿包",
+      "to": "菠蘿油",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔菠蘿包"
+    },
+    "菠蘿油\t牛油": {
+      "from": "菠蘿油",
+      "to": "牛油",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔牛油"
+    },
+    "牛油\t菠蘿油": {
+      "from": "牛油",
+      "to": "菠蘿油",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：菠蘿油↔牛油"
+    },
+    "雪櫃\t冷凍庫": {
+      "from": "雪櫃",
+      "to": "冷凍庫",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷凍庫"
+    },
+    "冷凍庫\t雪櫃": {
+      "from": "冷凍庫",
+      "to": "雪櫃",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷凍庫"
+    },
+    "雪櫃\t冷氣": {
+      "from": "雪櫃",
+      "to": "冷氣",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷氣"
+    },
+    "冷氣\t雪櫃": {
+      "from": "冷氣",
+      "to": "雪櫃",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔冷氣"
+    },
+    "雪櫃\t洗衣機": {
+      "from": "雪櫃",
+      "to": "洗衣機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔洗衣機"
+    },
+    "洗衣機\t雪櫃": {
+      "from": "洗衣機",
+      "to": "雪櫃",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔洗衣機"
+    },
+    "雪櫃\t微波爐": {
+      "from": "雪櫃",
+      "to": "微波爐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔微波爐"
+    },
+    "微波爐\t雪櫃": {
+      "from": "微波爐",
+      "to": "雪櫃",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔微波爐"
+    },
+    "雪櫃\t電飯煲": {
+      "from": "雪櫃",
+      "to": "電飯煲",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔電飯煲"
+    },
+    "電飯煲\t雪櫃": {
+      "from": "電飯煲",
+      "to": "雪櫃",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔電飯煲"
+    },
+    "雪櫃\t廚房": {
+      "from": "雪櫃",
+      "to": "廚房",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔廚房"
+    },
+    "廚房\t雪櫃": {
+      "from": "廚房",
+      "to": "雪櫃",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：雪櫃↔廚房"
+    },
+    "冷氣\t風扇": {
+      "from": "冷氣",
+      "to": "風扇",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔風扇"
+    },
+    "風扇\t冷氣": {
+      "from": "風扇",
+      "to": "冷氣",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔風扇"
+    },
+    "冷氣\t暖爐": {
+      "from": "冷氣",
+      "to": "暖爐",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔暖爐"
+    },
+    "暖爐\t冷氣": {
+      "from": "暖爐",
+      "to": "冷氣",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：冷氣↔暖爐"
+    },
+    "地鐵\t港鐵": {
+      "from": "地鐵",
+      "to": "港鐵",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔港鐵"
+    },
+    "港鐵\t地鐵": {
+      "from": "港鐵",
+      "to": "地鐵",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔港鐵"
+    },
+    "地鐵\t地鐵站": {
+      "from": "地鐵",
+      "to": "地鐵站",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔地鐵站"
+    },
+    "地鐵站\t地鐵": {
+      "from": "地鐵站",
+      "to": "地鐵",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：地鐵↔地鐵站"
+    },
+    "巴士\t小巴": {
+      "from": "巴士",
+      "to": "小巴",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔小巴"
+    },
+    "小巴\t巴士": {
+      "from": "小巴",
+      "to": "巴士",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔小巴"
+    },
+    "巴士\t巴士站": {
+      "from": "巴士",
+      "to": "巴士站",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔巴士站"
+    },
+    "巴士站\t巴士": {
+      "from": "巴士站",
+      "to": "巴士",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：巴士↔巴士站"
+    },
+    "的士\t司機": {
+      "from": "的士",
+      "to": "司機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：的士↔司機"
+    },
+    "司機\t的士": {
+      "from": "司機",
+      "to": "的士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：的士↔司機"
+    },
+    "電車\t叮叮車": {
+      "from": "電車",
+      "to": "叮叮車",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電車↔叮叮車"
+    },
+    "叮叮車\t電車": {
+      "from": "叮叮車",
+      "to": "電車",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電車↔叮叮車"
+    },
+    "渡輪\t天星小輪": {
+      "from": "渡輪",
+      "to": "天星小輪",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：渡輪↔天星小輪"
+    },
+    "天星小輪\t渡輪": {
+      "from": "天星小輪",
+      "to": "渡輪",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：渡輪↔天星小輪"
+    },
+    "機場\t機場快線": {
+      "from": "機場",
+      "to": "機場快線",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔機場快線"
+    },
+    "機場快線\t機場": {
+      "from": "機場快線",
+      "to": "機場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔機場快線"
+    },
+    "機場\t飛機": {
+      "from": "機場",
+      "to": "飛機",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔飛機"
+    },
+    "飛機\t機場": {
+      "from": "飛機",
+      "to": "機場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：機場↔飛機"
+    },
+    "八達通\t地鐵": {
+      "from": "八達通",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔地鐵"
+    },
+    "地鐵\t八達通": {
+      "from": "地鐵",
+      "to": "八達通",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔地鐵"
+    },
+    "八達通\t巴士": {
+      "from": "八達通",
+      "to": "巴士",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔巴士"
+    },
+    "巴士\t八達通": {
+      "from": "巴士",
+      "to": "八達通",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：八達通↔巴士"
+    },
+    "點心\t蝦餃": {
+      "from": "點心",
+      "to": "蝦餃",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔蝦餃"
+    },
+    "蝦餃\t點心": {
+      "from": "蝦餃",
+      "to": "點心",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔蝦餃"
+    },
+    "點心\t燒賣": {
+      "from": "點心",
+      "to": "燒賣",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔燒賣"
+    },
+    "燒賣\t點心": {
+      "from": "燒賣",
+      "to": "點心",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔燒賣"
+    },
+    "點心\t鳳爪": {
+      "from": "點心",
+      "to": "鳳爪",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔鳳爪"
+    },
+    "鳳爪\t點心": {
+      "from": "鳳爪",
+      "to": "點心",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔鳳爪"
+    },
+    "點心\t腸粉": {
+      "from": "點心",
+      "to": "腸粉",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔腸粉"
+    },
+    "腸粉\t點心": {
+      "from": "腸粉",
+      "to": "點心",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔腸粉"
+    },
+    "點心\t叉燒包": {
+      "from": "點心",
+      "to": "叉燒包",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔叉燒包"
+    },
+    "叉燒包\t點心": {
+      "from": "叉燒包",
+      "to": "點心",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔叉燒包"
+    },
+    "點心\t飲茶": {
+      "from": "點心",
+      "to": "飲茶",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔飲茶"
+    },
+    "飲茶\t點心": {
+      "from": "飲茶",
+      "to": "點心",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：點心↔飲茶"
+    },
+    "飲茶\t茶樓": {
+      "from": "飲茶",
+      "to": "茶樓",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：飲茶↔茶樓"
+    },
+    "茶樓\t飲茶": {
+      "from": "茶樓",
+      "to": "飲茶",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：飲茶↔茶樓"
+    },
+    "魚蛋\t魚蛋粉": {
+      "from": "魚蛋",
+      "to": "魚蛋粉",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔魚蛋粉"
+    },
+    "魚蛋粉\t魚蛋": {
+      "from": "魚蛋粉",
+      "to": "魚蛋",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔魚蛋粉"
+    },
+    "魚蛋\t咖喱魚蛋": {
+      "from": "魚蛋",
+      "to": "咖喱魚蛋",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔咖喱魚蛋"
+    },
+    "咖喱魚蛋\t魚蛋": {
+      "from": "咖喱魚蛋",
+      "to": "魚蛋",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：魚蛋↔咖喱魚蛋"
+    },
+    "車仔麵\t魚蛋": {
+      "from": "車仔麵",
+      "to": "魚蛋",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：車仔麵↔魚蛋"
+    },
+    "魚蛋\t車仔麵": {
+      "from": "魚蛋",
+      "to": "車仔麵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：車仔麵↔魚蛋"
+    },
+    "手機\t短訊": {
+      "from": "手機",
+      "to": "短訊",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔短訊"
+    },
+    "短訊\t手機": {
+      "from": "短訊",
+      "to": "手機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔短訊"
+    },
+    "手機\t應用程式": {
+      "from": "手機",
+      "to": "應用程式",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔應用程式"
+    },
+    "應用程式\t手機": {
+      "from": "應用程式",
+      "to": "手機",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：手機↔應用程式"
+    },
+    "電腦\t鍵盤": {
+      "from": "電腦",
+      "to": "鍵盤",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔鍵盤"
+    },
+    "鍵盤\t電腦": {
+      "from": "鍵盤",
+      "to": "電腦",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔鍵盤"
+    },
+    "電腦\t螢幕": {
+      "from": "電腦",
+      "to": "螢幕",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔螢幕"
+    },
+    "螢幕\t電腦": {
+      "from": "螢幕",
+      "to": "電腦",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔螢幕"
+    },
+    "電腦\t筆記簿電腦": {
+      "from": "電腦",
+      "to": "筆記簿電腦",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔筆記簿電腦"
+    },
+    "筆記簿電腦\t電腦": {
+      "from": "筆記簿電腦",
+      "to": "電腦",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：電腦↔筆記簿電腦"
+    },
+    "WiFi\t寬頻": {
+      "from": "WiFi",
+      "to": "寬頻",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔寬頻"
+    },
+    "寬頻\tWiFi": {
+      "from": "寬頻",
+      "to": "WiFi",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔寬頻"
+    },
+    "WiFi\t路由器": {
+      "from": "WiFi",
+      "to": "路由器",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔路由器"
+    },
+    "路由器\tWiFi": {
+      "from": "路由器",
+      "to": "WiFi",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：WiFi↔路由器"
     }
   }
 }

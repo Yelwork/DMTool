@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "policy": "hk_written_default",
-  "description": "register=written＝香港書面／港刊常用詞（含雪櫃、的士等港式詞彙）；colloquial＝純口語",
+  "description": "擴充詞庫後候選；written 預設作謎底",
   "candidates": [
     {
       "word": "茶餐廳",
@@ -625,6 +625,1392 @@
       "word": "波鞋",
       "pos": "名詞",
       "definition": "香港口語，運動鞋",
+      "register": "written"
+    },
+    {
+      "word": "雲吞",
+      "pos": "名詞",
+      "definition": "港式雲吞麵常見餡料小食",
+      "register": "written"
+    },
+    {
+      "word": "燒鵝",
+      "pos": "名詞",
+      "definition": "粵式燒臘鵝肉",
+      "register": "written"
+    },
+    {
+      "word": "叉燒",
+      "pos": "名詞",
+      "definition": "粵式蜜汁豬肉燒臘",
+      "register": "written"
+    },
+    {
+      "word": "白切雞",
+      "pos": "名詞",
+      "definition": "粵式清蒸或水浸雞肉",
+      "register": "written"
+    },
+    {
+      "word": "豉油雞",
+      "pos": "名詞",
+      "definition": "粵式豉油浸煮雞肉",
+      "register": "written"
+    },
+    {
+      "word": "煲仔飯",
+      "pos": "名詞",
+      "definition": "瓦煲煮的港式飯",
+      "register": "written"
+    },
+    {
+      "word": "粥",
+      "pos": "名詞",
+      "definition": "米煮成的稀飯",
+      "register": "written"
+    },
+    {
+      "word": "皮蛋瘦肉粥",
+      "pos": "名詞",
+      "definition": "港式經典粥品",
+      "register": "written"
+    },
+    {
+      "word": "炸兩",
+      "pos": "名詞",
+      "definition": "腸粉捲油條",
+      "register": "written"
+    },
+    {
+      "word": "蘿蔔糕",
+      "pos": "名詞",
+      "definition": "粵式年糕類點心",
+      "register": "written"
+    },
+    {
+      "word": "馬拉糕",
+      "pos": "名詞",
+      "definition": "港式蒸蛋糕",
+      "register": "written"
+    },
+    {
+      "word": "蛋散",
+      "pos": "名詞",
+      "definition": "傳統油炸甜食",
+      "register": "written"
+    },
+    {
+      "word": "老婆餅",
+      "pos": "名詞",
+      "definition": "港式酥餅",
+      "register": "written"
+    },
+    {
+      "word": "雞尾包",
+      "pos": "名詞",
+      "definition": "港式甜麵包",
+      "register": "written"
+    },
+    {
+      "word": "常餐",
+      "pos": "名詞",
+      "definition": "茶餐廳套餐",
+      "register": "written"
+    },
+    {
+      "word": "凍檸茶",
+      "pos": "名詞",
+      "definition": "冰檸檬茶",
+      "register": "written"
+    },
+    {
+      "word": "熱檸茶",
+      "pos": "名詞",
+      "definition": "熱檸檬茶",
+      "register": "written"
+    },
+    {
+      "word": "鴛鴦奶茶",
+      "pos": "名詞",
+      "definition": "咖啡加奶茶",
+      "register": "written"
+    },
+    {
+      "word": "咖啡",
+      "pos": "名詞",
+      "definition": "咖啡飲品",
+      "register": "written"
+    },
+    {
+      "word": "豆漿",
+      "pos": "名詞",
+      "definition": "黃豆製飲品",
+      "register": "written"
+    },
+    {
+      "word": "豆腐花",
+      "pos": "名詞",
+      "definition": "嫩豆腐甜品",
+      "register": "written"
+    },
+    {
+      "word": "紅豆冰",
+      "pos": "名詞",
+      "definition": "港式冰品",
+      "register": "written"
+    },
+    {
+      "word": "綿綿冰",
+      "pos": "名詞",
+      "definition": "刨冰甜品",
+      "register": "written"
+    },
+    {
+      "word": "魚蛋粉",
+      "pos": "名詞",
+      "definition": "魚蛋配粉麵小食",
+      "register": "written"
+    },
+    {
+      "word": "車仔麵",
+      "pos": "名詞",
+      "definition": "港式配料麵",
+      "register": "written"
+    },
+    {
+      "word": "米線",
+      "pos": "名詞",
+      "definition": "米製細麵",
+      "register": "written"
+    },
+    {
+      "word": "河粉",
+      "pos": "名詞",
+      "definition": "寬米皮粉",
+      "register": "written"
+    },
+    {
+      "word": "伊麵",
+      "pos": "名詞",
+      "definition": "粵式煎麵",
+      "register": "written"
+    },
+    {
+      "word": "炒飯",
+      "pos": "名詞",
+      "definition": "蛋炒飯等",
+      "register": "written"
+    },
+    {
+      "word": "炒麵",
+      "pos": "名詞",
+      "definition": "乾炒或濕炒麵",
+      "register": "written"
+    },
+    {
+      "word": "小籠包",
+      "pos": "名詞",
+      "definition": "灌湯包子",
+      "register": "written"
+    },
+    {
+      "word": "鍋貼",
+      "pos": "名詞",
+      "definition": "煎餃子",
+      "register": "written"
+    },
+    {
+      "word": "餃子",
+      "pos": "名詞",
+      "definition": "餡料麵皮食品",
+      "register": "written"
+    },
+    {
+      "word": "拉麵",
+      "pos": "名詞",
+      "definition": "日本風味湯麵",
+      "register": "written"
+    },
+    {
+      "word": "壽喜燒",
+      "pos": "名詞",
+      "definition": "日式鍋物",
+      "register": "written"
+    },
+    {
+      "word": "串燒",
+      "pos": "名詞",
+      "definition": "烤肉串",
+      "register": "written"
+    },
+    {
+      "word": "蝦餃",
+      "pos": "名詞",
+      "definition": "粵式蝦餡點心",
+      "register": "written"
+    },
+    {
+      "word": "鳳爪",
+      "pos": "名詞",
+      "definition": "粵式蒸雞腳點心",
+      "register": "written"
+    },
+    {
+      "word": "流沙包",
+      "pos": "名詞",
+      "definition": "鹹蛋黃奶黃包",
+      "register": "written"
+    },
+    {
+      "word": "奶皇包",
+      "pos": "名詞",
+      "definition": "奶黃餡包子",
+      "register": "written"
+    },
+    {
+      "word": "叉燒飯",
+      "pos": "名詞",
+      "definition": "叉燒配白飯",
+      "register": "written"
+    },
+    {
+      "word": "咖喱魚蛋",
+      "pos": "名詞",
+      "definition": "街頭咖喱魚蛋",
+      "register": "written"
+    },
+    {
+      "word": "多士",
+      "pos": "名詞",
+      "definition": "烤麵包片",
+      "register": "written"
+    },
+    {
+      "word": "牛油多士",
+      "pos": "名詞",
+      "definition": "牛油烤麵包",
+      "register": "written"
+    },
+    {
+      "word": "小巴",
+      "pos": "名詞",
+      "definition": "香港公共小型巴士",
+      "register": "written"
+    },
+    {
+      "word": "專線小巴",
+      "pos": "名詞",
+      "definition": "固定路線小巴",
+      "register": "written"
+    },
+    {
+      "word": "渡輪",
+      "pos": "名詞",
+      "definition": "海上客運渡船",
+      "register": "written"
+    },
+    {
+      "word": "天星小輪",
+      "pos": "名詞",
+      "definition": "維港經典渡輪",
+      "register": "written"
+    },
+    {
+      "word": "機場快線",
+      "pos": "名詞",
+      "definition": "往返機場的鐵路",
+      "register": "written"
+    },
+    {
+      "word": "巴士站",
+      "pos": "名詞",
+      "definition": "巴士上下客處",
+      "register": "written"
+    },
+    {
+      "word": "火車站",
+      "pos": "名詞",
+      "definition": "鐵路車站",
+      "register": "written"
+    },
+    {
+      "word": "地鐵站",
+      "pos": "名詞",
+      "definition": "港鐵車站",
+      "register": "written"
+    },
+    {
+      "word": "停車場",
+      "pos": "名詞",
+      "definition": "泊車地方",
+      "register": "written"
+    },
+    {
+      "word": "隧道",
+      "pos": "名詞",
+      "definition": "行車或行人隧道",
+      "register": "written"
+    },
+    {
+      "word": "迴旋處",
+      "pos": "名詞",
+      "definition": "圓形路口",
+      "register": "written"
+    },
+    {
+      "word": "紅磡",
+      "pos": "名詞",
+      "definition": "九龍地區",
+      "register": "written"
+    },
+    {
+      "word": "旺角",
+      "pos": "名詞",
+      "definition": "九龍繁華區",
+      "register": "written"
+    },
+    {
+      "word": "銅鑼灣",
+      "pos": "名詞",
+      "definition": "港島購物區",
+      "register": "written"
+    },
+    {
+      "word": "中環",
+      "pos": "名詞",
+      "definition": "港島商業中心",
+      "register": "written"
+    },
+    {
+      "word": "尖沙咀",
+      "pos": "名詞",
+      "definition": "九龍南部旅遊區",
+      "register": "written"
+    },
+    {
+      "word": "深水埗",
+      "pos": "名詞",
+      "definition": "九龍西部地區",
+      "register": "written"
+    },
+    {
+      "word": "觀塘",
+      "pos": "名詞",
+      "definition": "九龍東部地區",
+      "register": "written"
+    },
+    {
+      "word": "沙田",
+      "pos": "名詞",
+      "definition": "新界市鎮",
+      "register": "written"
+    },
+    {
+      "word": "荃灣",
+      "pos": "名詞",
+      "definition": "新界西市鎮",
+      "register": "written"
+    },
+    {
+      "word": "屯門",
+      "pos": "名詞",
+      "definition": "新界西北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "大埔",
+      "pos": "名詞",
+      "definition": "新界東北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "元朗",
+      "pos": "名詞",
+      "definition": "新界西北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "將軍澳",
+      "pos": "名詞",
+      "definition": "新界東市鎮",
+      "register": "written"
+    },
+    {
+      "word": "東涌",
+      "pos": "名詞",
+      "definition": "大嶼山市鎮",
+      "register": "written"
+    },
+    {
+      "word": "赤鱲角",
+      "pos": "名詞",
+      "definition": "香港國際機場所在",
+      "register": "written"
+    },
+    {
+      "word": "維多利亞港",
+      "pos": "名詞",
+      "definition": "香港海港",
+      "register": "written"
+    },
+    {
+      "word": "太平山",
+      "pos": "名詞",
+      "definition": "港島山峰名勝",
+      "register": "written"
+    },
+    {
+      "word": "迪士尼",
+      "pos": "名詞",
+      "definition": "香港迪士尼樂園",
+      "register": "written"
+    },
+    {
+      "word": "海洋公園",
+      "pos": "名詞",
+      "definition": "香港主題公園",
+      "register": "written"
+    },
+    {
+      "word": "濕地公園",
+      "pos": "名詞",
+      "definition": "香港濕地公園",
+      "register": "written"
+    },
+    {
+      "word": "圖書館",
+      "pos": "名詞",
+      "definition": "借書閱讀場所",
+      "register": "written"
+    },
+    {
+      "word": "博物館",
+      "pos": "名詞",
+      "definition": "展覧文物場所",
+      "register": "written"
+    },
+    {
+      "word": "體育館",
+      "pos": "名詞",
+      "definition": "運動場館",
+      "register": "written"
+    },
+    {
+      "word": "游泳池",
+      "pos": "名詞",
+      "definition": "游泳設施",
+      "register": "written"
+    },
+    {
+      "word": "球場",
+      "pos": "名詞",
+      "definition": "球類運動場地",
+      "register": "written"
+    },
+    {
+      "word": "公園長椅",
+      "pos": "名詞",
+      "definition": "公園座椅",
+      "register": "written"
+    },
+    {
+      "word": "洗衣機",
+      "pos": "名詞",
+      "definition": "洗衣電器",
+      "register": "written"
+    },
+    {
+      "word": "乾衣機",
+      "pos": "名詞",
+      "definition": "乾衣電器",
+      "register": "written"
+    },
+    {
+      "word": "微波爐",
+      "pos": "名詞",
+      "definition": "微波加熱電器",
+      "register": "written"
+    },
+    {
+      "word": "電飯煲",
+      "pos": "名詞",
+      "definition": "煮飯電器",
+      "register": "written"
+    },
+    {
+      "word": "熱水壺",
+      "pos": "名詞",
+      "definition": "燒水壺",
+      "register": "written"
+    },
+    {
+      "word": "風扇",
+      "pos": "名詞",
+      "definition": "電風扇",
+      "register": "written"
+    },
+    {
+      "word": "暖爐",
+      "pos": "名詞",
+      "definition": "取暖器具",
+      "register": "written"
+    },
+    {
+      "word": "吸塵機",
+      "pos": "名詞",
+      "definition": "清潔吸塵電器",
+      "register": "written"
+    },
+    {
+      "word": "雪櫃格",
+      "pos": "名詞",
+      "definition": "雪櫃分隔空間",
+      "register": "written"
+    },
+    {
+      "word": "冷凍庫",
+      "pos": "名詞",
+      "definition": "急凍食物的空間",
+      "register": "written"
+    },
+    {
+      "word": "遙控",
+      "pos": "名詞",
+      "definition": "遙控器",
+      "register": "written"
+    },
+    {
+      "word": "充電器",
+      "pos": "名詞",
+      "definition": "為裝置充電",
+      "register": "written"
+    },
+    {
+      "word": "耳機",
+      "pos": "名詞",
+      "definition": "聽力裝置",
+      "register": "written"
+    },
+    {
+      "word": "鍵盤",
+      "pos": "名詞",
+      "definition": "電腦輸入裝置",
+      "register": "written"
+    },
+    {
+      "word": "滑鼠",
+      "pos": "名詞",
+      "definition": "電腦指標裝置",
+      "register": "written"
+    },
+    {
+      "word": "螢幕",
+      "pos": "名詞",
+      "definition": "顯示屏幕",
+      "register": "written"
+    },
+    {
+      "word": "平板電腦",
+      "pos": "名詞",
+      "definition": "平板裝置",
+      "register": "written"
+    },
+    {
+      "word": "筆記簿電腦",
+      "pos": "名詞",
+      "definition": "手提電腦",
+      "register": "written"
+    },
+    {
+      "word": "路由器",
+      "pos": "名詞",
+      "definition": "網絡路由設備",
+      "register": "written"
+    },
+    {
+      "word": "寬頻",
+      "pos": "名詞",
+      "definition": "寬頻上網",
+      "register": "written"
+    },
+    {
+      "word": "WiFi",
+      "pos": "名詞",
+      "definition": "無線網絡",
+      "register": "written"
+    },
+    {
+      "word": "應用程式",
+      "pos": "名詞",
+      "definition": "手機應用",
+      "register": "written"
+    },
+    {
+      "word": "短訊",
+      "pos": "名詞",
+      "definition": "文字訊息",
+      "register": "written"
+    },
+    {
+      "word": "電郵",
+      "pos": "名詞",
+      "definition": "電子郵件",
+      "register": "written"
+    },
+    {
+      "word": "功課",
+      "pos": "名詞",
+      "definition": "學生作業",
+      "register": "written"
+    },
+    {
+      "word": "考試",
+      "pos": "名詞",
+      "definition": "測驗考試",
+      "register": "written"
+    },
+    {
+      "word": "功課簿",
+      "pos": "名詞",
+      "definition": "練習簿",
+      "register": "written"
+    },
+    {
+      "word": "書包",
+      "pos": "名詞",
+      "definition": "學生背囊",
+      "register": "written"
+    },
+    {
+      "word": "粉筆",
+      "pos": "名詞",
+      "definition": "黑板書寫工具",
+      "register": "written"
+    },
+    {
+      "word": "白板",
+      "pos": "名詞",
+      "definition": "教學白板",
+      "register": "written"
+    },
+    {
+      "word": "會議室",
+      "pos": "名詞",
+      "definition": "開會房間",
+      "register": "written"
+    },
+    {
+      "word": "辦公室",
+      "pos": "名詞",
+      "definition": "工作辦公地方",
+      "register": "written"
+    },
+    {
+      "word": "工資",
+      "pos": "名詞",
+      "definition": "薪酬",
+      "register": "written"
+    },
+    {
+      "word": "加班",
+      "pos": "動詞",
+      "definition": "超時工作",
+      "register": "written"
+    },
+    {
+      "word": "放假",
+      "pos": "動詞",
+      "definition": "休假",
+      "register": "written"
+    },
+    {
+      "word": "出差",
+      "pos": "動詞",
+      "definition": "因公外出",
+      "register": "written"
+    },
+    {
+      "word": "颱風",
+      "pos": "名詞",
+      "definition": "熱帶氣旋",
+      "register": "written"
+    },
+    {
+      "word": "暴雨",
+      "pos": "名詞",
+      "definition": "大雨",
+      "register": "written"
+    },
+    {
+      "word": "潮濕",
+      "pos": "形容詞",
+      "definition": "濕度高",
+      "register": "written"
+    },
+    {
+      "word": "酷熱",
+      "pos": "形容詞",
+      "definition": "非常炎熱",
+      "register": "written"
+    },
+    {
+      "word": "寒冷",
+      "pos": "形容詞",
+      "definition": "天氣冷",
+      "register": "written"
+    },
+    {
+      "word": "霧",
+      "pos": "名詞",
+      "definition": "能見度低的水汽",
+      "register": "written"
+    },
+    {
+      "word": "彩虹",
+      "pos": "名詞",
+      "definition": "雨後光譜弧",
+      "register": "written"
+    },
+    {
+      "word": "星星",
+      "pos": "名詞",
+      "definition": "夜空星體",
+      "register": "written"
+    },
+    {
+      "word": "雲",
+      "pos": "名詞",
+      "definition": "天空雲層",
+      "register": "written"
+    },
+    {
+      "word": "風",
+      "pos": "名詞",
+      "definition": "空氣流動",
+      "register": "written"
+    },
+    {
+      "word": "雨",
+      "pos": "名詞",
+      "definition": "降水",
+      "register": "written"
+    },
+    {
+      "word": "雪",
+      "pos": "名詞",
+      "definition": "降雪",
+      "register": "written"
+    },
+    {
+      "word": "診所",
+      "pos": "名詞",
+      "definition": "門診醫療處",
+      "register": "written"
+    },
+    {
+      "word": "急症室",
+      "pos": "名詞",
+      "definition": "醫院急診",
+      "register": "written"
+    },
+    {
+      "word": "藥房",
+      "pos": "名詞",
+      "definition": "售藥地方",
+      "register": "written"
+    },
+    {
+      "word": "藥",
+      "pos": "名詞",
+      "definition": "藥物",
+      "register": "written"
+    },
+    {
+      "word": "口罩",
+      "pos": "名詞",
+      "definition": "防護口罩",
+      "register": "written"
+    },
+    {
+      "word": "體溫",
+      "pos": "名詞",
+      "definition": "身體溫度",
+      "register": "written"
+    },
+    {
+      "word": "發燒",
+      "pos": "動詞",
+      "definition": "體溫升高",
+      "register": "written"
+    },
+    {
+      "word": "咳嗽",
+      "pos": "動詞",
+      "definition": "咳",
+      "register": "written"
+    },
+    {
+      "word": "頭痛",
+      "pos": "名詞",
+      "definition": "頭部疼痛",
+      "register": "written"
+    },
+    {
+      "word": "價錢",
+      "pos": "名詞",
+      "definition": "價格",
+      "register": "written"
+    },
+    {
+      "word": "折扣",
+      "pos": "名詞",
+      "definition": "減價",
+      "register": "written"
+    },
+    {
+      "word": "優惠",
+      "pos": "名詞",
+      "definition": "特惠",
+      "register": "written"
+    },
+    {
+      "word": "收據",
+      "pos": "名詞",
+      "definition": "消費憑證",
+      "register": "written"
+    },
+    {
+      "word": "發票",
+      "pos": "名詞",
+      "definition": "交易單據",
+      "register": "written"
+    },
+    {
+      "word": "銀碼",
+      "pos": "名詞",
+      "definition": "金額",
+      "register": "written"
+    },
+    {
+      "word": "金幣",
+      "pos": "名詞",
+      "definition": "金屬貨幣",
+      "register": "written"
+    },
+    {
+      "word": "紙幣",
+      "pos": "名詞",
+      "definition": "紙鈔",
+      "register": "written"
+    },
+    {
+      "word": "自動櫃員機",
+      "pos": "名詞",
+      "definition": "提款機",
+      "register": "written"
+    },
+    {
+      "word": "支票",
+      "pos": "名詞",
+      "definition": "銀行支票",
+      "register": "written"
+    },
+    {
+      "word": "戲院",
+      "pos": "名詞",
+      "definition": "電影院",
+      "register": "written"
+    },
+    {
+      "word": "電影",
+      "pos": "名詞",
+      "definition": "影片",
+      "register": "written"
+    },
+    {
+      "word": "演唱會",
+      "pos": "名詞",
+      "definition": "現場歌唱表演",
+      "register": "written"
+    },
+    {
+      "word": "音樂會",
+      "pos": "名詞",
+      "definition": "音樂表演",
+      "register": "written"
+    },
+    {
+      "word": "遊戲機",
+      "pos": "名詞",
+      "definition": "電子遊戲裝置",
+      "register": "written"
+    },
+    {
+      "word": "漫畫",
+      "pos": "名詞",
+      "definition": "連環圖",
+      "register": "written"
+    },
+    {
+      "word": "小說",
+      "pos": "名詞",
+      "definition": "長篇故事書",
+      "register": "written"
+    },
+    {
+      "word": "報紙",
+      "pos": "名詞",
+      "definition": "新聞紙媒",
+      "register": "written"
+    },
+    {
+      "word": "雜誌",
+      "pos": "名詞",
+      "definition": "期刊",
+      "register": "written"
+    },
+    {
+      "word": "電台",
+      "pos": "名詞",
+      "definition": "廣播電台",
+      "register": "written"
+    },
+    {
+      "word": "電視節目",
+      "pos": "名詞",
+      "definition": "電視內容",
+      "register": "written"
+    },
+    {
+      "word": "綜藝",
+      "pos": "名詞",
+      "definition": "綜藝節目",
+      "register": "written"
+    },
+    {
+      "word": "新聞",
+      "pos": "名詞",
+      "definition": "時事報道",
+      "register": "written"
+    },
+    {
+      "word": "天氣報告",
+      "pos": "名詞",
+      "definition": "天氣預報",
+      "register": "written"
+    },
+    {
+      "word": "恤衫",
+      "pos": "名詞",
+      "definition": "襯衫港式",
+      "register": "written"
+    },
+    {
+      "word": "T恤",
+      "pos": "名詞",
+      "definition": "短袖上衣",
+      "register": "written"
+    },
+    {
+      "word": "牛仔褲",
+      "pos": "名詞",
+      "definition": "丹寧長褲",
+      "register": "written"
+    },
+    {
+      "word": "裙",
+      "pos": "名詞",
+      "definition": "裙子",
+      "register": "written"
+    },
+    {
+      "word": "外套",
+      "pos": "名詞",
+      "definition": "外衣",
+      "register": "written"
+    },
+    {
+      "word": "大衣",
+      "pos": "名詞",
+      "definition": "長外套",
+      "register": "written"
+    },
+    {
+      "word": "襪",
+      "pos": "名詞",
+      "definition": "襪子",
+      "register": "written"
+    },
+    {
+      "word": "鞋",
+      "pos": "名詞",
+      "definition": "鞋子",
+      "register": "written"
+    },
+    {
+      "word": "拖鞋",
+      "pos": "名詞",
+      "definition": "室內鞋",
+      "register": "written"
+    },
+    {
+      "word": "雨衣",
+      "pos": "名詞",
+      "definition": "防水外套",
+      "register": "written"
+    },
+    {
+      "word": "窗簾",
+      "pos": "名詞",
+      "definition": "遮光簾",
+      "register": "written"
+    },
+    {
+      "word": "梳化",
+      "pos": "名詞",
+      "definition": "沙發港式",
+      "register": "written"
+    },
+    {
+      "word": "茶几",
+      "pos": "名詞",
+      "definition": "客廳矮桌",
+      "register": "written"
+    },
+    {
+      "word": "衣櫃",
+      "pos": "名詞",
+      "definition": "存放衣物櫃",
+      "register": "written"
+    },
+    {
+      "word": "床褥",
+      "pos": "名詞",
+      "definition": "床墊",
+      "register": "written"
+    },
+    {
+      "word": "枕頭",
+      "pos": "名詞",
+      "definition": "睡枕",
+      "register": "written"
+    },
+    {
+      "word": "被",
+      "pos": "名詞",
+      "definition": "棉被",
+      "register": "written"
+    },
+    {
+      "word": "床單",
+      "pos": "名詞",
+      "definition": "床上用品",
+      "register": "written"
+    },
+    {
+      "word": "狗",
+      "pos": "名詞",
+      "definition": "犬隻",
+      "register": "written"
+    },
+    {
+      "word": "貓",
+      "pos": "名詞",
+      "definition": "貓科寵物",
+      "register": "written"
+    },
+    {
+      "word": "魚",
+      "pos": "名詞",
+      "definition": "魚類",
+      "register": "written"
+    },
+    {
+      "word": "鳥",
+      "pos": "名詞",
+      "definition": "雀鳥",
+      "register": "written"
+    },
+    {
+      "word": "雞",
+      "pos": "名詞",
+      "definition": "家禽雞",
+      "register": "written"
+    },
+    {
+      "word": "鴨",
+      "pos": "名詞",
+      "definition": "家禽鴨",
+      "register": "written"
+    },
+    {
+      "word": "豬",
+      "pos": "名詞",
+      "definition": "家畜豬",
+      "register": "written"
+    },
+    {
+      "word": "牛",
+      "pos": "名詞",
+      "definition": "家畜牛",
+      "register": "written"
+    },
+    {
+      "word": "菜",
+      "pos": "名詞",
+      "definition": "蔬菜",
+      "register": "written"
+    },
+    {
+      "word": "米",
+      "pos": "名詞",
+      "definition": "稻米",
+      "register": "written"
+    },
+    {
+      "word": "麵粉",
+      "pos": "名詞",
+      "definition": "小麥粉",
+      "register": "written"
+    },
+    {
+      "word": "鹽",
+      "pos": "名詞",
+      "definition": "食鹽",
+      "register": "written"
+    },
+    {
+      "word": "糖",
+      "pos": "名詞",
+      "definition": "砂糖",
+      "register": "written"
+    },
+    {
+      "word": "油",
+      "pos": "名詞",
+      "definition": "食用油",
+      "register": "written"
+    },
+    {
+      "word": "豉油",
+      "pos": "名詞",
+      "definition": "醬油港式",
+      "register": "written"
+    },
+    {
+      "word": "醋",
+      "pos": "名詞",
+      "definition": "食醋",
+      "register": "written"
+    },
+    {
+      "word": "辣椒",
+      "pos": "名詞",
+      "definition": "辛辣蔬果",
+      "register": "written"
+    },
+    {
+      "word": "蒜頭",
+      "pos": "名詞",
+      "definition": "大蒜",
+      "register": "written"
+    },
+    {
+      "word": "薑",
+      "pos": "名詞",
+      "definition": "生薑",
+      "register": "written"
+    },
+    {
+      "word": "蔥",
+      "pos": "名詞",
+      "definition": "青蔥",
+      "register": "written"
+    },
+    {
+      "word": "橙",
+      "pos": "名詞",
+      "definition": "橙類水果",
+      "register": "written"
+    },
+    {
+      "word": "橙汁",
+      "pos": "名詞",
+      "definition": "橙果汁",
+      "register": "written"
+    },
+    {
+      "word": "葡萄",
+      "pos": "名詞",
+      "definition": "葡萄水果",
+      "register": "written"
+    },
+    {
+      "word": "提子",
+      "pos": "名詞",
+      "definition": "葡萄港式",
+      "register": "written"
+    },
+    {
+      "word": "梨",
+      "pos": "名詞",
+      "definition": "梨子",
+      "register": "written"
+    },
+    {
+      "word": "桃",
+      "pos": "名詞",
+      "definition": "桃子",
+      "register": "written"
+    },
+    {
+      "word": "木瓜",
+      "pos": "名詞",
+      "definition": "熱帶水果",
+      "register": "written"
+    },
+    {
+      "word": "菠蘿",
+      "pos": "名詞",
+      "definition": "鳳梨港式",
+      "register": "written"
+    },
+    {
+      "word": "椰子",
+      "pos": "名詞",
+      "definition": "椰果",
+      "register": "written"
+    },
+    {
+      "word": "檸檬",
+      "pos": "名詞",
+      "definition": "酸味柑橘",
+      "register": "written"
+    },
+    {
+      "word": "購物",
+      "pos": "動詞",
+      "definition": "買東西",
+      "register": "written"
+    },
+    {
+      "word": "烹飪",
+      "pos": "動詞",
+      "definition": "煮食",
+      "register": "written"
+    },
+    {
+      "word": "清潔",
+      "pos": "動詞",
+      "definition": "打掃清潔",
+      "register": "written"
+    },
+    {
+      "word": "運動",
+      "pos": "動詞",
+      "definition": "體育活動",
+      "register": "written"
+    },
+    {
+      "word": "跑步",
+      "pos": "動詞",
+      "definition": "慢跑或快跑",
+      "register": "written"
+    },
+    {
+      "word": "游泳",
+      "pos": "動詞",
+      "definition": "在水中游",
+      "register": "written"
+    },
+    {
+      "word": "閱讀",
+      "pos": "動詞",
+      "definition": "看書閱讀",
+      "register": "written"
+    },
+    {
+      "word": "寫作",
+      "pos": "動詞",
+      "definition": "書寫創作",
+      "register": "written"
+    },
+    {
+      "word": "開會",
+      "pos": "動詞",
+      "definition": "舉行會議",
+      "register": "written"
+    },
+    {
+      "word": "旅行",
+      "pos": "動詞",
+      "definition": "出外旅遊",
+      "register": "written"
+    },
+    {
+      "word": "搬家",
+      "pos": "動詞",
+      "definition": "遷居",
+      "register": "written"
+    },
+    {
+      "word": "裝修",
+      "pos": "動詞",
+      "definition": "室內裝修",
+      "register": "written"
+    },
+    {
+      "word": "排隊",
+      "pos": "動詞",
+      "definition": "輪候",
+      "register": "written"
+    },
+    {
+      "word": "預約",
+      "pos": "動詞",
+      "definition": "預訂時間",
+      "register": "written"
+    },
+    {
+      "word": "取消",
+      "pos": "動詞",
+      "definition": "撤銷",
+      "register": "written"
+    },
+    {
+      "word": "付款",
+      "pos": "動詞",
+      "definition": "支付金錢",
+      "register": "written"
+    },
+    {
+      "word": "收款",
+      "pos": "動詞",
+      "definition": "收取款項",
+      "register": "written"
+    },
+    {
+      "word": "運送",
+      "pos": "動詞",
+      "definition": "送貨運送",
+      "register": "written"
+    },
+    {
+      "word": "送遞",
+      "pos": "動詞",
+      "definition": "派送",
+      "register": "written"
+    },
+    {
+      "word": "回收",
+      "pos": "動詞",
+      "definition": "資源回收",
+      "register": "written"
+    },
+    {
+      "word": "茶樓",
+      "pos": "名詞",
+      "definition": "粵式飲茶點心的酒樓",
       "register": "written"
     }
   ]

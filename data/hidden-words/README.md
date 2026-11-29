@@ -55,5 +55,6 @@ python3 scripts/hidden-words/generate_rankings.py --target 波 --date 2026-12-02
 ## 調校備註
 
 - **唔好**把 culture 做成全域權重 0.5（會抬高足球／波鞋等噪音）
-- **display_percent**：對數百分位映射；高置信俚語邊（≥0.9）直接用 edge×100
+- **display_percent**：前約 30 名落在 **95–100%**（配合停關門檻）；其後先下滑；高置信 culture 邊取 max
 - **同義詞去重**：主表只留道地寫法（雪櫃），書面語／普通話寫法進 aliases
+- **擴充詞庫**：`python3 scripts/hidden-words/expand_vocab.py`（種子約 300+；完整粵典仍需 `clean_wordshk.py`）

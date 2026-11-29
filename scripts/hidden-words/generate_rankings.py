@@ -29,13 +29,24 @@ def build_embedding_prompt(word: str, definition: str) -> str:
     return f"香港廣東話詞彙：{word}。意思：{definition or ''}"
 
 
-def percentile_display(rank: int, n: int) -> float:
+def percentile_display(rank: int, n: int, near_band: int = 30) -> float:
+    """
+    遊戲門檻 95%：謎底鄰近帶（預設前 30 名）顯示 95–100，
+    之後先由 94 下滑，方便提示詞可以「够近」停關。
+    """
     if rank <= 1:
         return 100.0
     if n <= 1:
         return 100.0
-    t = math.log(rank) / math.log(max(n, 2))
-    return round(max(0.0, 100.0 * (1.0 - t) ** 1.35), 2)
+    near = min(near_band, max(2, n - 1))
+    if rank <= near:
+        if near <= 2:
+            return 95.0
+        t = (rank - 2) / (near - 2)
+        return round(99.5 - t * 4.5, 2)  # 99.5 → 95
+    rest = max(n - near, 1)
+    t = (rank - near) / rest
+    return round(max(0.0, 94.0 * (1.0 - t) ** 1.15), 2)
 
 
 def read_words_csv(path: Path) -> list[dict]:
@@ -173,12 +184,17 @@ def generate_ranking(
     n = len(scored)
     for i, row in enumerate(scored):
         row["rank"] = i + 1
-        # 高置信俚語邊：熱度條直接用 edge 分數，避免被百分位壓低
+        base = percentile_display(row["rank"], n)
         edge = culture_links.get((row["canonical_word"], target_word))
-        if edge is not None and row["canonical_word"] != target_word and edge >= 0.9:
-            row["display_percent"] = round(edge * 100, 2)
+        # 鄰近帶保證 ≥95；高置信邊再取 max，唔會反過來比後排更低
+        if (
+            edge is not None
+            and row["canonical_word"] != target_word
+            and edge >= 0.9
+        ):
+            row["display_percent"] = round(max(base, edge * 100), 2)
         else:
-            row["display_percent"] = percentile_display(row["rank"], n)
+            row["display_percent"] = base
     return scored
 
 
