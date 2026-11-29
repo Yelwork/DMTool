@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
-  <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
+  <script src="./js/local-rtdb.js?v=20261129-hw55"></script>
   <script src="./js/hidden-words.js?v=20261129-hw54"></script>
   <style>
     body {
@@ -68,7 +68,13 @@
         <h1 class="text-2xl font-black tracking-tight">隱藏詞語</h1>
         <p class="text-sm text-slate-400 mt-1">輸入暱稱即可加入 · 2 大回合 · 皮斯加答</p>
       </div>
-      <a href="./player.html" class="text-xs font-bold text-slate-400 underline shrink-0">地圖</a>
+      <div class="flex flex-col items-end gap-2 shrink-0">
+        <a href="./player.html" class="text-xs font-bold text-slate-400 underline">地圖</a>
+        <button type="button" id="btn-logout" onclick="logout()"
+          class="hidden min-h-[36px] px-3 rounded-lg border border-slate-500 text-xs font-black text-slate-200 active:scale-95">
+          登出
+        </button>
+      </div>
     </header>
 
     <div id="fb-status" class="text-xs text-slate-500">連線中…</div>
@@ -103,7 +109,13 @@
             </div>
             <div id="view-phase" class="text-base font-black mt-0.5"></div>
           </div>
-          <div id="view-timer" class="text-right tabular-nums text-2xl font-black text-amber-300"></div>
+          <div class="flex flex-col items-end gap-2">
+            <div id="view-timer" class="text-right tabular-nums text-2xl font-black text-amber-300"></div>
+            <button type="button" id="btn-logout-game" onclick="logout()"
+              class="min-h-[36px] px-3 rounded-lg border border-slate-500 text-xs font-black text-slate-200 active:scale-95">
+              登出
+            </button>
+          </div>
         </div>
         <div id="view-turn" class="text-sm text-slate-300 whitespace-pre-line"></div>
         <div id="scoreboard-wrap" class="rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
@@ -705,6 +717,8 @@
     function render() {
       const panel = document.getElementById('game-panel');
       const join = document.getElementById('join-panel');
+      const btnLogout = document.getElementById('btn-logout');
+      if (btnLogout) btnLogout.classList.toggle('hidden', !joined);
       if (!joined || !state) {
         panel.classList.add('hidden');
         join.classList.remove('hidden');
@@ -1449,7 +1463,86 @@
       if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
       document.getElementById('game-panel').classList.add('hidden');
       document.getElementById('join-panel').classList.remove('hidden');
+      const btnLogout = document.getElementById('btn-logout');
+      if (btnLogout) btnLogout.classList.add('hidden');
     }
+
+    /** 主動登出：離房、清本機秘密、重新匿名登入 */
+    window.logout = async () => {
+      if (!joined) {
+        alert('你未加入房間');
+        return;
+      }
+      if (!confirm('確定登出並離開房間？')) return;
+
+      const btnHeader = document.getElementById('btn-logout');
+      const btnGame = document.getElementById('btn-logout-game');
+      const setBusy = (busy) => {
+        [btnHeader, btnGame].forEach((b) => {
+          if (!b) return;
+          b.disabled = busy;
+          b.textContent = busy ? '登出中…' : '登出';
+        });
+      };
+      setBusy(true);
+
+      const uid = playerId;
+      stopHeartbeat();
+      try {
+        if (uid && roomCode) {
+          try { await ref().child('players/' + uid).onDisconnect().cancel(); } catch (_) { /* ignore */ }
+          try {
+            await ref().transaction((cur) => {
+              if (!cur || !cur.players?.[uid]) return cur;
+              return stripPlayer(cur, uid);
+            });
+          } catch (e) {
+            console.warn('logout strip', e);
+          }
+          try { await vault(uid).remove(); } catch (_) { /* ignore */ }
+        }
+      } finally {
+        if (unsub) { try { unsub(); } catch (_) {} unsub = null; }
+        if (vaultUnsub) { try { vaultUnsub(); } catch (_) {} vaultUnsub = null; }
+        joined = false;
+        state = null;
+        raw = null;
+        myVault = null;
+        localSecret = '';
+        localPendingPick = { r1: '', r2: '' };
+        clearSecretBackup();
+        document.getElementById('game-panel').classList.add('hidden');
+        document.getElementById('join-panel').classList.remove('hidden');
+        const btn = document.getElementById('btn-join');
+        if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
+        if (btnHeader) btnHeader.classList.add('hidden');
+      }
+
+      // 換新匿名身分，避免殘留 uid 以為仲喺房
+      try {
+        authReady = false;
+        const auth = typeof firebase !== 'undefined' && firebase.auth ? firebase.auth() : null;
+        if (auth && typeof auth.signOut === 'function') {
+          await auth.signOut();
+        }
+        const user = await HiddenWords.ensureFirebaseAuth();
+        playerId = user.uid;
+        localStorage.setItem('hw_player_id', playerId);
+        if (user.__guestCloud) {
+          guestCloud = true;
+          usingLocalFallback = false;
+        } else if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
+          usingLocalFallback = true;
+        }
+        authReady = true;
+        bindConnectedStatus();
+      } catch (e) {
+        console.warn('logout reauth', e);
+        alert('已離開房間。重新登入失敗，請重新整理頁面再玩。\n' + (e.message || e));
+      } finally {
+        setBusy(false);
+      }
+    };
 
     /** 玩家仲喺房而且近期有心跳（未斷線／跳牆） */
     function playerPresenceOk(snap, pid, graceMs) {
