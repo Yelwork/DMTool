@@ -53,11 +53,16 @@ python3 scripts/hidden-words/generate_rankings.py \
 # 本機有粵典 all.csv（勿提交 raw）時重建索引：
 python3 scripts/hidden-words/build_hybrid_index.py --all-csv /path/to/all.csv
 python3 scripts/hidden-words/export_culture_links.py
+python3 -u scripts/hidden-words/build_neighbor_index.py --top-k 192
 python3 scripts/hidden-words/demo_hybrid_score.py --target 軌道
-python3 scripts/hidden-words/generate_rankings.py --target 波 --date 2026-12-02 --lexical-only
+
+# 有 GPU／可連 HuggingFace 時：
+python3 scripts/hidden-words/generate_rankings.py --target 軌道 --model BAAI/bge-m3 \
+  --cache-embeddings data/hidden-words/cache/emb_bge-m3.npy
 ```
 
-離線 BGE-M3 全庫向量／每題 Top-N 預計算仍用 `generate_rankings.py --model BAAI/bge-m3`（Pages 運行時用瀏覽器卡片 embedding 作 Layer 2）。
+`neighbor_index.json`：每詞 Top-K 鄰居 percent，遊戲內 **O(1) 查表**（唔使等 embedding）。  
+BGE-M3 全庫向量仍建議本機跑；`generate_rankings.py` 已支援卡片 prompt + `.npy` 快取。
 
 ## 調校備註
 

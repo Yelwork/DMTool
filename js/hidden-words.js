@@ -29,6 +29,7 @@
     puzzle: null,
     culture: null, // { by_pair, edges }
     hybrid: null, // senses / jyutping / cross_refs
+    neighbors: null, // Map target → Map hint → percent (Top-K offline)
     crossRef: null, // Map "a\\tb" → percent
     candidates: null,
     nounSet: null, // Set of allowed hint/target nouns
@@ -275,6 +276,40 @@
     });
     HW.crossRef = map;
     return data;
+  }
+
+  /** 離線 Top-K 鄰居表（build_neighbor_index.py）→ O(1) 查 percent */
+  async function loadNeighborIndex(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('neighbor_index ' + res.status);
+    const data = await res.json();
+    const outer = new Map();
+    const top = data.top || {};
+    Object.keys(top).forEach((target) => {
+      const inner = new Map();
+      (top[target] || []).forEach((pair) => {
+        const hint = pair[0];
+        const pct = Math.round(Number(pair[1]) || 0);
+        if (hint && pct > 0) {
+          inner.set(hint, pct);
+          inner.set(normalizeText(hint), pct);
+        }
+      });
+      outer.set(target, inner);
+      outer.set(normalizeText(target), inner);
+    });
+    HW.neighbors = outer;
+    return data;
+  }
+
+  function lookupNeighborPercent(hint, target) {
+    if (!HW.neighbors) return null;
+    const hb = canonicalize(target);
+    const ha = canonicalize(hint);
+    const inner = HW.neighbors.get(hb) || HW.neighbors.get(normalizeText(hb));
+    if (!inner) return null;
+    const pct = inner.get(ha) ?? inner.get(normalizeText(ha)) ?? inner.get(hint);
+    return pct == null ? null : Math.min(98, Math.max(1, Number(pct) || 0));
   }
 
   function canonicalize(word) {
@@ -691,6 +726,20 @@
           score: edge.score,
           culture: edge,
           cultureApplied: true,
+        });
+      }
+    }
+
+    // O(1) 離線鄰居表（hybrid 預計算 Top-K）
+    {
+      const np = lookupNeighborPercent(hint, target);
+      if (np != null) {
+        take({
+          percent: np,
+          mode: 'neighbor',
+          display: hint,
+          canonical: canonicalize(target),
+          score: np / 100,
         });
       }
     }
@@ -1139,6 +1188,8 @@
     loadCultureLinks,
     setCultureLinks,
     loadHybridIndex,
+    loadNeighborIndex,
+    lookupNeighborPercent,
     loadCandidates,
     loadLexicon,
     getSenses,
