@@ -697,9 +697,15 @@
       document.getElementById('btn-lock').disabled = !canGuess || locked;
       const pieceBtn = document.getElementById('btn-piece');
       const usedPiece = !!(myG && myG.usedPiece) || localPieceUsed;
-      pieceBtn.disabled = !canGuess || locked || usedPiece || piecesOf(playerId) < 1;
-      pieceBtn.textContent = usedPiece ? '已用皮斯' : `用 1 皮斯 · 加一答（剩 ${piecesOf(playerId)}）`;
+      const pieceLeft = piecesOf(playerId);
+      // 已用皮斯時唔使再撳；未用則只要仲有皮斯就可撳
+      pieceBtn.disabled = !canGuess || locked || usedPiece || (!usedPiece && pieceLeft < 1);
+      pieceBtn.textContent = usedPiece ? '已用皮斯 · 可填第二答' : `用 1 皮斯 · 加一答（剩 ${pieceLeft}）`;
       document.getElementById('guess-extra-wrap').classList.toggle('hidden', !usedPiece);
+      if (canGuess && !usedPiece && pieceLeft < 1 && raw?.players?.[playerId] && raw?.pieces?.[playerId] == null) {
+        // 背景補皮斯（唔阻塞 UI）
+        ensurePiecesForPlayers().catch(() => {});
+      }
       document.getElementById('guess-status').textContent = canGuess
         ? (locked ? '已鎖定，等候同時亮牌…' : `5 分鐘內寫答案後鎖定。猜中 +${mult()} 分。`)
         : (state.phase === 'guessing' && amHinter() ? '你是出題者，等候其他人猜。' : '');
@@ -862,11 +868,9 @@
       myVault = null;
       if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
 
-      // 硬斷線：離開頁面時移除自己
+      // 硬斷線：只移出玩家名單／vault；分數同皮斯保留（唔好清到用唔到皮斯）
       const pRef = ref().child('players/' + playerId);
       pRef.onDisconnect().remove();
-      ref().child('scores/' + playerId).onDisconnect().remove();
-      ref().child('pieces/' + playerId).onDisconnect().remove();
       ref().child('pickReady/' + playerId).onDisconnect().remove();
       vault().onDisconnect().remove();
 
@@ -1282,9 +1286,16 @@
       const finalClue = opts.keepBest && bestText
         ? { text: bestText, percent: best }
         : (best >= TARGET ? null : (bestText ? { text: bestText, percent: best } : null));
+      // 開猜前確保每位在場玩家有皮斯欄（避免斷線被清走後用唔到）
+      const ids = Object.keys(raw?.players || {});
+      const pieces = { ...(raw?.pieces || {}) };
+      ids.forEach((id) => {
+        if (pieces[id] == null) pieces[id] = START_PIECES;
+      });
       await ref().update({
         phase: 'guessing',
         guessMap: {},
+        pieces,
         guessesRevealed: false,
         winners: [],
         finalClue: finalClue || null,
@@ -1374,26 +1385,79 @@
       }
     };
 
-    window.usePiece = async () => {
-      if (state?.phase !== 'guessing' || amHinter()) return;
-      if (localPieceUsed || state.guessMap?.[playerId]?.usedPiece) return;
-      if (piecesOf(playerId) < 1) { alert('皮斯不足'); return; }
-      await ref().transaction((cur) => {
-        if (!cur || cur.phase !== 'guessing') return cur;
-        if (!cur.pieces) cur.pieces = {};
-        if (!cur.guessMap) cur.guessMap = {};
-        const g = cur.guessMap[playerId] || { texts: [], locked: false, usedPiece: false, name: playerName };
-        if (g.usedPiece || g.locked) return cur;
-        if ((Number(cur.pieces[playerId]) || 0) < 1) return cur;
-        cur.pieces[playerId] = (Number(cur.pieces[playerId]) || 0) - 1;
-        g.usedPiece = true;
-        g.name = playerName;
-        cur.guessMap[playerId] = g;
-        cur.updatedAt = Date.now();
-        return cur;
+    /** 房內玩家若缺皮斯欄（斷線清走過）→ 補回開局數量 */
+    async function ensurePiecesForPlayers() {
+      if (!joined || !raw?.players) return;
+      const ids = Object.keys(raw.players);
+      const patch = {};
+      let need = false;
+      ids.forEach((id) => {
+        if (raw.pieces?.[id] == null) {
+          patch[id] = START_PIECES;
+          need = true;
+        }
       });
+      if (!need) return;
+      await ref().child('pieces').update(patch);
+    }
+
+    window.usePiece = async () => {
+      if (state?.phase !== 'guessing' || amHinter()) {
+        alert(amHinter() ? '出題者唔可以用皮斯' : '而家唔係猜題階段');
+        return;
+      }
+      if (localPieceUsed || state.guessMap?.[playerId]?.usedPiece) {
+        document.getElementById('guess-extra-wrap').classList.remove('hidden');
+        return;
+      }
+      try {
+        await ensurePiecesForPlayers();
+      } catch (e) {
+        console.warn('ensurePieces', e);
+      }
+      if (piecesOf(playerId) < 1 && raw?.pieces?.[playerId] == null) {
+        // 本地 state 未刷新時再信一次 raw
+      }
+      const have = Number(raw?.pieces?.[playerId] ?? state?.pieces?.[playerId]) || 0;
+      if (have < 1) { alert('皮斯不足'); return; }
+
+      let committed = false;
+      let failReason = '';
+      try {
+        const result = await ref().transaction((cur) => {
+          if (!cur) { failReason = '房間資料缺失'; return; }
+          if (cur.phase !== 'guessing') { failReason = '而家唔係猜題階段'; return; }
+          if (!cur.pieces) cur.pieces = {};
+          if (!cur.guessMap) cur.guessMap = {};
+          // 缺欄位時補開局皮斯，避免斷線清走後永遠 0
+          if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
+          const g = cur.guessMap[playerId] || { texts: [], locked: false, usedPiece: false, name: playerName };
+          if (g.locked) { failReason = '已鎖定答案，唔可以再用皮斯'; return; }
+          if (g.usedPiece) { failReason = '已經用過皮斯'; return; }
+          if ((Number(cur.pieces[playerId]) || 0) < 1) { failReason = '皮斯不足'; return; }
+          cur.pieces[playerId] = (Number(cur.pieces[playerId]) || 0) - 1;
+          g.usedPiece = true;
+          g.name = playerName;
+          if (!Array.isArray(g.texts)) g.texts = HiddenWords.asArray(g.texts);
+          cur.guessMap[playerId] = g;
+          cur.updatedAt = Date.now();
+          return cur;
+        });
+        committed = !!(result && result.committed);
+        if (!committed && !failReason) failReason = '交易未成功，請再試';
+      } catch (e) {
+        console.error(e);
+        alert('使用皮斯失敗：' + (e.message || e));
+        return;
+      }
+      if (!committed) {
+        alert(failReason || '使用皮斯失敗');
+        render();
+        return;
+      }
       localPieceUsed = true;
       document.getElementById('guess-extra-wrap').classList.remove('hidden');
+      document.getElementById('guess-input-2')?.focus();
       render();
     };
 
