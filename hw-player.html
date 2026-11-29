@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw43"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw44"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -371,6 +371,7 @@
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw40')
             .then(() => HiddenWords.loadBrandLinks('./data/hidden-words/brand_links.json?v=20261129-hw40'))
             .catch(() => null),
+          HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw44').catch(() => null),
           HiddenWords.loadHybridIndex('./data/hidden-words/hybrid_index.json').catch((e) => {
             console.warn('hybrid_index', e);
             return null;
@@ -760,7 +761,9 @@
       const showSecret = amHinter() && (state.phase === 'hinting' || state.phase === 'guessing' || state.phase === 'resolve');
       secretBox.classList.toggle('hidden', !showSecret);
       if (showSecret) {
-        const shown = localSecret || myVault?.secret || '';
+        const pk = activePickKey();
+        const shown = myVault?.picks?.[pk] || localPendingPick[pk] || localSecret || myVault?.secret || '';
+        if (shown && localSecret !== shown) localSecret = shown;
         document.getElementById('secret-word').textContent = shown || '—';
         document.getElementById('secret-stage').textContent = shown
           ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · 時限 ${HINT_SECS / 60} 分鐘（每提示 +${HINT_EXTEND_SECS / 60} 分）`
@@ -1141,6 +1144,20 @@
       const handler = ref().on('value', (snap) => {
         raw = snap.val();
         state = HiddenWords.publicStateFromSnap(raw);
+        // 換大回合後：本機 secret 必須跟本回合 picks，唔好留低一回合嘅詞
+        if (state && myVault) {
+          const pk = Number(state.bigRound) === 2 ? 'r2' : 'r1';
+          const pick = myVault.picks?.[pk];
+          if (pick) {
+            if (localSecret !== String(pick)) localSecret = String(pick);
+          } else if (Number(state.bigRound) === 2 && localSecret) {
+            // r2 尚未寫入時清走 r1 殘留，避免出題顯示錯詞
+            if (state.phase === 'pick_word' || state.phase === 'hinting') {
+              const r1 = myVault.picks?.r1;
+              if (r1 && localSecret === String(r1)) localSecret = '';
+            }
+          }
+        }
         if (state) state.code = roomCode;
 
         // 被踢／逾時移出
@@ -1159,11 +1176,21 @@
         myVault = snap.val() || null;
         if (myVault?.picks?.r1) localPendingPick.r1 = String(myVault.picks.r1);
         if (myVault?.picks?.r2) localPendingPick.r2 = String(myVault.picks.r2);
-        if (myVault?.secret) {
-          localSecret = String(myVault.secret);
+        // 隱藏詞以本回合 picks 為準，唔好被上一回合 vault.secret 蓋過
+        const pk = Number(state?.bigRound) === 2 ? 'r2' : 'r1';
+        const pickWord = myVault?.picks?.[pk] || '';
+        if (pickWord) {
+          localSecret = String(pickWord);
           saveSecretBackup({
             secret: localSecret,
             r1: myVault.picks?.r1 || undefined,
+            r2: myVault.picks?.r2 || undefined,
+          });
+        } else if (myVault?.secret && pk === 'r1') {
+          localSecret = String(myVault.secret);
+          saveSecretBackup({
+            secret: localSecret,
+            r1: myVault.picks?.r1 || localSecret,
             r2: myVault.picks?.r2 || undefined,
           });
         } else if (!myVault && amHinter()) {
@@ -1183,35 +1210,50 @@
       render();
     };
 
-    /** 出題者從自己 vault／本機備份取隱藏詞，永不寫入公開局況 */
+    /** 本大回合對應嘅揀詞 key（唔好用上一回合殘留 secret） */
+    function activePickKey() {
+      return Number(state?.bigRound) === 2 ? 'r2' : 'r1';
+    }
+
+    /**
+     * 出題者隱藏詞：永遠以本回合 vault.picks[r1|r2] 為準。
+     * 舊 bug：localSecret／vault.secret 殘留上一回合，會顯示錯詞。
+     */
     async function maybeLoadLocalSecret() {
       if (!joined || !amHinter()) return;
       if (!(state?.phase === 'hinting' || state?.phase === 'guessing' || state?.phase === 'resolve')) return;
-      if (localSecret) {
-        // 已有本機詞：確保 vault 都有，避免下一階段／斷線後變 —
-        try {
-          if (!myVault?.secret || String(myVault.secret) !== String(localSecret)) {
-            await vault().update({ secret: localSecret });
-          }
-          saveSecretBackup({ secret: localSecret });
-        } catch (_) { /* ignore */ }
-        return;
-      }
+      const pickKey = activePickKey();
       try {
-        const pickKey = Number(state.bigRound) === 2 ? 'r2' : 'r1';
-        let word = myVault?.picks?.[pickKey] || myVault?.secret || '';
-        if (!word) {
+        let pickWord = myVault?.picks?.[pickKey] || localPendingPick[pickKey] || '';
+        if (!pickWord) {
           const snap = await vault().child('picks/' + pickKey).once('value');
-          word = snap.val() || '';
+          pickWord = snap.val() || '';
         }
-        if (!word) {
+        if (!pickWord) {
           const bak = loadSecretBackup();
-          word = bak?.[pickKey] || (pickKey === 'r1' ? bak?.secret : '') || '';
+          pickWord = bak?.[pickKey] || '';
         }
-        if (!word) return;
-        localSecret = String(word);
-        saveSecretBackup({ secret: localSecret, [pickKey]: localSecret });
-        await vault().update({ secret: localSecret, [`picks/${pickKey}`]: localSecret });
+        if (pickWord) {
+          const w = String(pickWord);
+          // 即使本機已有 secret，只要同本回合揀詞唔同 → 以揀詞為準
+          if (localSecret !== w || String(myVault?.secret || '') !== w) {
+            localSecret = w;
+            saveSecretBackup({ secret: w, [pickKey]: w });
+            await vault().update({ secret: w });
+          } else {
+            saveSecretBackup({ secret: w, [pickKey]: w });
+          }
+          return;
+        }
+        // 無揀詞記錄時先唔用舊 secret（避免 r1 污染 r2）
+        if (localSecret && pickKey === 'r1') {
+          try {
+            if (!myVault?.secret || String(myVault.secret) !== String(localSecret)) {
+              await vault().update({ secret: localSecret });
+            }
+            saveSecretBackup({ secret: localSecret, r1: localSecret });
+          } catch (_) { /* ignore */ }
+        }
       } catch (_) {
         /* ignore */
       }
@@ -1701,7 +1743,7 @@
         ? HiddenWords.isHintWord(text)
         : HiddenWords.isNounWord(text, { forHint: true, requireKnown: true });
       if (!hintOk) {
-        alert('提示詞必須係真實詞語（1–4 字；名／動／形均可。唔接受自創／倒序假詞，例如「覺感」）');
+        alert('提示詞必須係真實詞語（一般 1–4 字；書名／作者可更長。名／動／形均可。唔接受自創／倒序假詞）');
         return;
       }
       // 用寫入前快照計數，避免 listener 已更新 state 再 +1 導致第 9 個就開猜

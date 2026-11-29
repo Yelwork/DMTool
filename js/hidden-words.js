@@ -1313,6 +1313,32 @@
     return Object.keys(brands).some((b) => normalizeText(b) === n);
   }
 
+  /** 去掉書名號等標點，方便對照詞表 */
+  function stripHintMarks(word) {
+    return normalizeText(word).replace(/[《》〈〉「」『』【】〔〕\[\]]/g, '');
+  }
+
+  function isTitleOrAuthorWord(word) {
+    const set = HW.titleAuthorSet;
+    if (!set || !set.size) return false;
+    const n = stripHintMarks(word);
+    return !!(n && set.has(n));
+  }
+
+  async function loadTitleAuthors(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('title_authors ' + res.status);
+    const data = await res.json();
+    const set = new Set();
+    [...(data.authors || []), ...(data.titles || []), ...(data.words || [])].forEach((w) => {
+      const n = stripHintMarks(w);
+      if (n) set.add(n);
+    });
+    HW.titleAuthorSet = set;
+    HW.titleAuthors = data;
+    return set;
+  }
+
   async function loadHintVocab(url) {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('hint_vocab ' + res.status);
@@ -1326,35 +1352,59 @@
     return set;
   }
 
-  /** 提示必須係真實詞（words.hk／名詞庫／別名／品牌），唔收「覺感」呢類假詞 */
+  /**
+   * 提示長度：一般 1–4 字；書名／作者／已知長詞最多 8 漢字（可夾少量拉丁如 X）。
+   */
+  function hintShapeOk(word) {
+    const n = stripHintMarks(word);
+    if (!n) return false;
+    if (!/^[\u4e00-\u9fffA-Za-z0-9·・．.‧'’]+$/.test(n)) return false;
+    const cjk = (n.match(/[\u4e00-\u9fff]/g) || []).length;
+    if (cjk < 1) return false;
+    if (cjk <= 4) return true;
+    if (cjk > 8) return false;
+    // 超過 4 字：只收書名／作者／詞庫／品牌等已知項，防自創長串
+    return isTitleOrAuthorWord(n)
+      || isBrandWord(n)
+      || !!(HW.hintVocab?.has(n))
+      || !!(HW.nounSet?.has(n))
+      || !!(HW.lexicon?.has(n) || HW.lexicon?.has(word));
+  }
+
+  /** 提示必須係真實詞（words.hk／名詞庫／別名／品牌／書名作者），唔收「覺感」呢類假詞 */
   function isKnownHintWord(word) {
-    const n = normalizeText(word);
+    const n = stripHintMarks(word);
     if (!n) return false;
     if (HW.hintVocab?.has(n)) return true;
     if (HW.nounSet?.has(n)) return true;
+    if (isTitleOrAuthorWord(n)) return true;
     const canon = canonicalize(word);
-    if (HW.lexicon?.has(canon) || HW.lexicon?.has(word) || HW.lexicon?.has(n)) return true;
+    const canonN = stripHintMarks(canon);
+    if (HW.lexicon?.has(canon) || HW.lexicon?.has(word) || HW.lexicon?.has(n) || HW.lexicon?.has(canonN)) {
+      return true;
+    }
     if (HW.aliasToCanonical?.has(n) || HW.aliasToCanonical?.has(word) || HW.aliasToCanonical?.has(canon)) {
       return true;
     }
-    if (isBrandWord(word)) return true;
+    if (isBrandWord(word) || isBrandWord(n)) return true;
     return false;
   }
 
   /**
    * 提示詞：中文／粵語唔限名詞——動詞（淥／焗／炒）、形容詞（腥／脆／邪惡）都得。
-   * 只要係真實詞（hint_vocab／詞庫／品牌），1–4 漢字；假詞／倒序仍拒。
+   * 真實詞（hint_vocab／詞庫／品牌／書名作者）；一般 1–4 字，書名可至 8 字。
    */
   function isHintWord(word, opts = {}) {
-    const n = normalizeText(word);
-    if (!n || !/^[\u4e00-\u9fff]{1,4}$/.test(n)) return false;
+    const n = stripHintMarks(word);
+    if (!hintShapeOk(n)) return false;
     // 預設仍擋已標口語嘅信封詞（屋企／叮叮車）；可用 allowColloquial 放寬
     if (opts.allowColloquial !== true && isColloquialWord(n)) return false;
     // 詞表未載入時寬鬆；載入後必須係已知真實詞
     const vocabReady = (HW.hintVocab && HW.hintVocab.size > 100)
-      || (HW.nounSet && HW.nounSet.size >= 50);
+      || (HW.nounSet && HW.nounSet.size >= 50)
+      || (HW.titleAuthorSet && HW.titleAuthorSet.size > 20);
     if (!vocabReady) return true;
-    return isKnownHintWord(word);
+    return isKnownHintWord(n);
   }
 
   /** @deprecated 提示請用 isHintWord；保留畀舊呼叫／信封名詞檢查 */
@@ -1364,7 +1414,7 @@
         allowColloquial: opts.writtenOnly === false || opts.allowColloquial === true,
       });
     }
-    const n = normalizeText(word);
+    const n = stripHintMarks(word);
     if (!n || !/^[\u4e00-\u9fff]{1,4}$/.test(n)) return false;
     if (opts.writtenOnly !== false && isColloquialWord(n)) return false;
     if (!HW.nounSet || HW.nounSet.size < 50) return true;
@@ -1452,8 +1502,11 @@
     isHintWord,
     isKnownHintWord,
     isBrandWord,
+    isTitleOrAuthorWord,
     isCharAnagram,
     loadHintVocab,
+    loadTitleAuthors,
+    stripHintMarks,
     isColloquialWord,
     wordRegister,
     loadShortForms,
