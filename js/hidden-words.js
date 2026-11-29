@@ -4,7 +4,7 @@
  *  1) 圖譜層：culture／詞典交叉引用／粵拼同音／多義項 max-pool
  *  2) 雙語卡片向量：對 sense card（詞+yue+eng+例句）做 embedding，義項配對取 max
  *  3) 港式文化覆寫表（culture_links）
- *  4) 非線性 sigmoid 校準 → 1%–98%（同義／字面 99–100）
+ *  4) 非線性 sigmoid 校準 → 1%–99%（完全相同 100；別名 99）
  *
  * 另：當日 puzzle rankings、Score API 仍可作加速／覆寫。
  */
@@ -70,8 +70,11 @@
     return dot / (Math.sqrt(na) * Math.sqrt(nb));
   }
 
+  /** 非完全相同／非別名時嘅軟頂（100 只畀 exact） */
+  const SOFT_MAX_PERCENT = 99;
+
   /**
-   * Layer 4：非線性 S 曲線（中心 0.46、k=12）→ 1%–98%
+   * Layer 4：非線性 S 曲線 → 1%–99%
    * bonus：近音粵拼等向量加權（例如 +0.15）
    */
   function calibratePercent(cos, bonus = 0) {
@@ -80,21 +83,21 @@
     const k = 11;
     const center = 0.38;
     const sigmoid = 1 / (1 + Math.exp(-k * (raw - center)));
-    return Math.min(98, Math.max(1, Math.round(sigmoid * 98)));
+    return Math.min(SOFT_MAX_PERCENT, Math.max(1, Math.round(sigmoid * SOFT_MAX_PERCENT)));
   }
 
   /**
    * 無 culture／neighbor／cross_ref 時，釋義／字面／embedding 再抬高關鍵度。
-   * 低分噪音少動；中高段明顯升高，令相關詞更容易接近 95%。
+   * 低分噪音少動；中高段明顯升高，令相關詞更容易接近 95%＋。
    */
   function boostSemanticPercent(percent) {
     const p = Number(percent) || 0;
     if (p <= 0) return 0;
     if (p < 20) return Math.round(p);
-    const stretched = 100 * Math.pow(Math.min(1, p / 100), 0.62);
-    const mixed = 0.35 * p + 0.65 * stretched;
-    const extra = p >= 50 ? 7 : 4;
-    return Math.min(98, Math.round(Math.max(p, mixed + extra)));
+    const stretched = 100 * Math.pow(Math.min(1, p / 100), 0.58);
+    const mixed = 0.30 * p + 0.70 * stretched;
+    const extra = p >= 70 ? 10 : (p >= 50 ? 8 : 4);
+    return Math.min(SOFT_MAX_PERCENT, Math.round(Math.max(p, mixed + extra)));
   }
 
   function bigrams(s) {
@@ -343,7 +346,7 @@
     // 雙向取 max：新聞→報紙 可能 83，報紙→新聞 93 → 用 93
     for (let i = 0; i < targetKeys.length; i++) pick(targetKeys[i], hintKeys);
     for (let i = 0; i < hintKeys.length; i++) pick(hintKeys[i], targetKeys);
-    return best == null ? null : Math.min(98, Math.max(1, best));
+    return best == null ? null : Math.min(SOFT_MAX_PERCENT, Math.max(1, best));
   }
 
   function canonicalize(word) {
@@ -802,7 +805,7 @@
         || lookupCultureEdge(canonicalize(hint), canonicalize(target));
       if (edge && edge.percent >= 95) {
         return {
-          percent: Math.min(98, edge.percent),
+          percent: Math.min(SOFT_MAX_PERCENT, edge.percent),
           mode: 'culture',
           display: hint,
           canonical: canonicalize(target),
@@ -842,7 +845,7 @@
     const xref = lookupCrossRef(hint, target);
     if (xref != null) {
       take({
-        percent: Math.min(98, Math.max(95, Number(xref) || 96)),
+        percent: Math.min(SOFT_MAX_PERCENT, Math.max(95, Number(xref) || 96)),
         mode: 'cross_ref',
         display: hint,
         canonical: canonicalize(target),
