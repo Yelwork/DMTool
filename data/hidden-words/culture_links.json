@@ -1036,6 +1036,96 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "口語／書面：冷氣↔空調"
+    },
+    {
+      "from": "新聞",
+      "to": "報紙",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報紙"
+    },
+    {
+      "from": "新聞",
+      "to": "報章",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報章"
+    },
+    {
+      "from": "新聞",
+      "to": "報刊",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報刊"
+    },
+    {
+      "from": "新聞",
+      "to": "傳媒",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔傳媒"
+    },
+    {
+      "from": "新聞",
+      "to": "媒體",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔媒體"
+    },
+    {
+      "from": "新聞",
+      "to": "記者",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔記者"
+    },
+    {
+      "from": "報紙",
+      "to": "雜誌",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔雜誌"
+    },
+    {
+      "from": "報紙",
+      "to": "傳媒",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔傳媒"
+    },
+    {
+      "from": "報紙",
+      "to": "記者",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔記者"
+    },
+    {
+      "from": "報紙",
+      "to": "日報",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔日報"
     }
   ],
   "by_pair": {
@@ -3072,6 +3162,186 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "生活聯想：雪櫃↔可樂"
+    },
+    "新聞\t報紙": {
+      "from": "新聞",
+      "to": "報紙",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報紙"
+    },
+    "報紙\t新聞": {
+      "from": "報紙",
+      "to": "新聞",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報紙"
+    },
+    "新聞\t報章": {
+      "from": "新聞",
+      "to": "報章",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報章"
+    },
+    "報章\t新聞": {
+      "from": "報章",
+      "to": "新聞",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報章"
+    },
+    "新聞\t報刊": {
+      "from": "新聞",
+      "to": "報刊",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報刊"
+    },
+    "報刊\t新聞": {
+      "from": "報刊",
+      "to": "新聞",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔報刊"
+    },
+    "新聞\t傳媒": {
+      "from": "新聞",
+      "to": "傳媒",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔傳媒"
+    },
+    "傳媒\t新聞": {
+      "from": "傳媒",
+      "to": "新聞",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔傳媒"
+    },
+    "新聞\t媒體": {
+      "from": "新聞",
+      "to": "媒體",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔媒體"
+    },
+    "媒體\t新聞": {
+      "from": "媒體",
+      "to": "新聞",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔媒體"
+    },
+    "新聞\t記者": {
+      "from": "新聞",
+      "to": "記者",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔記者"
+    },
+    "記者\t新聞": {
+      "from": "記者",
+      "to": "新聞",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：新聞↔記者"
+    },
+    "報紙\t雜誌": {
+      "from": "報紙",
+      "to": "雜誌",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔雜誌"
+    },
+    "雜誌\t報紙": {
+      "from": "雜誌",
+      "to": "報紙",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔雜誌"
+    },
+    "報紙\t傳媒": {
+      "from": "報紙",
+      "to": "傳媒",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔傳媒"
+    },
+    "傳媒\t報紙": {
+      "from": "傳媒",
+      "to": "報紙",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔傳媒"
+    },
+    "報紙\t記者": {
+      "from": "報紙",
+      "to": "記者",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔記者"
+    },
+    "記者\t報紙": {
+      "from": "記者",
+      "to": "報紙",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔記者"
+    },
+    "報紙\t日報": {
+      "from": "報紙",
+      "to": "日報",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔日報"
+    },
+    "日報\t報紙": {
+      "from": "日報",
+      "to": "報紙",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "傳媒主題：報紙↔日報"
     }
   }
 }
