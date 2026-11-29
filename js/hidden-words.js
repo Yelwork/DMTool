@@ -626,15 +626,55 @@
     );
   }
 
-  /** 匿名登入後先准用 RTDB（要喺 Firebase Console 開 Anonymous） */
+  function loadLocalRtdbScript() {
+    return new Promise((resolve, reject) => {
+      if (typeof global.DmtoolLocalRtdb?.install === 'function') {
+        resolve();
+        return;
+      }
+      const existing = typeof document !== 'undefined'
+        && document.querySelector('script[data-dmtool-local-rtdb]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve());
+        existing.addEventListener('error', () => reject(new Error('local-rtdb load failed')));
+        return;
+      }
+      if (typeof document === 'undefined') {
+        reject(new Error('local-rtdb unavailable'));
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = './js/local-rtdb.js?v=20261129-hw18';
+      s.async = true;
+      s.dataset.dmtoolLocalRtdb = '1';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('local-rtdb load failed'));
+      document.head.appendChild(s);
+    });
+  }
+
+  /** 匿名登入；若 Firebase Anonymous 未開／失敗 → 本機房後備 */
   async function ensureFirebaseAuth() {
-    if (typeof firebase === 'undefined' || !firebase.auth) {
-      throw new Error('Firebase Auth 未載入');
+    async function tryCloud() {
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        throw new Error('Firebase Auth 未載入');
+      }
+      const auth = firebase.auth();
+      if (auth.currentUser) return auth.currentUser;
+      const cred = await auth.signInAnonymously();
+      return cred.user;
     }
-    const auth = firebase.auth();
-    if (auth.currentUser) return auth.currentUser;
-    const cred = await auth.signInAnonymously();
-    return cred.user;
+    try {
+      return await tryCloud();
+    } catch (err) {
+      await loadLocalRtdbScript();
+      if (typeof global.DmtoolLocalRtdb?.install !== 'function') throw err;
+      global.DmtoolLocalRtdb.install(global);
+      const user = await tryCloud();
+      user.__localFallback = true;
+      user.__fallbackReason = (err && err.message) || String(err);
+      return user;
+    }
   }
 
   /** Firebase RTDB 會把 JS array 存成 {0:…,1:…}；讀返要還原 */

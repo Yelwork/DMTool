@@ -15,7 +15,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw17"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw18"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -165,7 +165,8 @@
       appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
     };
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+    let db = firebase.database();
+    let usingLocalFallback = false;
 
     if (typeof HiddenWords === 'undefined' || !HiddenWords.HW) {
       document.getElementById('asset-status').textContent = '腳本載入失敗，請強制重新整理';
@@ -248,17 +249,26 @@
       ended: '結束',
     };
 
-    db.ref('.info/connected').on('value', (snap) => {
-      const ok = !!snap.val() && authReady;
-      const el = document.getElementById('fb-status');
-      el.textContent = !authReady ? '登入中…' : (ok ? '已連線 · ' + roomCode : '斷線');
-      el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
-    });
+    function bindConnectedStatus() {
+      db.ref('.info/connected').on('value', (snap) => {
+        const ok = !!snap.val() && authReady;
+        const el = document.getElementById('fb-status');
+        const mode = usingLocalFallback ? '本機房' : '已連線';
+        el.textContent = !authReady ? '登入中…' : (ok ? `${mode} · ${roomCode || '—'}` : '斷線');
+        el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
+      });
+    }
+    bindConnectedStatus();
 
     (async function boot() {
       const st = document.getElementById('asset-status');
       try {
         const user = await HiddenWords.ensureFirebaseAuth();
+        if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
+          usingLocalFallback = true;
+          db = firebase.database();
+          bindConnectedStatus();
+        }
         playerId = user.uid;
         localStorage.setItem('hw_player_id', playerId);
         authReady = true;
@@ -273,7 +283,8 @@
         ]);
         assetsReady = true;
         const nLex = HiddenWords.HW.lexicon?.size || 0;
-        st.textContent = `詞庫就緒（${nLex} 詞）· 載入語意模型中…`;
+        const modeBit = usingLocalFallback ? '本機房' : '雲端房';
+        st.textContent = `詞庫就緒（${nLex} 詞）· ${modeBit} · 載入語意模型中…`;
         st.className = 'text-xs text-amber-300';
         if (joined) render();
         // 長開 embedding：開頁即載入，計分時一律使用
@@ -281,7 +292,7 @@
           st.textContent = `語意模型：${m}`;
           st.className = 'text-xs text-amber-300';
         }).then(() => {
-          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開 · 已登入`;
+          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開 · ${modeBit}`;
           st.className = 'text-xs text-emerald-400';
           if (joined) render();
         }).catch((err) => {
@@ -289,7 +300,7 @@
           st.className = 'text-xs text-rose-400';
         });
       } catch (e) {
-        st.textContent = '初始化失敗：' + e.message + '（請喺 Firebase 開 Anonymous Auth）';
+        st.textContent = '初始化失敗：' + e.message;
         st.className = 'text-xs text-rose-400';
         if (joined) render();
       }
