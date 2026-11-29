@@ -15,7 +15,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw16"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw17"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -52,13 +52,20 @@
     <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
 
     <section id="join-panel" class="card rounded-2xl p-4 space-y-3 relative z-20">
+      <label for="room-code" class="block text-sm font-bold">房間代碼</label>
+      <div class="flex gap-2">
+        <input id="room-code" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="characters"
+          spellcheck="false" placeholder="例如 K7M2QX" maxlength="8"
+          class="hw-input flex-1 min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold tracking-widest uppercase outline-none focus:ring-2 focus:ring-amber-400" />
+        <button type="button" id="btn-new-room" onclick="makeRoomCode()" class="min-h-[48px] px-3 rounded-xl border border-slate-500 text-slate-200 text-sm font-bold shrink-0">開新房</button>
+      </div>
       <label for="player-name" class="block text-sm font-bold">你的暱稱</label>
       <input id="player-name" type="text" lang="zh-HK" inputmode="text" enterkeyhint="done"
         autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false"
         placeholder="例如 阿鋼"
         class="hw-input w-full min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
       <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
-      <p class="text-[11px] text-slate-500">房間 HW1 · 第一位進入者為房主。名稱送出時再檢查長度（最多 16 字）。</p>
+      <p class="text-[11px] text-slate-500">用「開新房」產生代碼再分享；第一位進入者為房主。暱稱最多 16 字。</p>
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
@@ -183,7 +190,6 @@
     }
 
     const HW = HiddenWords.HW;
-    const ROOM = HW.DEFAULT_ROOM || 'HW1';
     const TARGET = HW.TARGET_PERCENT;
     const MAX_HINTS = HW.MAX_HINTS;
     const MAX_STAGES = HW.MAX_STAGES;
@@ -196,7 +202,7 @@
     const PRESENCE_TIMEOUT_MS = HW.PRESENCE_TIMEOUT_MS || 120000;
     const HEARTBEAT_MS = HW.HEARTBEAT_MS || 15000;
 
-    let roomCode = ROOM;
+    let roomCode = (localStorage.getItem('hw_room_code') || '').toUpperCase();
     let playerId = null; // Firebase Auth uid
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
@@ -219,10 +225,19 @@
     nameEl.removeAttribute('disabled');
     nameEl.readOnly = false;
     nameEl.disabled = false;
+    const roomEl = document.getElementById('room-code');
+    if (roomEl) roomEl.value = roomCode;
     // 等一幀再 focus，避免被其他腳本搶焦點
     setTimeout(() => {
       try { nameEl.focus({ preventScroll: false }); } catch (_) { nameEl.focus(); }
     }, 50);
+
+    window.makeRoomCode = () => {
+      const code = (HiddenWords.roomCode && HiddenWords.roomCode(6)) || Math.random().toString(36).slice(2, 8).toUpperCase();
+      roomCode = String(code).toUpperCase();
+      localStorage.setItem('hw_room_code', roomCode);
+      if (roomEl) roomEl.value = roomCode;
+    };
 
     const phaseLabel = {
       lobby: '大廳',
@@ -538,35 +553,14 @@
       el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
     }
 
-    async function ensureRoom() {
-      if (!authReady || !playerId) throw new Error('仍在登入，請稍候');
-      const snap = await ref().once('value');
-      if (snap.exists()) return;
-      await ref().set({
-        code: roomCode,
-        phase: 'lobby',
-        bigRound: 1,
-        stage: 1,
-        hostId: null,
-        players: {},
-        scores: {},
-        pieces: {},
-        pickReady: {},
-        hints: {},
-        guessMap: {},
-        turnOrder: [],
-        turnIndex: 0,
-        maxHints: MAX_HINTS,
-        maxStages: MAX_STAGES,
-        targetPercent: TARGET,
-        hintSeconds: HINT_SECS,
-        guessSeconds: GUESS_SECS,
-        updatedAt: firebase.database.ServerValue.TIMESTAMP,
-      });
-    }
-
     window.joinRoom = async () => {
       const name = (document.getElementById('player-name').value || '').trim();
+      const codeRaw = (document.getElementById('room-code')?.value || '').trim().toUpperCase();
+      if (!codeRaw || !/^[A-Z0-9]{4,8}$/.test(codeRaw)) {
+        alert('請輸入 4–8 位房間代碼，或按「開新房」');
+        document.getElementById('room-code')?.focus();
+        return;
+      }
       if (!name) {
         alert('請輸入暱稱');
         document.getElementById('player-name').focus();
@@ -580,17 +574,20 @@
         alert('仍在登入 Firebase，請稍候再試');
         return;
       }
+      roomCode = codeRaw;
+      localStorage.setItem('hw_room_code', roomCode);
       const btn = document.getElementById('btn-join');
       if (btn) { btn.disabled = true; btn.textContent = '進入中…'; }
       playerName = name;
       localStorage.setItem('hw_player_name', name);
-      try { await ensureRoom(); } catch (e) {
-        if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
-        alert(e.message);
-        return;
-      }
 
       try {
+        // 先寫入自己嘅 players/$uid（規則允許），先成為房成員先可以讀寫局況
+        await ref().child('players/' + playerId).set({
+          name: playerName,
+          joinedAt: Date.now(),
+          lastSeen: Date.now(),
+        });
         await ref().transaction((cur) => {
           if (!cur) {
             return {
@@ -617,14 +614,14 @@
           };
           if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
           if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
+          cur.code = roomCode;
 
           const online = Object.keys(cur.players);
-          // 無房主、或舊房主已唔喺玩家名單 → 接管
           if (!cur.hostId || !online.includes(cur.hostId)) {
             cur.hostId = playerId;
             cur.hostName = playerName;
           }
-          // 舊局卡喺 ended → 自動返大廳方便再開
+          if (!cur.phase) cur.phase = 'lobby';
           if (cur.phase === 'ended') {
             cur.phase = 'lobby';
             cur.hintDeadline = null;

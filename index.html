@@ -4296,7 +4296,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw16"></script>
+<script src="./js/hidden-words.js?v=20261129-hw17"></script>
 <style>
   /* password type 會斷中文 IME；用 text + CSS 遮罩 */
   .hw-target-input.hw-masked {
@@ -4317,9 +4317,22 @@ const firebaseConfig = {
 try {
   firebase.initializeApp(firebaseConfig);
   window.db = firebase.database();
-  firebase.auth().signInAnonymously().catch((err) => {
-    console.error('Firebase Auth failed', err);
-  });
+  firebase.auth().signInAnonymously()
+    .then(async () => {
+      const uid = firebase.auth().currentUser && firebase.auth().currentUser.uid;
+      if (!uid || !window.db) return;
+      // 首位登入嘅 DM 認領 campaign；之後只有佢可改地圖／區域
+      const dmRef = window.db.ref('campaign/dmUid');
+      const snap = await dmRef.once('value');
+      if (!snap.exists()) {
+        await dmRef.set(uid);
+      }
+      window.__dmUid = (await dmRef.once('value')).val();
+      window.__isMapDm = window.__dmUid === uid;
+    })
+    .catch((err) => {
+      console.error('Firebase Auth failed', err);
+    });
 } catch (err) {
   console.error('Firebase init failed', err);
   window.db = null;
