@@ -305,12 +305,37 @@
   /**
    * Layer 1 多義項：所有義項配對取 max（冷門義項命中可打高分）
    */
+  /** 職業／工作／行業／職位語意圈：釋義提到職業標記時抬高 */
+  const JOB_HUB_WORDS = new Set(['職業', '工作', '行業', '職位']);
+  const JOB_DEF_MARKERS =
+    /職業|行業|職位|返工|打工|專業人士|專業人員|為職業|為業|一種職業|僱員|員工|上班族|打工仔|從事.{0,8}工作/;
+
+  function jobHubPercent(hint, target) {
+    const ha = canonicalize(hint);
+    const hb = canonicalize(target);
+    const hub = JOB_HUB_WORDS.has(hb) ? hb : (JOB_HUB_WORDS.has(ha) ? ha : null);
+    if (!hub) return 0;
+    const other = hub === hb ? ha : hb;
+    if (!other || other === hub) return 0;
+    if (JOB_HUB_WORDS.has(other)) {
+      if ((hub === '職業' && other === '工作') || (hub === '工作' && other === '職業')) return 97;
+      if ((hub === '職業' && other === '行業') || (hub === '行業' && other === '職業')) return 96;
+      if ((hub === '職業' && other === '職位') || (hub === '職位' && other === '職業')) return 95;
+      return 92;
+    }
+    const blob = getSenses(other)
+      .map((s) => `${s.yue || ''} ${s.eng || ''} ${s.card || ''}`)
+      .join(' ');
+    if (JOB_DEF_MARKERS.test(normalizeText(blob))) return 92;
+    return 0;
+  }
+
   function definitionPercent(hint, target) {
     const ha = canonicalize(hint);
     const hb = canonicalize(target);
     const sensesA = getSenses(ha);
     const sensesB = getSenses(hb);
-    let best = 0;
+    let best = jobHubPercent(ha, hb);
     for (const sa of sensesA) {
       for (const sb of sensesB) {
         best = Math.max(best, sensePairPercent(ha, sa, hb, sb));

@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw53"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw54"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -385,7 +385,7 @@
           ),
           HiddenWords.loadShortForms('./data/hidden-words/short_forms.json?v=20261129-hw32').catch(() => null),
           HiddenWords.loadHintVocab('./data/hidden-words/hint_vocab.json?v=20261129-hw40').catch(() => null),
-          HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw52')
+          HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw54')
             .then(() => HiddenWords.loadBrandLinks('./data/hidden-words/brand_links.json?v=20261129-hw40'))
             .catch(() => null),
           HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw48').catch(() => null),
