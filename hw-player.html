@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw46"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw48"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -371,7 +371,7 @@
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw40')
             .then(() => HiddenWords.loadBrandLinks('./data/hidden-words/brand_links.json?v=20261129-hw40'))
             .catch(() => null),
-          HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw46').catch(() => null),
+          HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw48').catch(() => null),
           HiddenWords.loadHybridIndex('./data/hidden-words/hybrid_index.json').catch((e) => {
             console.warn('hybrid_index', e);
             return null;
@@ -1464,6 +1464,7 @@
           bestHintText: null,
           finalClue: null,
           lastDefense: null,
+          lastHintCapPenalty: null,
           resolveAt: null,
           hintDeadline: null,
           guessDeadline: null,
@@ -1652,6 +1653,8 @@
         revealWord: null,
         winners: [],
         resolveNeedsAck: false,
+        lastHintCapPenalty: null,
+        lastDefense: null,
         hintDeadline: Date.now() + HINT_SECS * 1000,
         guessDeadline: null,
         resolveAck: {},
@@ -2009,11 +2012,16 @@
           }
 
           if (!winners.length) {
-            // 防守分
-            const def = HiddenWords.defensePointsForStage(stageNum) * m;
-            const hid = cur.hinterId || (cur.turnOrder || [])[cur.turnIndex || 0];
-            if (hid) cur.scores[hid] = (Number(cur.scores[hid]) || 0) + def;
-            cur.lastDefense = { hinterId: hid, stage: stageNum, points: def };
+            // 超時／未達 95% 開猜：出題者已扣分，猜唔中都唔再加防守分
+            const failedTarget = !!(cur.lastHintCapPenalty && cur.lastHintCapPenalty.points);
+            if (failedTarget) {
+              cur.lastDefense = null;
+            } else {
+              const def = HiddenWords.defensePointsForStage(stageNum) * m;
+              const hid = cur.hinterId || (cur.turnOrder || [])[cur.turnIndex || 0];
+              if (hid) cur.scores[hid] = (Number(cur.scores[hid]) || 0) + def;
+              cur.lastDefense = { hinterId: hid, stage: stageNum, points: def };
+            }
           } else {
             cur.lastDefense = null;
           }

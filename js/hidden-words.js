@@ -1336,6 +1336,7 @@
       ...(data.painters || []),
       ...(data.artworks || []),
       ...(data.history || []),
+      ...(data.common || []),
       ...(data.words || []),
     ];
     buckets.forEach((w) => {
