@@ -3734,6 +3734,9 @@ function generateWebDungeon() {
                 return yearB - yearA;
             });
 
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
             sortedEvents.forEach((ev, idx) => {
                 timeline.innerHTML += `
                     <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
@@ -3743,21 +3746,21 @@ function generateWebDungeon() {
                         
                         <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-lg hover:border-amber-500/50 hover:shadow-amber-500/10 transition-all duration-300 transform group-hover:-translate-y-1">
                             <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
-                                <span class="bg-amber-600 text-white font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${ev.Year_DR || '—'}</span>
-                                <span class="bg-gray-900 text-amber-500 font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${ev.Timeline_Phase || ''}</span>
-                                <span class="text-[10px] text-gray-500 font-mono tracking-widest">${ev.Event_ID || ''}</span>
+                                <span class="bg-amber-600 text-white font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${esc(ev.Year_DR || '—')}</span>
+                                <span class="bg-gray-900 text-amber-500 font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${esc(ev.Timeline_Phase || '')}</span>
+                                <span class="text-[10px] text-gray-500 font-mono tracking-widest">${esc(ev.Event_ID || '')}</span>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-100 mb-3">${ev.Title || ''}</h3>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-5">${ev.Description || ''}</p>
+                            <h3 class="text-xl font-bold text-gray-100 mb-3">${esc(ev.Title || '')}</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-5">${esc(ev.Description || '')}</p>
                             
                             <div class="bg-gray-900/80 rounded-lg p-4 text-sm space-y-3 border border-gray-700/50">
                                 <div class="flex gap-3 items-center">
                                     <span class="text-gray-500 font-medium shrink-0 flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> 前置條件:</span>
-                                    <span class="leading-relaxed ${ev.Prerequisites === 'NONE' ? 'text-gray-600 text-xs' : 'text-amber-100'}">${formatTextWithReferences(ev.Prerequisites)}</span>
+                                    <span class="leading-relaxed ${ev.Prerequisites === 'NONE' ? 'text-gray-600 text-xs' : 'text-amber-100'}">${esc(ev.Prerequisites || '')}</span>
                                 </div>
                                 <div class="flex gap-3 pt-3 border-t border-gray-800 items-center">
                                     <span class="text-gray-500 font-medium shrink-0 flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 觸發影響:</span>
-                                    <span class="text-blue-100 leading-relaxed">${formatTextWithReferences(ev.Consequence)}</span>
+                                    <span class="text-blue-100 leading-relaxed">${esc(ev.Consequence || '')}</span>
                                 </div>
                             </div>
                         </div>
@@ -4290,9 +4293,10 @@ if ('serviceWorker' in navigator) {
     
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw9"></script>
+<script src="./js/hidden-words.js?v=20261129-hw16"></script>
 <style>
   /* password type 會斷中文 IME；用 text + CSS 遮罩 */
   .hw-target-input.hw-masked {
@@ -4313,6 +4317,9 @@ const firebaseConfig = {
 try {
   firebase.initializeApp(firebaseConfig);
   window.db = firebase.database();
+  firebase.auth().signInAnonymously().catch((err) => {
+    console.error('Firebase Auth failed', err);
+  });
 } catch (err) {
   console.error('Firebase init failed', err);
   window.db = null;

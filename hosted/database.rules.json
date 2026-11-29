@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tokens": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "map": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "zones": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "areas": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "entities": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "hiddenWords": {
+      "$code": {
+        "public": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "vault": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && (auth.uid === $uid || auth.uid === root.child('hiddenWords').child($code).child('public').child('hostId').val())"
+          }
+        }
+      }
+    }
+  }
+}

@@ -13,8 +13,9 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw15"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw16"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -171,7 +172,9 @@
           DEFAULT_ROOM: 'HW1', TARGET_PERCENT: 95, MAX_HINTS: 10, MAX_STAGES: 3,
           BIG_ROUNDS: 2, HINT_SECONDS: 900, GUESS_SECONDS: 300, START_PIECES: 3, MIN_PLAYERS: 2,
         },
-        roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase()),
+        roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/public'),
+        vaultRef: (db, code, uid) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/vault/' + uid),
+        ensureFirebaseAuth: async () => { throw new Error('Auth missing'); },
         publicStateFromSnap: () => null,
         loadCandidates: async () => null,
         loadCultureLinks: async () => null,
@@ -194,11 +197,14 @@
     const HEARTBEAT_MS = HW.HEARTBEAT_MS || 15000;
 
     let roomCode = ROOM;
-    let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
+    let playerId = null; // Firebase Auth uid
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
+    let vaultUnsub = null;
     let state = null;
     let raw = null;
+    let myVault = null;
+    let localSecret = '';
     let joined = false;
     let assetsReady = false;
     let scoringBusy = false;
@@ -206,8 +212,7 @@
     let localPieceUsed = false;
     let heartbeatIv = null;
     let lastPurgeAt = 0;
-
-    localStorage.setItem('hw_player_id', playerId);
+    let authReady = false;
     const nameEl = document.getElementById('player-name');
     nameEl.value = playerName;
     nameEl.removeAttribute('readonly');
@@ -229,15 +234,19 @@
     };
 
     db.ref('.info/connected').on('value', (snap) => {
-      const ok = !!snap.val();
+      const ok = !!snap.val() && authReady;
       const el = document.getElementById('fb-status');
-      el.textContent = ok ? '已連線 · ' + roomCode : '斷線';
+      el.textContent = !authReady ? '登入中…' : (ok ? '已連線 · ' + roomCode : '斷線');
       el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
     });
 
     (async function boot() {
       const st = document.getElementById('asset-status');
       try {
+        const user = await HiddenWords.ensureFirebaseAuth();
+        playerId = user.uid;
+        localStorage.setItem('hw_player_id', playerId);
+        authReady = true;
         await Promise.all([
           HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json'),
           HiddenWords.loadLexicon(
@@ -257,7 +266,7 @@
           st.textContent = `語意模型：${m}`;
           st.className = 'text-xs text-amber-300';
         }).then(() => {
-          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開`;
+          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開 · 已登入`;
           st.className = 'text-xs text-emerald-400';
           if (joined) render();
         }).catch((err) => {
@@ -265,7 +274,7 @@
           st.className = 'text-xs text-rose-400';
         });
       } catch (e) {
-        st.textContent = '詞庫失敗：' + e.message;
+        st.textContent = '初始化失敗：' + e.message + '（請喺 Firebase 開 Anonymous Auth）';
         st.className = 'text-xs text-rose-400';
         if (joined) render();
       }
@@ -275,6 +284,7 @@
       return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
     function ref() { return HiddenWords.roomRef(db, roomCode); }
+    function vault(uid) { return HiddenWords.vaultRef(db, roomCode, uid || playerId); }
     function playerIds() {
       return (state?.players || []).map(p => p.id);
     }
@@ -297,21 +307,23 @@
     function mult() { return HiddenWords.scoreMultiplier(state?.bigRound || 1); }
 
     function myEnvelope() {
-      const env = state?.envelopes?.[playerId];
-      return Array.isArray(env) ? env.slice() : [];
+      return HiddenWords.asArray(myVault?.envelope);
     }
     function myPickKey() {
       const br = state?.pickRound || state?.bigRound || 1;
       return br === 1 ? 'r1' : 'r2';
     }
     function myPicked() {
-      return state?.picks?.[playerId]?.[myPickKey()] || null;
+      return myVault?.picks?.[myPickKey()] || null;
     }
     function remainingEnvelope() {
       const all = myEnvelope();
-      const picks = state?.picks?.[playerId] || {};
+      const picks = myVault?.picks || {};
       const used = new Set([picks.r1, picks.r2].filter(Boolean));
       return all.filter(w => !used.has(w));
+    }
+    function activeSecret() {
+      return localSecret || myVault?.secret || '';
     }
 
     function render() {
@@ -420,16 +432,16 @@
           });
         }
         const key2 = key;
-        const nDone = (state.players || []).filter(p => state.picks?.[p.id]?.[key2]).length;
+        const nDone = (state.players || []).filter(p => state.pickReady?.[p.id]?.[key2]).length;
         document.getElementById('pick-status').textContent = `${nDone}/${(state.players || []).length} 人已選`;
       }
 
-      // secret for hinter
+      // secret for hinter — 只來自本機 vault，唔經公開 state
       const secretBox = document.getElementById('secret-box');
       const showSecret = amHinter() && (state.phase === 'hinting' || state.phase === 'guessing' || state.phase === 'resolve');
       secretBox.classList.toggle('hidden', !showSecret);
       if (showSecret) {
-        document.getElementById('secret-word').textContent = state._secretTarget || '—';
+        document.getElementById('secret-word').textContent = localSecret || myVault?.secret || '—';
         document.getElementById('secret-stage').textContent = `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`;
       }
 
@@ -496,7 +508,7 @@
               const ok = g.correct ? '✅' : '❌';
               return `<div class="flex justify-between gap-2 rounded-lg bg-slate-900/60 px-2 py-1"><span class="font-bold">${escapeHtml(g.name || g.id)}</span><span>${escapeHtml(texts.join(' / ') || '—')} ${ok}</span></div>`;
             }).join('') +
-            `<div class="text-xs text-slate-400 mt-2">隱藏詞：${state.phase === 'resolve' || state.revealWord ? escapeHtml(state.revealWord || state._secretTarget || '（未揭）') : '（結算後揭曉）'}</div>`
+            `<div class="text-xs text-slate-400 mt-2">隱藏詞：${state.phase === 'resolve' || state.revealWord ? escapeHtml(state.revealWord || '（未揭）') : '（結算後揭曉）'}</div>`
           : '<div class="text-slate-500">無人提交</div>';
       }
 
@@ -527,6 +539,7 @@
     }
 
     async function ensureRoom() {
+      if (!authReady || !playerId) throw new Error('仍在登入，請稍候');
       const snap = await ref().once('value');
       if (snap.exists()) return;
       await ref().set({
@@ -538,8 +551,7 @@
         players: {},
         scores: {},
         pieces: {},
-        envelopes: {},
-        picks: {},
+        pickReady: {},
         hints: {},
         guessMap: {},
         turnOrder: [],
@@ -549,7 +561,6 @@
         targetPercent: TARGET,
         hintSeconds: HINT_SECS,
         guessSeconds: GUESS_SECS,
-        secret: { target: '' },
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
       });
     }
@@ -563,6 +574,10 @@
       }
       if ([...name].length > NAME_MAX) {
         alert(`暱稱最多 ${NAME_MAX} 個字`);
+        return;
+      }
+      if (!authReady || !playerId) {
+        alert('仍在登入 Firebase，請稍候再試');
         return;
       }
       const btn = document.getElementById('btn-join');
@@ -584,11 +599,11 @@
               players: { [playerId]: { name: playerName, joinedAt: Date.now(), lastSeen: Date.now() } },
               scores: { [playerId]: 0 },
               pieces: { [playerId]: START_PIECES },
-              envelopes: {}, picks: {}, hints: {}, guessMap: {},
+              pickReady: {}, hints: {}, guessMap: {},
               turnOrder: [], turnIndex: 0,
               maxHints: MAX_HINTS, maxStages: MAX_STAGES,
               targetPercent: TARGET, hintSeconds: HINT_SECS, guessSeconds: GUESS_SECS,
-              secret: { target: '' }, updatedAt: Date.now(),
+              updatedAt: Date.now(),
             };
           }
           if (!cur.players) cur.players = {};
@@ -625,7 +640,10 @@
       }
 
       if (unsub) unsub();
+      if (vaultUnsub) vaultUnsub();
       joined = true;
+      localSecret = '';
+      myVault = null;
       if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
 
       // 硬斷線：離開頁面時移除自己
@@ -633,6 +651,8 @@
       pRef.onDisconnect().remove();
       ref().child('scores/' + playerId).onDisconnect().remove();
       ref().child('pieces/' + playerId).onDisconnect().remove();
+      ref().child('pickReady/' + playerId).onDisconnect().remove();
+      vault().onDisconnect().remove();
 
       startHeartbeat();
 
@@ -647,16 +667,46 @@
           return;
         }
 
+        maybeLoadLocalSecret();
         render();
         maybeHostTick();
         maybePurgeStale();
+      });
+      const vHandler = vault().on('value', (snap) => {
+        myVault = snap.val() || null;
+        if (myVault?.secret) localSecret = String(myVault.secret);
+        maybeLoadLocalSecret();
+        if (joined) render();
       });
       unsub = () => {
         ref().off('value', handler);
         stopHeartbeat();
       };
+      vaultUnsub = () => {
+        vault().off('value', vHandler);
+      };
       render();
     };
+
+    /** 出題者從自己 vault 取隱藏詞，永不寫入公開局況 */
+    async function maybeLoadLocalSecret() {
+      if (!joined || !amHinter()) return;
+      if (!(state?.phase === 'hinting' || state?.phase === 'guessing' || state?.phase === 'resolve')) return;
+      if (localSecret) return;
+      try {
+        const pickKey = Number(state.bigRound) === 2 ? 'r2' : 'r1';
+        let word = myVault?.picks?.[pickKey] || myVault?.secret || '';
+        if (!word) {
+          const snap = await vault().child('picks/' + pickKey).once('value');
+          word = snap.val() || '';
+        }
+        if (!word) return;
+        localSecret = String(word);
+        await vault().update({ secret: localSecret });
+      } catch (_) {
+        /* ignore */
+      }
+    }
 
     function startHeartbeat() {
       stopHeartbeat();
@@ -678,9 +728,12 @@
     function handleRemovedFromRoom(msg) {
       stopHeartbeat();
       if (unsub) { try { unsub(); } catch (_) {} unsub = null; }
+      if (vaultUnsub) { try { vaultUnsub(); } catch (_) {} vaultUnsub = null; }
       joined = false;
       state = null;
       raw = null;
+      myVault = null;
+      localSecret = '';
       alert(msg || '你已離開房間');
       const btn = document.getElementById('btn-join');
       if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
@@ -694,8 +747,7 @@
       if (cur.players) delete cur.players[pid];
       if (cur.scores) delete cur.scores[pid];
       if (cur.pieces) delete cur.pieces[pid];
-      if (cur.envelopes) delete cur.envelopes[pid];
-      if (cur.picks) delete cur.picks[pid];
+      if (cur.pickReady) delete cur.pickReady[pid];
       if (cur.guessMap) delete cur.guessMap[pid];
       const order = HiddenWords.asArray(cur.turnOrder).map(String).filter((id) => id !== pid);
       cur.turnOrder = order;
@@ -711,7 +763,6 @@
         cur.turnIndex = 0;
         cur.hintDeadline = null;
         cur.guessDeadline = null;
-        cur.secret = { target: '' };
       } else if (order.length) {
         const idx = Math.min(Number(cur.turnIndex) || 0, order.length - 1);
         cur.turnIndex = idx;
@@ -778,6 +829,9 @@
         return;
       }
       if (!confirm('確定重置房間到大廳？進行中進度會清掉。')) return;
+      localSecret = '';
+      const ids = Object.keys(raw?.players || {});
+      await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
         phase: 'lobby',
         bigRound: 1,
@@ -786,12 +840,10 @@
         turnOrder: [],
         turnIndex: 0,
         hinterId: null,
-        envelopes: {},
-        picks: {},
+        pickReady: {},
         hints: {},
         guessMap: {},
         guessesRevealed: false,
-        secret: { target: '' },
         revealWord: null,
         winners: [],
         bestHintPercent: 0,
@@ -805,8 +857,7 @@
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
-      await ref().child('envelopes').set({});
-      await ref().child('picks').set({});
+      await ref().child('pickReady').set({});
     };
 
     window.startGame = async () => {
@@ -846,6 +897,12 @@
         pieces[id] = Number(state.pieces?.[id]) || START_PIECES;
       });
       try {
+        // 信封只寫入各玩家 vault，唔上公開局況
+        await Promise.all(ids.map((id) => vault(id).set({
+          envelope: envelopes[id],
+          picks: {},
+          secret: null,
+        })));
         await ref().update({
           phase: 'pick_word',
           pickRound: 1,
@@ -854,7 +911,7 @@
           turnOrder: order,
           turnIndex: 0,
           hinterId: order[0],
-          envelopes,
+          pickReady: {},
           scores,
           pieces,
           guessesRevealed: false,
@@ -863,7 +920,6 @@
           finalClue: null,
           revealWord: null,
           winners: [],
-          secret: { target: '' },
           hintDeadline: null,
           guessDeadline: null,
           turnLog: [],
@@ -871,10 +927,9 @@
           hostName: playerName,
           updatedAt: firebase.database.ServerValue.TIMESTAMP,
         });
-        // 分開清 map，避免 update 合併殘留
-        await ref().child('picks').set({});
         await ref().child('hints').set({});
         await ref().child('guessMap').set({});
+        localSecret = '';
       } catch (e) {
         alert('開始失敗：' + e.message);
       }
@@ -883,10 +938,11 @@
     window.pickWord = async (word) => {
       if (state?.phase !== 'pick_word' || !word) return;
       const key = state.pickRound === 2 ? 'r2' : 'r1';
-      if (state.picks?.[playerId]?.[key]) return;
+      if (myVault?.picks?.[key] || state.pickReady?.[playerId]?.[key]) return;
       const allowed = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
       if (!allowed.includes(word)) { alert('唔喺你嘅信封'); return; }
-      await ref().child(`picks/${playerId}/${key}`).set(word);
+      await vault().child('picks/' + key).set(word);
+      await ref().child(`pickReady/${playerId}/${key}`).set(true);
     };
 
     async function beginHinterTurn(turnIndex, bigRound, stage) {
@@ -897,20 +953,13 @@
         console.warn('beginHinterTurn: no hinter', turnIndex, order);
         return;
       }
-      const pickKey = bigRound === 2 ? 'r2' : 'r1';
-      const secret = snap.picks?.[hid]?.[pickKey];
-      if (!secret) {
-        console.warn('beginHinterTurn: missing secret', hid, pickKey, snap.picks);
-        alert('出題者尚未選詞，請等待選完');
-        return;
-      }
+      // 公開局況唔帶 secret；出題者稍後由 vault 載入
       await ref().update({
         phase: 'hinting',
         bigRound,
         stage,
         turnIndex,
         hinterId: hid,
-        secret: { target: secret },
         guessesRevealed: false,
         bestHintPercent: 0,
         bestHintText: null,
@@ -923,6 +972,10 @@
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
+      if (playerId === hid) {
+        localSecret = '';
+        await maybeLoadLocalSecret();
+      }
     }
 
     async function openGuessing(opts = {}) {
@@ -954,7 +1007,12 @@
         return;
       }
       if ((state.hintCount || 0) >= MAX_HINTS) return;
-      const secret = raw?.secret?.target || '';
+      await maybeLoadLocalSecret();
+      const secret = activeSecret();
+      if (!secret) {
+        alert('未能載入隱藏詞，請重試');
+        return;
+      }
       if (HiddenWords.normalizeText(text) === HiddenWords.normalizeText(secret)) {
         alert('唔可以輸入隱藏詞本身');
         return;
@@ -1060,13 +1118,16 @@
     }
 
     async function resolveGuesses() {
-      if (!isHost() || advancing) return;
+      // 只有出題者持有 secret，由出題者結算（唔再由公開 RTDB 讀詞）
+      if (!amHinter() || advancing) return;
+      await maybeLoadLocalSecret();
+      const secret = activeSecret();
+      if (!secret) return;
       advancing = true;
       try {
         await ref().transaction((cur) => {
           if (!cur || cur.phase !== 'guessing') return cur;
           if (cur.guessesRevealed && cur.phase === 'resolve') return cur;
-          const secret = cur.secret?.target || '';
           const m = HiddenWords.scoreMultiplier(cur.bigRound || 1);
           if (!cur.scores) cur.scores = {};
           if (!cur.guessMap) cur.guessMap = {};
@@ -1131,6 +1192,7 @@
 
         // 本大回合完
         if (bigRound < BIG_ROUNDS) {
+          localSecret = '';
           await ref().update({
             phase: 'pick_word',
             pickRound: 2,
@@ -1138,10 +1200,10 @@
             stage: 1,
             turnIndex: 0,
             hinterId: order[0],
+            pickReady: {},
             hints: {},
             guessMap: {},
             guessesRevealed: false,
-            secret: { target: '' },
             revealWord: null,
             winners: [],
             bestHintPercent: 0,
@@ -1170,7 +1232,7 @@
       const key = Number(pickRound) === 2 ? 'r2' : 'r1';
       const players = Object.keys(raw?.players || {});
       if (!players.length) return false;
-      return players.every(id => !!(raw?.picks?.[id] && raw.picks[id][key]));
+      return players.every(id => !!(raw?.pickReady?.[id] && raw.pickReady[id][key]));
     }
 
     function allGuessersLocked() {
@@ -1181,7 +1243,18 @@
     }
 
     function maybeHostTick() {
-      if (!joined || !state || !isHost() || !raw) return;
+      if (!joined || !state || !raw) return;
+
+      // 出題者結算（持有 vault secret；唔限房主）
+      if (amHinter() && state.phase === 'guessing') {
+        const timeUp = state.guessDeadline && Date.now() >= state.guessDeadline;
+        if ((timeUp || allGuessersLocked()) && !raw.guessesRevealed) {
+          resolveGuesses();
+          return;
+        }
+      }
+
+      if (!isHost()) return;
 
       // 全員選詞完 → 開始第一位出題
       if (state.phase === 'pick_word' && allPicked(raw?.pickRound || state.pickRound || 1)) {
@@ -1212,15 +1285,6 @@
         return;
       }
 
-      // guess: all locked or timer
-      if (state.phase === 'guessing') {
-        const timeUp = state.guessDeadline && Date.now() >= state.guessDeadline;
-        if ((timeUp || allGuessersLocked()) && !raw.guessesRevealed) {
-          resolveGuesses();
-          return;
-        }
-      }
-
       // resolve linger then advance
       if (state.phase === 'resolve') {
         const at = raw.resolveAt || 0;
@@ -1230,14 +1294,16 @@
 
     window.resetToLobby = async () => {
       if (!isHost()) return;
+      localSecret = '';
+      const ids = Object.keys(raw?.players || {});
+      await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
         phase: 'lobby',
         bigRound: 1, stage: 1, pickRound: 1,
         turnOrder: [], turnIndex: 0, hinterId: null,
-        envelopes: {}, picks: {},
+        pickReady: {},
         hints: {}, guessMap: {},
         guessesRevealed: false,
-        secret: { target: '' },
         revealWord: null, winners: [],
         bestHintPercent: 0, finalClue: null,
         hintDeadline: null, guessDeadline: null,

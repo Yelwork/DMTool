@@ -616,7 +616,25 @@
   }
 
   function roomRef(db, code) {
-    return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}`);
+    // 公開局況；隱藏詞／信封在 vault，唔掛喺呢度
+    return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}/public`);
+  }
+
+  function vaultRef(db, code, uid) {
+    return db.ref(
+      `${HW.FB_ROOT}/${String(code || '').toUpperCase()}/vault/${String(uid || '')}`
+    );
+  }
+
+  /** 匿名登入後先准用 RTDB（要喺 Firebase Console 開 Anonymous） */
+  async function ensureFirebaseAuth() {
+    if (typeof firebase === 'undefined' || !firebase.auth) {
+      throw new Error('Firebase Auth 未載入');
+    }
+    const auth = firebase.auth();
+    if (auth.currentUser) return auth.currentUser;
+    const cred = await auth.signInAnonymously();
+    return cred.user;
   }
 
   /** Firebase RTDB 會把 JS array 存成 {0:…,1:…}；讀返要還原 */
@@ -703,14 +721,15 @@
       winners,
       scores: val.scores || {},
       pieces: val.pieces || {},
-      envelopes: normalizeEnvelopes(val.envelopes),
-      picks: val.picks || {},
+      // 信封／選詞／隱藏詞唔再經公開 snap 廣播
+      envelopes: {},
+      picks: {},
+      pickReady: val.pickReady || {},
       pickRound: Number(val.pickRound) || 1,
       turnLog: asArray(val.turnLog),
       updatedAt: val.updatedAt || 0,
       scoreMode: val.scoreMode || null,
-      // secret 只在本機／出題者 UI 顯示
-      _secretTarget: val.secret?.target || null,
+      _secretTarget: null,
     };
   }
 
@@ -855,6 +874,8 @@
     scoreSimilarity,
     lexicalPercent,
     roomRef,
+    vaultRef,
+    ensureFirebaseAuth,
     publicStateFromSnap,
     asArray,
     normalizeEnvelopes,
