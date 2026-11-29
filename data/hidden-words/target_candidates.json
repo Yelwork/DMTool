@@ -1,6 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "policy": "hk_written_default",
+  "pos_source": "wordpos",
   "candidates": [
     {
       "word": "茶餐廳",
@@ -364,7 +365,7 @@
     },
     {
       "word": "着數",
-      "pos": "形容詞",
+      "pos": "名詞",
       "definition": "划算有好處",
       "register": "colloquial"
     },
@@ -382,7 +383,7 @@
     },
     {
       "word": "屈機",
-      "pos": "動詞",
+      "pos": "形容詞",
       "definition": "遊戲或比賽大勝碾壓",
       "register": "colloquial"
     },
@@ -1300,13 +1301,13 @@
     },
     {
       "word": "咳嗽",
-      "pos": "動詞",
+      "pos": "名詞",
       "definition": "咳",
       "register": "written"
     },
     {
       "word": "頭痛",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "頭部疼痛",
       "register": "written"
     },
@@ -1324,7 +1325,7 @@
     },
     {
       "word": "優惠",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "特惠",
       "register": "written"
     },
@@ -1588,7 +1589,7 @@
     },
     {
       "word": "烹飪",
-      "pos": "動詞",
+      "pos": "名詞",
       "definition": "煮食",
       "register": "written"
     },
@@ -1600,7 +1601,7 @@
     },
     {
       "word": "運動",
-      "pos": "動詞",
+      "pos": "名詞",
       "definition": "體育活動",
       "register": "written"
     },
@@ -1714,7 +1715,7 @@
     },
     {
       "word": "可以",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：可以",
       "register": "written"
     },
@@ -1726,7 +1727,7 @@
     },
     {
       "word": "主要",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：主要",
       "register": "written"
     },
@@ -1750,7 +1751,7 @@
     },
     {
       "word": "知道",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：知道",
       "register": "written"
     },
@@ -1762,13 +1763,13 @@
     },
     {
       "word": "重要",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：重要",
       "register": "written"
     },
     {
       "word": "研究",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：研究",
       "register": "written"
     },
@@ -1804,7 +1805,7 @@
     },
     {
       "word": "代表",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：代表",
       "register": "written"
     },
@@ -1816,13 +1817,13 @@
     },
     {
       "word": "生活",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：生活",
       "register": "written"
     },
     {
       "word": "可能",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：可能",
       "register": "written"
     },
@@ -1834,7 +1835,7 @@
     },
     {
       "word": "一般",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：一般",
       "register": "written"
     },
@@ -1846,7 +1847,7 @@
     },
     {
       "word": "不同",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：不同",
       "register": "written"
     },
@@ -1870,7 +1871,7 @@
     },
     {
       "word": "管理",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：管理",
       "register": "written"
     },
@@ -1882,7 +1883,7 @@
     },
     {
       "word": "形成",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：形成",
       "register": "written"
     },
@@ -1906,7 +1907,7 @@
     },
     {
       "word": "具有",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：具有",
       "register": "written"
     },
@@ -1936,13 +1937,13 @@
     },
     {
       "word": "包括",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：包括",
       "register": "written"
     },
     {
       "word": "使用",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：使用",
       "register": "written"
     },
@@ -1954,7 +1955,7 @@
     },
     {
       "word": "教育",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：教育",
       "register": "written"
     },
@@ -1984,7 +1985,7 @@
     },
     {
       "word": "建立",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：建立",
       "register": "written"
     },
@@ -1996,7 +1997,7 @@
     },
     {
       "word": "提出",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提出",
       "register": "written"
     },
@@ -2044,13 +2045,13 @@
     },
     {
       "word": "基本",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：基本",
       "register": "written"
     },
     {
       "word": "自然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：自然",
       "register": "written"
     },
@@ -2074,7 +2075,7 @@
     },
     {
       "word": "改革",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：改革",
       "register": "written"
     },
@@ -2092,13 +2093,13 @@
     },
     {
       "word": "一直",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一直",
       "register": "written"
     },
     {
       "word": "得到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：得到",
       "register": "written"
     },
@@ -2140,7 +2141,7 @@
     },
     {
       "word": "提高",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提高",
       "register": "written"
     },
@@ -2152,7 +2153,7 @@
     },
     {
       "word": "提供",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提供",
       "register": "written"
     },
@@ -2170,7 +2171,7 @@
     },
     {
       "word": "十分",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：十分",
       "register": "written"
     },
@@ -2182,7 +2183,7 @@
     },
     {
       "word": "完成",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：完成",
       "register": "written"
     },
@@ -2200,13 +2201,13 @@
     },
     {
       "word": "增加",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：增加",
       "register": "written"
     },
     {
       "word": "一起",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一起",
       "register": "written"
     },
@@ -2218,7 +2219,7 @@
     },
     {
       "word": "非常",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：非常",
       "register": "written"
     },
@@ -2236,19 +2237,19 @@
     },
     {
       "word": "完全",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：完全",
       "register": "written"
     },
     {
       "word": "有些",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：有些",
       "register": "written"
     },
     {
       "word": "存在",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：存在",
       "register": "written"
     },
@@ -2266,7 +2267,7 @@
     },
     {
       "word": "甚至",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：甚至",
       "register": "written"
     },
@@ -2278,7 +2279,7 @@
     },
     {
       "word": "突然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：突然",
       "register": "written"
     },
@@ -2290,7 +2291,7 @@
     },
     {
       "word": "直接",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：直接",
       "register": "written"
     },
@@ -2308,7 +2309,7 @@
     },
     {
       "word": "不要",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不要",
       "register": "written"
     },
@@ -2332,7 +2333,7 @@
     },
     {
       "word": "成立",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：成立",
       "register": "written"
     },
@@ -2362,13 +2363,13 @@
     },
     {
       "word": "利用",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：利用",
       "register": "written"
     },
     {
       "word": "合作",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：合作",
       "register": "written"
     },
@@ -2380,7 +2381,7 @@
     },
     {
       "word": "精神",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：精神",
       "register": "written"
     },
@@ -2404,7 +2405,7 @@
     },
     {
       "word": "希望",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：希望",
       "register": "written"
     },
@@ -2416,25 +2417,25 @@
     },
     {
       "word": "重大",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：重大",
       "register": "written"
     },
     {
       "word": "引起",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：引起",
       "register": "written"
     },
     {
       "word": "取得",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：取得",
       "register": "written"
     },
     {
       "word": "了解",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：了解",
       "register": "written"
     },
@@ -2464,7 +2465,7 @@
     },
     {
       "word": "受到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：受到",
       "register": "written"
     },
@@ -2494,7 +2495,7 @@
     },
     {
       "word": "批准",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：批准",
       "register": "written"
     },
@@ -2512,7 +2513,7 @@
     },
     {
       "word": "支持",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：支持",
       "register": "written"
     },
@@ -2524,7 +2525,7 @@
     },
     {
       "word": "明白",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：明白",
       "register": "written"
     },
@@ -2542,7 +2543,7 @@
     },
     {
       "word": "成功",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：成功",
       "register": "written"
     },
@@ -2554,7 +2555,7 @@
     },
     {
       "word": "大量",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：大量",
       "register": "written"
     },
@@ -2578,13 +2579,13 @@
     },
     {
       "word": "多少",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：多少",
       "register": "written"
     },
     {
       "word": "接受",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：接受",
       "register": "written"
     },
@@ -2602,7 +2603,7 @@
     },
     {
       "word": "保持",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：保持",
       "register": "written"
     },
@@ -2614,7 +2615,7 @@
     },
     {
       "word": "另外",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：另外",
       "register": "written"
     },
@@ -2638,13 +2639,13 @@
     },
     {
       "word": "是否",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：是否",
       "register": "written"
     },
     {
       "word": "出去",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：出去",
       "register": "written"
     },
@@ -2674,13 +2675,13 @@
     },
     {
       "word": "安全",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：安全",
       "register": "written"
     },
     {
       "word": "注意",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：注意",
       "register": "written"
     },
@@ -2710,7 +2711,7 @@
     },
     {
       "word": "不可",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不可",
       "register": "written"
     },
@@ -2722,19 +2723,19 @@
     },
     {
       "word": "感到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：感到",
       "register": "written"
     },
     {
       "word": "似乎",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：似乎",
       "register": "written"
     },
     {
       "word": "真正",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：真正",
       "register": "written"
     },
@@ -2746,49 +2747,49 @@
     },
     {
       "word": "造成",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：造成",
       "register": "written"
     },
     {
       "word": "相同",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：相同",
       "register": "written"
     },
     {
       "word": "以前",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：以前",
       "register": "written"
     },
     {
       "word": "著名",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：著名",
       "register": "written"
     },
     {
       "word": "迅速",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：迅速",
       "register": "written"
     },
     {
       "word": "全面",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：全面",
       "register": "written"
     },
     {
       "word": "正是",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：正是",
       "register": "written"
     },
     {
       "word": "就是",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：就是",
       "register": "written"
     },
@@ -2806,13 +2807,13 @@
     },
     {
       "word": "集中",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：集中",
       "register": "written"
     },
     {
       "word": "正式",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：正式",
       "register": "written"
     },
@@ -2854,13 +2855,13 @@
     },
     {
       "word": "更加",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：更加",
       "register": "written"
     },
     {
       "word": "回答",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：回答",
       "register": "written"
     },
@@ -2884,7 +2885,7 @@
     },
     {
       "word": "容易",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：容易",
       "register": "written"
     },
@@ -2896,19 +2897,19 @@
     },
     {
       "word": "自由",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：自由",
       "register": "written"
     },
     {
       "word": "仍然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：仍然",
       "register": "written"
     },
     {
       "word": "民主",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：民主",
       "register": "written"
     },
@@ -2920,7 +2921,7 @@
     },
     {
       "word": "清楚",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：清楚",
       "register": "written"
     },
@@ -2956,13 +2957,13 @@
     },
     {
       "word": "重新",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：重新",
       "register": "written"
     },
     {
       "word": "出口",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：出口",
       "register": "written"
     },
@@ -2980,7 +2981,7 @@
     },
     {
       "word": "作出",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：作出",
       "register": "written"
     },
@@ -2992,7 +2993,7 @@
     },
     {
       "word": "通常",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：通常",
       "register": "written"
     },
@@ -3016,7 +3017,7 @@
     },
     {
       "word": "完善",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：完善",
       "register": "written"
     },
@@ -3040,13 +3041,13 @@
     },
     {
       "word": "巨大",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：巨大",
       "register": "written"
     },
     {
       "word": "命令",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：命令",
       "register": "written"
     },
@@ -3076,7 +3077,7 @@
     },
     {
       "word": "指出",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：指出",
       "register": "written"
     },
@@ -3094,7 +3095,7 @@
     },
     {
       "word": "努力",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：努力",
       "register": "written"
     },
@@ -3106,7 +3107,7 @@
     },
     {
       "word": "忽然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：忽然",
       "register": "written"
     },
@@ -3154,7 +3155,7 @@
     },
     {
       "word": "往往",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：往往",
       "register": "written"
     },
@@ -3202,19 +3203,19 @@
     },
     {
       "word": "真是",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：真是",
       "register": "written"
     },
     {
       "word": "有效",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：有效",
       "register": "written"
     },
     {
       "word": "尤其",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：尤其",
       "register": "written"
     },
@@ -3238,7 +3239,7 @@
     },
     {
       "word": "特殊",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：特殊",
       "register": "written"
     },
@@ -3262,19 +3263,19 @@
     },
     {
       "word": "立即",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：立即",
       "register": "written"
     },
     {
       "word": "相信",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：相信",
       "register": "written"
     },
     {
       "word": "投入",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：投入",
       "register": "written"
     },
@@ -3286,7 +3287,7 @@
     },
     {
       "word": "普通",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：普通",
       "register": "written"
     },
@@ -3316,19 +3317,19 @@
     },
     {
       "word": "封建",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：封建",
       "register": "written"
     },
     {
       "word": "大型",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：大型",
       "register": "written"
     },
     {
       "word": "竟然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：竟然",
       "register": "written"
     },
@@ -3340,7 +3341,7 @@
     },
     {
       "word": "反映",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：反映",
       "register": "written"
     },
@@ -3376,7 +3377,7 @@
     },
     {
       "word": "不再",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不再",
       "register": "written"
     },
@@ -3394,19 +3395,19 @@
     },
     {
       "word": "保障",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：保障",
       "register": "written"
     },
     {
       "word": "高速",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：高速",
       "register": "written"
     },
     {
       "word": "只能",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：只能",
       "register": "written"
     },
@@ -3418,7 +3419,7 @@
     },
     {
       "word": "不得",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不得",
       "register": "written"
     },
@@ -3436,19 +3437,19 @@
     },
     {
       "word": "肯定",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：肯定",
       "register": "written"
     },
     {
       "word": "回去",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：回去",
       "register": "written"
     },
     {
       "word": "接着",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：接着",
       "register": "written"
     },
@@ -3460,7 +3461,7 @@
     },
     {
       "word": "高度",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：高度",
       "register": "written"
     },
@@ -3472,7 +3473,7 @@
     },
     {
       "word": "回到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：回到",
       "register": "written"
     },
@@ -3508,13 +3509,13 @@
     },
     {
       "word": "良好",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：良好",
       "register": "written"
     },
     {
       "word": "到底",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：到底",
       "register": "written"
     },
@@ -3544,13 +3545,13 @@
     },
     {
       "word": "健康",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：健康",
       "register": "written"
     },
     {
       "word": "出版",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：出版",
       "register": "written"
     },
@@ -3568,13 +3569,13 @@
     },
     {
       "word": "立刻",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：立刻",
       "register": "written"
     },
     {
       "word": "正常",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：正常",
       "register": "written"
     },
@@ -3592,13 +3593,13 @@
     },
     {
       "word": "好像",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：好像",
       "register": "written"
     },
     {
       "word": "至少",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：至少",
       "register": "written"
     },
@@ -3616,13 +3617,13 @@
     },
     {
       "word": "一眼",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一眼",
       "register": "written"
     },
     {
       "word": "相互",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：相互",
       "register": "written"
     },
@@ -3652,7 +3653,7 @@
     },
     {
       "word": "理解",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：理解",
       "register": "written"
     },
@@ -3670,7 +3671,7 @@
     },
     {
       "word": "加上",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加上",
       "register": "written"
     },
@@ -3688,7 +3689,7 @@
     },
     {
       "word": "留下",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：留下",
       "register": "written"
     },
@@ -3700,7 +3701,7 @@
     },
     {
       "word": "行使",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：行使",
       "register": "written"
     },
@@ -3724,7 +3725,7 @@
     },
     {
       "word": "只好",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：只好",
       "register": "written"
     },
@@ -3736,7 +3737,7 @@
     },
     {
       "word": "矛盾",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：矛盾",
       "register": "written"
     },
@@ -3754,13 +3755,13 @@
     },
     {
       "word": "分配",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：分配",
       "register": "written"
     },
     {
       "word": "一致",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：一致",
       "register": "written"
     },
@@ -3796,7 +3797,7 @@
     },
     {
       "word": "最近",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：最近",
       "register": "written"
     },
@@ -3808,7 +3809,7 @@
     },
     {
       "word": "同意",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：同意",
       "register": "written"
     },
@@ -3820,25 +3821,25 @@
     },
     {
       "word": "掌握",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：掌握",
       "register": "written"
     },
     {
       "word": "普遍",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：普遍",
       "register": "written"
     },
     {
       "word": "招生",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：招生",
       "register": "written"
     },
     {
       "word": "天然",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：天然",
       "register": "written"
     },
@@ -3856,13 +3857,13 @@
     },
     {
       "word": "再次",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：再次",
       "register": "written"
     },
     {
       "word": "突出",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：突出",
       "register": "written"
     },
@@ -3886,7 +3887,7 @@
     },
     {
       "word": "修改",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：修改",
       "register": "written"
     },
@@ -3904,7 +3905,7 @@
     },
     {
       "word": "必要",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：必要",
       "register": "written"
     },
@@ -3916,31 +3917,31 @@
     },
     {
       "word": "表明",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：表明",
       "register": "written"
     },
     {
       "word": "主持",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：主持",
       "register": "written"
     },
     {
       "word": "常常",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：常常",
       "register": "written"
     },
     {
       "word": "遇到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：遇到",
       "register": "written"
     },
     {
       "word": "想起",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：想起",
       "register": "written"
     },
@@ -3958,7 +3959,7 @@
     },
     {
       "word": "早已",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：早已",
       "register": "written"
     },
@@ -3976,7 +3977,7 @@
     },
     {
       "word": "正在",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：正在",
       "register": "written"
     },
@@ -4000,7 +4001,7 @@
     },
     {
       "word": "有所",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：有所",
       "register": "written"
     },
@@ -4030,7 +4031,7 @@
     },
     {
       "word": "深入",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：深入",
       "register": "written"
     },
@@ -4072,7 +4073,7 @@
     },
     {
       "word": "果然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：果然",
       "register": "written"
     },
@@ -4084,7 +4085,7 @@
     },
     {
       "word": "加工",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加工",
       "register": "written"
     },
@@ -4096,7 +4097,7 @@
     },
     {
       "word": "加入",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加入",
       "register": "written"
     },
@@ -4108,19 +4109,19 @@
     },
     {
       "word": "解放",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：解放",
       "register": "written"
     },
     {
       "word": "逐步",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：逐步",
       "register": "written"
     },
     {
       "word": "下降",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：下降",
       "register": "written"
     },
@@ -4210,13 +4211,13 @@
     },
     {
       "word": "不久",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：不久",
       "register": "written"
     },
     {
       "word": "似的",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：似的",
       "register": "written"
     },
@@ -4258,7 +4259,7 @@
     },
     {
       "word": "互相",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：互相",
       "register": "written"
     },
@@ -4276,7 +4277,7 @@
     },
     {
       "word": "快速",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：快速",
       "register": "written"
     },
@@ -4300,13 +4301,13 @@
     },
     {
       "word": "降低",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：降低",
       "register": "written"
     },
     {
       "word": "慢慢",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：慢慢",
       "register": "written"
     },
@@ -4318,7 +4319,7 @@
     },
     {
       "word": "符合",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：符合",
       "register": "written"
     },
@@ -4342,13 +4343,13 @@
     },
     {
       "word": "伸手",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：伸手",
       "register": "written"
     },
     {
       "word": "各自",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：各自",
       "register": "written"
     },
@@ -4366,13 +4367,13 @@
     },
     {
       "word": "失去",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：失去",
       "register": "written"
     },
     {
       "word": "配合",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：配合",
       "register": "written"
     },
@@ -4396,7 +4397,7 @@
     },
     {
       "word": "加以",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加以",
       "register": "written"
     },
@@ -4408,7 +4409,7 @@
     },
     {
       "word": "必然",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：必然",
       "register": "written"
     },
@@ -4426,7 +4427,7 @@
     },
     {
       "word": "改善",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：改善",
       "register": "written"
     },
@@ -4450,7 +4451,7 @@
     },
     {
       "word": "不禁",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：不禁",
       "register": "written"
     },
@@ -4462,7 +4463,7 @@
     },
     {
       "word": "缺乏",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：缺乏",
       "register": "written"
     },
@@ -4486,19 +4487,19 @@
     },
     {
       "word": "投票",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：投票",
       "register": "written"
     },
     {
       "word": "完整",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：完整",
       "register": "written"
     },
     {
       "word": "考察",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：考察",
       "register": "written"
     },
@@ -4510,7 +4511,7 @@
     },
     {
       "word": "相比",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：相比",
       "register": "written"
     },
@@ -4522,13 +4523,13 @@
     },
     {
       "word": "吸收",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：吸收",
       "register": "written"
     },
     {
       "word": "流通",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：流通",
       "register": "written"
     },
@@ -4576,19 +4577,19 @@
     },
     {
       "word": "召集",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：召集",
       "register": "written"
     },
     {
       "word": "叫做",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：叫做",
       "register": "written"
     },
     {
       "word": "推出",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：推出",
       "register": "written"
     },
@@ -4606,19 +4607,19 @@
     },
     {
       "word": "出席",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：出席",
       "register": "written"
     },
     {
       "word": "理想",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：理想",
       "register": "written"
     },
     {
       "word": "究竟",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：究竟",
       "register": "written"
     },
@@ -4630,7 +4631,7 @@
     },
     {
       "word": "平衡",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：平衡",
       "register": "written"
     },
@@ -4648,7 +4649,7 @@
     },
     {
       "word": "不必",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：不必",
       "register": "written"
     },
@@ -4672,7 +4673,7 @@
     },
     {
       "word": "奇怪",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：奇怪",
       "register": "written"
     },
@@ -4690,25 +4691,25 @@
     },
     {
       "word": "密切",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：密切",
       "register": "written"
     },
     {
       "word": "招聘",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：招聘",
       "register": "written"
     },
     {
       "word": "一道",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一道",
       "register": "written"
     },
     {
       "word": "合理",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：合理",
       "register": "written"
     },
@@ -4720,7 +4721,7 @@
     },
     {
       "word": "放心",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：放心",
       "register": "written"
     },
@@ -4732,19 +4733,19 @@
     },
     {
       "word": "改造",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：改造",
       "register": "written"
     },
     {
       "word": "固定",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：固定",
       "register": "written"
     },
     {
       "word": "停止",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：停止",
       "register": "written"
     },
@@ -4762,13 +4763,13 @@
     },
     {
       "word": "避免",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：避免",
       "register": "written"
     },
     {
       "word": "休息",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：休息",
       "register": "written"
     },
@@ -4816,7 +4817,7 @@
     },
     {
       "word": "尚未",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：尚未",
       "register": "written"
     },
@@ -4828,13 +4829,13 @@
     },
     {
       "word": "一口",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一口",
       "register": "written"
     },
     {
       "word": "更新",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：更新",
       "register": "written"
     },
@@ -4846,7 +4847,7 @@
     },
     {
       "word": "自治",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：自治",
       "register": "written"
     },
@@ -4870,7 +4871,7 @@
     },
     {
       "word": "上升",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：上升",
       "register": "written"
     },
@@ -4882,7 +4883,7 @@
     },
     {
       "word": "成熟",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：成熟",
       "register": "written"
     },
@@ -4894,19 +4895,19 @@
     },
     {
       "word": "涉及",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：涉及",
       "register": "written"
     },
     {
       "word": "操作",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：操作",
       "register": "written"
     },
     {
       "word": "方便",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：方便",
       "register": "written"
     },
@@ -4930,7 +4931,7 @@
     },
     {
       "word": "建造",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：建造",
       "register": "written"
     },
@@ -4960,13 +4961,13 @@
     },
     {
       "word": "依然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：依然",
       "register": "written"
     },
     {
       "word": "微笑",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：微笑",
       "register": "written"
     },
@@ -5008,7 +5009,7 @@
     },
     {
       "word": "直播",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：直播",
       "register": "written"
     },
@@ -5026,7 +5027,7 @@
     },
     {
       "word": "反而",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：反而",
       "register": "written"
     },
@@ -5044,19 +5045,19 @@
     },
     {
       "word": "痛苦",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：痛苦",
       "register": "written"
     },
     {
       "word": "加速",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加速",
       "register": "written"
     },
     {
       "word": "不行",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不行",
       "register": "written"
     },
@@ -5074,13 +5075,13 @@
     },
     {
       "word": "接近",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：接近",
       "register": "written"
     },
     {
       "word": "重建",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：重建",
       "register": "written"
     },
@@ -5092,7 +5093,7 @@
     },
     {
       "word": "使得",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：使得",
       "register": "written"
     },
@@ -5104,13 +5105,13 @@
     },
     {
       "word": "加快",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：加快",
       "register": "written"
     },
     {
       "word": "生存",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：生存",
       "register": "written"
     },
@@ -5140,13 +5141,13 @@
     },
     {
       "word": "原始",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：原始",
       "register": "written"
     },
     {
       "word": "典型",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：典型",
       "register": "written"
     },
@@ -5164,7 +5165,7 @@
     },
     {
       "word": "害怕",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：害怕",
       "register": "written"
     },
@@ -5176,7 +5177,7 @@
     },
     {
       "word": "支付",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：支付",
       "register": "written"
     },
@@ -5188,7 +5189,7 @@
     },
     {
       "word": "居住",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：居住",
       "register": "written"
     },
@@ -5206,7 +5207,7 @@
     },
     {
       "word": "防止",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：防止",
       "register": "written"
     },
@@ -5224,7 +5225,7 @@
     },
     {
       "word": "依照",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：依照",
       "register": "written"
     },
@@ -5242,7 +5243,7 @@
     },
     {
       "word": "恐怕",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：恐怕",
       "register": "written"
     },
@@ -5290,7 +5291,7 @@
     },
     {
       "word": "至今",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：至今",
       "register": "written"
     },
@@ -5302,7 +5303,7 @@
     },
     {
       "word": "吸引",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：吸引",
       "register": "written"
     },
@@ -5326,7 +5327,7 @@
     },
     {
       "word": "初步",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：初步",
       "register": "written"
     },
@@ -5338,13 +5339,13 @@
     },
     {
       "word": "相似",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：相似",
       "register": "written"
     },
     {
       "word": "可惜",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：可惜",
       "register": "written"
     },
@@ -5356,7 +5357,7 @@
     },
     {
       "word": "不由得",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不由得",
       "register": "written"
     },
@@ -5374,7 +5375,7 @@
     },
     {
       "word": "引用",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：引用",
       "register": "written"
     },
@@ -5392,7 +5393,7 @@
     },
     {
       "word": "授予",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：授予",
       "register": "written"
     },
@@ -5416,7 +5417,7 @@
     },
     {
       "word": "剩下",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：剩下",
       "register": "written"
     },
@@ -5428,13 +5429,13 @@
     },
     {
       "word": "值得",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：值得",
       "register": "written"
     },
     {
       "word": "吩咐",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：吩咐",
       "register": "written"
     },
@@ -5452,7 +5453,7 @@
     },
     {
       "word": "上市",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：上市",
       "register": "written"
     },
@@ -5464,13 +5465,13 @@
     },
     {
       "word": "回家",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：回家",
       "register": "written"
     },
     {
       "word": "日益",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：日益",
       "register": "written"
     },
@@ -5494,7 +5495,7 @@
     },
     {
       "word": "微微",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：微微",
       "register": "written"
     },
@@ -5506,7 +5507,7 @@
     },
     {
       "word": "居然",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：居然",
       "register": "written"
     },
@@ -5524,7 +5525,7 @@
     },
     {
       "word": "依靠",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：依靠",
       "register": "written"
     },
@@ -5548,7 +5549,7 @@
     },
     {
       "word": "通知",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：通知",
       "register": "written"
     },
@@ -5566,19 +5567,19 @@
     },
     {
       "word": "不得不",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：不得不",
       "register": "written"
     },
     {
       "word": "投降",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：投降",
       "register": "written"
     },
     {
       "word": "分享",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：分享",
       "register": "written"
     },
@@ -5602,19 +5603,19 @@
     },
     {
       "word": "保存",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：保存",
       "register": "written"
     },
     {
       "word": "消失",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：消失",
       "register": "written"
     },
     {
       "word": "追求",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：追求",
       "register": "written"
     },
@@ -5626,37 +5627,37 @@
     },
     {
       "word": "熟悉",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：熟悉",
       "register": "written"
     },
     {
       "word": "人均",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：人均",
       "register": "written"
     },
     {
       "word": "流行",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：流行",
       "register": "written"
     },
     {
       "word": "合法",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：合法",
       "register": "written"
     },
     {
       "word": "深刻",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：深刻",
       "register": "written"
     },
     {
       "word": "繁殖",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：繁殖",
       "register": "written"
     },
@@ -5680,7 +5681,7 @@
     },
     {
       "word": "犯罪",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：犯罪",
       "register": "written"
     },
@@ -5692,19 +5693,19 @@
     },
     {
       "word": "等待",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：等待",
       "register": "written"
     },
     {
       "word": "通信",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：通信",
       "register": "written"
     },
     {
       "word": "最初",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：最初",
       "register": "written"
     },
@@ -5722,7 +5723,7 @@
     },
     {
       "word": "侵略",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：侵略",
       "register": "written"
     },
@@ -5740,7 +5741,7 @@
     },
     {
       "word": "提名",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提名",
       "register": "written"
     },
@@ -5764,7 +5765,7 @@
     },
     {
       "word": "包含",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：包含",
       "register": "written"
     },
@@ -5788,25 +5789,25 @@
     },
     {
       "word": "一路",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一路",
       "register": "written"
     },
     {
       "word": "只得",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：只得",
       "register": "written"
     },
     {
       "word": "注重",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：注重",
       "register": "written"
     },
     {
       "word": "激烈",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：激烈",
       "register": "written"
     },
@@ -5854,19 +5855,19 @@
     },
     {
       "word": "刺激",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：刺激",
       "register": "written"
     },
     {
       "word": "未必",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：未必",
       "register": "written"
     },
     {
       "word": "含有",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：含有",
       "register": "written"
     },
@@ -5884,13 +5885,13 @@
     },
     {
       "word": "忍不住",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：忍不住",
       "register": "written"
     },
     {
       "word": "不用",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：不用",
       "register": "written"
     },
@@ -5902,7 +5903,7 @@
     },
     {
       "word": "有限",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：有限",
       "register": "written"
     },
@@ -5920,13 +5921,13 @@
     },
     {
       "word": "自我",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：自我",
       "register": "written"
     },
     {
       "word": "人工",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：人工",
       "register": "written"
     },
@@ -5956,7 +5957,7 @@
     },
     {
       "word": "立法",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：立法",
       "register": "written"
     },
@@ -5974,13 +5975,13 @@
     },
     {
       "word": "好吃",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：好吃",
       "register": "written"
     },
     {
       "word": "享受",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：享受",
       "register": "written"
     },
@@ -5992,7 +5993,7 @@
     },
     {
       "word": "其次",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：其次",
       "register": "written"
     },
@@ -6004,13 +6005,13 @@
     },
     {
       "word": "享有",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：享有",
       "register": "written"
     },
     {
       "word": "治理",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：治理",
       "register": "written"
     },
@@ -6046,7 +6047,7 @@
     },
     {
       "word": "排列",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：排列",
       "register": "written"
     },
@@ -6082,7 +6083,7 @@
     },
     {
       "word": "基本上",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：基本上",
       "register": "written"
     },
@@ -6100,7 +6101,7 @@
     },
     {
       "word": "商量",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：商量",
       "register": "written"
     },
@@ -6130,13 +6131,13 @@
     },
     {
       "word": "古老",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：古老",
       "register": "written"
     },
     {
       "word": "污染",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：污染",
       "register": "written"
     },
@@ -6154,7 +6155,7 @@
     },
     {
       "word": "做到",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：做到",
       "register": "written"
     },
@@ -6190,25 +6191,25 @@
     },
     {
       "word": "正好",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：正好",
       "register": "written"
     },
     {
       "word": "一度",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：一度",
       "register": "written"
     },
     {
       "word": "探索",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：探索",
       "register": "written"
     },
     {
       "word": "富有",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：富有",
       "register": "written"
     },
@@ -6220,7 +6221,7 @@
     },
     {
       "word": "好好",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：好好",
       "register": "written"
     },
@@ -6250,37 +6251,37 @@
     },
     {
       "word": "感受",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：感受",
       "register": "written"
     },
     {
       "word": "呼吸",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：呼吸",
       "register": "written"
     },
     {
       "word": "修建",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：修建",
       "register": "written"
     },
     {
       "word": "自主",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：自主",
       "register": "written"
     },
     {
       "word": "提醒",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提醒",
       "register": "written"
     },
     {
       "word": "透露",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：透露",
       "register": "written"
     },
@@ -6304,19 +6305,19 @@
     },
     {
       "word": "延伸",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：延伸",
       "register": "written"
     },
     {
       "word": "禁止",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：禁止",
       "register": "written"
     },
     {
       "word": "有力",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：有力",
       "register": "written"
     },
@@ -6340,7 +6341,7 @@
     },
     {
       "word": "友好",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：友好",
       "register": "written"
     },
@@ -6358,25 +6359,25 @@
     },
     {
       "word": "大叫",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：大叫",
       "register": "written"
     },
     {
       "word": "差不多",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：差不多",
       "register": "written"
     },
     {
       "word": "截止",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：截止",
       "register": "written"
     },
     {
       "word": "前往",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：前往",
       "register": "written"
     },
@@ -6388,7 +6389,7 @@
     },
     {
       "word": "大力",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：大力",
       "register": "written"
     },
@@ -6412,7 +6413,7 @@
     },
     {
       "word": "不如",
-      "pos": "名詞",
+      "pos": "副詞",
       "definition": "常用詞彙：不如",
       "register": "written"
     },
@@ -6436,7 +6437,7 @@
     },
     {
       "word": "提升",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：提升",
       "register": "written"
     },
@@ -6448,7 +6449,7 @@
     },
     {
       "word": "黑暗",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：黑暗",
       "register": "written"
     },
@@ -6460,7 +6461,7 @@
     },
     {
       "word": "悠久",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：悠久",
       "register": "written"
     },
@@ -6478,7 +6479,7 @@
     },
     {
       "word": "保留",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：保留",
       "register": "written"
     },
@@ -6490,13 +6491,13 @@
     },
     {
       "word": "私人",
-      "pos": "名詞",
+      "pos": "形容詞",
       "definition": "常用詞彙：私人",
       "register": "written"
     },
     {
       "word": "小心",
-      "pos": "名詞",
+      "pos": "動詞",
       "definition": "常用詞彙：小心",
       "register": "written"
     },
