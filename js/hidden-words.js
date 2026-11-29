@@ -22,6 +22,8 @@
     GUESS_SECONDS: 5 * 60, // 猜題時限
     START_PIECES: 3, // 開局皮斯
     MIN_PLAYERS: 2,
+    PRESENCE_TIMEOUT_MS: 2 * 60 * 1000, // 2 分鐘無心跳 → 自動踢出
+    HEARTBEAT_MS: 15 * 1000, // 心跳間隔
     embedder: null,
     embedCache: new Map(),
     scoreMode: 'fallback',

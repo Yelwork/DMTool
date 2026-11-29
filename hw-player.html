@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw11"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw12"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -190,6 +190,8 @@
     const START_PIECES = HW.START_PIECES;
     const MIN_PLAYERS = HW.MIN_PLAYERS;
     const NAME_MAX = 16;
+    const PRESENCE_TIMEOUT_MS = HW.PRESENCE_TIMEOUT_MS || 120000;
+    const HEARTBEAT_MS = HW.HEARTBEAT_MS || 15000;
 
     let roomCode = ROOM;
     let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
@@ -202,6 +204,8 @@
     let scoringBusy = false;
     let advancing = false;
     let localPieceUsed = false;
+    let heartbeatIv = null;
+    let lastPurgeAt = 0;
 
     localStorage.setItem('hw_player_id', playerId);
     const nameEl = document.getElementById('player-name');
@@ -336,8 +340,18 @@
 
       document.getElementById('scoreboard').innerHTML = (state.players || []).map(p => {
         const me = p.id === playerId;
-        return `<span class="text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name)} <span class="tabular-nums">${scoreOf(p.id)}分</span> · <span class="text-violet-300">${piecesOf(p.id)}皮斯</span></span>`;
+        const seen = Number(p.lastSeen) || 0;
+        const stale = seen && (Date.now() - seen > PRESENCE_TIMEOUT_MS / 2);
+        const kickBtn = (isHost() && !me)
+          ? `<button type="button" data-kick="${escapeHtml(p.id)}" class="hw-kick ml-1 text-[10px] font-black text-rose-300 underline">踢</button>`
+          : '';
+        const hostMark = p.id === state.hostId ? ' ·房主' : '';
+        const staleMark = stale ? ' ·離線?' : '';
+        return `<span class="inline-flex items-center text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name || '?')}${hostMark}${staleMark} <span class="tabular-nums ml-1">${scoreOf(p.id)}分</span> · <span class="text-violet-300">${piecesOf(p.id)}皮斯</span>${kickBtn}</span>`;
       }).join('');
+      document.querySelectorAll('.hw-kick').forEach((btn) => {
+        btn.addEventListener('click', () => kickPlayer(btn.getAttribute('data-kick')));
+      });
 
       const inLobby = state.phase === 'lobby';
       document.getElementById('host-actions').classList.toggle('hidden', !(isHost() && inLobby));
@@ -550,7 +564,7 @@
             return {
               code: roomCode, phase: 'lobby', bigRound: 1, stage: 1,
               hostId: playerId, hostName: playerName,
-              players: { [playerId]: { name: playerName, joinedAt: Date.now() } },
+              players: { [playerId]: { name: playerName, joinedAt: Date.now(), lastSeen: Date.now() } },
               scores: { [playerId]: 0 },
               pieces: { [playerId]: START_PIECES },
               envelopes: {}, picks: {}, hints: {}, guessMap: {},
@@ -567,6 +581,7 @@
             ...(cur.players[playerId] || {}),
             name: playerName,
             joinedAt: cur.players[playerId]?.joinedAt || Date.now(),
+            lastSeen: Date.now(),
           };
           if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
           if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
@@ -596,23 +611,138 @@
       joined = true;
       if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
 
-      // 斷線時從房間移除自己；若自己係房主則清 hostId
+      // 硬斷線：離開頁面時移除自己
       const pRef = ref().child('players/' + playerId);
       pRef.onDisconnect().remove();
       ref().child('scores/' + playerId).onDisconnect().remove();
-      // host 清理用 transaction 太重；斷線後其他人可接管
+      ref().child('pieces/' + playerId).onDisconnect().remove();
+
+      startHeartbeat();
 
       const handler = ref().on('value', (snap) => {
         raw = snap.val();
         state = HiddenWords.publicStateFromSnap(raw);
         if (state) state.code = roomCode;
-        // 房主已離線（唔喺 players）→ 自動讓第一位在線玩家可開始
+
+        // 被踢／逾時移出
+        if (joined && raw && raw.players && !raw.players[playerId]) {
+          handleRemovedFromRoom('你已離開房間（被踢或逾時離線）');
+          return;
+        }
+
         render();
         maybeHostTick();
+        maybePurgeStale();
       });
-      unsub = () => ref().off('value', handler);
+      unsub = () => {
+        ref().off('value', handler);
+        stopHeartbeat();
+      };
       render();
     };
+
+    function startHeartbeat() {
+      stopHeartbeat();
+      const beat = () => {
+        if (!joined) return;
+        ref().child('players/' + playerId + '/lastSeen').set(Date.now()).catch(() => {});
+      };
+      beat();
+      heartbeatIv = setInterval(beat, HEARTBEAT_MS);
+    }
+
+    function stopHeartbeat() {
+      if (heartbeatIv) {
+        clearInterval(heartbeatIv);
+        heartbeatIv = null;
+      }
+    }
+
+    function handleRemovedFromRoom(msg) {
+      stopHeartbeat();
+      if (unsub) { try { unsub(); } catch (_) {} unsub = null; }
+      joined = false;
+      state = null;
+      raw = null;
+      alert(msg || '你已離開房間');
+      const btn = document.getElementById('btn-join');
+      if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+      document.getElementById('game-panel').classList.add('hidden');
+      document.getElementById('join-panel').classList.remove('hidden');
+    }
+
+    /** 從房間資料結構移除一位玩家（kick／逾時共用） */
+    function stripPlayer(cur, pid) {
+      if (!cur || !pid) return cur;
+      if (cur.players) delete cur.players[pid];
+      if (cur.scores) delete cur.scores[pid];
+      if (cur.pieces) delete cur.pieces[pid];
+      if (cur.envelopes) delete cur.envelopes[pid];
+      if (cur.picks) delete cur.picks[pid];
+      if (cur.guessMap) delete cur.guessMap[pid];
+      const order = HiddenWords.asArray(cur.turnOrder).map(String).filter((id) => id !== pid);
+      cur.turnOrder = order;
+      if (cur.hostId === pid) {
+        const next = Object.keys(cur.players || {})[0] || null;
+        cur.hostId = next;
+        cur.hostName = next && cur.players[next] ? cur.players[next].name : '';
+      }
+      if (cur.hinterId === pid || (order.length && cur.turnIndex >= order.length)) {
+        // 出題者被移走：回大廳避免卡死
+        cur.phase = 'lobby';
+        cur.hinterId = null;
+        cur.turnIndex = 0;
+        cur.hintDeadline = null;
+        cur.guessDeadline = null;
+        cur.secret = { target: '' };
+      } else if (order.length) {
+        const idx = Math.min(Number(cur.turnIndex) || 0, order.length - 1);
+        cur.turnIndex = idx;
+        cur.hinterId = order[idx];
+      }
+      cur.updatedAt = Date.now();
+      return cur;
+    }
+
+    window.kickPlayer = async (pid) => {
+      if (!isHost() || !pid || pid === playerId) return;
+      const name = pmap()[pid]?.name || pid;
+      if (!confirm(`踢走「${name}」？`)) return;
+      await ref().transaction((cur) => {
+        if (!cur || !cur.players?.[pid]) return cur;
+        return stripPlayer(cur, pid);
+      });
+    };
+
+    async function maybePurgeStale() {
+      if (!joined || !raw || !isHost()) return;
+      const now = Date.now();
+      if (now - lastPurgeAt < 5000) return; // 最多 5 秒掃一次
+      lastPurgeAt = now;
+      const players = raw.players || {};
+      const stale = Object.keys(players).filter((pid) => {
+        if (pid === playerId) return false;
+        const seen = Number(players[pid]?.lastSeen) || Number(players[pid]?.joinedAt) || 0;
+        // 無 lastSeen 嘅舊資料：用 joinedAt；若都好舊就踢
+        if (!seen) return true;
+        return now - seen >= PRESENCE_TIMEOUT_MS;
+      });
+      if (!stale.length) return;
+      await ref().transaction((cur) => {
+        if (!cur || !cur.players) return cur;
+        let changed = false;
+        stale.forEach((pid) => {
+          if (cur.players[pid]) {
+            const seen = Number(cur.players[pid].lastSeen) || Number(cur.players[pid].joinedAt) || 0;
+            if (!seen || Date.now() - seen >= PRESENCE_TIMEOUT_MS) {
+              stripPlayer(cur, pid);
+              changed = true;
+            }
+          }
+        });
+        return changed ? cur : undefined;
+      });
+    }
 
     window.claimHost = async () => {
       if (!joined) return;
@@ -1087,7 +1217,7 @@
       });
     };
 
-    setInterval(() => { updateTimer(); maybeHostTick(); }, 300);
+    setInterval(() => { updateTimer(); maybeHostTick(); maybePurgeStale(); }, 300);
 
     document.getElementById('hint-input').addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitHint();
