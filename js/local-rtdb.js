@@ -1,6 +1,6 @@
 /**
- * 本機 RTDB／Auth 後備：Firebase Anonymous Auth 未開或雲端失敗時用 localStorage。
- * 同裝置多分頁可同步；唔含雲端憑證。
+ * 本機 RTDB／Auth 後備：只喺 Firebase SDK／CDN 完全載入唔到時用。
+ * 同裝置多分頁可同步；跨手機／瀏覽器唔通——唔好喺雲端 SDK 仍可用時覆蓋 firebase。
  */
 (function (global) {
   const STORE_KEY = "dmtool_local_rtdb_v1";

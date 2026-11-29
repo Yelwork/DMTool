@@ -208,7 +208,24 @@ async function main() {
   }
   await screenshot(clientA, 'hw-gh-playerA-boot');
 
-  // Default single room HW1 — name only
+  // Default single room HW1 — name only; clear stale local room first
+  await evalExpr(
+    clientA,
+    `(() => { try { localStorage.removeItem('dmtool_local_rtdb_v1'); } catch(_){} return true; })()`,
+    false,
+  );
+  await evalExpr(clientA, `location.reload()`, false);
+  await sleep(2500);
+  try {
+    await waitFor(
+      clientA,
+      `(() => {
+        const t = document.getElementById('asset-status')?.textContent || '';
+        return t.includes('詞庫') || t.includes('本機') || t.includes('Embedding') || t.includes('雲端');
+      })()`,
+      45000,
+    );
+  } catch (_) {}
   const roomCode = await evalExpr(
     clientA,
     `(() => (window.HiddenWords?.HW?.DEFAULT_ROOM || 'HW1'))()`,
