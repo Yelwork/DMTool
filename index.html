@@ -9,14 +9,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="戰役助手">
-    <link rel="manifest" href="manifest.json?v=20261111-playersalign1">
-    <link rel="apple-touch-icon" href="icon-192.png?v=20261111-playersalign1">
+    <link rel="manifest" href="manifest.json?v=20261129-playersalign2">
+    <link rel="apple-touch-icon" href="icon-192.png?v=20261129-playersalign2">
     <title>TRPG 戰役助手</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script>
-    // cache-bust: 20261111-playersalign1 — clear old SW/cache, then install self-destructing SW
+    // cache-bust: 20261129-playersalign2 — clear old SW/cache, then install self-destructing SW
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => {
     regs.forEach(r => r.unregister());
@@ -188,58 +188,25 @@ if (window.caches) {
 <div class="container mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
             <h1 class="text-xl font-bold tracking-wider"><i class="fa-solid fa-dragon mr-2"></i>戰役助手：礦坑 & 冰塔峰</h1>
             
-            <!-- BGM 播放器區塊 -->
-            <div class="flex items-center gap-2 bg-gray-800 p-1 rounded-lg border border-gray-600 shadow-inner">
-                <i class="fa-solid fa-music text-gray-400 pl-2 text-sm"></i>
-                <select id="bgm-select" onchange="changeBGM()" class="bg-gray-700 text-white text-xs rounded outline-none border border-gray-500 py-1.5 px-2 cursor-pointer max-w-[150px] sm:max-w-[200px] truncate custom-scrollbar">
-                    <option value="">🔇 停播 / 選擇音樂...</option>
-                    
-                    <optgroup label="🏙️ 城市與酒館 (City & Tavern)">
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Three_Coins_for_the_Bard%20-%20happy%20forest.mp3">🍃 吟遊詩人的三枚硬幣 (歡樂森林/酒館)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Tankards_on_the_Table-Rowdy%20Tavern.mp3">🍻 桌上的大酒杯 (吵鬧酒館)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/The_Gilded_Gambit-Royal%20Castle.mp3">👑 鍍金的博弈 (皇家城堡)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Cobblestone_Revelry-Bustling%20City.mp3">🏙️ 鵝卵石上的狂歡 (繁華城市)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Seven_Veils_of_Grace%20-%20Sacred%20Shrine%20Altar.mp3">⛪ 恩典七重紗 (神聖神龕/祭壇)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Between_the_Orchard_Stones%20-%20Small%20Remote%20Village.mp3">🏡 果園石塊之間 (偏遠小村莊)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Beneath_the_Rowan_Tree%20-%20Lively%20Village%20Festival.mp3">🎊 羅文樹下 (熱鬧村莊慶典)</option>
-		  </optgroup>
-
-                    <optgroup label="🌲 野外與探索 (Wilderness & Exploration)">
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Under_the_Sleeping_Canopy-Night%20Grassland.mp3">🌙 沉睡天篷之下 (夜晚/草原)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/The_Morning_at_the_Citadel%20-%20Noon%20Grassland.mp3">☀️ 堡壘之晨 (正午/草原)</option>                  14:31 7/10/2026
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/First_Light_on_Ancient_Boughs-village.mp3">🌲 古老樹枝上的晨光 (村莊/平靜)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Footsteps_in_the_Undergrowth-Grassland%20Sudden%20Event.mp3">🐾 灌木叢中的腳步聲 (草原/突發事件)</option>
- 		</optgroup>
-
-                    <optgroup label="⚔️ 一般戰鬥 (Combat & Encounters)">
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Ambush_at_the_Narrow_Pass%20-%20Legendary%20Fight%202.mp3">⚔️ 伏擊！(狹道遭遇戰)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/When_the_Mountains_Bow-Mob%20Fight.mp3">⚔️ 當群山低頭 (小怪/群體戰鬥)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/The_Beast_at_the_Threshold%20-%20normal%20Fight.mp3">🐺 門檻之獸 (一般戰鬥)</option>
-                    </optgroup>
-
-                    <optgroup label="🐉 地下城與礦坑 (Dungeons & Caves)">
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/The_Sunless_Path%20-%20dungeon.mp3">🦇 無日之徑 (地下城探索)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Beneath_the_Stone_Vault-Dungeon%20-%20Middle%20Section.mp3">🧱 石穹之下 (地下城/中段探索)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Breath_of_the_Sunless_Deep-Dungeon%20-%20Just%20Entered.mp3">🦇 無日深淵的氣息 (地下城/剛進入)</option>
-                    </optgroup>
-
-                    <optgroup label="🔥 BOSS 戰鬥 (Boss Battles)">
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Command_Of_The_Fallen_Keep%20-%20Legendary%20Fight.mp3">⚔️ 隕落堡壘的指揮 (BOSS戰)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/Where_Giants_Fall-Dungeon%20-%20Epic%20Boss%20Fight.mp3">🔥 巨人倒下之處 (地下城/史詩BOSS戰)</option>
-<option value="https://cdn.jsdelivr.net/gh/Yelwork/DMTool@main/King_of_Ash%20-%20dragon%20fight.mp3">🐉 灰燼之王 (巨龍戰鬥)</option>
-                    </optgroup>
-
-                    <optgroup label="🎭 懸疑、劇情與結算 (Story & Mood)">
-                        <option value="YOUR_GITHUB_LINK_26">👁️ 26. 諾斯克的凝視</option>
-                        <option value="YOUR_GITHUB_LINK_27">👻 27. 女妖阿嘉莎的悲嘆</option>
-                        <option value="YOUR_GITHUB_LINK_28">✨ 28. 發現星月熔爐</option>
-                        <option value="YOUR_GITHUB_LINK_29">🩸 29. 英雄的倒下</option>
-                        <option value="YOUR_GITHUB_LINK_30">🏆 30. 勝利與歸鄉</option>
-                    </optgroup>
-                </select>
-<audio id="bgm-player" controls loop class="h-8 w-60 sm:w-80 md:w-96 rounded shadow-sm"></audio>
+            <!-- 音樂迷你播放器（曲目庫在「音樂」分頁） -->
+            <div id="music-mini" class="flex flex-wrap items-center gap-1.5 bg-gray-800 p-1.5 rounded-lg border border-gray-600 shadow-inner max-w-full">
+                <button type="button" onclick="switchTab('tab-music')" class="min-h-[36px] px-2 rounded-md bg-gray-700 text-amber-300 text-xs font-black border border-gray-500" title="開啟音樂庫"><i class="fa-solid fa-music"></i></button>
+                <div id="music-scene-bar" class="flex flex-wrap gap-1"></div>
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <button type="button" id="music-btn-toggle" onclick="toggleMusicPlay()" class="min-h-[36px] min-w-[36px] rounded-md bg-gray-700 text-white border border-gray-500" title="播放／暫停"><i class="fa-solid fa-play"></i></button>
+                    <button type="button" onclick="stopMusic()" class="min-h-[36px] min-w-[36px] rounded-md bg-gray-700 text-white border border-gray-500" title="停止"><i class="fa-solid fa-stop"></i></button>
+                    <div class="min-w-0 max-w-[140px] sm:max-w-[200px]">
+                        <div id="music-now-title" class="text-[11px] font-bold text-white truncate leading-tight">尚未選曲</div>
+                        <div id="music-now-sub" class="text-[10px] text-gray-400 truncate leading-tight">快捷鍵 1–5 · Space 停 · M 靜音</div>
+                    </div>
+                    <label class="flex items-center gap-1 text-gray-300 text-xs" title="音量">
+                        <i class="fa-solid fa-volume-low text-[10px]"></i>
+                        <input type="range" id="music-volume" min="0" max="100" value="70" class="w-16 sm:w-24 accent-amber-400" oninput="setMusicVolume(this.value)">
+                    </label>
+                </div>
+                <audio id="bgm-player" loop class="hidden"></audio>
             </div>
-        </div>     
+        </div>
 
 
 <nav class="container mx-auto px-2 flex space-x-1 overflow-x-auto custom-scrollbar pb-1">
@@ -247,6 +214,7 @@ if (window.caches) {
     <button onclick="switchTab('tab-runsheets')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-list-check mr-2"></i>跑團卡</button>
     <button onclick="switchTab('tab-monsters')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-dragon mr-2"></i>怪物速查</button>
     <button onclick="switchTab('tab-combat')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-swords mr-2"></i>戰鬥／玩家</button>
+    <button onclick="switchTab('tab-music')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-music mr-2"></i>音樂</button>
     <button onclick="switchTab('tab-session')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-pen-to-square mr-2"></i>場次筆記</button>
     <button onclick="switchTab('tab-locations')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-map-pin mr-2"></i>地點與NPC</button>
 <button onclick="switchTab('tab-map')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-map mr-2"></i>地圖</button>
@@ -261,6 +229,7 @@ if (window.caches) {
     <button onclick="switchTab('tab-houserules')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-scroll mr-2"></i>House Rules</button>
     <button onclick="switchTab('tab-ref')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-book-bookmark mr-2"></i>5e 規則速查</button>
 	<button onclick="switchTab('tab-minigames')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-gamepad mr-2"></i>採集小遊戲</button>
+    <button onclick="switchTab('tab-hiddenwords')" class="tab-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-t-lg whitespace-nowrap"><i class="fa-solid fa-eye-slash mr-2"></i>隱藏詞語</button>
 </nav>
     </header>
 
@@ -343,6 +312,32 @@ if (window.caches) {
         </div>
         <div id="monster-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
+</div>
+
+<!-- 跑團音樂庫 -->
+<div id="tab-music" class="tab-content max-w-6xl mx-auto pb-16">
+  <div class="bg-white rounded-xl shadow border p-4 sm:p-5 mb-4">
+    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+      <div>
+        <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-music mr-2 text-amber-600"></i>跑團音樂庫</h2>
+        <p class="text-sm text-gray-500 mt-0.5">本機曲目 · 分類／搜尋／收藏 · 頂欄可隨時切場景（快捷鍵 1–5）</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="playMusicScene('combat')" class="min-h-[40px] px-3 rounded-lg bg-red-600 text-white text-sm font-black shadow">⚔️ 戰鬥曲</button>
+        <button type="button" onclick="stopMusic()" class="min-h-[40px] px-3 rounded-lg bg-gray-100 border text-sm font-bold">停止</button>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-3">
+      <input type="search" id="music-search" placeholder="搜尋曲目、情緒、標籤…" oninput="renderMusicLibrary()" class="flex-1 min-w-[180px] min-h-[40px] px-3 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-300">
+      <label class="flex items-center gap-2 text-sm font-bold text-gray-600 px-2">
+        <input type="checkbox" id="music-loop" checked onchange="syncMusicLoop()" class="accent-amber-600"> 循環
+      </label>
+    </div>
+    <div id="music-scene-chips" class="flex flex-wrap gap-2 mb-3"></div>
+    <div id="music-cat-bar" class="flex flex-wrap gap-1.5 mb-4"></div>
+    <div id="music-track-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    <p id="music-status" class="text-xs text-gray-400 mt-3">載入曲目中…</p>
+  </div>
 </div>
 
 <!-- 戰鬥先攻／狀態追蹤 -->
@@ -508,6 +503,44 @@ if (window.caches) {
                 <div class="overflow-x-auto max-h-[600px] border rounded custom-scrollbar shadow-inner"><table class="w-full text-sm text-left"><thead class="bg-gray-800 text-white sticky top-0 z-10"><tr><th class="px-3 py-2">物品名稱</th><th class="px-3 py-2 text-yellow-400">價格</th><th class="px-2 py-2 text-center text-xs">村莊</th><th class="px-2 py-2 text-center text-xs">城鎮</th><th class="px-2 py-2 text-center text-xs">城市</th><th class="px-3 py-2 text-xs text-gray-400">分類</th></tr></thead><tbody id="store-table-body" class="bg-white divide-y"></tbody></table></div>
             </div>
         </div>
+
+
+<!-- 隱藏詞語（廣東話／DM 出題） -->
+<div id="tab-hiddenwords" class="tab-content max-w-4xl mx-auto pb-16">
+  <div class="bg-white rounded-xl shadow border p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語</h2>
+      <button type="button" onclick="hwOpenPlayerPage()" class="min-h-[40px] px-4 rounded-lg bg-indigo-600 text-white text-sm font-black">打開玩家遊戲</button>
+    </div>
+    <p class="text-sm text-gray-600 leading-relaxed">
+      遊戲在玩家頁（對齊《魔鬼的計謀 3》）：2 大回合、信封抽 5 詞選隱藏詞、出題最多 3 階段（每階 15 分鐘／10 個名詞）、≥95% 或滿 10 詞開猜、5 分鐘同時亮牌、皮斯可加一答；猜中得分、防守成功依階段得分，第 2 回合倍。
+    </p>
+    <div class="rounded-xl border border-indigo-100 bg-indigo-50/70 p-4 space-y-2 text-sm text-indigo-950">
+      <div class="font-black">玩家連結</div>
+      <code class="block text-xs break-all bg-white border rounded-lg px-3 py-2">./hw-player.html</code>
+      <button type="button" onclick="hwOpenPlayerPage()" class="w-full sm:w-auto min-h-[44px] px-4 rounded-lg bg-amber-500 text-gray-900 font-black">在新視窗開啟</button>
+    </div>
+    <div class="hidden" aria-hidden="true">
+      <input id="hw-room" type="hidden" value="HW1" />
+      <input id="hw-target" type="text" />
+      <input id="hw-puzzle-url" value="./data/hidden-words/puzzles/latest.json" />
+      <input id="hw-hint" type="text" />
+      <input id="hw-manual-pct" type="number" />
+      <input id="hw-score-api" type="text" />
+      <input type="checkbox" id="hw-written-only" checked />
+      <input type="checkbox" id="hw-show-target" checked />
+      <div id="hw-suggest-list"></div>
+      <div id="hw-hint-board"></div>
+      <div id="hw-guess-board"></div>
+      <div id="hw-players"></div>
+      <div id="hw-fb-status"></div>
+      <div id="hw-puzzle-status"></div>
+      <div id="hw-score-status"></div>
+      <div id="hw-suggest-status"></div>
+      <button id="hw-btn-hint" type="button"></button>
+    </div>
+  </div>
+</div>
 
 <!-- 採集小遊戲 -->
 <div id="tab-minigames" class="tab-content max-w-6xl mx-auto pb-10">
@@ -1127,9 +1160,14 @@ if (window.caches) {
     // ✨ 故事聖經高光任務
     // ==========================================
     { id: "sb1", ty: "Main", n: "班吉的守護時刻（玻璃杖抉擇）", src: "故事聖經", d: "擊敗玻璃杖後的關鍵抉擇。\n\n【選項一】手下留情，交給席爾達審判：玻璃杖沉默不語，席爾達決定親自押送回無冬城。\n\n【選項二】逼問情報：玻璃杖道出黑蜘蛛是卓爾阿爾札克（在迴音洞穴），隨即觸發血脈詛咒自爆。班吉本能召喚藤蔓護盾保護全隊與席爾達。\n\n察覺 DC18 可發現玻璃杖身上的黑色蜘蛛狀血脈印記。", obj: ["選擇是否逼問玻璃杖", "（選項二）班吉召喚藤蔓護盾", "保護全隊與席爾達", "獲得黑蜘蛛情報或將玻璃杖押送"], rw: "情報解鎖／班吉高光 + 席爾達心碎" },
-    { id: "sb2", ty: "Main", n: "唐的復仇與聖物奪回", src: "故事聖經", d: "在波浪回音洞中，唐破解巴倫的傷害轉移鎖鏈機制，擊殺叛徒巴倫，救出被囚禁的父親，並奪回部落聖物「翡翠沃土石」。", obj: ["破解傷害轉移機制", "擊殺巴倫·黑鋼", "救出唐的父親", "奪回翡翠沃土石"], rw: "聖物歸還 + 唐的復仇完成" },
+    { id: "sb2", ty: "Main", n: "唐的復仇與聖物奪回", src: "故事聖經", d: "在波浪回音洞中，唐破解巴倫的傷害轉移鎖鏈機制，擊殺叛徒巴倫，救出被囚禁的父親，並奪回部落聖物「翡翠沃土石」。\n\n（與 sb4 事件序銜接：石頭曾被巴倫騙走；父可能已不在洞中而在幽暗地——桌面依實際進度調整。）", obj: ["破解傷害轉移機制", "擊殺巴倫·黑鋼", "救出唐的父親（或取得幽暗地線索）", "奪回翡翠沃土石"], rw: "聖物歸還 + 唐的復仇完成／幽暗地伏筆" },
     { id: "sb3", ty: "Main", n: "茶葉的大家姐時刻 + 督督的舊帳", src: "故事聖經", d: "茶葉解放督督後，督督認定她為「大家姐」。\n\n【後續支線：樹林深處的舊帳】前往雷樹村途中遭遇紅標幫殘黨熊地精莫斯克（穿鐵甲）挾持督督。茶葉以隱匿+偷襲精準破甲救出督督，完成高光。", obj: ["解放督督", "遭遇莫斯克伏擊", "茶葉精準破甲救援", "鞏固大家姐羈絆"], rw: "督督忠誠 + 茶葉高光" },
-];
+    { id: "sb4", ty: "Main", n: "唐的翡翠沃土石與父親", src: "故事聖經 2026-11-12", d: "唐（獸人）家族守護「翡翠沃土石」。他曾用過石頭：代價是智力下降＋完全失去那段記憶；只有父親知道。巴倫騙走石頭後唐離村追尋；白龍 Cryovain 佔領冰塔峰，村落被波及；唐回來見冰封殘骸，父親已被賣到幽暗地（灰矮人之手）。\n\n【翡翠沃土石】能恢復被抽走生命力的土地；需儀式啟動；代價是失去一部分自己。起源傾向：自然神祇／德魯伊傳承（土地的守護者）。", obj: ["釐清石頭下落與儀式用法", "追巴倫／聖物線索", "尋找父親在幽暗地的下落", "決定先救父或先找石頭"], rw: "聖物線推進 + 父子線伏筆" },
+    { id: "sb5", ty: "Main", n: "漢克的枯萎土地", src: "故事聖經 2026-11-12", d: "漢克（石巨人後裔）拒絕開山鑿石、改當農夫；滿月可化為野獸。沉默行動派、不懂幽默、保護同伴。目標：找出家鄉作物枯萎原因並恢復土地。與鬼婆的關係只是土地被影響的副作用，不是他的主線目標。\n\n【與唐連結】唐的翡翠沃土石可恢復土地；兩人都需要這塊石頭。漢克：「我的家鄉，也需要這個。」", obj: ["調查家鄉枯萎成因", "與唐合作取得／理解翡翠沃土石", "評估是否必須與鬼婆交涉"], rw: "土地淨化線 + 唐漢克羈絆" },
+    { id: "sb6", ty: "Main", n: "鬼婆主線（凡戴林占卜師）", src: "故事聖經 2026-11-12", d: "表面是凡戴林占卜師，實際是靈魂收集者、主線 Boss。能力：攔截穿越星界的靈魂、占卜、心理操控；使用散塔林、冰、死的力量；曾欺騙凱爾。\n\n【操控】後悔／希望／恐懼／逐步加深／切斷退路。\n【交易例】救狼魂→未來承諾；情報→一段記憶；傳話→讓玩家當信使。\n【對唐】可能用「父親還活著」或石頭下落做交易。", obj: ["識破占卜師真實身份", "記錄她對各 PC／NPC 的交易", "保護被攔截的靈魂", "準備終局對抗"], rw: "主線 Boss 線推進" },
+    { id: "sb7", ty: "Main", n: "玻璃杖靈魂與要脅西爾達", src: "故事聖經 2026-11-12", d: "玻璃杖與西爾達（Sildar）是多年拍檔，暗中互相喜歡卻沒說出口。玻璃杖為保護西爾達與凡戴林才當紅標幫首領，沒有殺害好人。\n\n鬼婆計劃：玻璃杖自爆死亡 → 攔截其靈魂 → 要脅西爾達成為棋子。\n可能台詞：「你喜歡她，對吧？她也喜歡你。可惜你們都沒說。現在，你想告訴她嗎？」", obj: ["處理玻璃杖自爆／死亡節點", "追蹤被攔截的玻璃杖靈魂", "支援西爾達抵抗要脅", "決定是否讓兩人坦白心意"], rw: "西爾達／玻璃杖情感線 + 鬼婆籌碼" },
+    { id: "sb8", ty: "Main", n: "白龍對唐：人形戰士與神的介入", src: "故事聖經 2026-11-12", d: "日後 Boss：白龍先以人形（戰士，建議 GWM；Nat 20 約 4d6+15）出現。若對唐打出 Nat 20 且傷害致死，接敘事：白龍一手插進唐胸口，台詞「你哋嚟我嘅土地。殺我嘅人。踏我嘅地方。呢個就係下場。」然後變回龍形態。\n\n神（土地的守護者）出現：恢復唐的智力，但不還記憶；告知已付過代價、父親知道石頭的事、還有選擇。唐醒來思考變清楚，仍失憶，感覺欠了什麼。", obj: ["準備人形戰士版白龍數據", "觸發條件：對唐 Nat20 致死", "演出神介入與智力恢復", "留下「還有選擇」的懸念"], rw: "唐高潮敘事 + 智力恢復（失憶保留）" },
+]
         let locs = [
     // ==========================================
     // 🌲 凡戴爾的失落礦坑 (Lost Mine of Phandelver)
@@ -1144,7 +1182,7 @@ if (window.caches) {
         {n:"哈莉亞·松頓 (Halia Thornton)", r:"礦業公會長／散塔林會特務", d:"精明幹練的女性，凡戴爾礦業交易所負責人。", b:"bg-amber-50 border-amber-200", i:"【性格】精明、野心勃勃、耐心、危險。\\n【背景】散塔林會秘密特務，經營礦業交易所。\\n【目標】消滅玻璃杖並接管紅印幫，最終讓散塔林會控制凡戴爾。\\n【細節】開出100gp懸賞活捉玻璃杖並取得他的信件。願意提供情報換取合作，但會在背後算計。可成為強大的盟友或敵人。\n【修正】玻璃杖與散塔林無關。\n【重要】伊琳娜所持散塔林信件的簽名為哈莉亞，顯示她與米拉巴散塔林活動有直接關聯。"},
         {n:"達蘭·埃德馬斯 (Daran Edermath)", r:"半精靈退役戰士／鐵拳教團", d:"果園主人，銀髮超過百歲的前冒險者。", b:"bg-amber-50 border-amber-200", i:"【性格】正義感強、謹慎、樂於助人、對陌生人有戒心。\\n【背景】鐵拳教團成員，退休後在凡戴爾經營蘋果園，雇用失業礦工。\\n【目標】清除鎮上的邪惡勢力。\\n【細節】鼓勵玩家主動出擊紅印幫，並給予老貓頭鷹井的調查任務。對公正的玩家會提供住宿與情報支持。"},
         {n:"修女 蓋瑞爾 (Sister Garaele)", r:"精靈牧師 / 豎琴手同盟", d:"泰摩拉的牧師，照料幸運神龕。", b:"bg-amber-50 border-amber-200", i:"【性格】學者型、友善、有點不適應荒野、有點不確定。\\n【背景】豎琴手同盟特工，信仰泰摩拉。\\n【目標】尋找弓形法師的法術書。\\n【細節】剛從康尼貝利回來時受傷休養。發布女妖阿嘉莎任務，提供一把鑲寶石的銀梳子作為贈禮。成功後給予3瓶治療藥水。可提供魔法治療與情報。"},
-        {n:"席爾達·哈爾溫特 (Sildar Hallwinter)", r:"人類老兵", d:"獲救後駐紮於鎮長辦公室。", b:"bg-blue-50 border-blue-200", i:"【性格】善良但說話克制。\\n【目標】找到剛德倫與伊阿諾，重建凡戴爾秩序。\\n【細節】懸賞玻璃杖，積極尋找剛德倫下落。會協助玩家處理鎮上事務，並提供獅盟相關情報。是連接主線的重要盟友。"}
+        {n:"席爾達·哈爾溫特 (Sildar Hallwinter)", r:"人類老兵／獅盟", d:"獲救後駐紮於鎮長辦公室；與玻璃杖暗中互相喜歡。", b:"bg-blue-50 border-blue-200", i:"【性格】善良、克制、樂於助人。\n【目標】找到剛德倫與伊阿諾，重建凡戴爾秩序。\n【細節】懸賞玻璃杖；是連接主線的重要盟友。\n【故事聖經】與玻璃杖多年拍檔、暗中互許但沒說出口。鬼婆可能用玻璃杖靈魂要脅他：「你喜歡她，對吧？她也喜歡你……現在，你想告訴她嗎？」"}
     ]},
     {c:2, n:"凡戴爾鎮 - 商家與平民", d:"提供補給、住宿與八卦情報的地方。", nl:[
         {n:"托布倫·石山 (Toblen Stonehill)", r:"人類旅店老闆", d:"石山旅店的老闆，友善且消息靈通。", b:"bg-green-50 border-green-200", i:"【性格】熱情、健談、消息靈通、家庭觀念強。\\n【背景】從三野豬鎮來的前淘金者，發現自己更適合經營旅店。\\n【目標】經營好旅店，保護家人。\\n【細節】旅店是打聽八卦的好地方，會透露許多鎮民的煩惱與紅印幫動態。妻子特里萊娜負責廚房，兒子皮普常在附近玩耍。"},
@@ -1156,7 +1194,7 @@ if (window.caches) {
         {n:"米爾娜·登德拉 (Mirna Dendrar)", r:"人類平民", d:"木匠的遺孀，與兒女一起被紅印幫綁架。", b:"bg-yellow-50 border-yellow-200", i:"【性格】感激、堅強、保護孩子。\\n【背景】丈夫提爾在莊園遇害，與兩個女兒被關押。\\n【目標】保護孩子並報恩。\\n【細節】獲救後會透露雷樹村草藥店廢墟下方藏有傳家寶翡翠項鍊（價值200gp）作為報答。"}
     ]},
     {c:2, n:"特雷森莊園地下", d:"被紅印幫惡棍佔據的廢棄莊園地下室。", nl:[
-        {n:"玻璃杖 / 伊阿諾·阿爾布雷克 (Glasstaff / Iarno Albrek)", r:"人類法師", d:"紅印幫首領，背叛獅盟的前法師。", b:"bg-red-50 border-red-200", i:"【性格】傲慢、自私、怯懦、精於算計。\\n【背景】前獅盟成員，被派往凡戴爾後背叛，成為黑蜘蛛的手下。\\n【目標】為黑蜘蛛服務並擴張勢力。\\n【細節】遇到危險會毫不猶豫地喝下隱形藥水從密道逃跑。持有玻璃法杖。與黑蜘蛛有書信往來。可被活捉以完成哈莉亞的任務。"},
+        {n:"玻璃杖 / 伊阿諾·阿爾布雷克 (Glasstaff / Iarno Albrek)", r:"人類法師／紅標幫首領", d:"紅印幫首領；故事聖經中為保護西爾達與凡戴林而接下首領之位。", b:"bg-red-50 border-red-200", i:"【性格】表面傲慢算計；【故事聖經】實則守護西爾達與凡戴林，沒有殺害好人。\n【背景】前獅盟成員；與西爾達是多年拍檔，暗中互相喜歡卻沒說出口。\n【目標】官方線：為黑蜘蛛服務。故事線：保護所愛之人與小鎮。\n【細節】遇險會喝隱形藥水從密道逃；持玻璃法杖。\n【鬼婆計劃】自爆死亡後靈魂被鬼婆攔截，用來要脅西爾達成為棋子。"},
         {n:"諾斯克 (Nothic)", r:"異怪", d:"獨眼裂隙守衛，曾經是個法師。", b:"bg-purple-50 border-purple-200", i:"【性格】神經質、貪婪、好奇。\\n【背景】曾經是法師，被轉化為諾斯克。\\n【目標】收集魔法物品與知識。\\n【細節】會讀心術。可以用魔法物品或鮮肉賄賂牠換取情報（包括玻璃杖的身份），不一定要戰鬥。"},
         {n:"卓普 (Droop)", r:"哥布林", d:"被紅印幫欺凌的可憐蟲。", b:"bg-gray-100 border-gray-300", i:"【性格】極度膽小、可憐、可被感化。\\n【背景】被紅印幫抓來當苦力與笑柄。\\n【目標】生存。\\n【細節】經常嚇暈。可以被玩家收編為嚮導或吉祥物。知道基地內部一些秘密，可提供有用情報。"}
     ]},
@@ -1225,7 +1263,7 @@ if (window.caches) {
         {n:"莫斯柯 (Moesko)", r:"半獸人塔洛斯祭司", d:"守衛燈塔的隱士，心臟被取出作為燈塔光源。", b:"bg-red-50 border-red-200", i:"【細節】燈塔綠光會引誘船隻觸礁。擊敗海灘鷹身女妖與莫斯柯，並破壞其發光的心臟可停止威脅。可獲得魔法物品。"}
     ]},
     {c:5, n:"冰塔峰堡壘", d:"白龍的巢穴，最終威脅所在。", nl:[
-        {n:"克萊尤溫 / 冰吼 (Cryovain)", r:"青年白龍", d:"殘忍、貪婪的青年白龍，冰塔峰的主要威脅。", b:"bg-red-50 border-red-200", i:"【性格】兇猛、殘忍、受飢餓與貪婪驅使。\\n【背景】青年白龍，佔據冰塔峰堡壘。\\n【目標】建立領地並捕食。\\n【細節】會在區域內隨機出現攻擊。生命值損失超過10點會撤退回巢穴長休。擊敗它是冒險的最終目標。堡壘內還有其他威脅。"},
+        {n:"克萊尤溫 / 冰吼 (Cryovain)", r:"青年白龍／人形戰士", d:"殘忍、貪婪的青年白龍；故事聖經中可先以人形戰士現身。", b:"bg-red-50 border-red-200", i:"【性格】兇猛、殘忍、受飢餓與貪婪驅使。\n【背景】佔領冰塔峰；獸人村落被波及，唐的家鄉遭冰封。\n【目標】建立領地並報復踏入其土地者。\n【細節】區域內隨機出現；HP 損失超過10點會撤退長休。\n【故事聖經·Boss】先以人形戰士出現（建議戰士+GWM；Nat 20 約 4d6+15）。若對唐打出 Nat 20 且傷害致死：敘事一手插進胸口＋粵語台词，再變回龍形態；觸發「土地的守護者」介入（恢復唐智力、不還記憶）。"},
         {n:"石冷掠奪者 (Stone-Cold Reavers)", r:"人類掠奪者", d:"佔據堡壘部分區域的掠奪者團伙。", b:"bg-gray-100 border-gray-300", i:"【細節】包括西琳·冬月等人。可交涉或戰鬥。"}
     ]},
 
@@ -1272,13 +1310,19 @@ if (window.caches) {
         {n:"翁米爾 (Unmiel)", r:"精靈勞工", d:"失蹤鎮民；未婚夫在鎮上尋找他。", b:"bg-yellow-50 border-yellow-200", i:"【細節】第6章失蹤名單。"},
         {n:"拉姆博與薇奧蕾 (Wramble & Violet)", r:"侏儒車匠／水豚", d:"失蹤侏儒車匠與其坐騎水豚。", b:"bg-yellow-50 border-yellow-200", i:"【細節】第6章失蹤名單；薇奧蕾一併失蹤。"}
     ]},
-    {c:99, n:"故事聖經角色 (Story Bible)", d:"跨團主角與關鍵夥伴的詳細設定。", nl:[
-        {n:"唐 (Tang)", r:"純血獸人狂戰士 (Lv3)", d:"混亂善良，原苔爪氏族農夫。", b:"bg-green-50 border-green-200", i:"【動機】奪回被巴倫騙走的聖物「翡翠沃土石」、營救父親、向巴倫復仇。\n【背景】在塔莎之吻之前被巴倫欺騙，為了救父與找回神石而離開部落旅行，中途遭遇塔莎之吻。\n【父親被賣原因】父親曾是苔爪氏族的戰士，對地脈有特殊感應。灰矮人需要這種「活體陣眼」來穩定他們在幽暗地域的腐化儀式。\n【性格】心智如孩童般純真。"},
-        {n:"漢克 (Hank)", r:"歌利亞月亮圈德魯伊 (Lv3)", d:"中立善良，溫和農夫。", b:"bg-green-50 border-green-200", i:"【動機】追查塔莎之吻引發的農田枯萎，淨化被毒化的地脈。\n【背景】放棄高山傳統，滿月下覺醒大地神力。"},
+    {c:99, n:"故事聖經角色 (Story Bible)", d:"跨團主角、主線 Boss 與關鍵聖物（交接 2026-11-12）。", nl:[
+        {n:"唐 (Tang)", r:"純血獸人狂戰士", d:"混亂善良；家族守護翡翠沃土石的獸人。", b:"bg-green-50 border-green-200", i:"【核心】獸人，家族守護「翡翠沃土石」。曾用過石頭：智力下降＋完全失去那段記憶；只有父親知道。初心未變，仍想幫助人。下意識會把手放在土地上；提到「恢復土地」或「代價」時會安靜。有時做夢（躺在地上被注視），醒來不記得；對冰／白龍有不安。\n【父親】知道石頭用法與代價，從來沒用過（「我還想記得你」）；教過唐後後悔。村落被滅時逃過，後被賣到幽暗地（灰矮人之手）。唐目擊最後一波，看到父親被拖走。\n【事件序】①巴倫騙走石頭→②唐離村追→③Cryovain 佔領冰塔峰、村落被波及→④唐回見冰封殘骸、父已被帶走→⑤父輾轉賣到幽暗地。\n【動機】找回石頭、救父、向巴倫復仇。\n【待決】誰告知父在幽暗地？灰矮人買父原因？石頭目前下落？先救父或先找石？再次用石代價細節？"},
+        {n:"漢克 (Hank)", r:"石巨人後裔／月亮圈德魯伊", d:"拒絕開山鑿石的農夫；滿月可化獸。", b:"bg-green-50 border-green-200", i:"【核心】石巨人後裔，拒絕開山鑿石、跑去當農夫；滿月可化為野獸。性格：沉默、行動派、不懂幽默、保護同伴。\n【目標】找出家鄉作物枯萎原因，恢復土地。跟鬼婆的關係只是土地被影響的「副作用」，不是主線目標。\n【與唐】唐的翡翠沃土石可恢復土地；兩人都需要這塊石頭。漢克：「我的家鄉，也需要這個。」"},
+        {n:"鬼婆／盲眼索拉（占卜師）", r:"靈魂收集者・主線 Boss", d:"表面凡戴林占卜師，實際攔截星界靈魂。", b:"bg-purple-50 border-purple-200", i:"【身份】表面：凡戴林占卜師。實際：靈魂收集者、主線 Boss。\n【能力】攔截穿越星界的靈魂、占卜、心理操控；用散塔林、冰、死的力量；曾欺騙凱爾。\n【操控】後悔／給予希望／製造恐懼／逐步加深／切斷退路。\n【籌碼】玻璃杖靈魂要脅 Sildar；對唐可用「父親還活著」或石頭下落；攔截狼魂（呀甘、小蕉）讓其求救作誘餌。\n【交易例】救狼魂→未來承諾；情報→一段記憶；傳話→讓玩家當信使。\n【待決】占卜師外貌定稿；對各 NPC 具體交易；玻璃杖靈魂清醒程度。\n【外貌暫定】灰白布纏眼（動星界時滲血）、銀白髮＋烏鴉／幼狼趾骨簪、蠟白膚／指尖發黑、深紫炭灰披肩；氣味＝融雪＋腐葉＋鐵鏽。招牌：無火黑鐵提燈。"},
+        {n:"翡翠沃土石", r:"部落聖物／土地神器", d:"能恢復被抽走生命力的土地。", b:"bg-emerald-50 border-emerald-300", i:"【效果】恢復被抽走生命力的土地。\n【啟動】需要儀式；只有唐的父親知道正確用法。\n【代價】使用者失去一部分自己（唐：記憶＋智力）。\n【起源】傾向自然神祇／德魯伊傳承——「土地的守護者」。\n【現況】曾被巴倫騙走；下落待決。\n【連結】漢克家鄉枯萎亦需要此石。"},
+        {n:"唐的父親", r:"苔爪氏族／幽暗地俘虜", d:"知道翡翠沃土石儀式與代價；從未使用。", b:"bg-yellow-50 border-yellow-200", i:"【性格】愛子至深——「我還想記得你」故從未用石。教過唐用法後後悔。\n【遭遇】村落被白龍勢力波及時逃過，後被賣到幽暗地（灰矮人之手）。唐目擊他被拖走。\n【待決】灰矮人買下的具體原因；誰把下落告訴唐。"},
+        {n:"土地的守護者", r:"自然神祇／德魯伊傳承", d:"與翡翠沃土石起源相關；白龍高潮時可介入。", b:"bg-green-50 border-green-300", i:"【介入條件】白龍對唐 Nat20 致死敘事後出現。\n【作為】恢復唐的智力，但不還記憶；告知：已付過代價、父親知道石頭的事、還有選擇。\n【唐之後】醒來思考變清楚，仍失憶，感覺欠了什麼。\n【待決】具體神名與更多設定。"},
+        {n:"呀甘 & 小蕉（狼魂）", r:"被馴服的狼・靈魂體", d:"打地精時被殺；一週後向施琳求救。", b:"bg-indigo-50 border-indigo-200", i:"【事件】兩隻被馴服的狼，打地精時被殺；約一星期後以靈魂體向法師施琳求救。\n【鬼婆】攔截它們，讓它們痛苦並指引玩家去找占卜師。\n【救援】需交易＋收集材料（含星銀粉）做儀式；可作「靈魂收集」主題的小規模測試。詳見跑團卡「狼魂｜靈魂收集者」。"},
+        {n:"玻璃杖 & 西爾達（情感線）", r:"拍檔／未說出口的喜歡", d:"鬼婆用玻璃杖靈魂要脅西爾達的核心籌碼。", b:"bg-pink-50 border-pink-200", i:"【關係】多年工作拍檔；暗中互相喜歡，都沒說出口，單身。玻璃杖為保護西爾達與凡戴林才當紅標幫首領，沒有殺害好人。\n【鬼婆計劃】玻璃杖自爆→攔截靈魂→要脅西爾達成棋子。\n【可能台詞】「你喜歡她，對吧？她也喜歡你。可惜你們都沒說。現在，你想告訴她嗎？」"},
         {n:"伊琳娜 (Elexa)", r:"人類神聖之魂術士 (Lv3)", d:"中立善良，具備警覺專長。", b:"bg-green-50 border-green-200", i:"【動機】調查凡戴林散塔林陰謀。\n【關鍵線索】信件簽名為哈莉亞·松頓。\n【身世迷團】不知魔法血脈源自何處（遠古巨龍眷顧？狂野魔法誤擊？）。\n【12歲事件】冬天暴風雪中為救凍僵流浪狗，雙掌爆發金紅色火焰，差點燒毀村莊。因村民恐懼而在大雪夜離開。\n【流浪歲月】學會像狼一樣睡覺，極度警覺。曾在矮人礦道與要塞周邊徘徊，學會矮人語。矮人們稱她為「被幸運女神吻過的孩子」（多次奇蹟生還）。\n【轉折】在地精襲擊農莊時第一次主動使用火焰救人，找到生命意義。\n【現況】攜帶散塔林信件南下凡戴林繼續調查。"},
-        {n:"凱爾 (Yelwork)", r:"人類法師（暗線DMPC）", d:"左眼為木製義眼。", b:"bg-green-50 border-green-200", i:"【狀態】看破鬼婆部分幻象後脫隊潛入幽暗地域。\n【背景】與蕾歐娜交易復活（木義眼）。「師傅在環遊世界」是蕾歐娜的謊言，真師傅正被囚禁。\n【揭示節點3】木義眼可讓蕾歐娜在特定條件下短暫控制凱爾（將製作被操縱時刻）。\n【揭示節點4】某NPC協助修復懷錶，使其能抵抗詛咒並保護玩家。"},
+        {n:"凱爾 (Yelwork)", r:"人類法師（暗線DMPC）", d:"左眼為木製義眼；曾被鬼婆／蕾歐娜欺騙。", b:"bg-green-50 border-green-200", i:"【狀態】看破鬼婆部分幻象後脫隊潛入幽暗地域。\n【背景】與蕾歐娜交易復活（木義眼）。「師傅在環遊世界」是蕾歐娜的謊言，真師傅正被囚禁。\n【揭示節點3】木義眼可讓蕾歐娜在特定條件下短暫控制凱爾（將製作被操縱時刻）。\n【揭示節點4】某NPC協助修復懷錶，使其能抵抗詛咒並保護玩家。\n【鬼婆】鬼婆曾欺騙凱爾；與其靈魂／交易線相關。"},
         {n:"茶葉·布妮", r:"半身人遊蕩者", d:"凡戴爾英雄。", b:"bg-green-50 border-green-200", i:"【角色】剿滅紅標幫的英雄，督督的「大家姐」。目前擔任新團擔保人。\n【高光】樹林舊帳中精準破甲救出督督。\n【目標】保護督督與凡戴林的弱小者，追查仍可能威脅小鎮的紅標幫殘黨與黑蜘蛛餘黨。\n【長期】在凡戴林建立一個能讓像督督這樣的人安心生活的地方。"},
-        {n:"施琳·伊菲凱爾", r:"高等精靈法師", d:"茶葉的搭檔。", b:"bg-green-50 border-green-200", i:"【角色】經歷礦坑前期章節，提供戰力與情報支援。歐格馬信徒。\n【目標】記錄並理解凡戴林周邊的魔法異變（地脈腐化、黑蜘蛛詛咒、鬼婆魔法），防止知識被濫用。\n【長期】尋找能安全封印或淨化異界魔法的方法，同時守護茶葉與隊伍的秘密。"},
+        {n:"施琳·伊菲凱爾", r:"高等精靈法師", d:"茶葉的搭檔；狼魂求救的對象。", b:"bg-green-50 border-green-200", i:"【角色】經歷礦坑前期章節，提供戰力與情報支援。歐格馬信徒。\n【狼魂】呀甘／小蕉死後約一週以靈魂體向她求救（見狼魂跑團卡）。\n【目標】記錄並理解凡戴林周邊的魔法異變（地脈腐化、黑蜘蛛詛咒、鬼婆魔法），防止知識被濫用。\n【長期】尋找能安全封印或淨化異界魔法的方法，同時守護茶葉與隊伍的秘密。"},
         {n:"班吉 (Benji)", r:"覺醒德魯伊 (18歲)", d:"無冬城馬廄少年。", b:"bg-green-50 border-green-200", i:"【外貌】亂蓬蓬稻草色短髮、滿臉雀斑、過大厚皮圍裙、大草叉。\n【高光】玻璃杖自爆時召喚藤蔓護盾拯救全隊與西爾達。\n【師傅】拜了雷樹村的德魯伊為師傅。\n【未來目標】學習控制自然之力，成為能保護同伴的真正守護者；同時協助淨化被腐化的地脈。"},
         {n:"督督", r:"地精", d:"茶葉的小弟。", b:"bg-green-50 border-green-200", i:"【背景】被黑蜘蛛手下轉賣至紅標幫地下室當奴隸。\n【轉折】被茶葉解放後認定她為大家姐。\n【後續】樹林舊帳中被莫斯克挾持，被茶葉救出。"}
     ]}
@@ -1805,7 +1849,7 @@ function clearNpcHistory() {
             tips: ["終局前先問玩家想保護誰／犧牲什麼。","PDF：Briny Maze / Endless Void / Wrapping Up。","原文朗讀框仍以 PDF 為準。"]
           },
           {
-            id: "wolf1", book: "1人團", title: "狼魂｜靈魂收集者", pages: "交接文件 2026-11-10（暫定，可再修）", level: "施琳 1人團",
+            id: "wolf1", book: "1人團", title: "狼魂｜靈魂收集者", pages: "交接文件 2026-11-10／故事線交接 2026-11-12", level: "施琳 1人團",
             goal: "施琳午夜抉擇：狼魂求救→取材料→銀霧古泉與盲眼索拉（鬼婆）交易→「最後一撲」只救一魂；之後可銜接打鬼婆時的死靈玻璃杖機制。",
             quests: [],
             npcs: ["施琳（PC）","呀甘（狼魂）","小蕉（狼魂）","盲眼索拉／占卜師","死靈玻璃杖（伊亞諾）","西爾達／席爾達","修女加雷爾"],
@@ -1827,6 +1871,29 @@ function clearNpcHistory() {
               "操控手法：後悔／希望／恐懼／逐步加深／切斷退路。",
               "待補：西爾達被逼的具體阻撓、拒絕／違約懲罰、施琳等級與法術表。",
               "1人團節奏：每次只逼一個抉擇；10分鐘顯現當倒數時鐘。"
+            ]
+          },
+          {
+            id: "handoff112", book: "故事聖經", title: "交接｜唐·漢克·鬼婆·玻璃杖", pages: "交接文件 2026-11-12", level: "跨線主軸",
+            goal: "把唐／翡翠沃土石、漢克枯萎土地、鬼婆靈魂收集、玻璃杖×西爾達要脅、白龍對唐高潮，收成可跑的主線與待決清單。",
+            quests: ["sb2","sb4","sb5","sb6","sb7","sb8"],
+            npcs: ["唐","漢克","鬼婆／盲眼索拉","翡翠沃土石","唐的父親","土地的守護者","玻璃杖","西爾達","呀甘","小蕉","Cryovain","施琳","凱爾"],
+            flow: [
+              {id:"h1a", t:"唐線：石頭與記憶", d:"曾用石→失智失憶；父親知情未用；下意識觸地、忌談「代價」、夢境被注視、懼冰／白龍"},
+              {id:"h1b", t:"唐線：事件序", d:"巴倫騙石→離村追→Cryovain 佔冰塔峰／村落被波及→回見冰封、父被拖走→父賣入幽暗地"},
+              {id:"h1c", t:"漢克線：枯萎土地", d:"拒絕開山的農夫／滿月化獸；查枯萎、恢復土地；鬼婆只是副作用；需要翡翠沃土石"},
+              {id:"h1d", t:"鬼婆主線", d:"占卜師皮→靈魂收集者；攔截星界魂；操控五步；對唐／狼魂／玻璃杖／西爾達下鉤"},
+              {id:"h1e", t:"玻璃杖×西爾達", d:"互許未宣；玻璃杖為守護而當首領；自爆→魂被截→要脅西爾達（台詞見 NPC）"},
+              {id:"h1f", t:"狼魂測試事件", d:"呀甘／小蕉被截→引去占卜師→交易＋材料儀式（見狼魂跑團卡）"},
+              {id:"h1g", t:"白龍高潮（預埋）", d:"人形戰士現身；對唐 Nat20 致死→插胸台詞→變龍；土地守護者恢復智力不還記憶"}
+            ],
+            tips: [
+              "交接日：2026-11-12。相關原稿：唐的故事線／翡翠沃土石設定／狼魂劇情交接／靈感庫。",
+              "待決·唐：誰告知父在幽暗地？灰矮人買父原因？石頭下落？先救父或先找石？再次用石代價？",
+              "待決·鬼婆：占卜師外貌定稿；對各 NPC 交易內容；玻璃杖靈魂清醒度。",
+              "待決·其他：土地守護者神名；白龍人形完整數據（暫：戰士+GWM，Nat20≈4d6+15）。",
+              "汉克：「我的家鄉，也需要這個。」可當兩人同時盯上石頭的桌面台詞。",
+              "與「狼魂｜靈魂收集者」跑團卡並用；打鬼婆本體時接死靈玻璃杖機制。"
             ]
           }
         ];
@@ -1973,6 +2040,8 @@ function switchTab(t) {
         renderCmb();
         renderCmbLog();
     }
+    if (t === 'tab-music') renderMusicLibrary();
+    if (t === 'tab-hiddenwords') hwOnShow();
 }
 
 let savedQuests = JSON.parse(localStorage.getItem('dm_saved_quests') || '{}');
@@ -3320,65 +3389,283 @@ function generateWebDungeon() {
     setH('dungeon-info', infoHtml);
 }
 
-// BGM 控制邏輯 (含淡入淡出 Fade In/Out)
-        let fadeInterval;
-        window.changeBGM = () => {
-            const player = document.getElementById('bgm-player');
-            const select = document.getElementById('bgm-select');
-            const nextUrl = select.value;
+// ===== 跑團音樂庫（本機 MP3 + 頂欄迷你控） =====
+        const MUSIC_API = './data/music.json?v=20261129-playersalign2';
+        let musicCatalog = { categories: [], scenes: [], tracks: [] };
+        let musicReady = false;
+        let musicCat = 'all';
+        let musicCurrentId = null;
+        let musicFadeTimer = null;
+        let musicMuted = false;
+        let musicVolume = Math.max(0, Math.min(100, parseInt(localStorage.getItem('dm_music_volume') || '70', 10) || 70));
+        let musicFavs = new Set(JSON.parse(localStorage.getItem('dm_music_favs') || '[]'));
 
-            // 清除之前的淡入淡出排程
-            if (fadeInterval) clearInterval(fadeInterval);
+        function musicPlayer() { return document.getElementById('bgm-player'); }
+        function musicTrackById(id) { return (musicCatalog.tracks || []).find(t => t.id === id); }
+        function musicFileUrl(track) {
+            if (!track || !track.file) return '';
+            return './' + encodeURIComponent(track.file).replace(/%2F/g, '/');
+        }
+        function saveMusicFavs() {
+            localStorage.setItem('dm_music_favs', JSON.stringify([...musicFavs]));
+        }
+        function isMusicFav(id) { return musicFavs.has(id); }
+        window.toggleMusicFav = (id) => {
+            if (musicFavs.has(id)) musicFavs.delete(id); else musicFavs.add(id);
+            saveMusicFavs();
+            renderMusicLibrary();
+            renderMusicSceneBar();
+        };
 
-            // 若目前沒有在播放，或者初次播放，直接切換不用淡出
-            if (player.paused || !player.src) {
-                if (nextUrl && nextUrl.startsWith('http')) {
-                    player.src = nextUrl;
-                    player.volume = 1;
-                    player.play();
+        function clearMusicFade() {
+            if (musicFadeTimer) { clearInterval(musicFadeTimer); musicFadeTimer = null; }
+        }
+        function applyMusicVolumeNow() {
+            const p = musicPlayer();
+            if (!p) return;
+            p.volume = musicMuted ? 0 : (musicVolume / 100);
+        }
+        window.setMusicVolume = (v) => {
+            musicVolume = Math.max(0, Math.min(100, Number(v) || 0));
+            localStorage.setItem('dm_music_volume', String(musicVolume));
+            musicMuted = false;
+            applyMusicVolumeNow();
+            updateMusicMiniUI();
+        };
+        window.syncMusicLoop = () => {
+            const p = musicPlayer();
+            const box = document.getElementById('music-loop');
+            if (p && box) p.loop = !!box.checked;
+        };
+
+        function fadeMusicTo(targetVol, thenFn) {
+            const p = musicPlayer();
+            if (!p) { if (thenFn) thenFn(); return; }
+            clearMusicFade();
+            const goal = musicMuted ? 0 : targetVol;
+            musicFadeTimer = setInterval(() => {
+                const cur = p.volume;
+                const step = 0.05;
+                if (Math.abs(cur - goal) <= step) {
+                    p.volume = goal;
+                    clearMusicFade();
+                    if (thenFn) thenFn();
                 } else {
-                    player.src = "";
+                    p.volume = cur + (goal > cur ? step : -step);
                 }
+            }, 40);
+        }
+
+        function updateMusicMiniUI() {
+            const track = musicTrackById(musicCurrentId);
+            const title = document.getElementById('music-now-title');
+            const sub = document.getElementById('music-now-sub');
+            const btn = document.getElementById('music-btn-toggle');
+            const vol = document.getElementById('music-volume');
+            const p = musicPlayer();
+            if (title) title.textContent = track ? track.title : '尚未選曲';
+            if (sub) sub.textContent = track ? (track.subtitle || '') : '快捷鍵 1–5 · Space 停 · M 靜音';
+            if (vol) vol.value = String(musicVolume);
+            if (btn) {
+                const playing = p && !p.paused && musicCurrentId;
+                btn.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+            }
+            document.querySelectorAll('[data-music-track]').forEach(el => {
+                const on = el.getAttribute('data-music-track') === musicCurrentId;
+                el.classList.toggle('ring-2', on);
+                el.classList.toggle('ring-amber-500', on);
+            });
+            document.querySelectorAll('[data-music-scene]').forEach(el => {
+                const sc = (musicCatalog.scenes || []).find(s => s.id === el.getAttribute('data-music-scene'));
+                const on = !!(sc && sc.trackId === musicCurrentId);
+                el.classList.toggle('bg-amber-500', on);
+                el.classList.toggle('text-white', on);
+                el.classList.toggle('bg-gray-700', !on && el.closest('#music-scene-bar'));
+                el.classList.toggle('text-gray-200', !on && el.closest('#music-scene-bar'));
+                el.classList.toggle('bg-amber-50', !on && el.closest('#music-scene-chips'));
+                el.classList.toggle('text-amber-900', !on && el.closest('#music-scene-chips'));
+            });
+        }
+
+        window.playMusicTrack = (id) => {
+            const track = musicTrackById(id);
+            const p = musicPlayer();
+            if (!track || !p) return;
+            const url = musicFileUrl(track);
+            const startNew = () => {
+                musicCurrentId = id;
+                p.src = url;
+                syncMusicLoop();
+                p.volume = 0;
+                const playP = p.play();
+                const after = () => fadeMusicTo(musicVolume / 100);
+                if (playP && playP.then) playP.then(after).catch(() => updateMusicMiniUI());
+                else after();
+                updateMusicMiniUI();
+                renderMusicLibrary();
+            };
+            if (!p.paused && p.src) fadeMusicTo(0, () => { p.pause(); startNew(); });
+            else startNew();
+        };
+
+        window.toggleMusicPlay = () => {
+            const p = musicPlayer();
+            if (!p) return;
+            if (!musicCurrentId) {
+                const first = (musicCatalog.tracks || [])[0];
+                if (first) playMusicTrack(first.id);
                 return;
             }
-
-            // 執行淡出 (每 50 毫秒降低 5% 音量)
-            fadeInterval = setInterval(() => {
-                if (player.volume > 0.05) {
-                    player.volume -= 0.05;
-                } else {
-                    // 音量降到最低後，停止舊音樂並切換
-                    clearInterval(fadeInterval);
-                    player.pause();
-                    
-                    if (nextUrl && nextUrl.startsWith('http')) {
-                        player.src = nextUrl;
-                        player.volume = 0; // 歸零準備淡入
-                        player.play().then(() => {
-                            // 執行淡入 (每 50 毫秒增加 5% 音量)
-                            fadeInterval = setInterval(() => {
-                                if (player.volume < 0.95) {
-                                    player.volume += 0.05;
-                                } else {
-                                    player.volume = 1; // 恢復滿音量
-                                    clearInterval(fadeInterval);
-                                }
-                            }, 50);
-                        }).catch(e => console.log("Play interrupted", e));
-                    } else {
-                        player.src = "";
-                    }
-                }
-            }, 50);
+            if (p.paused) {
+                p.play().then(() => { applyMusicVolumeNow(); updateMusicMiniUI(); }).catch(() => {});
+            } else {
+                p.pause();
+                updateMusicMiniUI();
+            }
         };
+
+        window.stopMusic = () => {
+            const p = musicPlayer();
+            if (!p) return;
+            fadeMusicTo(0, () => {
+                p.pause();
+                p.removeAttribute('src');
+                p.load();
+                musicCurrentId = null;
+                updateMusicMiniUI();
+                renderMusicLibrary();
+            });
+        };
+
+        window.playMusicScene = (sceneId) => {
+            const sc = (musicCatalog.scenes || []).find(s => s.id === sceneId);
+            if (!sc) return;
+            if (sc.trackId && musicTrackById(sc.trackId)) playMusicTrack(sc.trackId);
+            else {
+                const t = (musicCatalog.tracks || []).find(x => x.category === sc.category);
+                if (t) playMusicTrack(t.id);
+            }
+        };
+
+        window.setMusicCategory = (cat) => {
+            musicCat = cat || 'all';
+            renderMusicLibrary();
+        };
+
+        function filteredMusicTracks() {
+            const q = (document.getElementById('music-search')?.value || '').trim().toLowerCase();
+            let list = musicCatalog.tracks || [];
+            if (musicCat === 'favorites') list = list.filter(t => isMusicFav(t.id));
+            else if (musicCat && musicCat !== 'all') list = list.filter(t => t.category === musicCat);
+            if (q) {
+                list = list.filter(t => {
+                    const blob = [t.title, t.subtitle, t.category, ...(t.tags || [])].join(' ').toLowerCase();
+                    return blob.includes(q);
+                });
+            }
+            return list;
+        }
+
+        window.renderMusicSceneBar = () => {
+            const bar = document.getElementById('music-scene-bar');
+            const chips = document.getElementById('music-scene-chips');
+            const scenes = musicCatalog.scenes || [];
+            const mk = (s, compact) => `<button type="button" data-music-scene="${s.id}" onclick="playMusicScene('${s.id}')" class="min-h-[32px] px-2 rounded-md border border-gray-500 text-[11px] font-black ${compact ? 'bg-gray-700 text-gray-200' : 'bg-amber-50 text-amber-900 border-amber-200'}" title="快捷鍵 ${s.key}">${s.icon || ''} ${s.label}<span class="opacity-60 ml-1">${s.key}</span></button>`;
+            if (bar) bar.innerHTML = scenes.map(s => mk(s, true)).join('');
+            if (chips) chips.innerHTML = scenes.map(s => mk(s, false)).join('');
+            updateMusicMiniUI();
+        };
+
+        window.renderMusicLibrary = () => {
+            const catBar = document.getElementById('music-cat-bar');
+            const listEl = document.getElementById('music-track-list');
+            const status = document.getElementById('music-status');
+            if (!listEl) return;
+            if (catBar) {
+                catBar.innerHTML = (musicCatalog.categories || []).map(c => {
+                    const on = musicCat === c.id;
+                    return `<button type="button" onclick="setMusicCategory('${c.id}')" class="min-h-[36px] px-3 rounded-lg text-sm font-bold border ${on ? 'bg-amber-600 text-white border-amber-700' : 'bg-white text-gray-700 border-gray-200'}">${c.icon || ''} ${c.name}</button>`;
+                }).join('');
+            }
+            const tracks = filteredMusicTracks();
+            listEl.innerHTML = tracks.map(t => {
+                const fav = isMusicFav(t.id);
+                const on = musicCurrentId === t.id;
+                return `<div data-music-track="${t.id}" class="rounded-xl border ${on ? 'border-amber-400 bg-amber-50' : 'border-gray-200 bg-white'} p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-black text-sm text-gray-800 truncate">${t.title}</div>
+                      <div class="text-xs text-gray-500 truncate">${t.subtitle || ''}</div>
+                    </div>
+                    <button type="button" onclick="toggleMusicFav('${t.id}')" class="min-h-[36px] min-w-[36px] rounded-md border ${fav ? 'bg-amber-100 text-amber-600 border-amber-200' : 'bg-gray-50 text-gray-400'}" title="收藏">${fav ? '★' : '☆'}</button>
+                  </div>
+                  <div class="flex flex-wrap gap-1">${(t.tags || []).slice(0,4).map(tag => `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">#${tag}</span>`).join('')}</div>
+                  <button type="button" onclick="playMusicTrack('${t.id}')" class="min-h-[40px] rounded-lg ${on ? 'bg-amber-600 text-white' : 'bg-gray-900 text-white'} text-sm font-black">${on ? '▶ 播放中' : '播放'}</button>
+                </div>`;
+            }).join('') || `<div class="text-sm text-gray-500 col-span-full py-8 text-center">沒有符合的曲目</div>`;
+            if (status) status.textContent = musicReady ? `共 ${tracks.length} 首` : '載入曲目中…';
+            updateMusicMiniUI();
+        };
+
+        async function loadMusicCatalog() {
+            try {
+                const res = await fetch(MUSIC_API, { cache: 'no-store' });
+                if (!res.ok) throw new Error('music http ' + res.status);
+                musicCatalog = await res.json();
+                musicReady = true;
+            } catch (e) {
+                console.warn('music catalog load failed', e);
+                musicCatalog = { categories: [{ id: 'all', name: '全部', icon: '🎵' }], scenes: [], tracks: [] };
+                musicReady = false;
+            }
+            const vol = document.getElementById('music-volume');
+            if (vol) vol.value = String(musicVolume);
+            applyMusicVolumeNow();
+            renderMusicSceneBar();
+            renderMusicLibrary();
+            const p = musicPlayer();
+            if (p && !p._musicBound) {
+                p._musicBound = true;
+                p.addEventListener('play', updateMusicMiniUI);
+                p.addEventListener('pause', updateMusicMiniUI);
+                p.addEventListener('ended', updateMusicMiniUI);
+            }
+        }
+
+        document.addEventListener('keydown', (ev) => {
+            const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.target?.isContentEditable) return;
+            const scenes = musicCatalog.scenes || [];
+            if (ev.key >= '1' && ev.key <= '9') {
+                const sc = scenes.find(s => s.key === ev.key);
+                if (sc) { ev.preventDefault(); playMusicScene(sc.id); }
+            } else if (ev.code === 'Space') {
+                const musicOn = document.getElementById('tab-music')?.classList.contains('active');
+                const combatOn = document.getElementById('tab-combat')?.classList.contains('active');
+                if (musicOn || combatOn) { ev.preventDefault(); stopMusic(); }
+            } else if (ev.key === 'm' || ev.key === 'M') {
+                musicMuted = !musicMuted;
+                applyMusicVolumeNow();
+                updateMusicMiniUI();
+            }
+        });
+
+        window.changeBGM = () => {};
+        loadMusicCatalog();
+
 
 
         // Mock Data Fallback
         const mockData = {
             entities: [
-                { Entity_ID: "PC_001", Name: "唐 (Tang)", Type: "PC", Current_Status: "存活", Current_Location: "凡戴林", Notes: "尋找聖物與父親的獸人狂戰士" },
-                { Entity_ID: "ITEM_002", Name: "翡翠沃土石", Type: "Item", Current_Status: "被竊", Current_Location: "波浪回音洞", Notes: "唐的部落聖物，具備淨化大地之力" },
-                { Entity_ID: "LOC_002", Name: "波浪回音洞", Type: "Location", Current_Status: "被佔據", Current_Location: "凡戴林周邊", Notes: "法術熔爐遺跡" }
+                { Entity_ID: "PC_001", Name: "唐 (Tang)", Type: "PC", Current_Status: "存活", Current_Location: "凡戴林", Notes: "獸人；曾用翡翠沃土石而失智失憶；尋父與聖物；懼冰／白龍" },
+                { Entity_ID: "PC_002", Name: "漢克 (Hank)", Type: "PC", Current_Status: "存活", Current_Location: "凡戴林", Notes: "石巨人後裔農夫；查家鄉枯萎；需翡翠沃土石" },
+                { Entity_ID: "NPC_HAG", Name: "鬼婆／盲眼索拉", Type: "NPC", Current_Status: "潜伏", Current_Location: "凡戴林（占卜師）", Notes: "靈魂收集者主線 Boss；攔截星界魂；要脅西爾達" },
+                { Entity_ID: "ITEM_002", Name: "翡翠沃土石", Type: "Item", Current_Status: "下落待決", Current_Location: "未知（曾被巴倫騙走）", Notes: "恢復土地；儀式啟動；代價為失去一部分自己" },
+                { Entity_ID: "NPC_FATHER", Name: "唐的父親", Type: "NPC", Current_Status: "被俘", Current_Location: "幽暗地（灰矮人）", Notes: "知石頭儀式；從未使用；「我還想記得你」" },
+                { Entity_ID: "NPC_GLASS", Name: "玻璃杖", Type: "NPC", Current_Status: "靈魂被截（伏筆）", Current_Location: "鬼婆提燈／星界", Notes: "與西爾達互許未宣；自爆後魂成要脅籌碼" },
+                { Entity_ID: "NPC_SILDAR", Name: "西爾達·哈爾溫特", Type: "NPC", Current_Status: "存活", Current_Location: "凡戴林", Notes: "可能被鬼婆以玻璃杖靈魂要脅" },
+                { Entity_ID: "LOC_002", Name: "波浪回音洞", Type: "Location", Current_Status: "被佔據", Current_Location: "凡戴林周邊", Notes: "法術熔爐遺跡；唐復仇／巴倫線可能場地" }
             ],
             events: [
                 { Event_ID: "EV_PAST_TAS_01", Timeline_Phase: "過去階段二", Title: "塔莎之吻", Description: "異空間遭遇", Prerequisites: "NONE", Consequence: "NONE" },
@@ -3489,6 +3776,9 @@ function generateWebDungeon() {
                 return yearB - yearA;
             });
 
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
             sortedEvents.forEach((ev, idx) => {
                 timeline.innerHTML += `
                     <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
@@ -3498,21 +3788,21 @@ function generateWebDungeon() {
                         
                         <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-lg hover:border-amber-500/50 hover:shadow-amber-500/10 transition-all duration-300 transform group-hover:-translate-y-1">
                             <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
-                                <span class="bg-amber-600 text-white font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${ev.Year_DR || '—'}</span>
-                                <span class="bg-gray-900 text-amber-500 font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${ev.Timeline_Phase || ''}</span>
-                                <span class="text-[10px] text-gray-500 font-mono tracking-widest">${ev.Event_ID || ''}</span>
+                                <span class="bg-amber-600 text-white font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${esc(ev.Year_DR || '—')}</span>
+                                <span class="bg-gray-900 text-amber-500 font-bold text-xs px-3 py-1 rounded-full tracking-wide shadow-inner">${esc(ev.Timeline_Phase || '')}</span>
+                                <span class="text-[10px] text-gray-500 font-mono tracking-widest">${esc(ev.Event_ID || '')}</span>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-100 mb-3">${ev.Title || ''}</h3>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-5">${ev.Description || ''}</p>
+                            <h3 class="text-xl font-bold text-gray-100 mb-3">${esc(ev.Title || '')}</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-5">${esc(ev.Description || '')}</p>
                             
                             <div class="bg-gray-900/80 rounded-lg p-4 text-sm space-y-3 border border-gray-700/50">
                                 <div class="flex gap-3 items-center">
                                     <span class="text-gray-500 font-medium shrink-0 flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> 前置條件:</span>
-                                    <span class="leading-relaxed ${ev.Prerequisites === 'NONE' ? 'text-gray-600 text-xs' : 'text-amber-100'}">${formatTextWithReferences(ev.Prerequisites)}</span>
+                                    <span class="leading-relaxed ${ev.Prerequisites === 'NONE' ? 'text-gray-600 text-xs' : 'text-amber-100'}">${esc(ev.Prerequisites || '')}</span>
                                 </div>
                                 <div class="flex gap-3 pt-3 border-t border-gray-800 items-center">
                                     <span class="text-gray-500 font-medium shrink-0 flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 觸發影響:</span>
-                                    <span class="text-blue-100 leading-relaxed">${formatTextWithReferences(ev.Consequence)}</span>
+                                    <span class="text-blue-100 leading-relaxed">${esc(ev.Consequence || '')}</span>
                                 </div>
                             </div>
                         </div>
@@ -3607,7 +3897,7 @@ function generateWebDungeon() {
 
 
         // ===== 怪物速查卡（API / JSON 載入）=====
-        const MONSTER_API = './data/monsters.json?v=20261111-playersalign1';
+        const MONSTER_API = './data/monsters.json?v=20261129-playersalign2';
         let monsterData = { monsters: [], modules: [] };
         let monstersLoaded = false;
         let monstersLoading = false;
@@ -3640,8 +3930,8 @@ function generateWebDungeon() {
         window.reloadMonsters = (force) => loadMonsters(!!force);
 
         // ===== 法術庫 / 萬物商店（Google Sheet API GET）=====
-        const DEFAULT_SPELLS_API = './data/spells.json?v=20261111-playersalign1';
-        const DEFAULT_STORE_API = './data/store.json?v=20261111-playersalign1';
+        const DEFAULT_SPELLS_API = './data/spells.json?v=20261129-playersalign2';
+        const DEFAULT_STORE_API = './data/store.json?v=20261129-playersalign2';
         let spellsLoaded = false, spellsLoading = false;
         let storeLoaded = false, storeLoading = false;
 
@@ -4030,7 +4320,7 @@ window.onload = () => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     // Register self-destructing SW so any old caching SW is replaced and cleared
-    navigator.serviceWorker.register('./sw.js?v=20261111-playersalign1')
+    navigator.serviceWorker.register('./sw.js?v=20261129-playersalign2')
       .then(reg => console.log('SW clear registered', reg.scope))
       .catch(err => console.log('SW clear failed', err));
   });
@@ -4045,7 +4335,17 @@ if ('serviceWorker' in navigator) {
     
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script src="./js/hidden-words.js?v=20261129-hw17"></script>
+<style>
+  /* password type 會斷中文 IME；用 text + CSS 遮罩 */
+  .hw-target-input.hw-masked {
+    -webkit-text-security: disc;
+    text-security: disc;
+  }
+</style>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
@@ -4056,9 +4356,562 @@ const firebaseConfig = {
   messagingSenderId: "7240565044",
   appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
 };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+try {
+  firebase.initializeApp(firebaseConfig);
+  window.db = firebase.database();
+  firebase.auth().signInAnonymously()
+    .then(async () => {
+      const uid = firebase.auth().currentUser && firebase.auth().currentUser.uid;
+      if (!uid || !window.db) return;
+      // 首位登入嘅 DM 認領 campaign；之後只有佢可改地圖／區域
+      const dmRef = window.db.ref('campaign/dmUid');
+      const snap = await dmRef.once('value');
+      if (!snap.exists()) {
+        await dmRef.set(uid);
+      }
+      window.__dmUid = (await dmRef.once('value')).val();
+      window.__isMapDm = window.__dmUid === uid;
+    })
+    .catch((err) => {
+      console.error('Firebase Auth failed', err);
+    });
+} catch (err) {
+  console.error('Firebase init failed', err);
+  window.db = null;
+}
+const db = window.db;
 </script>
+
+<script>
+// === 隱藏詞語 DM ===
+(function () {
+  let hwUnsub = null;
+  let hwState = null;
+  let hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+  let hwPlayerWin = null;
+  function hwDb() {
+    return window.db || null;
+  }
+
+  function targetKey(code) { return 'hw_dm_target_' + code; }
+
+  function getTarget() {
+    const el = document.getElementById('hw-target');
+    return (el && el.value) ? el.value.trim() : (localStorage.getItem(targetKey(hwRoom)) || '');
+  }
+
+  function setStatus(msg, cls) {
+    const el = document.getElementById('hw-score-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (cls || 'text-gray-500'); }
+  }
+
+  window.hwToggleTargetVisible = () => {
+    const el = document.getElementById('hw-target');
+    const show = document.getElementById('hw-show-target')?.checked;
+    // 永遠保持 type=text，避免 password 令中文輸入法失效
+    if (el) {
+      el.type = 'text';
+      el.classList.toggle('hw-masked', !show);
+    }
+  };
+
+  let hwCandidatePool = [];
+
+  function hwWrittenOnly() {
+    const el = document.getElementById('hw-written-only');
+    return !el || el.checked;
+  }
+
+  function hwFilteredPool() {
+    const fallback = [
+      { word: '茶餐廳', register: 'written', pos: '名詞' },
+      { word: '雪櫃', register: 'written', pos: '名詞' },
+      { word: '的士', register: 'written', pos: '名詞' },
+      { word: '八達通', register: 'written', pos: '名詞' },
+      { word: '港鐵', register: 'written', pos: '名詞' },
+      { word: '點心', register: 'written', pos: '名詞' },
+      { word: '冷氣', register: 'written', pos: '名詞' },
+      { word: '電腦', register: 'written', pos: '名詞' },
+      { word: '醫院', register: 'written', pos: '名詞' },
+      { word: '伙記', register: 'written', pos: '名詞' },
+      { word: '菠蘿油', register: 'written', pos: '名詞' },
+    ];
+    const pool = hwCandidatePool.length ? hwCandidatePool : fallback;
+    // 隱藏詞／提示詞：只用名詞
+    const nouns = pool.filter((c) => {
+      const pos = typeof c === 'string' ? '名詞' : (c.pos || '名詞');
+      return pos === '名詞';
+    });
+    const base = nouns.length ? nouns : pool.filter((c) => c.word || typeof c === 'string');
+    if (!hwWrittenOnly()) return base.slice();
+    const written = base.filter((c) => (c.register || 'written') === 'written');
+    return written.length ? written : base;
+  }
+
+  function hwIsAllowedTarget(word) {
+    const w = String(word || '').trim();
+    if (!w) return false;
+    const hit = hwCandidatePool.find((c) => c.word === w);
+    if (hit && hit.pos && hit.pos !== '名詞') return false;
+    if (!hwWrittenOnly()) return true;
+    if (hit) return (hit.register || 'written') === 'written';
+    // 唔喺候選表：書面語模式下仍允許人手輸入，但會提示
+    return true;
+  }
+
+  function hwPickN(arr, n) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, n);
+  }
+
+  function hwRenderSuggestions(list) {
+    const box = document.getElementById('hw-suggest-list');
+    const st = document.getElementById('hw-suggest-status');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '';
+      if (st) st.textContent = '未有候選詞';
+      return;
+    }
+    box.innerHTML = list.map((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const tip = typeof c === 'string' ? '' : (c.definition || '');
+      const reg = typeof c === 'string' ? '' : (c.register === 'colloquial' ? ' · 口語' : ' · 書面');
+      return `<button type="button" data-hw-word="${escapeHtml(w)}" class="hw-suggest-btn min-h-[40px] px-3 rounded-lg bg-white border border-amber-300 text-amber-950 font-black text-sm hover:bg-amber-100" title="${escapeHtml(tip + reg)}">${escapeHtml(w)}</button>`;
+    }).join('');
+    box.querySelectorAll('.hw-suggest-btn').forEach((btn) => {
+      btn.addEventListener('click', () => hwPickSuggestion(btn.getAttribute('data-hw-word') || ''));
+    });
+    if (st) st.textContent = `${list.length} 個建議`;
+  }
+
+  window.hwOnWrittenOnlyChange = () => {
+    const on = hwWrittenOnly();
+    try { localStorage.setItem('hw_written_only', on ? '1' : '0'); } catch (_) {}
+    hwRefreshSuggestions();
+  };
+
+  window.hwPickSuggestion = (word) => {
+    const el = document.getElementById('hw-target');
+    const show = document.getElementById('hw-show-target');
+    if (show) show.checked = true;
+    hwToggleTargetVisible();
+    if (el) {
+      el.value = word;
+      el.focus();
+    }
+    localStorage.setItem(targetKey(hwRoom), word);
+    setStatus(`已選隱藏詞「${word}」`, 'text-emerald-700');
+    hwEnsureDefaultRoom({ quiet: true }).catch(() => {});
+  };
+
+  window.hwRefreshSuggestions = () => {
+    const pool = hwFilteredPool();
+    const picks = hwPickN(pool, 5);
+    hwRenderSuggestions(picks);
+    try { sessionStorage.setItem('hw_suggest_batch', JSON.stringify(picks.map((c) => c.word || c))); } catch (_) {}
+  };
+
+  window.hwLoadCandidates = async () => {
+    const st = document.getElementById('hw-suggest-status');
+    try {
+      const res = await fetch('./data/hidden-words/target_candidates.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      hwCandidatePool = (data.candidates || []).filter((c) => c && c.word);
+      const saved = localStorage.getItem('hw_written_only');
+      const box = document.getElementById('hw-written-only');
+      if (box && (saved === '0' || saved === '1')) box.checked = saved === '1';
+      hwRefreshSuggestions();
+    } catch (e) {
+      if (st) st.textContent = '候選載入失敗，用內建清單';
+      hwCandidatePool = [];
+      hwRefreshSuggestions();
+    }
+  };
+
+  window.hwSaveScoreApi = () => {
+    const url = document.getElementById('hw-score-api')?.value || '';
+    HiddenWords.setScoreApi(url);
+    setStatus('已儲存 Score API', 'text-emerald-700');
+  };
+
+  function setPuzzleStatus(msg, cls) {
+    const el = document.getElementById('hw-puzzle-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (cls || 'text-indigo-700/80'); }
+  }
+
+  window.hwLoadPuzzle = async () => {
+    const url = (document.getElementById('hw-puzzle-url')?.value || '').trim()
+      || './data/hidden-words/puzzles/latest.json';
+    try {
+      setPuzzleStatus('載入排名包…', 'text-indigo-700');
+      if (!HiddenWords.HW.culture) {
+        try {
+          await HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json');
+        } catch (_) { /* optional */ }
+      }
+      const pack = await HiddenWords.loadPuzzle(url);
+      const nAlias = Object.keys(pack.aliases || {}).length;
+      const nCulture = HiddenWords.HW.culture?.raw?.edges?.length || 0;
+      setPuzzleStatus('已載入', 'sr-only');
+      setStatus(`排名已載入「${pack.target_word || '—'}」`, 'text-emerald-700');
+      localStorage.setItem('hw_puzzle_url', url);
+      if (hwRoom && hwDb()) {
+        await HiddenWords.roomRef(hwDb(), hwRoom).update({
+          puzzleDate: pack.puzzle_date || null,
+          puzzleUrl: url,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+      }
+    } catch (e) {
+      setPuzzleStatus('載入失敗：' + e.message, 'text-red-600');
+    }
+  };
+
+  window.hwUsePuzzleTarget = () => {
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack?.target_word) {
+      alert('請先載入排名包');
+      return;
+    }
+    const el = document.getElementById('hw-target');
+    if (el) el.value = pack.target_word;
+    setStatus(`已填入謎底「${pack.target_word}」`, 'text-emerald-700');
+  };
+
+  window.hwLoadEmbed = async () => {
+    try {
+      setStatus('載入語意模型…', 'text-indigo-700');
+      await HiddenWords.ensureEmbedder((m) => setStatus(m, 'text-indigo-700'));
+      setStatus('語意模型就緒（embed／OOV）', 'text-emerald-700');
+    } catch (e) {
+      setStatus('模型載入失敗：' + e.message + '（可用排名包／Score API／字面 fallback）', 'text-red-600');
+    }
+  };
+
+  window.hwOnShow = () => {
+    const api = document.getElementById('hw-score-api');
+    if (api) api.value = HiddenWords.getScoreApi();
+    const puzzleUrl = document.getElementById('hw-puzzle-url');
+    if (puzzleUrl && !puzzleUrl.dataset.touched) {
+      puzzleUrl.value = localStorage.getItem('hw_puzzle_url') || puzzleUrl.value;
+    }
+    hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const roomEl = document.getElementById('hw-room');
+    if (roomEl) roomEl.value = hwRoom;
+    hwToggleTargetVisible();
+    if (!hwCandidatePool.length) hwLoadCandidates();
+    const t = localStorage.getItem(targetKey(hwRoom));
+    if (t && document.getElementById('hw-target')) document.getElementById('hw-target').value = t;
+    const _db = hwDb();
+    if (_db) {
+      _db.ref('.info/connected').on('value', (snap) => {
+        const el = document.getElementById('hw-fb-status');
+        if (!el) return;
+        el.textContent = snap.val() ? 'Firebase：已連線' : 'Firebase：斷線';
+        el.className = snap.val() ? 'sr-only text-emerald-600' : 'sr-only text-red-600';
+      });
+      hwEnsureDefaultRoom({ openPlayer: !sessionStorage.getItem('hw_player_opened') }).catch((e) => {
+        setStatus('房間同步失敗：' + e.message, 'text-red-600');
+      });
+    }
+  };
+
+  function hwListen(code) {
+    if (hwUnsub) { hwUnsub(); hwUnsub = null; }
+    if (!code || !hwDb()) return;
+    const ref = HiddenWords.roomRef(hwDb(), code);
+    const handler = ref.on('value', (snap) => {
+      hwState = HiddenWords.publicStateFromSnap(snap.val());
+      if (hwState) hwState.code = code;
+      hwRenderBoards();
+    });
+    hwUnsub = () => ref.off('value', handler);
+  }
+
+  function hwRenderBoards() {
+    const hintsEl = document.getElementById('hw-hint-board');
+    const guessesEl = document.getElementById('hw-guess-board');
+    const playersEl = document.getElementById('hw-players');
+    if (!hintsEl || !guessesEl) return;
+    if (!hwState) {
+      hintsEl.innerHTML = '<div class="text-sm text-gray-400">尚未開房</div>';
+      guessesEl.innerHTML = '';
+      return;
+    }
+    const tp = hwState.targetPercent || 95;
+    hintsEl.innerHTML = hwState.hints.length ? hwState.hints.map((h, i) => {
+      const hot = (h.percent || 0) >= tp;
+      const rankBit = h.rank != null ? ` · #${h.rank}` : '';
+      const show = h.display || h.text || '';
+      return `<div class="flex justify-between gap-2 rounded-lg border px-2 py-1.5 ${hot ? 'border-amber-400 bg-amber-50' : 'border-gray-200 bg-white'}">
+        <span class="text-sm font-bold truncate"><span class="text-gray-400">#${i+1}</span> ${escapeHtml(show)}</span>
+        <span class="font-black tabular-nums ${hot ? 'text-amber-700' : 'text-emerald-700'}">${h.percent}%${rankBit}</span>
+      </div>`;
+    }).join('') : '<div class="text-sm text-gray-400">未有提示</div>';
+
+    guessesEl.innerHTML = hwState.guesses.length ? hwState.guesses.map(g => {
+      const mark = g.correct === true ? '✅' : g.correct === false ? '❌' : '⏳';
+      const show = g.display || g.text || '';
+      return `<div class="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-sm flex justify-between gap-2">
+        <span><b>${escapeHtml(g.name||g.playerId||'?')}</b>：${escapeHtml(show)}</span><span>${mark}</span>
+      </div>`;
+    }).join('') : '<div class="text-sm text-gray-400">未有猜測</div>';
+
+    if (playersEl) {
+      playersEl.textContent = `階段：${hwState.phase} · 提示 ${hwState.hintCount}/${hwState.maxHints}` + (hwState.scoreMode ? ` · 計分 ${hwState.scoreMode}` : '');
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  window.hwOpenPlayerPage = () => {
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const url = new URL('./hw-player.html', location.href);
+    url.searchParams.set('room', code);
+    try {
+      if (hwPlayerWin && !hwPlayerWin.closed) {
+        hwPlayerWin.focus();
+      } else {
+        hwPlayerWin = window.open(url.href, 'hw-player');
+      }
+      sessionStorage.setItem('hw_player_opened', '1');
+    } catch (_) {
+      window.open(url.href, '_blank');
+    }
+  };
+
+  window.hwEnsureDefaultRoom = async (opts = {}) => {
+    if (!hwDb()) throw new Error('Firebase 未就緒');
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    hwRoom = code;
+    const roomEl = document.getElementById('hw-room');
+    if (roomEl) roomEl.value = code;
+    localStorage.setItem('hw_dm_room', code);
+
+    let target = getTarget();
+    if (target) {
+      const hit = hwCandidatePool.find((c) => c.word === target);
+      if (hit && hit.pos && hit.pos !== '名詞') {
+        if (!opts.quiet) alert(`「${target}」唔係名詞。隱藏詞只可以用名詞。`);
+        throw new Error('non-noun target blocked');
+      }
+      if (hwWrittenOnly() && hit && hit.register === 'colloquial') {
+        if (!opts.quiet) alert(`「${target}」偏口語。請換書面詞，或取消「只用香港書面語」。`);
+        throw new Error('colloquial target blocked');
+      }
+    }
+    if (target) localStorage.setItem(targetKey(code), target);
+
+    const ref = HiddenWords.roomRef(hwDb(), code);
+    const pack = HiddenWords.HW.puzzle;
+    const puzzleUrl = (document.getElementById('hw-puzzle-url')?.value || '').trim() || null;
+    const snap = await ref.once('value');
+    if (!snap.exists()) {
+      await ref.set({
+        code,
+        phase: 'hinting',
+        round: 1,
+        hostName: 'DM',
+        maxHints: HiddenWords.HW.MAX_HINTS,
+        targetPercent: HiddenWords.HW.TARGET_PERCENT,
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        hints: {},
+        guesses: {},
+        players: {},
+        winners: [],
+        revealWord: null,
+        secret: { target: target || '' },
+        scoreMode: null,
+        puzzleDate: pack?.puzzle_date || null,
+        puzzleUrl: puzzleUrl,
+        defaultRoom: true,
+      });
+    } else {
+      const updates = {
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        defaultRoom: true,
+      };
+      if (puzzleUrl) updates.puzzleUrl = puzzleUrl;
+      if (pack?.puzzle_date) updates.puzzleDate = pack.puzzle_date;
+      await ref.update(updates);
+      if (target) await ref.child('secret/target').set(target);
+    }
+    hwListen(code);
+    if (!opts.quiet) setStatus('預設房間 HW1 已就緒', 'text-emerald-700');
+    if (opts.openPlayer) hwOpenPlayerPage();
+  };
+
+  window.hwCreateRoom = () => hwEnsureDefaultRoom({ openPlayer: true });
+
+  window.hwCopyPlayerLink = () => {
+    const code = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const url = new URL('./hw-player.html', location.href);
+    url.searchParams.set('room', code);
+    navigator.clipboard.writeText(url.href).then(() => setStatus('已複製玩家連結', 'text-emerald-700'))
+      .catch(() => prompt('複製玩家連結', url.href));
+  };
+
+  window.hwSetPhase = async (phase) => {
+    if (!hwRoom) return alert('請先開房');
+    await HiddenWords.roomRef(hwDb(), hwRoom).update({
+      phase,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+    });
+  };
+
+  window.hwSubmitHint = async () => {
+    const hint = (document.getElementById('hw-hint').value || '').trim();
+    const target = getTarget();
+    if (!hint) return;
+    if (!target) return alert('缺少隱藏詞');
+    try {
+      await hwEnsureDefaultRoom({ quiet: true });
+    } catch (e) {
+      return alert('房間未就緒：' + e.message);
+    }
+    localStorage.setItem(targetKey(hwRoom), target);
+
+    const manual = document.getElementById('hw-manual-pct').value;
+    let percent, mode, rank = null, display = hint, score = null;
+    if (manual !== '' && Number.isFinite(Number(manual))) {
+      percent = Math.max(0, Math.min(100, Math.round(Number(manual))));
+      mode = 'manual';
+    } else {
+      setStatus('計算相似度／排名中…', 'text-indigo-700');
+      const res = await HiddenWords.scoreSimilarity(hint, target, {
+        onProgress: (m) => setStatus(m, 'text-indigo-700'),
+      });
+      percent = res.percent;
+      mode = res.mode;
+      rank = res.rank != null ? res.rank : null;
+      display = res.display || hint;
+      score = res.score != null ? res.score : null;
+    }
+
+    const hintRef = HiddenWords.roomRef(hwDb(), hwRoom).child('hints').push();
+    await hintRef.set({
+      text: hint,
+      display,
+      percent,
+      rank,
+      score,
+      mode,
+      at: firebase.database.ServerValue.TIMESTAMP,
+    });
+    const updates = {
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      scoreMode: mode,
+      phase: 'hinting',
+    };
+    if (percent >= (hwState?.targetPercent || 95) || rank === 1) {
+      updates.phase = 'guessing';
+    }
+    // auto guessing if max hints
+    const count = (hwState?.hintCount || 0) + 1;
+    if (count >= (hwState?.maxHints || 10)) updates.phase = 'guessing';
+
+    await HiddenWords.roomRef(hwDb(), hwRoom).update(updates);
+    // keep secret in sync if changed
+    await HiddenWords.roomRef(hwDb(), hwRoom).child('secret/target').set(target);
+
+    document.getElementById('hw-hint').value = '';
+    document.getElementById('hw-manual-pct').value = '';
+    const rankMsg = rank != null ? ` · 排名 #${rank}` : '';
+    setStatus(`已送出「${display}」→ ${percent}%${rankMsg}（${mode}）`, percent >= 95 ? 'text-amber-700 font-bold' : 'text-emerald-700');
+  };
+
+  function hwGuessMatchesTarget(guessText, target) {
+    if (HiddenWords.normalizeText(guessText) === HiddenWords.normalizeText(target)) return true;
+    const pack = HiddenWords.HW.puzzle;
+    if (!pack) return false;
+    const g = HiddenWords.resolveWord(guessText, pack);
+    const t = HiddenWords.resolveWord(target, pack);
+    if (g && t && g.wordId === t.wordId) return true;
+    // 猜到 alias／canonical 任一即可
+    if (g && g.canonical && HiddenWords.normalizeText(g.canonical) === HiddenWords.normalizeText(target)) return true;
+    return false;
+  }
+
+  window.hwReveal = async () => {
+    if (!hwRoom) return;
+    const target = getTarget();
+    if (!target) return alert('缺少隱藏詞');
+    const snap = await HiddenWords.roomRef(hwDb(), hwRoom).child('guesses').once('value');
+    const guesses = snap.val() || {};
+    const winners = [];
+    const updates = {};
+    Object.keys(guesses).forEach((id) => {
+      const g = guesses[id];
+      const ok = hwGuessMatchesTarget(g.text, target);
+      const resolved = HiddenWords.resolveWord(g.text);
+      updates[`guesses/${id}/correct`] = ok;
+      if (resolved?.display) updates[`guesses/${id}/display`] = resolved.display;
+      if (ok) winners.push({ playerId: g.playerId, name: g.name, text: g.text, display: resolved?.display || g.text });
+    });
+    updates.phase = 'reveal';
+    updates.revealWord = target;
+    updates.winners = winners;
+    updates.updatedAt = firebase.database.ServerValue.TIMESTAMP;
+    await HiddenWords.roomRef(hwDb(), hwRoom).update(updates);
+    setStatus(winners.length ? `揭曉完成，猜中 ${winners.length} 人（含同義詞）` : '揭曉完成，無人猜中', 'text-amber-800');
+  };
+
+  window.hwResetRound = async () => {
+    if (!hwRoom) return;
+    if (!confirm('清空提示／猜測，開始新一局？（房間碼不變）')) return;
+    const target = getTarget();
+    await HiddenWords.roomRef(hwDb(), hwRoom).update({
+      phase: 'hinting',
+      hints: {},
+      guesses: {},
+      winners: [],
+      revealWord: null,
+      round: (hwState?.round || 1) + 1,
+      updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      secret: { target },
+    });
+    setStatus('新一局已開始', 'text-emerald-700');
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const api = document.getElementById('hw-score-api');
+    if (api) api.value = HiddenWords.getScoreApi();
+    hwRoom = HiddenWords.HW.DEFAULT_ROOM || 'HW1';
+    const room = document.getElementById('hw-room');
+    if (room) room.value = hwRoom;
+    const hint = document.getElementById('hw-hint');
+    if (hint) {
+      hint.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) hwSubmitHint();
+      });
+    }
+    const target = document.getElementById('hw-target');
+    if (target) {
+      target.type = 'text';
+      target.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) e.stopPropagation();
+      });
+      target.addEventListener('change', () => {
+        const w = target.value.trim();
+        if (w) localStorage.setItem(targetKey(hwRoom), w);
+        hwEnsureDefaultRoom({ quiet: true }).catch(() => {});
+      });
+    }
+    hwToggleTargetVisible();
+    hwLoadCandidates();
+  });
+})();
+</script>
+
 
 
     

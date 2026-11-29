@@ -20,6 +20,7 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
     <style>
         body { background: #1a1a2e; color: #eee; touch-action: manipulation; }
@@ -99,7 +100,7 @@
 </head>
 <body class="p-4">
     <div class="max-w-4xl mx-auto">
-        <h1 class="text-2xl font-bold mb-4">玩家地圖</h1>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4"><h1 class="text-2xl font-bold">玩家地圖</h1><a href="./hw-player.html" class="min-h-[40px] inline-flex items-center px-3 rounded-lg bg-amber-500 text-slate-900 text-sm font-black">隱藏詞語 · 開玩</a></div>
         <div id="fb-status" class="text-sm mb-2">連線狀態：檢查中...</div>
 
         <div class="bg-gray-800 rounded p-4 mb-4">
@@ -145,6 +146,13 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
+        let authReady = false;
+        firebase.auth().signInAnonymously()
+          .then(() => { authReady = true; })
+          .catch((err) => {
+            console.error('Firebase Auth failed', err);
+            alert('地圖登入失敗：請喺 Firebase 開 Anonymous Auth');
+          });
 
         const characters = {
             tea: { name: '茶葉·布妮', vision: 30, color: '#f59e0b' },
@@ -169,6 +177,10 @@
             const id = document.getElementById('char-select').value;
             currentChar = id ? characters[id] : null;
             if (currentChar && !myTokenId) {
+                if (!authReady || !firebase.auth().currentUser) {
+                    alert('仍在登入，請稍候再選角色');
+                    return;
+                }
                 const ref = db.ref('tokens').push();
                 myTokenId = ref.key;
                 ref.set({
@@ -176,7 +188,8 @@
                     characterName: currentChar.name,
                     color: currentChar.color,
                     visionRange: currentChar.vision,
-                    zoneId: null
+                    zoneId: null,
+                    uid: firebase.auth().currentUser.uid,
                 });
             }
             render();
