@@ -73,8 +73,26 @@
   /** 非完全相同／非別名時嘅軟頂（100 只畀 exact） */
   const SOFT_MAX_PERCENT = 99;
 
+  /** 高分段用 0.5 一格：95 / 96 / 96.5 / 97 / 98 / 99 */
+  function snapPercent(p) {
+    const n = Number(p);
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    if (n >= 100) return 100;
+    const step = n >= 90 ? 0.5 : 1;
+    const snapped = Math.round(n / step) * step;
+    const clipped = Math.min(SOFT_MAX_PERCENT, Math.max(0, snapped));
+    return Math.round(clipped * 10) / 10;
+  }
+
+  function formatPercent(p) {
+    const n = snapPercent(p);
+    if (!n && n !== 0) return '—';
+    if (Math.abs(n - Math.round(n)) < 0.05) return String(Math.round(n));
+    return n.toFixed(1);
+  }
+
   /**
-   * Layer 4：非線性 S 曲線 → 1%–99%
+   * Layer 4：非線性 S 曲線 → 1%–99%（高段 0.5 格）
    * bonus：近音粵拼等向量加權（例如 +0.15）
    */
   function calibratePercent(cos, bonus = 0) {
@@ -83,21 +101,26 @@
     const k = 11;
     const center = 0.38;
     const sigmoid = 1 / (1 + Math.exp(-k * (raw - center)));
-    return Math.min(SOFT_MAX_PERCENT, Math.max(1, Math.round(sigmoid * SOFT_MAX_PERCENT)));
+    return snapPercent(Math.min(SOFT_MAX_PERCENT, Math.max(1, sigmoid * SOFT_MAX_PERCENT)));
   }
 
   /**
    * 無 culture／neighbor／cross_ref 時，釋義／字面／embedding 再抬高關鍵度。
-   * 低分噪音少動；中高段明顯升高，令相關詞更容易接近 95%＋。
+   * 低分噪音少動；中高段拉開 95–99，唔好全部頂死 99。
    */
   function boostSemanticPercent(percent) {
     const p = Number(percent) || 0;
     if (p <= 0) return 0;
-    if (p < 20) return Math.round(p);
-    const stretched = 100 * Math.pow(Math.min(1, p / 100), 0.58);
-    const mixed = 0.30 * p + 0.70 * stretched;
-    const extra = p >= 70 ? 10 : (p >= 50 ? 8 : 4);
-    return Math.min(SOFT_MAX_PERCENT, Math.round(Math.max(p, mixed + extra)));
+    if (p < 20) return snapPercent(p);
+    // 90–100 映射到 94–99，保留 95 / 96 / 96.5 / 97 / 98 / 99
+    if (p >= 90) {
+      const t = Math.min(1, (p - 90) / 10);
+      return snapPercent(94 + t * 5);
+    }
+    const stretched = 100 * Math.pow(Math.min(1, p / 100), 0.62);
+    const mixed = 0.40 * p + 0.60 * stretched;
+    const extra = 4;
+    return snapPercent(Math.min(93.5, Math.max(p, mixed + extra)));
   }
 
   function bigrams(s) {
@@ -292,7 +315,7 @@
     HW.hybrid = data;
     const map = new Map();
     (data.cross_refs || []).forEach((e) => {
-      const pct = Math.round(Number(e.percent) || 96);
+      const pct = snapPercent(Number(e.percent) || 96);
       map.set(`${e.a}\t${e.b}`, pct);
       map.set(`${e.b}\t${e.a}`, pct);
       map.set(`${normalizeText(e.a)}\t${normalizeText(e.b)}`, pct);
@@ -346,7 +369,7 @@
     // 雙向取 max：新聞→報紙 可能 83，報紙→新聞 93 → 用 93
     for (let i = 0; i < targetKeys.length; i++) pick(targetKeys[i], hintKeys);
     for (let i = 0; i < hintKeys.length; i++) pick(hintKeys[i], targetKeys);
-    return best == null ? null : Math.min(SOFT_MAX_PERCENT, Math.max(1, best));
+    return best == null ? null : snapPercent(Math.min(SOFT_MAX_PERCENT, Math.max(1, best)));
   }
 
   function canonicalize(word) {
@@ -631,7 +654,7 @@
       ...resolved,
       rank: entry.rank,
       score: entry.score,
-      percent: Math.round(entry.percent ?? calibratePercent(entry.score)),
+      percent: snapPercent(entry.percent ?? calibratePercent(entry.score)),
       vocabSize: puzzle.vocab_size || Object.keys(puzzle.rankings_by_word_id || {}).length,
     };
   }
@@ -796,7 +819,8 @@
     let base = null;
     const take = (cand) => {
       if (!cand) return;
-      if (!base || (cand.percent || 0) > (base.percent || 0)) base = cand;
+      const next = { ...cand, percent: snapPercent(cand.percent) };
+      if (!base || (next.percent || 0) > (base.percent || 0)) base = next;
     };
 
     // Layer 3 / 既有：culture 強覆寫（可提早封頂）
@@ -805,7 +829,7 @@
         || lookupCultureEdge(canonicalize(hint), canonicalize(target));
       if (edge && edge.percent >= 95) {
         return {
-          percent: Math.min(SOFT_MAX_PERCENT, edge.percent),
+          percent: snapPercent(Math.min(SOFT_MAX_PERCENT, edge.percent)),
           mode: 'culture',
           display: hint,
           canonical: canonicalize(target),
@@ -845,7 +869,7 @@
     const xref = lookupCrossRef(hint, target);
     if (xref != null) {
       take({
-        percent: Math.min(SOFT_MAX_PERCENT, Math.max(95, Number(xref) || 96)),
+        percent: snapPercent(Math.min(SOFT_MAX_PERCENT, Math.max(95, Number(xref) || 96))),
         mode: 'cross_ref',
         display: hint,
         canonical: canonicalize(target),
@@ -946,7 +970,7 @@
       const c2 = applyCultureMax(best, canonicalize(hint), canonicalize(target));
       if ((c2.percent || 0) >= (best.percent || 0)) best = c2;
       HW.scoreMode = best.mode;
-      return best;
+      return { ...best, percent: snapPercent(best.percent) };
     }
 
     HW.scoreMode = base.mode;
@@ -1506,6 +1530,8 @@
     loadLexicon,
     getSenses,
     jyutpingSignal,
+    snapPercent,
+    formatPercent,
     calibratePercent,
     boostSemanticPercent,
     rebuildNounSet,

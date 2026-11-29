@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw49"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw50"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -434,6 +434,13 @@
     function scoreOf(pid) { return Number(state?.scores?.[pid]) || 0; }
     function piecesOf(pid) { return Number(state?.pieces?.[pid]) || 0; }
     function mult() { return HiddenWords.scoreMultiplier(state?.bigRound || 1); }
+    function fmtPct(p) {
+      if (p == null || p === '') return '—';
+      if (HiddenWords.formatPercent) return HiddenWords.formatPercent(p);
+      const n = Number(p);
+      if (!Number.isFinite(n)) return '—';
+      return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
+    }
 
     function myEnvelope() {
       return HiddenWords.asArray(myVault?.envelope);
@@ -595,7 +602,7 @@
       return `<div class="inline-flex items-baseline gap-1.5 rounded-lg border ${hot ? 'border-amber-400 bg-amber-500/10 pulse-hot' : 'border-slate-600 bg-slate-900/60'} px-2.5 py-1.5 max-w-full">
         <span class="text-[10px] text-slate-500 font-bold shrink-0">#${i + 1}</span>
         <span class="font-black text-sm leading-tight truncate">${escapeHtml(h.display || h.text || '')}</span>
-        <span class="text-sm font-black tabular-nums shrink-0 ${hot ? 'text-amber-300' : 'text-emerald-300'}">${h.percent ?? '—'}%</span>
+        <span class="text-sm font-black tabular-nums shrink-0 ${hot ? 'text-amber-300' : 'text-emerald-300'}">${fmtPct(h.percent)}%</span>
       </div>`;
     }
 
@@ -790,11 +797,11 @@
 
       // hints（含過往階段存檔；全員錯咗進入下一階段都保留）
       document.getElementById('hint-meta').textContent =
-        `${state.hintCount || 0}/${MAX_HINTS} · 最佳 ${state.bestHintPercent || 0}%`;
+        `${state.hintCount || 0}/${MAX_HINTS} · 最佳 ${fmtPct(state.bestHintPercent || 0)}%`;
       const finalClue = document.getElementById('final-clue');
       if (state.finalClue && (state.phase === 'guessing' || state.phase === 'resolve')) {
         finalClue.classList.remove('hidden');
-        finalClue.innerHTML = `最終參考線索：<b>${escapeHtml(state.finalClue.text || '')}</b> · ${state.finalClue.percent}%`;
+        finalClue.innerHTML = `最終參考線索：<b>${escapeHtml(state.finalClue.text || '')}</b> · ${fmtPct(state.finalClue.percent)}%`;
       } else {
         finalClue.classList.add('hidden');
       }
@@ -804,7 +811,7 @@
       const histEl = document.getElementById('stage-history');
       histEl.innerHTML = hist.map((entry) => {
         const clue = entry.finalClue
-          ? `<div class="text-xs text-amber-200/90 mb-1">最終線索：<b>${escapeHtml(entry.finalClue.text || '')}</b> · ${entry.finalClue.percent}%</div>`
+          ? `<div class="text-xs text-amber-200/90 mb-1">最終線索：<b>${escapeHtml(entry.finalClue.text || '')}</b> · ${fmtPct(entry.finalClue.percent)}%</div>`
           : '';
         return `<div class="rounded-xl border border-slate-700/80 bg-slate-950/40 p-2 space-y-1.5">
           <div class="text-[11px] font-black text-slate-400">第 ${entry.stage} 階段提示（已結算）</div>
@@ -1791,9 +1798,11 @@
           preferEmbed: !!HW.embedder,
           onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
-        const percent = Math.round(scored.percent || 0);
+        const percent = HiddenWords.snapPercent
+          ? HiddenWords.snapPercent(scored.percent || 0)
+          : Math.round((Number(scored.percent) || 0) * 2) / 2;
         document.getElementById('hint-status').textContent =
-          `計分：${percent}%（${scored.mode || '?'}）· 第 ${countBefore + 1}/${MAX_HINTS} 個`;
+          `計分：${fmtPct(percent)}%（${scored.mode || '?'}）· 第 ${countBefore + 1}/${MAX_HINTS} 個`;
         const hintRef = ref().child('hints').push();
         const bestBefore = Number(raw?.bestHintPercent) || 0;
         const best = Math.max(bestBefore, percent);
