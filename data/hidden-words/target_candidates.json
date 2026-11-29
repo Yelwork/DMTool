@@ -1,7 +1,6 @@
 {
-  "version": 3,
+  "version": 4,
   "policy": "hk_written_default",
-  "description": "擴充詞庫後候選；written 預設作謎底",
   "candidates": [
     {
       "word": "茶餐廳",
@@ -13,12 +12,6 @@
       "word": "冰室",
       "pos": "名詞",
       "definition": "香港傳統飲冰及小食店，茶餐廳的前身",
-      "register": "written"
-    },
-    {
-      "word": "絲襪奶茶",
-      "pos": "名詞",
-      "definition": "香港特色飲品，以茶袋沖泡錫蘭紅茶加淡奶",
       "register": "written"
     },
     {
@@ -301,12 +294,6 @@
       "word": "芒果",
       "pos": "名詞",
       "definition": "香港常見熱帶水果",
-      "register": "written"
-    },
-    {
-      "word": "士多啤梨",
-      "pos": "名詞",
-      "definition": "草莓的港式音譯",
       "register": "written"
     },
     {
@@ -664,18 +651,6 @@
       "register": "written"
     },
     {
-      "word": "粥",
-      "pos": "名詞",
-      "definition": "米煮成的稀飯",
-      "register": "written"
-    },
-    {
-      "word": "皮蛋瘦肉粥",
-      "pos": "名詞",
-      "definition": "港式經典粥品",
-      "register": "written"
-    },
-    {
       "word": "炸兩",
       "pos": "名詞",
       "definition": "腸粉捲油條",
@@ -727,12 +702,6 @@
       "word": "熱檸茶",
       "pos": "名詞",
       "definition": "熱檸檬茶",
-      "register": "written"
-    },
-    {
-      "word": "鴛鴦奶茶",
-      "pos": "名詞",
-      "definition": "咖啡加奶茶",
       "register": "written"
     },
     {
@@ -874,21 +843,9 @@
       "register": "written"
     },
     {
-      "word": "咖喱魚蛋",
-      "pos": "名詞",
-      "definition": "街頭咖喱魚蛋",
-      "register": "written"
-    },
-    {
       "word": "多士",
       "pos": "名詞",
       "definition": "烤麵包片",
-      "register": "written"
-    },
-    {
-      "word": "牛油多士",
-      "pos": "名詞",
-      "definition": "牛油烤麵包",
       "register": "written"
     },
     {
@@ -898,27 +855,9 @@
       "register": "written"
     },
     {
-      "word": "專線小巴",
-      "pos": "名詞",
-      "definition": "固定路線小巴",
-      "register": "written"
-    },
-    {
       "word": "渡輪",
       "pos": "名詞",
       "definition": "海上客運渡船",
-      "register": "written"
-    },
-    {
-      "word": "天星小輪",
-      "pos": "名詞",
-      "definition": "維港經典渡輪",
-      "register": "written"
-    },
-    {
-      "word": "機場快線",
-      "pos": "名詞",
-      "definition": "往返機場的鐵路",
       "register": "written"
     },
     {
@@ -1048,12 +987,6 @@
       "register": "written"
     },
     {
-      "word": "維多利亞港",
-      "pos": "名詞",
-      "definition": "香港海港",
-      "register": "written"
-    },
-    {
       "word": "太平山",
       "pos": "名詞",
       "definition": "港島山峰名勝",
@@ -1063,18 +996,6 @@
       "word": "迪士尼",
       "pos": "名詞",
       "definition": "香港迪士尼樂園",
-      "register": "written"
-    },
-    {
-      "word": "海洋公園",
-      "pos": "名詞",
-      "definition": "香港主題公園",
-      "register": "written"
-    },
-    {
-      "word": "濕地公園",
-      "pos": "名詞",
-      "definition": "香港濕地公園",
       "register": "written"
     },
     {
@@ -1105,12 +1026,6 @@
       "word": "球場",
       "pos": "名詞",
       "definition": "球類運動場地",
-      "register": "written"
-    },
-    {
-      "word": "公園長椅",
-      "pos": "名詞",
-      "definition": "公園座椅",
       "register": "written"
     },
     {
@@ -1210,18 +1125,6 @@
       "register": "written"
     },
     {
-      "word": "平板電腦",
-      "pos": "名詞",
-      "definition": "平板裝置",
-      "register": "written"
-    },
-    {
-      "word": "筆記簿電腦",
-      "pos": "名詞",
-      "definition": "手提電腦",
-      "register": "written"
-    },
-    {
       "word": "路由器",
       "pos": "名詞",
       "definition": "網絡路由設備",
@@ -1231,18 +1134,6 @@
       "word": "寬頻",
       "pos": "名詞",
       "definition": "寬頻上網",
-      "register": "written"
-    },
-    {
-      "word": "WiFi",
-      "pos": "名詞",
-      "definition": "無線網絡",
-      "register": "written"
-    },
-    {
-      "word": "應用程式",
-      "pos": "名詞",
-      "definition": "手機應用",
       "register": "written"
     },
     {
@@ -1360,12 +1251,6 @@
       "register": "written"
     },
     {
-      "word": "霧",
-      "pos": "名詞",
-      "definition": "能見度低的水汽",
-      "register": "written"
-    },
-    {
       "word": "彩虹",
       "pos": "名詞",
       "definition": "雨後光譜弧",
@@ -1375,30 +1260,6 @@
       "word": "星星",
       "pos": "名詞",
       "definition": "夜空星體",
-      "register": "written"
-    },
-    {
-      "word": "雲",
-      "pos": "名詞",
-      "definition": "天空雲層",
-      "register": "written"
-    },
-    {
-      "word": "風",
-      "pos": "名詞",
-      "definition": "空氣流動",
-      "register": "written"
-    },
-    {
-      "word": "雨",
-      "pos": "名詞",
-      "definition": "降水",
-      "register": "written"
-    },
-    {
-      "word": "雪",
-      "pos": "名詞",
-      "definition": "降雪",
       "register": "written"
     },
     {
@@ -1417,12 +1278,6 @@
       "word": "藥房",
       "pos": "名詞",
       "definition": "售藥地方",
-      "register": "written"
-    },
-    {
-      "word": "藥",
-      "pos": "名詞",
-      "definition": "藥物",
       "register": "written"
     },
     {
@@ -1504,12 +1359,6 @@
       "register": "written"
     },
     {
-      "word": "自動櫃員機",
-      "pos": "名詞",
-      "definition": "提款機",
-      "register": "written"
-    },
-    {
       "word": "支票",
       "pos": "名詞",
       "definition": "銀行支票",
@@ -1576,12 +1425,6 @@
       "register": "written"
     },
     {
-      "word": "電視節目",
-      "pos": "名詞",
-      "definition": "電視內容",
-      "register": "written"
-    },
-    {
       "word": "綜藝",
       "pos": "名詞",
       "definition": "綜藝節目",
@@ -1594,33 +1437,15 @@
       "register": "written"
     },
     {
-      "word": "天氣報告",
-      "pos": "名詞",
-      "definition": "天氣預報",
-      "register": "written"
-    },
-    {
       "word": "恤衫",
       "pos": "名詞",
       "definition": "襯衫港式",
       "register": "written"
     },
     {
-      "word": "T恤",
-      "pos": "名詞",
-      "definition": "短袖上衣",
-      "register": "written"
-    },
-    {
       "word": "牛仔褲",
       "pos": "名詞",
       "definition": "丹寧長褲",
-      "register": "written"
-    },
-    {
-      "word": "裙",
-      "pos": "名詞",
-      "definition": "裙子",
       "register": "written"
     },
     {
@@ -1633,18 +1458,6 @@
       "word": "大衣",
       "pos": "名詞",
       "definition": "長外套",
-      "register": "written"
-    },
-    {
-      "word": "襪",
-      "pos": "名詞",
-      "definition": "襪子",
-      "register": "written"
-    },
-    {
-      "word": "鞋",
-      "pos": "名詞",
-      "definition": "鞋子",
       "register": "written"
     },
     {
@@ -1696,75 +1509,9 @@
       "register": "written"
     },
     {
-      "word": "被",
-      "pos": "名詞",
-      "definition": "棉被",
-      "register": "written"
-    },
-    {
       "word": "床單",
       "pos": "名詞",
       "definition": "床上用品",
-      "register": "written"
-    },
-    {
-      "word": "狗",
-      "pos": "名詞",
-      "definition": "犬隻",
-      "register": "written"
-    },
-    {
-      "word": "貓",
-      "pos": "名詞",
-      "definition": "貓科寵物",
-      "register": "written"
-    },
-    {
-      "word": "魚",
-      "pos": "名詞",
-      "definition": "魚類",
-      "register": "written"
-    },
-    {
-      "word": "鳥",
-      "pos": "名詞",
-      "definition": "雀鳥",
-      "register": "written"
-    },
-    {
-      "word": "雞",
-      "pos": "名詞",
-      "definition": "家禽雞",
-      "register": "written"
-    },
-    {
-      "word": "鴨",
-      "pos": "名詞",
-      "definition": "家禽鴨",
-      "register": "written"
-    },
-    {
-      "word": "豬",
-      "pos": "名詞",
-      "definition": "家畜豬",
-      "register": "written"
-    },
-    {
-      "word": "牛",
-      "pos": "名詞",
-      "definition": "家畜牛",
-      "register": "written"
-    },
-    {
-      "word": "菜",
-      "pos": "名詞",
-      "definition": "蔬菜",
-      "register": "written"
-    },
-    {
-      "word": "米",
-      "pos": "名詞",
-      "definition": "稻米",
       "register": "written"
     },
     {
@@ -1774,33 +1521,9 @@
       "register": "written"
     },
     {
-      "word": "鹽",
-      "pos": "名詞",
-      "definition": "食鹽",
-      "register": "written"
-    },
-    {
-      "word": "糖",
-      "pos": "名詞",
-      "definition": "砂糖",
-      "register": "written"
-    },
-    {
-      "word": "油",
-      "pos": "名詞",
-      "definition": "食用油",
-      "register": "written"
-    },
-    {
       "word": "豉油",
       "pos": "名詞",
       "definition": "醬油港式",
-      "register": "written"
-    },
-    {
-      "word": "醋",
-      "pos": "名詞",
-      "definition": "食醋",
       "register": "written"
     },
     {
@@ -1813,24 +1536,6 @@
       "word": "蒜頭",
       "pos": "名詞",
       "definition": "大蒜",
-      "register": "written"
-    },
-    {
-      "word": "薑",
-      "pos": "名詞",
-      "definition": "生薑",
-      "register": "written"
-    },
-    {
-      "word": "蔥",
-      "pos": "名詞",
-      "definition": "青蔥",
-      "register": "written"
-    },
-    {
-      "word": "橙",
-      "pos": "名詞",
-      "definition": "橙類水果",
       "register": "written"
     },
     {
@@ -1849,18 +1554,6 @@
       "word": "提子",
       "pos": "名詞",
       "definition": "葡萄港式",
-      "register": "written"
-    },
-    {
-      "word": "梨",
-      "pos": "名詞",
-      "definition": "梨子",
-      "register": "written"
-    },
-    {
-      "word": "桃",
-      "pos": "名詞",
-      "definition": "桃子",
       "register": "written"
     },
     {
@@ -2011,6 +1704,4806 @@
       "word": "茶樓",
       "pos": "名詞",
       "definition": "粵式飲茶點心的酒樓",
+      "register": "written"
+    },
+    {
+      "word": "自己",
+      "pos": "名詞",
+      "definition": "常用詞彙：自己",
+      "register": "written"
+    },
+    {
+      "word": "可以",
+      "pos": "名詞",
+      "definition": "常用詞彙：可以",
+      "register": "written"
+    },
+    {
+      "word": "工作",
+      "pos": "名詞",
+      "definition": "常用詞彙：工作",
+      "register": "written"
+    },
+    {
+      "word": "主要",
+      "pos": "名詞",
+      "definition": "常用詞彙：主要",
+      "register": "written"
+    },
+    {
+      "word": "地方",
+      "pos": "名詞",
+      "definition": "常用詞彙：地方",
+      "register": "written"
+    },
+    {
+      "word": "公司",
+      "pos": "名詞",
+      "definition": "常用詞彙：公司",
+      "register": "written"
+    },
+    {
+      "word": "人民",
+      "pos": "名詞",
+      "definition": "常用詞彙：人民",
+      "register": "written"
+    },
+    {
+      "word": "知道",
+      "pos": "名詞",
+      "definition": "常用詞彙：知道",
+      "register": "written"
+    },
+    {
+      "word": "如果",
+      "pos": "名詞",
+      "definition": "常用詞彙：如果",
+      "register": "written"
+    },
+    {
+      "word": "重要",
+      "pos": "名詞",
+      "definition": "常用詞彙：重要",
+      "register": "written"
+    },
+    {
+      "word": "研究",
+      "pos": "名詞",
+      "definition": "常用詞彙：研究",
+      "register": "written"
+    },
+    {
+      "word": "文化",
+      "pos": "名詞",
+      "definition": "常用詞彙：文化",
+      "register": "written"
+    },
+    {
+      "word": "北京",
+      "pos": "名詞",
+      "definition": "常用詞彙：北京",
+      "register": "written"
+    },
+    {
+      "word": "世界",
+      "pos": "名詞",
+      "definition": "常用詞彙：世界",
+      "register": "written"
+    },
+    {
+      "word": "其中",
+      "pos": "名詞",
+      "definition": "常用詞彙：其中",
+      "register": "written"
+    },
+    {
+      "word": "一些",
+      "pos": "名詞",
+      "definition": "常用詞彙：一些",
+      "register": "written"
+    },
+    {
+      "word": "代表",
+      "pos": "名詞",
+      "definition": "常用詞彙：代表",
+      "register": "written"
+    },
+    {
+      "word": "湖北",
+      "pos": "名詞",
+      "definition": "常用詞彙：湖北",
+      "register": "written"
+    },
+    {
+      "word": "生活",
+      "pos": "名詞",
+      "definition": "常用詞彙：生活",
+      "register": "written"
+    },
+    {
+      "word": "可能",
+      "pos": "名詞",
+      "definition": "常用詞彙：可能",
+      "register": "written"
+    },
+    {
+      "word": "以及",
+      "pos": "名詞",
+      "definition": "常用詞彙：以及",
+      "register": "written"
+    },
+    {
+      "word": "一般",
+      "pos": "名詞",
+      "definition": "常用詞彙：一般",
+      "register": "written"
+    },
+    {
+      "word": "所以",
+      "pos": "名詞",
+      "definition": "常用詞彙：所以",
+      "register": "written"
+    },
+    {
+      "word": "不同",
+      "pos": "名詞",
+      "definition": "常用詞彙：不同",
+      "register": "written"
+    },
+    {
+      "word": "但是",
+      "pos": "名詞",
+      "definition": "常用詞彙：但是",
+      "register": "written"
+    },
+    {
+      "word": "部分",
+      "pos": "名詞",
+      "definition": "常用詞彙：部分",
+      "register": "written"
+    },
+    {
+      "word": "需要",
+      "pos": "名詞",
+      "definition": "常用詞彙：需要",
+      "register": "written"
+    },
+    {
+      "word": "管理",
+      "pos": "名詞",
+      "definition": "常用詞彙：管理",
+      "register": "written"
+    },
+    {
+      "word": "方面",
+      "pos": "名詞",
+      "definition": "常用詞彙：方面",
+      "register": "written"
+    },
+    {
+      "word": "形成",
+      "pos": "名詞",
+      "definition": "常用詞彙：形成",
+      "register": "written"
+    },
+    {
+      "word": "其他",
+      "pos": "名詞",
+      "definition": "常用詞彙：其他",
+      "register": "written"
+    },
+    {
+      "word": "日本",
+      "pos": "名詞",
+      "definition": "常用詞彙：日本",
+      "register": "written"
+    },
+    {
+      "word": "一定",
+      "pos": "名詞",
+      "definition": "常用詞彙：一定",
+      "register": "written"
+    },
+    {
+      "word": "具有",
+      "pos": "名詞",
+      "definition": "常用詞彙：具有",
+      "register": "written"
+    },
+    {
+      "word": "城市",
+      "pos": "名詞",
+      "definition": "常用詞彙：城市",
+      "register": "written"
+    },
+    {
+      "word": "以上",
+      "pos": "名詞",
+      "definition": "常用詞彙：以上",
+      "register": "written"
+    },
+    {
+      "word": "政治",
+      "pos": "名詞",
+      "definition": "常用詞彙：政治",
+      "register": "written"
+    },
+    {
+      "word": "法律",
+      "pos": "名詞",
+      "definition": "常用詞彙：法律",
+      "register": "written"
+    },
+    {
+      "word": "包括",
+      "pos": "名詞",
+      "definition": "常用詞彙：包括",
+      "register": "written"
+    },
+    {
+      "word": "使用",
+      "pos": "名詞",
+      "definition": "常用詞彙：使用",
+      "register": "written"
+    },
+    {
+      "word": "中心",
+      "pos": "名詞",
+      "definition": "常用詞彙：中心",
+      "register": "written"
+    },
+    {
+      "word": "教育",
+      "pos": "名詞",
+      "definition": "常用詞彙：教育",
+      "register": "written"
+    },
+    {
+      "word": "要求",
+      "pos": "名詞",
+      "definition": "常用詞彙：要求",
+      "register": "written"
+    },
+    {
+      "word": "政府",
+      "pos": "名詞",
+      "definition": "常用詞彙：政府",
+      "register": "written"
+    },
+    {
+      "word": "因此",
+      "pos": "名詞",
+      "definition": "常用詞彙：因此",
+      "register": "written"
+    },
+    {
+      "word": "人口",
+      "pos": "名詞",
+      "definition": "常用詞彙：人口",
+      "register": "written"
+    },
+    {
+      "word": "建立",
+      "pos": "名詞",
+      "definition": "常用詞彙：建立",
+      "register": "written"
+    },
+    {
+      "word": "而且",
+      "pos": "名詞",
+      "definition": "常用詞彙：而且",
+      "register": "written"
+    },
+    {
+      "word": "提出",
+      "pos": "名詞",
+      "definition": "常用詞彙：提出",
+      "register": "written"
+    },
+    {
+      "word": "作用",
+      "pos": "名詞",
+      "definition": "常用詞彙：作用",
+      "register": "written"
+    },
+    {
+      "word": "皇帝",
+      "pos": "名詞",
+      "definition": "常用詞彙：皇帝",
+      "register": "written"
+    },
+    {
+      "word": "行政",
+      "pos": "名詞",
+      "definition": "常用詞彙：行政",
+      "register": "written"
+    },
+    {
+      "word": "制度",
+      "pos": "名詞",
+      "definition": "常用詞彙：制度",
+      "register": "written"
+    },
+    {
+      "word": "之一",
+      "pos": "名詞",
+      "definition": "常用詞彙：之一",
+      "register": "written"
+    },
+    {
+      "word": "主席",
+      "pos": "名詞",
+      "definition": "常用詞彙：主席",
+      "register": "written"
+    },
+    {
+      "word": "民族",
+      "pos": "名詞",
+      "definition": "常用詞彙：民族",
+      "register": "written"
+    },
+    {
+      "word": "基本",
+      "pos": "名詞",
+      "definition": "常用詞彙：基本",
+      "register": "written"
+    },
+    {
+      "word": "自然",
+      "pos": "名詞",
+      "definition": "常用詞彙：自然",
+      "register": "written"
+    },
+    {
+      "word": "如何",
+      "pos": "名詞",
+      "definition": "常用詞彙：如何",
+      "register": "written"
+    },
+    {
+      "word": "表示",
+      "pos": "名詞",
+      "definition": "常用詞彙：表示",
+      "register": "written"
+    },
+    {
+      "word": "大家",
+      "pos": "名詞",
+      "definition": "常用詞彙：大家",
+      "register": "written"
+    },
+    {
+      "word": "改革",
+      "pos": "名詞",
+      "definition": "常用詞彙：改革",
+      "register": "written"
+    },
+    {
+      "word": "能力",
+      "pos": "名詞",
+      "definition": "常用詞彙：能力",
+      "register": "written"
+    },
+    {
+      "word": "革命",
+      "pos": "名詞",
+      "definition": "常用詞彙：革命",
+      "register": "written"
+    },
+    {
+      "word": "一直",
+      "pos": "名詞",
+      "definition": "常用詞彙：一直",
+      "register": "written"
+    },
+    {
+      "word": "得到",
+      "pos": "名詞",
+      "definition": "常用詞彙：得到",
+      "register": "written"
+    },
+    {
+      "word": "目前",
+      "pos": "名詞",
+      "definition": "常用詞彙：目前",
+      "register": "written"
+    },
+    {
+      "word": "方法",
+      "pos": "名詞",
+      "definition": "常用詞彙：方法",
+      "register": "written"
+    },
+    {
+      "word": "第一",
+      "pos": "名詞",
+      "definition": "常用詞彙：第一",
+      "register": "written"
+    },
+    {
+      "word": "如此",
+      "pos": "名詞",
+      "definition": "常用詞彙：如此",
+      "register": "written"
+    },
+    {
+      "word": "孩子",
+      "pos": "名詞",
+      "definition": "常用詞彙：孩子",
+      "register": "written"
+    },
+    {
+      "word": "所有",
+      "pos": "名詞",
+      "definition": "常用詞彙：所有",
+      "register": "written"
+    },
+    {
+      "word": "提高",
+      "pos": "名詞",
+      "definition": "常用詞彙：提高",
+      "register": "written"
+    },
+    {
+      "word": "工程",
+      "pos": "名詞",
+      "definition": "常用詞彙：工程",
+      "register": "written"
+    },
+    {
+      "word": "提供",
+      "pos": "名詞",
+      "definition": "常用詞彙：提供",
+      "register": "written"
+    },
+    {
+      "word": "方式",
+      "pos": "名詞",
+      "definition": "常用詞彙：方式",
+      "register": "written"
+    },
+    {
+      "word": "或者",
+      "pos": "名詞",
+      "definition": "常用詞彙：或者",
+      "register": "written"
+    },
+    {
+      "word": "十分",
+      "pos": "名詞",
+      "definition": "常用詞彙：十分",
+      "register": "written"
+    },
+    {
+      "word": "上海",
+      "pos": "名詞",
+      "definition": "常用詞彙：上海",
+      "register": "written"
+    },
+    {
+      "word": "完成",
+      "pos": "名詞",
+      "definition": "常用詞彙：完成",
+      "register": "written"
+    },
+    {
+      "word": "一切",
+      "pos": "名詞",
+      "definition": "常用詞彙：一切",
+      "register": "written"
+    },
+    {
+      "word": "那些",
+      "pos": "名詞",
+      "definition": "常用詞彙：那些",
+      "register": "written"
+    },
+    {
+      "word": "增加",
+      "pos": "名詞",
+      "definition": "常用詞彙：增加",
+      "register": "written"
+    },
+    {
+      "word": "一起",
+      "pos": "名詞",
+      "definition": "常用詞彙：一起",
+      "register": "written"
+    },
+    {
+      "word": "今天",
+      "pos": "名詞",
+      "definition": "常用詞彙：今天",
+      "register": "written"
+    },
+    {
+      "word": "非常",
+      "pos": "名詞",
+      "definition": "常用詞彙：非常",
+      "register": "written"
+    },
+    {
+      "word": "中央",
+      "pos": "名詞",
+      "definition": "常用詞彙：中央",
+      "register": "written"
+    },
+    {
+      "word": "科技",
+      "pos": "名詞",
+      "definition": "常用詞彙：科技",
+      "register": "written"
+    },
+    {
+      "word": "完全",
+      "pos": "名詞",
+      "definition": "常用詞彙：完全",
+      "register": "written"
+    },
+    {
+      "word": "有些",
+      "pos": "名詞",
+      "definition": "常用詞彙：有些",
+      "register": "written"
+    },
+    {
+      "word": "存在",
+      "pos": "名詞",
+      "definition": "常用詞彙：存在",
+      "register": "written"
+    },
+    {
+      "word": "思想",
+      "pos": "名詞",
+      "definition": "常用詞彙：思想",
+      "register": "written"
+    },
+    {
+      "word": "事情",
+      "pos": "名詞",
+      "definition": "常用詞彙：事情",
+      "register": "written"
+    },
+    {
+      "word": "甚至",
+      "pos": "名詞",
+      "definition": "常用詞彙：甚至",
+      "register": "written"
+    },
+    {
+      "word": "形式",
+      "pos": "名詞",
+      "definition": "常用詞彙：形式",
+      "register": "written"
+    },
+    {
+      "word": "突然",
+      "pos": "名詞",
+      "definition": "常用詞彙：突然",
+      "register": "written"
+    },
+    {
+      "word": "心中",
+      "pos": "名詞",
+      "definition": "常用詞彙：心中",
+      "register": "written"
+    },
+    {
+      "word": "直接",
+      "pos": "名詞",
+      "definition": "常用詞彙：直接",
+      "register": "written"
+    },
+    {
+      "word": "可是",
+      "pos": "名詞",
+      "definition": "常用詞彙：可是",
+      "register": "written"
+    },
+    {
+      "word": "政策",
+      "pos": "名詞",
+      "definition": "常用詞彙：政策",
+      "register": "written"
+    },
+    {
+      "word": "不要",
+      "pos": "名詞",
+      "definition": "常用詞彙：不要",
+      "register": "written"
+    },
+    {
+      "word": "年代",
+      "pos": "名詞",
+      "definition": "常用詞彙：年代",
+      "register": "written"
+    },
+    {
+      "word": "任何",
+      "pos": "名詞",
+      "definition": "常用詞彙：任何",
+      "register": "written"
+    },
+    {
+      "word": "先生",
+      "pos": "名詞",
+      "definition": "常用詞彙：先生",
+      "register": "written"
+    },
+    {
+      "word": "成立",
+      "pos": "名詞",
+      "definition": "常用詞彙：成立",
+      "register": "written"
+    },
+    {
+      "word": "一下",
+      "pos": "名詞",
+      "definition": "常用詞彙：一下",
+      "register": "written"
+    },
+    {
+      "word": "水平",
+      "pos": "名詞",
+      "definition": "常用詞彙：水平",
+      "register": "written"
+    },
+    {
+      "word": "主任",
+      "pos": "名詞",
+      "definition": "常用詞彙：主任",
+      "register": "written"
+    },
+    {
+      "word": "制定",
+      "pos": "名詞",
+      "definition": "常用詞彙：制定",
+      "register": "written"
+    },
+    {
+      "word": "利用",
+      "pos": "名詞",
+      "definition": "常用詞彙：利用",
+      "register": "written"
+    },
+    {
+      "word": "合作",
+      "pos": "名詞",
+      "definition": "常用詞彙：合作",
+      "register": "written"
+    },
+    {
+      "word": "公里",
+      "pos": "名詞",
+      "definition": "常用詞彙：公里",
+      "register": "written"
+    },
+    {
+      "word": "精神",
+      "pos": "名詞",
+      "definition": "常用詞彙：精神",
+      "register": "written"
+    },
+    {
+      "word": "人大",
+      "pos": "名詞",
+      "definition": "常用詞彙：人大",
+      "register": "written"
+    },
+    {
+      "word": "原因",
+      "pos": "名詞",
+      "definition": "常用詞彙：原因",
+      "register": "written"
+    },
+    {
+      "word": "公民",
+      "pos": "名詞",
+      "definition": "常用詞彙：公民",
+      "register": "written"
+    },
+    {
+      "word": "希望",
+      "pos": "名詞",
+      "definition": "常用詞彙：希望",
+      "register": "written"
+    },
+    {
+      "word": "信息",
+      "pos": "名詞",
+      "definition": "常用詞彙：信息",
+      "register": "written"
+    },
+    {
+      "word": "重大",
+      "pos": "名詞",
+      "definition": "常用詞彙：重大",
+      "register": "written"
+    },
+    {
+      "word": "引起",
+      "pos": "名詞",
+      "definition": "常用詞彙：引起",
+      "register": "written"
+    },
+    {
+      "word": "取得",
+      "pos": "名詞",
+      "definition": "常用詞彙：取得",
+      "register": "written"
+    },
+    {
+      "word": "了解",
+      "pos": "名詞",
+      "definition": "常用詞彙：了解",
+      "register": "written"
+    },
+    {
+      "word": "地位",
+      "pos": "名詞",
+      "definition": "常用詞彙：地位",
+      "register": "written"
+    },
+    {
+      "word": "按照",
+      "pos": "名詞",
+      "definition": "常用詞彙：按照",
+      "register": "written"
+    },
+    {
+      "word": "控制",
+      "pos": "名詞",
+      "definition": "常用詞彙：控制",
+      "register": "written"
+    },
+    {
+      "word": "基地",
+      "pos": "名詞",
+      "definition": "常用詞彙：基地",
+      "register": "written"
+    },
+    {
+      "word": "受到",
+      "pos": "名詞",
+      "definition": "常用詞彙：受到",
+      "register": "written"
+    },
+    {
+      "word": "全部",
+      "pos": "名詞",
+      "definition": "常用詞彙：全部",
+      "register": "written"
+    },
+    {
+      "word": "土地",
+      "pos": "名詞",
+      "definition": "常用詞彙：土地",
+      "register": "written"
+    },
+    {
+      "word": "眼睛",
+      "pos": "名詞",
+      "definition": "常用詞彙：眼睛",
+      "register": "written"
+    },
+    {
+      "word": "左右",
+      "pos": "名詞",
+      "definition": "常用詞彙：左右",
+      "register": "written"
+    },
+    {
+      "word": "批准",
+      "pos": "名詞",
+      "definition": "常用詞彙：批准",
+      "register": "written"
+    },
+    {
+      "word": "身上",
+      "pos": "名詞",
+      "definition": "常用詞彙：身上",
+      "register": "written"
+    },
+    {
+      "word": "分析",
+      "pos": "名詞",
+      "definition": "常用詞彙：分析",
+      "register": "written"
+    },
+    {
+      "word": "支持",
+      "pos": "名詞",
+      "definition": "常用詞彙：支持",
+      "register": "written"
+    },
+    {
+      "word": "交通",
+      "pos": "名詞",
+      "definition": "常用詞彙：交通",
+      "register": "written"
+    },
+    {
+      "word": "明白",
+      "pos": "名詞",
+      "definition": "常用詞彙：明白",
+      "register": "written"
+    },
+    {
+      "word": "皇上",
+      "pos": "名詞",
+      "definition": "常用詞彙：皇上",
+      "register": "written"
+    },
+    {
+      "word": "只要",
+      "pos": "名詞",
+      "definition": "常用詞彙：只要",
+      "register": "written"
+    },
+    {
+      "word": "成功",
+      "pos": "名詞",
+      "definition": "常用詞彙：成功",
+      "register": "written"
+    },
+    {
+      "word": "之中",
+      "pos": "名詞",
+      "definition": "常用詞彙：之中",
+      "register": "written"
+    },
+    {
+      "word": "大量",
+      "pos": "名詞",
+      "definition": "常用詞彙：大量",
+      "register": "written"
+    },
+    {
+      "word": "人物",
+      "pos": "名詞",
+      "definition": "常用詞彙：人物",
+      "register": "written"
+    },
+    {
+      "word": "共同",
+      "pos": "名詞",
+      "definition": "常用詞彙：共同",
+      "register": "written"
+    },
+    {
+      "word": "下去",
+      "pos": "名詞",
+      "definition": "常用詞彙：下去",
+      "register": "written"
+    },
+    {
+      "word": "多少",
+      "pos": "名詞",
+      "definition": "常用詞彙：多少",
+      "register": "written"
+    },
+    {
+      "word": "接受",
+      "pos": "名詞",
+      "definition": "常用詞彙：接受",
+      "register": "written"
+    },
+    {
+      "word": "收入",
+      "pos": "名詞",
+      "definition": "常用詞彙：收入",
+      "register": "written"
+    },
+    {
+      "word": "城邦",
+      "pos": "名詞",
+      "definition": "常用詞彙：城邦",
+      "register": "written"
+    },
+    {
+      "word": "保持",
+      "pos": "名詞",
+      "definition": "常用詞彙：保持",
+      "register": "written"
+    },
+    {
+      "word": "今日",
+      "pos": "名詞",
+      "definition": "常用詞彙：今日",
+      "register": "written"
+    },
+    {
+      "word": "另外",
+      "pos": "名詞",
+      "definition": "常用詞彙：另外",
+      "register": "written"
+    },
+    {
+      "word": "工人",
+      "pos": "名詞",
+      "definition": "常用詞彙：工人",
+      "register": "written"
+    },
+    {
+      "word": "商品",
+      "pos": "名詞",
+      "definition": "常用詞彙：商品",
+      "register": "written"
+    },
+    {
+      "word": "力量",
+      "pos": "名詞",
+      "definition": "常用詞彙：力量",
+      "register": "written"
+    },
+    {
+      "word": "是否",
+      "pos": "名詞",
+      "definition": "常用詞彙：是否",
+      "register": "written"
+    },
+    {
+      "word": "出去",
+      "pos": "名詞",
+      "definition": "常用詞彙：出去",
+      "register": "written"
+    },
+    {
+      "word": "今年",
+      "pos": "名詞",
+      "definition": "常用詞彙：今年",
+      "register": "written"
+    },
+    {
+      "word": "程度",
+      "pos": "名詞",
+      "definition": "常用詞彙：程度",
+      "register": "written"
+    },
+    {
+      "word": "平均",
+      "pos": "名詞",
+      "definition": "常用詞彙：平均",
+      "register": "written"
+    },
+    {
+      "word": "消息",
+      "pos": "名詞",
+      "definition": "常用詞彙：消息",
+      "register": "written"
+    },
+    {
+      "word": "安全",
+      "pos": "名詞",
+      "definition": "常用詞彙：安全",
+      "register": "written"
+    },
+    {
+      "word": "注意",
+      "pos": "名詞",
+      "definition": "常用詞彙：注意",
+      "register": "written"
+    },
+    {
+      "word": "此外",
+      "pos": "名詞",
+      "definition": "常用詞彙：此外",
+      "register": "written"
+    },
+    {
+      "word": "根本",
+      "pos": "名詞",
+      "definition": "常用詞彙：根本",
+      "register": "written"
+    },
+    {
+      "word": "印度",
+      "pos": "名詞",
+      "definition": "常用詞彙：印度",
+      "register": "written"
+    },
+    {
+      "word": "如今",
+      "pos": "名詞",
+      "definition": "常用詞彙：如今",
+      "register": "written"
+    },
+    {
+      "word": "不可",
+      "pos": "名詞",
+      "definition": "常用詞彙：不可",
+      "register": "written"
+    },
+    {
+      "word": "兄弟",
+      "pos": "名詞",
+      "definition": "常用詞彙：兄弟",
+      "register": "written"
+    },
+    {
+      "word": "感到",
+      "pos": "名詞",
+      "definition": "常用詞彙：感到",
+      "register": "written"
+    },
+    {
+      "word": "似乎",
+      "pos": "名詞",
+      "definition": "常用詞彙：似乎",
+      "register": "written"
+    },
+    {
+      "word": "真正",
+      "pos": "名詞",
+      "definition": "常用詞彙：真正",
+      "register": "written"
+    },
+    {
+      "word": "目的",
+      "pos": "名詞",
+      "definition": "常用詞彙：目的",
+      "register": "written"
+    },
+    {
+      "word": "造成",
+      "pos": "名詞",
+      "definition": "常用詞彙：造成",
+      "register": "written"
+    },
+    {
+      "word": "相同",
+      "pos": "名詞",
+      "definition": "常用詞彙：相同",
+      "register": "written"
+    },
+    {
+      "word": "以前",
+      "pos": "名詞",
+      "definition": "常用詞彙：以前",
+      "register": "written"
+    },
+    {
+      "word": "著名",
+      "pos": "名詞",
+      "definition": "常用詞彙：著名",
+      "register": "written"
+    },
+    {
+      "word": "迅速",
+      "pos": "名詞",
+      "definition": "常用詞彙：迅速",
+      "register": "written"
+    },
+    {
+      "word": "全面",
+      "pos": "名詞",
+      "definition": "常用詞彙：全面",
+      "register": "written"
+    },
+    {
+      "word": "正是",
+      "pos": "名詞",
+      "definition": "常用詞彙：正是",
+      "register": "written"
+    },
+    {
+      "word": "就是",
+      "pos": "名詞",
+      "definition": "常用詞彙：就是",
+      "register": "written"
+    },
+    {
+      "word": "作品",
+      "pos": "名詞",
+      "definition": "常用詞彙：作品",
+      "register": "written"
+    },
+    {
+      "word": "首先",
+      "pos": "名詞",
+      "definition": "常用詞彙：首先",
+      "register": "written"
+    },
+    {
+      "word": "集中",
+      "pos": "名詞",
+      "definition": "常用詞彙：集中",
+      "register": "written"
+    },
+    {
+      "word": "正式",
+      "pos": "名詞",
+      "definition": "常用詞彙：正式",
+      "register": "written"
+    },
+    {
+      "word": "第二",
+      "pos": "名詞",
+      "definition": "常用詞彙：第二",
+      "register": "written"
+    },
+    {
+      "word": "材料",
+      "pos": "名詞",
+      "definition": "常用詞彙：材料",
+      "register": "written"
+    },
+    {
+      "word": "同志",
+      "pos": "名詞",
+      "definition": "常用詞彙：同志",
+      "register": "written"
+    },
+    {
+      "word": "姑娘",
+      "pos": "名詞",
+      "definition": "常用詞彙：姑娘",
+      "register": "written"
+    },
+    {
+      "word": "家庭",
+      "pos": "名詞",
+      "definition": "常用詞彙：家庭",
+      "register": "written"
+    },
+    {
+      "word": "之前",
+      "pos": "名詞",
+      "definition": "常用詞彙：之前",
+      "register": "written"
+    },
+    {
+      "word": "更加",
+      "pos": "名詞",
+      "definition": "常用詞彙：更加",
+      "register": "written"
+    },
+    {
+      "word": "回答",
+      "pos": "名詞",
+      "definition": "常用詞彙：回答",
+      "register": "written"
+    },
+    {
+      "word": "武器",
+      "pos": "名詞",
+      "definition": "常用詞彙：武器",
+      "register": "written"
+    },
+    {
+      "word": "公路",
+      "pos": "名詞",
+      "definition": "常用詞彙：公路",
+      "register": "written"
+    },
+    {
+      "word": "人才",
+      "pos": "名詞",
+      "definition": "常用詞彙：人才",
+      "register": "written"
+    },
+    {
+      "word": "容易",
+      "pos": "名詞",
+      "definition": "常用詞彙：容易",
+      "register": "written"
+    },
+    {
+      "word": "大道",
+      "pos": "名詞",
+      "definition": "常用詞彙：大道",
+      "register": "written"
+    },
+    {
+      "word": "自由",
+      "pos": "名詞",
+      "definition": "常用詞彙：自由",
+      "register": "written"
+    },
+    {
+      "word": "仍然",
+      "pos": "名詞",
+      "definition": "常用詞彙：仍然",
+      "register": "written"
+    },
+    {
+      "word": "民主",
+      "pos": "名詞",
+      "definition": "常用詞彙：民主",
+      "register": "written"
+    },
+    {
+      "word": "附近",
+      "pos": "名詞",
+      "definition": "常用詞彙：附近",
+      "register": "written"
+    },
+    {
+      "word": "清楚",
+      "pos": "名詞",
+      "definition": "常用詞彙：清楚",
+      "register": "written"
+    },
+    {
+      "word": "古代",
+      "pos": "名詞",
+      "definition": "常用詞彙：古代",
+      "register": "written"
+    },
+    {
+      "word": "利益",
+      "pos": "名詞",
+      "definition": "常用詞彙：利益",
+      "register": "written"
+    },
+    {
+      "word": "然而",
+      "pos": "名詞",
+      "definition": "常用詞彙：然而",
+      "register": "written"
+    },
+    {
+      "word": "不少",
+      "pos": "名詞",
+      "definition": "常用詞彙：不少",
+      "register": "written"
+    },
+    {
+      "word": "人家",
+      "pos": "名詞",
+      "definition": "常用詞彙：人家",
+      "register": "written"
+    },
+    {
+      "word": "重新",
+      "pos": "名詞",
+      "definition": "常用詞彙：重新",
+      "register": "written"
+    },
+    {
+      "word": "出口",
+      "pos": "名詞",
+      "definition": "常用詞彙：出口",
+      "register": "written"
+    },
+    {
+      "word": "速度",
+      "pos": "名詞",
+      "definition": "常用詞彙：速度",
+      "register": "written"
+    },
+    {
+      "word": "女人",
+      "pos": "名詞",
+      "definition": "常用詞彙：女人",
+      "register": "written"
+    },
+    {
+      "word": "作出",
+      "pos": "名詞",
+      "definition": "常用詞彙：作出",
+      "register": "written"
+    },
+    {
+      "word": "措施",
+      "pos": "名詞",
+      "definition": "常用詞彙：措施",
+      "register": "written"
+    },
+    {
+      "word": "通常",
+      "pos": "名詞",
+      "definition": "常用詞彙：通常",
+      "register": "written"
+    },
+    {
+      "word": "方向",
+      "pos": "名詞",
+      "definition": "常用詞彙：方向",
+      "register": "written"
+    },
+    {
+      "word": "平民",
+      "pos": "名詞",
+      "definition": "常用詞彙：平民",
+      "register": "written"
+    },
+    {
+      "word": "特色",
+      "pos": "名詞",
+      "definition": "常用詞彙：特色",
+      "register": "written"
+    },
+    {
+      "word": "完善",
+      "pos": "名詞",
+      "definition": "常用詞彙：完善",
+      "register": "written"
+    },
+    {
+      "word": "地理",
+      "pos": "名詞",
+      "definition": "常用詞彙：地理",
+      "register": "written"
+    },
+    {
+      "word": "功能",
+      "pos": "名詞",
+      "definition": "常用詞彙：功能",
+      "register": "written"
+    },
+    {
+      "word": "香港",
+      "pos": "名詞",
+      "definition": "常用詞彙：香港",
+      "register": "written"
+    },
+    {
+      "word": "巨大",
+      "pos": "名詞",
+      "definition": "常用詞彙：巨大",
+      "register": "written"
+    },
+    {
+      "word": "命令",
+      "pos": "名詞",
+      "definition": "常用詞彙：命令",
+      "register": "written"
+    },
+    {
+      "word": "和平",
+      "pos": "名詞",
+      "definition": "常用詞彙：和平",
+      "register": "written"
+    },
+    {
+      "word": "面前",
+      "pos": "名詞",
+      "definition": "常用詞彙：面前",
+      "register": "written"
+    },
+    {
+      "word": "武功",
+      "pos": "名詞",
+      "definition": "常用詞彙：武功",
+      "register": "written"
+    },
+    {
+      "word": "位置",
+      "pos": "名詞",
+      "definition": "常用詞彙：位置",
+      "register": "written"
+    },
+    {
+      "word": "指出",
+      "pos": "名詞",
+      "definition": "常用詞彙：指出",
+      "register": "written"
+    },
+    {
+      "word": "安排",
+      "pos": "名詞",
+      "definition": "常用詞彙：安排",
+      "register": "written"
+    },
+    {
+      "word": "除了",
+      "pos": "名詞",
+      "definition": "常用詞彙：除了",
+      "register": "written"
+    },
+    {
+      "word": "努力",
+      "pos": "名詞",
+      "definition": "常用詞彙：努力",
+      "register": "written"
+    },
+    {
+      "word": "植物",
+      "pos": "名詞",
+      "definition": "常用詞彙：植物",
+      "register": "written"
+    },
+    {
+      "word": "忽然",
+      "pos": "名詞",
+      "definition": "常用詞彙：忽然",
+      "register": "written"
+    },
+    {
+      "word": "以下",
+      "pos": "名詞",
+      "definition": "常用詞彙：以下",
+      "register": "written"
+    },
+    {
+      "word": "青年",
+      "pos": "名詞",
+      "definition": "常用詞彙：青年",
+      "register": "written"
+    },
+    {
+      "word": "宣布",
+      "pos": "名詞",
+      "definition": "常用詞彙：宣布",
+      "register": "written"
+    },
+    {
+      "word": "事件",
+      "pos": "名詞",
+      "definition": "常用詞彙：事件",
+      "register": "written"
+    },
+    {
+      "word": "某些",
+      "pos": "名詞",
+      "definition": "常用詞彙：某些",
+      "register": "written"
+    },
+    {
+      "word": "其它",
+      "pos": "名詞",
+      "definition": "常用詞彙：其它",
+      "register": "written"
+    },
+    {
+      "word": "平原",
+      "pos": "名詞",
+      "definition": "常用詞彙：平原",
+      "register": "written"
+    },
+    {
+      "word": "往往",
+      "pos": "名詞",
+      "definition": "常用詞彙：往往",
+      "register": "written"
+    },
+    {
+      "word": "因素",
+      "pos": "名詞",
+      "definition": "常用詞彙：因素",
+      "register": "written"
+    },
+    {
+      "word": "教授",
+      "pos": "名詞",
+      "definition": "常用詞彙：教授",
+      "register": "written"
+    },
+    {
+      "word": "男人",
+      "pos": "名詞",
+      "definition": "常用詞彙：男人",
+      "register": "written"
+    },
+    {
+      "word": "考生",
+      "pos": "名詞",
+      "definition": "常用詞彙：考生",
+      "register": "written"
+    },
+    {
+      "word": "各地",
+      "pos": "名詞",
+      "definition": "常用詞彙：各地",
+      "register": "written"
+    },
+    {
+      "word": "生物",
+      "pos": "名詞",
+      "definition": "常用詞彙：生物",
+      "register": "written"
+    },
+    {
+      "word": "南京",
+      "pos": "名詞",
+      "definition": "常用詞彙：南京",
+      "register": "written"
+    },
+    {
+      "word": "真是",
+      "pos": "名詞",
+      "definition": "常用詞彙：真是",
+      "register": "written"
+    },
+    {
+      "word": "有效",
+      "pos": "名詞",
+      "definition": "常用詞彙：有效",
+      "register": "written"
+    },
+    {
+      "word": "尤其",
+      "pos": "名詞",
+      "definition": "常用詞彙：尤其",
+      "register": "written"
+    },
+    {
+      "word": "用户",
+      "pos": "名詞",
+      "definition": "常用詞彙：用户",
+      "register": "written"
+    },
+    {
+      "word": "方案",
+      "pos": "名詞",
+      "definition": "常用詞彙：方案",
+      "register": "written"
+    },
+    {
+      "word": "充分",
+      "pos": "名詞",
+      "definition": "常用詞彙：充分",
+      "register": "written"
+    },
+    {
+      "word": "特殊",
+      "pos": "名詞",
+      "definition": "常用詞彙：特殊",
+      "register": "written"
+    },
+    {
+      "word": "手段",
+      "pos": "名詞",
+      "definition": "常用詞彙：手段",
+      "register": "written"
+    },
+    {
+      "word": "生命",
+      "pos": "名詞",
+      "definition": "常用詞彙：生命",
+      "register": "written"
+    },
+    {
+      "word": "居民",
+      "pos": "名詞",
+      "definition": "常用詞彙：居民",
+      "register": "written"
+    },
+    {
+      "word": "立即",
+      "pos": "名詞",
+      "definition": "常用詞彙：立即",
+      "register": "written"
+    },
+    {
+      "word": "相信",
+      "pos": "名詞",
+      "definition": "常用詞彙：相信",
+      "register": "written"
+    },
+    {
+      "word": "投入",
+      "pos": "名詞",
+      "definition": "常用詞彙：投入",
+      "register": "written"
+    },
+    {
+      "word": "一面",
+      "pos": "名詞",
+      "definition": "常用詞彙：一面",
+      "register": "written"
+    },
+    {
+      "word": "普通",
+      "pos": "名詞",
+      "definition": "常用詞彙：普通",
+      "register": "written"
+    },
+    {
+      "word": "公元",
+      "pos": "名詞",
+      "definition": "常用詞彙：公元",
+      "register": "written"
+    },
+    {
+      "word": "去年",
+      "pos": "名詞",
+      "definition": "常用詞彙：去年",
+      "register": "written"
+    },
+    {
+      "word": "文章",
+      "pos": "名詞",
+      "definition": "常用詞彙：文章",
+      "register": "written"
+    },
+    {
+      "word": "心理",
+      "pos": "名詞",
+      "definition": "常用詞彙：心理",
+      "register": "written"
+    },
+    {
+      "word": "封建",
+      "pos": "名詞",
+      "definition": "常用詞彙：封建",
+      "register": "written"
+    },
+    {
+      "word": "大型",
+      "pos": "名詞",
+      "definition": "常用詞彙：大型",
+      "register": "written"
+    },
+    {
+      "word": "竟然",
+      "pos": "名詞",
+      "definition": "常用詞彙：竟然",
+      "register": "written"
+    },
+    {
+      "word": "若干",
+      "pos": "名詞",
+      "definition": "常用詞彙：若干",
+      "register": "written"
+    },
+    {
+      "word": "反映",
+      "pos": "名詞",
+      "definition": "常用詞彙：反映",
+      "register": "written"
+    },
+    {
+      "word": "食品",
+      "pos": "名詞",
+      "definition": "常用詞彙：食品",
+      "register": "written"
+    },
+    {
+      "word": "文明",
+      "pos": "名詞",
+      "definition": "常用詞彙：文明",
+      "register": "written"
+    },
+    {
+      "word": "毫米",
+      "pos": "名詞",
+      "definition": "常用詞彙：毫米",
+      "register": "written"
+    },
+    {
+      "word": "夫人",
+      "pos": "名詞",
+      "definition": "常用詞彙：夫人",
+      "register": "written"
+    },
+    {
+      "word": "西方",
+      "pos": "名詞",
+      "definition": "常用詞彙：西方",
+      "register": "written"
+    },
+    {
+      "word": "不再",
+      "pos": "名詞",
+      "definition": "常用詞彙：不再",
+      "register": "written"
+    },
+    {
+      "word": "即使",
+      "pos": "名詞",
+      "definition": "常用詞彙：即使",
+      "register": "written"
+    },
+    {
+      "word": "金融",
+      "pos": "名詞",
+      "definition": "常用詞彙：金融",
+      "register": "written"
+    },
+    {
+      "word": "保障",
+      "pos": "名詞",
+      "definition": "常用詞彙：保障",
+      "register": "written"
+    },
+    {
+      "word": "高速",
+      "pos": "名詞",
+      "definition": "常用詞彙：高速",
+      "register": "written"
+    },
+    {
+      "word": "只能",
+      "pos": "名詞",
+      "definition": "常用詞彙：只能",
+      "register": "written"
+    },
+    {
+      "word": "天下",
+      "pos": "名詞",
+      "definition": "常用詞彙：天下",
+      "register": "written"
+    },
+    {
+      "word": "不得",
+      "pos": "名詞",
+      "definition": "常用詞彙：不得",
+      "register": "written"
+    },
+    {
+      "word": "因而",
+      "pos": "名詞",
+      "definition": "常用詞彙：因而",
+      "register": "written"
+    },
+    {
+      "word": "例如",
+      "pos": "名詞",
+      "definition": "常用詞彙：例如",
+      "register": "written"
+    },
+    {
+      "word": "肯定",
+      "pos": "名詞",
+      "definition": "常用詞彙：肯定",
+      "register": "written"
+    },
+    {
+      "word": "回去",
+      "pos": "名詞",
+      "definition": "常用詞彙：回去",
+      "register": "written"
+    },
+    {
+      "word": "接着",
+      "pos": "名詞",
+      "definition": "常用詞彙：接着",
+      "register": "written"
+    },
+    {
+      "word": "大臣",
+      "pos": "名詞",
+      "definition": "常用詞彙：大臣",
+      "register": "written"
+    },
+    {
+      "word": "高度",
+      "pos": "名詞",
+      "definition": "常用詞彙：高度",
+      "register": "written"
+    },
+    {
+      "word": "身子",
+      "pos": "名詞",
+      "definition": "常用詞彙：身子",
+      "register": "written"
+    },
+    {
+      "word": "回到",
+      "pos": "名詞",
+      "definition": "常用詞彙：回到",
+      "register": "written"
+    },
+    {
+      "word": "地面",
+      "pos": "名詞",
+      "definition": "常用詞彙：地面",
+      "register": "written"
+    },
+    {
+      "word": "分子",
+      "pos": "名詞",
+      "definition": "常用詞彙：分子",
+      "register": "written"
+    },
+    {
+      "word": "意思",
+      "pos": "名詞",
+      "definition": "常用詞彙：意思",
+      "register": "written"
+    },
+    {
+      "word": "弟子",
+      "pos": "名詞",
+      "definition": "常用詞彙：弟子",
+      "register": "written"
+    },
+    {
+      "word": "等等",
+      "pos": "名詞",
+      "definition": "常用詞彙：等等",
+      "register": "written"
+    },
+    {
+      "word": "良好",
+      "pos": "名詞",
+      "definition": "常用詞彙：良好",
+      "register": "written"
+    },
+    {
+      "word": "到底",
+      "pos": "名詞",
+      "definition": "常用詞彙：到底",
+      "register": "written"
+    },
+    {
+      "word": "航空",
+      "pos": "名詞",
+      "definition": "常用詞彙：航空",
+      "register": "written"
+    },
+    {
+      "word": "之下",
+      "pos": "名詞",
+      "definition": "常用詞彙：之下",
+      "register": "written"
+    },
+    {
+      "word": "宗教",
+      "pos": "名詞",
+      "definition": "常用詞彙：宗教",
+      "register": "written"
+    },
+    {
+      "word": "比例",
+      "pos": "名詞",
+      "definition": "常用詞彙：比例",
+      "register": "written"
+    },
+    {
+      "word": "健康",
+      "pos": "名詞",
+      "definition": "常用詞彙：健康",
+      "register": "written"
+    },
+    {
+      "word": "出版",
+      "pos": "名詞",
+      "definition": "常用詞彙：出版",
+      "register": "written"
+    },
+    {
+      "word": "故事",
+      "pos": "名詞",
+      "definition": "常用詞彙：故事",
+      "register": "written"
+    },
+    {
+      "word": "南北",
+      "pos": "名詞",
+      "definition": "常用詞彙：南北",
+      "register": "written"
+    },
+    {
+      "word": "立刻",
+      "pos": "名詞",
+      "definition": "常用詞彙：立刻",
+      "register": "written"
+    },
+    {
+      "word": "正常",
+      "pos": "名詞",
+      "definition": "常用詞彙：正常",
+      "register": "written"
+    },
+    {
+      "word": "女子",
+      "pos": "名詞",
+      "definition": "常用詞彙：女子",
+      "register": "written"
+    },
+    {
+      "word": "大小",
+      "pos": "名詞",
+      "definition": "常用詞彙：大小",
+      "register": "written"
+    },
+    {
+      "word": "好像",
+      "pos": "名詞",
+      "definition": "常用詞彙：好像",
+      "register": "written"
+    },
+    {
+      "word": "至少",
+      "pos": "名詞",
+      "definition": "常用詞彙：至少",
+      "register": "written"
+    },
+    {
+      "word": "人士",
+      "pos": "名詞",
+      "definition": "常用詞彙：人士",
+      "register": "written"
+    },
+    {
+      "word": "晚上",
+      "pos": "名詞",
+      "definition": "常用詞彙：晚上",
+      "register": "written"
+    },
+    {
+      "word": "一眼",
+      "pos": "名詞",
+      "definition": "常用詞彙：一眼",
+      "register": "written"
+    },
+    {
+      "word": "相互",
+      "pos": "名詞",
+      "definition": "常用詞彙：相互",
+      "register": "written"
+    },
+    {
+      "word": "之外",
+      "pos": "名詞",
+      "definition": "常用詞彙：之外",
+      "register": "written"
+    },
+    {
+      "word": "蒙古",
+      "pos": "名詞",
+      "definition": "常用詞彙：蒙古",
+      "register": "written"
+    },
+    {
+      "word": "只有",
+      "pos": "名詞",
+      "definition": "常用詞彙：只有",
+      "register": "written"
+    },
+    {
+      "word": "比如",
+      "pos": "名詞",
+      "definition": "常用詞彙：比如",
+      "register": "written"
+    },
+    {
+      "word": "理解",
+      "pos": "名詞",
+      "definition": "常用詞彙：理解",
+      "register": "written"
+    },
+    {
+      "word": "不足",
+      "pos": "名詞",
+      "definition": "常用詞彙：不足",
+      "register": "written"
+    },
+    {
+      "word": "程序",
+      "pos": "名詞",
+      "definition": "常用詞彙：程序",
+      "register": "written"
+    },
+    {
+      "word": "加上",
+      "pos": "名詞",
+      "definition": "常用詞彙：加上",
+      "register": "written"
+    },
+    {
+      "word": "西北",
+      "pos": "名詞",
+      "definition": "常用詞彙：西北",
+      "register": "written"
+    },
+    {
+      "word": "父母",
+      "pos": "名詞",
+      "definition": "常用詞彙：父母",
+      "register": "written"
+    },
+    {
+      "word": "留下",
+      "pos": "名詞",
+      "definition": "常用詞彙：留下",
+      "register": "written"
+    },
+    {
+      "word": "道路",
+      "pos": "名詞",
+      "definition": "常用詞彙：道路",
+      "register": "written"
+    },
+    {
+      "word": "行使",
+      "pos": "名詞",
+      "definition": "常用詞彙：行使",
+      "register": "written"
+    },
+    {
+      "word": "西部",
+      "pos": "名詞",
+      "definition": "常用詞彙：西部",
+      "register": "written"
+    },
+    {
+      "word": "股份",
+      "pos": "名詞",
+      "definition": "常用詞彙：股份",
+      "register": "written"
+    },
+    {
+      "word": "公布",
+      "pos": "名詞",
+      "definition": "常用詞彙：公布",
+      "register": "written"
+    },
+    {
+      "word": "只好",
+      "pos": "名詞",
+      "definition": "常用詞彙：只好",
+      "register": "written"
+    },
+    {
+      "word": "任期",
+      "pos": "名詞",
+      "definition": "常用詞彙：任期",
+      "register": "written"
+    },
+    {
+      "word": "矛盾",
+      "pos": "名詞",
+      "definition": "常用詞彙：矛盾",
+      "register": "written"
+    },
+    {
+      "word": "本身",
+      "pos": "名詞",
+      "definition": "常用詞彙：本身",
+      "register": "written"
+    },
+    {
+      "word": "需求",
+      "pos": "名詞",
+      "definition": "常用詞彙：需求",
+      "register": "written"
+    },
+    {
+      "word": "分配",
+      "pos": "名詞",
+      "definition": "常用詞彙：分配",
+      "register": "written"
+    },
+    {
+      "word": "一致",
+      "pos": "名詞",
+      "definition": "常用詞彙：一致",
+      "register": "written"
+    },
+    {
+      "word": "西南",
+      "pos": "名詞",
+      "definition": "常用詞彙：西南",
+      "register": "written"
+    },
+    {
+      "word": "既然",
+      "pos": "名詞",
+      "definition": "常用詞彙：既然",
+      "register": "written"
+    },
+    {
+      "word": "美元",
+      "pos": "名詞",
+      "definition": "常用詞彙：美元",
+      "register": "written"
+    },
+    {
+      "word": "名字",
+      "pos": "名詞",
+      "definition": "常用詞彙：名字",
+      "register": "written"
+    },
+    {
+      "word": "不了",
+      "pos": "名詞",
+      "definition": "常用詞彙：不了",
+      "register": "written"
+    },
+    {
+      "word": "最近",
+      "pos": "名詞",
+      "definition": "常用詞彙：最近",
+      "register": "written"
+    },
+    {
+      "word": "英雄",
+      "pos": "名詞",
+      "definition": "常用詞彙：英雄",
+      "register": "written"
+    },
+    {
+      "word": "同意",
+      "pos": "名詞",
+      "definition": "常用詞彙：同意",
+      "register": "written"
+    },
+    {
+      "word": "海拔",
+      "pos": "名詞",
+      "definition": "常用詞彙：海拔",
+      "register": "written"
+    },
+    {
+      "word": "掌握",
+      "pos": "名詞",
+      "definition": "常用詞彙：掌握",
+      "register": "written"
+    },
+    {
+      "word": "普遍",
+      "pos": "名詞",
+      "definition": "常用詞彙：普遍",
+      "register": "written"
+    },
+    {
+      "word": "招生",
+      "pos": "名詞",
+      "definition": "常用詞彙：招生",
+      "register": "written"
+    },
+    {
+      "word": "天然",
+      "pos": "名詞",
+      "definition": "常用詞彙：天然",
+      "register": "written"
+    },
+    {
+      "word": "一旦",
+      "pos": "名詞",
+      "definition": "常用詞彙：一旦",
+      "register": "written"
+    },
+    {
+      "word": "中部",
+      "pos": "名詞",
+      "definition": "常用詞彙：中部",
+      "register": "written"
+    },
+    {
+      "word": "再次",
+      "pos": "名詞",
+      "definition": "常用詞彙：再次",
+      "register": "written"
+    },
+    {
+      "word": "突出",
+      "pos": "名詞",
+      "definition": "常用詞彙：突出",
+      "register": "written"
+    },
+    {
+      "word": "全球",
+      "pos": "名詞",
+      "definition": "常用詞彙：全球",
+      "register": "written"
+    },
+    {
+      "word": "公元前",
+      "pos": "名詞",
+      "definition": "常用詞彙：公元前",
+      "register": "written"
+    },
+    {
+      "word": "上述",
+      "pos": "名詞",
+      "definition": "常用詞彙：上述",
+      "register": "written"
+    },
+    {
+      "word": "修改",
+      "pos": "名詞",
+      "definition": "常用詞彙：修改",
+      "register": "written"
+    },
+    {
+      "word": "河流",
+      "pos": "名詞",
+      "definition": "常用詞彙：河流",
+      "register": "written"
+    },
+    {
+      "word": "女性",
+      "pos": "名詞",
+      "definition": "常用詞彙：女性",
+      "register": "written"
+    },
+    {
+      "word": "必要",
+      "pos": "名詞",
+      "definition": "常用詞彙：必要",
+      "register": "written"
+    },
+    {
+      "word": "朝廷",
+      "pos": "名詞",
+      "definition": "常用詞彙：朝廷",
+      "register": "written"
+    },
+    {
+      "word": "表明",
+      "pos": "名詞",
+      "definition": "常用詞彙：表明",
+      "register": "written"
+    },
+    {
+      "word": "主持",
+      "pos": "名詞",
+      "definition": "常用詞彙：主持",
+      "register": "written"
+    },
+    {
+      "word": "常常",
+      "pos": "名詞",
+      "definition": "常用詞彙：常常",
+      "register": "written"
+    },
+    {
+      "word": "遇到",
+      "pos": "名詞",
+      "definition": "常用詞彙：遇到",
+      "register": "written"
+    },
+    {
+      "word": "想起",
+      "pos": "名詞",
+      "definition": "常用詞彙：想起",
+      "register": "written"
+    },
+    {
+      "word": "日子",
+      "pos": "名詞",
+      "definition": "常用詞彙：日子",
+      "register": "written"
+    },
+    {
+      "word": "限制",
+      "pos": "名詞",
+      "definition": "常用詞彙：限制",
+      "register": "written"
+    },
+    {
+      "word": "早已",
+      "pos": "名詞",
+      "definition": "常用詞彙：早已",
+      "register": "written"
+    },
+    {
+      "word": "衣服",
+      "pos": "名詞",
+      "definition": "常用詞彙：衣服",
+      "register": "written"
+    },
+    {
+      "word": "河南",
+      "pos": "名詞",
+      "definition": "常用詞彙：河南",
+      "register": "written"
+    },
+    {
+      "word": "正在",
+      "pos": "名詞",
+      "definition": "常用詞彙：正在",
+      "register": "written"
+    },
+    {
+      "word": "交流",
+      "pos": "名詞",
+      "definition": "常用詞彙：交流",
+      "register": "written"
+    },
+    {
+      "word": "前面",
+      "pos": "名詞",
+      "definition": "常用詞彙：前面",
+      "register": "written"
+    },
+    {
+      "word": "森林",
+      "pos": "名詞",
+      "definition": "常用詞彙：森林",
+      "register": "written"
+    },
+    {
+      "word": "有所",
+      "pos": "名詞",
+      "definition": "常用詞彙：有所",
+      "register": "written"
+    },
+    {
+      "word": "一部分",
+      "pos": "名詞",
+      "definition": "常用詞彙：一部分",
+      "register": "written"
+    },
+    {
+      "word": "千米",
+      "pos": "名詞",
+      "definition": "常用詞彙：千米",
+      "register": "written"
+    },
+    {
+      "word": "江南",
+      "pos": "名詞",
+      "definition": "常用詞彙：江南",
+      "register": "written"
+    },
+    {
+      "word": "上面",
+      "pos": "名詞",
+      "definition": "常用詞彙：上面",
+      "register": "written"
+    },
+    {
+      "word": "深入",
+      "pos": "名詞",
+      "definition": "常用詞彙：深入",
+      "register": "written"
+    },
+    {
+      "word": "石油",
+      "pos": "名詞",
+      "definition": "常用詞彙：石油",
+      "register": "written"
+    },
+    {
+      "word": "地上",
+      "pos": "名詞",
+      "definition": "常用詞彙：地上",
+      "register": "written"
+    },
+    {
+      "word": "效果",
+      "pos": "名詞",
+      "definition": "常用詞彙：效果",
+      "register": "written"
+    },
+    {
+      "word": "倘若",
+      "pos": "名詞",
+      "definition": "常用詞彙：倘若",
+      "register": "written"
+    },
+    {
+      "word": "核心",
+      "pos": "名詞",
+      "definition": "常用詞彙：核心",
+      "register": "written"
+    },
+    {
+      "word": "形象",
+      "pos": "名詞",
+      "definition": "常用詞彙：形象",
+      "register": "written"
+    },
+    {
+      "word": "果然",
+      "pos": "名詞",
+      "definition": "常用詞彙：果然",
+      "register": "written"
+    },
+    {
+      "word": "平等",
+      "pos": "名詞",
+      "definition": "常用詞彙：平等",
+      "register": "written"
+    },
+    {
+      "word": "加工",
+      "pos": "名詞",
+      "definition": "常用詞彙：加工",
+      "register": "written"
+    },
+    {
+      "word": "只是",
+      "pos": "名詞",
+      "definition": "常用詞彙：只是",
+      "register": "written"
+    },
+    {
+      "word": "加入",
+      "pos": "名詞",
+      "definition": "常用詞彙：加入",
+      "register": "written"
+    },
+    {
+      "word": "大部分",
+      "pos": "名詞",
+      "definition": "常用詞彙：大部分",
+      "register": "written"
+    },
+    {
+      "word": "解放",
+      "pos": "名詞",
+      "definition": "常用詞彙：解放",
+      "register": "written"
+    },
+    {
+      "word": "逐步",
+      "pos": "名詞",
+      "definition": "常用詞彙：逐步",
+      "register": "written"
+    },
+    {
+      "word": "下降",
+      "pos": "名詞",
+      "definition": "常用詞彙：下降",
+      "register": "written"
+    },
+    {
+      "word": "表面",
+      "pos": "名詞",
+      "definition": "常用詞彙：表面",
+      "register": "written"
+    },
+    {
+      "word": "工具",
+      "pos": "名詞",
+      "definition": "常用詞彙：工具",
+      "register": "written"
+    },
+    {
+      "word": "天津",
+      "pos": "名詞",
+      "definition": "常用詞彙：天津",
+      "register": "written"
+    },
+    {
+      "word": "成果",
+      "pos": "名詞",
+      "definition": "常用詞彙：成果",
+      "register": "written"
+    },
+    {
+      "word": "一系列",
+      "pos": "名詞",
+      "definition": "常用詞彙：一系列",
+      "register": "written"
+    },
+    {
+      "word": "外交",
+      "pos": "名詞",
+      "definition": "常用詞彙：外交",
+      "register": "written"
+    },
+    {
+      "word": "年底",
+      "pos": "名詞",
+      "definition": "常用詞彙：年底",
+      "register": "written"
+    },
+    {
+      "word": "文物",
+      "pos": "名詞",
+      "definition": "常用詞彙：文物",
+      "register": "written"
+    },
+    {
+      "word": "日常",
+      "pos": "名詞",
+      "definition": "常用詞彙：日常",
+      "register": "written"
+    },
+    {
+      "word": "高中",
+      "pos": "名詞",
+      "definition": "常用詞彙：高中",
+      "register": "written"
+    },
+    {
+      "word": "不管",
+      "pos": "名詞",
+      "definition": "常用詞彙：不管",
+      "register": "written"
+    },
+    {
+      "word": "下午",
+      "pos": "名詞",
+      "definition": "常用詞彙：下午",
+      "register": "written"
+    },
+    {
+      "word": "地下",
+      "pos": "名詞",
+      "definition": "常用詞彙：地下",
+      "register": "written"
+    },
+    {
+      "word": "昨天",
+      "pos": "名詞",
+      "definition": "常用詞彙：昨天",
+      "register": "written"
+    },
+    {
+      "word": "不久",
+      "pos": "名詞",
+      "definition": "常用詞彙：不久",
+      "register": "written"
+    },
+    {
+      "word": "似的",
+      "pos": "名詞",
+      "definition": "常用詞彙：似的",
+      "register": "written"
+    },
+    {
+      "word": "文字",
+      "pos": "名詞",
+      "definition": "常用詞彙：文字",
+      "register": "written"
+    },
+    {
+      "word": "空中",
+      "pos": "名詞",
+      "definition": "常用詞彙：空中",
+      "register": "written"
+    },
+    {
+      "word": "地球",
+      "pos": "名詞",
+      "definition": "常用詞彙：地球",
+      "register": "written"
+    },
+    {
+      "word": "一半",
+      "pos": "名詞",
+      "definition": "常用詞彙：一半",
+      "register": "written"
+    },
+    {
+      "word": "不但",
+      "pos": "名詞",
+      "definition": "常用詞彙：不但",
+      "register": "written"
+    },
+    {
+      "word": "意大利",
+      "pos": "名詞",
+      "definition": "常用詞彙：意大利",
+      "register": "written"
+    },
+    {
+      "word": "互相",
+      "pos": "名詞",
+      "definition": "常用詞彙：互相",
+      "register": "written"
+    },
+    {
+      "word": "妻子",
+      "pos": "名詞",
+      "definition": "常用詞彙：妻子",
+      "register": "written"
+    },
+    {
+      "word": "眼前",
+      "pos": "名詞",
+      "definition": "常用詞彙：眼前",
+      "register": "written"
+    },
+    {
+      "word": "快速",
+      "pos": "名詞",
+      "definition": "常用詞彙：快速",
+      "register": "written"
+    },
+    {
+      "word": "唯一",
+      "pos": "名詞",
+      "definition": "常用詞彙：唯一",
+      "register": "written"
+    },
+    {
+      "word": "坦克",
+      "pos": "名詞",
+      "definition": "常用詞彙：坦克",
+      "register": "written"
+    },
+    {
+      "word": "概念",
+      "pos": "名詞",
+      "definition": "常用詞彙：概念",
+      "register": "written"
+    },
+    {
+      "word": "降低",
+      "pos": "名詞",
+      "definition": "常用詞彙：降低",
+      "register": "written"
+    },
+    {
+      "word": "慢慢",
+      "pos": "名詞",
+      "definition": "常用詞彙：慢慢",
+      "register": "written"
+    },
+    {
+      "word": "老人",
+      "pos": "名詞",
+      "definition": "常用詞彙：老人",
+      "register": "written"
+    },
+    {
+      "word": "符合",
+      "pos": "名詞",
+      "definition": "常用詞彙：符合",
+      "register": "written"
+    },
+    {
+      "word": "小姐",
+      "pos": "名詞",
+      "definition": "常用詞彙：小姐",
+      "register": "written"
+    },
+    {
+      "word": "老板",
+      "pos": "名詞",
+      "definition": "常用詞彙：老板",
+      "register": "written"
+    },
+    {
+      "word": "山地",
+      "pos": "名詞",
+      "definition": "常用詞彙：山地",
+      "register": "written"
+    },
+    {
+      "word": "伸手",
+      "pos": "名詞",
+      "definition": "常用詞彙：伸手",
+      "register": "written"
+    },
+    {
+      "word": "各自",
+      "pos": "名詞",
+      "definition": "常用詞彙：各自",
+      "register": "written"
+    },
+    {
+      "word": "自身",
+      "pos": "名詞",
+      "definition": "常用詞彙：自身",
+      "register": "written"
+    },
+    {
+      "word": "哥哥",
+      "pos": "名詞",
+      "definition": "常用詞彙：哥哥",
+      "register": "written"
+    },
+    {
+      "word": "失去",
+      "pos": "名詞",
+      "definition": "常用詞彙：失去",
+      "register": "written"
+    },
+    {
+      "word": "配合",
+      "pos": "名詞",
+      "definition": "常用詞彙：配合",
+      "register": "written"
+    },
+    {
+      "word": "大事",
+      "pos": "名詞",
+      "definition": "常用詞彙：大事",
+      "register": "written"
+    },
+    {
+      "word": "成本",
+      "pos": "名詞",
+      "definition": "常用詞彙：成本",
+      "register": "written"
+    },
+    {
+      "word": "文件",
+      "pos": "名詞",
+      "definition": "常用詞彙：文件",
+      "register": "written"
+    },
+    {
+      "word": "加以",
+      "pos": "名詞",
+      "definition": "常用詞彙：加以",
+      "register": "written"
+    },
+    {
+      "word": "丈夫",
+      "pos": "名詞",
+      "definition": "常用詞彙：丈夫",
+      "register": "written"
+    },
+    {
+      "word": "必然",
+      "pos": "名詞",
+      "definition": "常用詞彙：必然",
+      "register": "written"
+    },
+    {
+      "word": "首都",
+      "pos": "名詞",
+      "definition": "常用詞彙：首都",
+      "register": "written"
+    },
+    {
+      "word": "公共",
+      "pos": "名詞",
+      "definition": "常用詞彙：公共",
+      "register": "written"
+    },
+    {
+      "word": "改善",
+      "pos": "名詞",
+      "definition": "常用詞彙：改善",
+      "register": "written"
+    },
+    {
+      "word": "人生",
+      "pos": "名詞",
+      "definition": "常用詞彙：人生",
+      "register": "written"
+    },
+    {
+      "word": "性命",
+      "pos": "名詞",
+      "definition": "常用詞彙：性命",
+      "register": "written"
+    },
+    {
+      "word": "疾病",
+      "pos": "名詞",
+      "definition": "常用詞彙：疾病",
+      "register": "written"
+    },
+    {
+      "word": "不禁",
+      "pos": "名詞",
+      "definition": "常用詞彙：不禁",
+      "register": "written"
+    },
+    {
+      "word": "百姓",
+      "pos": "名詞",
+      "definition": "常用詞彙：百姓",
+      "register": "written"
+    },
+    {
+      "word": "缺乏",
+      "pos": "名詞",
+      "definition": "常用詞彙：缺乏",
+      "register": "written"
+    },
+    {
+      "word": "院校",
+      "pos": "名詞",
+      "definition": "常用詞彙：院校",
+      "register": "written"
+    },
+    {
+      "word": "功夫",
+      "pos": "名詞",
+      "definition": "常用詞彙：功夫",
+      "register": "written"
+    },
+    {
+      "word": "成分",
+      "pos": "名詞",
+      "definition": "常用詞彙：成分",
+      "register": "written"
+    },
+    {
+      "word": "投票",
+      "pos": "名詞",
+      "definition": "常用詞彙：投票",
+      "register": "written"
+    },
+    {
+      "word": "完整",
+      "pos": "名詞",
+      "definition": "常用詞彙：完整",
+      "register": "written"
+    },
+    {
+      "word": "考察",
+      "pos": "名詞",
+      "definition": "常用詞彙：考察",
+      "register": "written"
+    },
+    {
+      "word": "演出",
+      "pos": "名詞",
+      "definition": "常用詞彙：演出",
+      "register": "written"
+    },
+    {
+      "word": "相比",
+      "pos": "名詞",
+      "definition": "常用詞彙：相比",
+      "register": "written"
+    },
+    {
+      "word": "本人",
+      "pos": "名詞",
+      "definition": "常用詞彙：本人",
+      "register": "written"
+    },
+    {
+      "word": "吸收",
+      "pos": "名詞",
+      "definition": "常用詞彙：吸收",
+      "register": "written"
+    },
+    {
+      "word": "流通",
+      "pos": "名詞",
+      "definition": "常用詞彙：流通",
+      "register": "written"
+    },
+    {
+      "word": "海洋",
+      "pos": "名詞",
+      "definition": "常用詞彙：海洋",
+      "register": "written"
+    },
+    {
+      "word": "交易",
+      "pos": "名詞",
+      "definition": "常用詞彙：交易",
+      "register": "written"
+    },
+    {
+      "word": "原料",
+      "pos": "名詞",
+      "definition": "常用詞彙：原料",
+      "register": "written"
+    },
+    {
+      "word": "外面",
+      "pos": "名詞",
+      "definition": "常用詞彙：外面",
+      "register": "written"
+    },
+    {
+      "word": "桃花",
+      "pos": "名詞",
+      "definition": "常用詞彙：桃花",
+      "register": "written"
+    },
+    {
+      "word": "事物",
+      "pos": "名詞",
+      "definition": "常用詞彙：事物",
+      "register": "written"
+    },
+    {
+      "word": "少年",
+      "pos": "名詞",
+      "definition": "常用詞彙：少年",
+      "register": "written"
+    },
+    {
+      "word": "召集",
+      "pos": "名詞",
+      "definition": "常用詞彙：召集",
+      "register": "written"
+    },
+    {
+      "word": "叫做",
+      "pos": "名詞",
+      "definition": "常用詞彙：叫做",
+      "register": "written"
+    },
+    {
+      "word": "推出",
+      "pos": "名詞",
+      "definition": "常用詞彙：推出",
+      "register": "written"
+    },
+    {
+      "word": "作者",
+      "pos": "名詞",
+      "definition": "常用詞彙：作者",
+      "register": "written"
+    },
+    {
+      "word": "化工",
+      "pos": "名詞",
+      "definition": "常用詞彙：化工",
+      "register": "written"
+    },
+    {
+      "word": "出席",
+      "pos": "名詞",
+      "definition": "常用詞彙：出席",
+      "register": "written"
+    },
+    {
+      "word": "理想",
+      "pos": "名詞",
+      "definition": "常用詞彙：理想",
+      "register": "written"
+    },
+    {
+      "word": "究竟",
+      "pos": "名詞",
+      "definition": "常用詞彙：究竟",
+      "register": "written"
+    },
+    {
+      "word": "下面",
+      "pos": "名詞",
+      "definition": "常用詞彙：下面",
+      "register": "written"
+    },
+    {
+      "word": "平衡",
+      "pos": "名詞",
+      "definition": "常用詞彙：平衡",
+      "register": "written"
+    },
+    {
+      "word": "非洲",
+      "pos": "名詞",
+      "definition": "常用詞彙：非洲",
+      "register": "written"
+    },
+    {
+      "word": "和尚",
+      "pos": "名詞",
+      "definition": "常用詞彙：和尚",
+      "register": "written"
+    },
+    {
+      "word": "不必",
+      "pos": "名詞",
+      "definition": "常用詞彙：不必",
+      "register": "written"
+    },
+    {
+      "word": "温度",
+      "pos": "名詞",
+      "definition": "常用詞彙：温度",
+      "register": "written"
+    },
+    {
+      "word": "患者",
+      "pos": "名詞",
+      "definition": "常用詞彙：患者",
+      "register": "written"
+    },
+    {
+      "word": "病人",
+      "pos": "名詞",
+      "definition": "常用詞彙：病人",
+      "register": "written"
+    },
+    {
+      "word": "奇怪",
+      "pos": "名詞",
+      "definition": "常用詞彙：奇怪",
+      "register": "written"
+    },
+    {
+      "word": "相反",
+      "pos": "名詞",
+      "definition": "常用詞彙：相反",
+      "register": "written"
+    },
+    {
+      "word": "厘米",
+      "pos": "名詞",
+      "definition": "常用詞彙：厘米",
+      "register": "written"
+    },
+    {
+      "word": "密切",
+      "pos": "名詞",
+      "definition": "常用詞彙：密切",
+      "register": "written"
+    },
+    {
+      "word": "招聘",
+      "pos": "名詞",
+      "definition": "常用詞彙：招聘",
+      "register": "written"
+    },
+    {
+      "word": "一道",
+      "pos": "名詞",
+      "definition": "常用詞彙：一道",
+      "register": "written"
+    },
+    {
+      "word": "合理",
+      "pos": "名詞",
+      "definition": "常用詞彙：合理",
+      "register": "written"
+    },
+    {
+      "word": "主人",
+      "pos": "名詞",
+      "definition": "常用詞彙：主人",
+      "register": "written"
+    },
+    {
+      "word": "放心",
+      "pos": "名詞",
+      "definition": "常用詞彙：放心",
+      "register": "written"
+    },
+    {
+      "word": "北方",
+      "pos": "名詞",
+      "definition": "常用詞彙：北方",
+      "register": "written"
+    },
+    {
+      "word": "改造",
+      "pos": "名詞",
+      "definition": "常用詞彙：改造",
+      "register": "written"
+    },
+    {
+      "word": "固定",
+      "pos": "名詞",
+      "definition": "常用詞彙：固定",
+      "register": "written"
+    },
+    {
+      "word": "停止",
+      "pos": "名詞",
+      "definition": "常用詞彙：停止",
+      "register": "written"
+    },
+    {
+      "word": "秘密",
+      "pos": "名詞",
+      "definition": "常用詞彙：秘密",
+      "register": "written"
+    },
+    {
+      "word": "前提",
+      "pos": "名詞",
+      "definition": "常用詞彙：前提",
+      "register": "written"
+    },
+    {
+      "word": "避免",
+      "pos": "名詞",
+      "definition": "常用詞彙：避免",
+      "register": "written"
+    },
+    {
+      "word": "休息",
+      "pos": "名詞",
+      "definition": "常用詞彙：休息",
+      "register": "written"
+    },
+    {
+      "word": "街道",
+      "pos": "名詞",
+      "definition": "常用詞彙：街道",
+      "register": "written"
+    },
+    {
+      "word": "夏天",
+      "pos": "名詞",
+      "definition": "常用詞彙：夏天",
+      "register": "written"
+    },
+    {
+      "word": "伊朗",
+      "pos": "名詞",
+      "definition": "常用詞彙：伊朗",
+      "register": "written"
+    },
+    {
+      "word": "模式",
+      "pos": "名詞",
+      "definition": "常用詞彙：模式",
+      "register": "written"
+    },
+    {
+      "word": "性能",
+      "pos": "名詞",
+      "definition": "常用詞彙：性能",
+      "register": "written"
+    },
+    {
+      "word": "感情",
+      "pos": "名詞",
+      "definition": "常用詞彙：感情",
+      "register": "written"
+    },
+    {
+      "word": "客户",
+      "pos": "名詞",
+      "definition": "常用詞彙：客户",
+      "register": "written"
+    },
+    {
+      "word": "尚未",
+      "pos": "名詞",
+      "definition": "常用詞彙：尚未",
+      "register": "written"
+    },
+    {
+      "word": "王朝",
+      "pos": "名詞",
+      "definition": "常用詞彙：王朝",
+      "register": "written"
+    },
+    {
+      "word": "一口",
+      "pos": "名詞",
+      "definition": "常用詞彙：一口",
+      "register": "written"
+    },
+    {
+      "word": "更新",
+      "pos": "名詞",
+      "definition": "常用詞彙：更新",
+      "register": "written"
+    },
+    {
+      "word": "首次",
+      "pos": "名詞",
+      "definition": "常用詞彙：首次",
+      "register": "written"
+    },
+    {
+      "word": "自治",
+      "pos": "名詞",
+      "definition": "常用詞彙：自治",
+      "register": "written"
+    },
+    {
+      "word": "四川",
+      "pos": "名詞",
+      "definition": "常用詞彙：四川",
+      "register": "written"
+    },
+    {
+      "word": "巴黎",
+      "pos": "名詞",
+      "definition": "常用詞彙：巴黎",
+      "register": "written"
+    },
+    {
+      "word": "早期",
+      "pos": "名詞",
+      "definition": "常用詞彙：早期",
+      "register": "written"
+    },
+    {
+      "word": "上升",
+      "pos": "名詞",
+      "definition": "常用詞彙：上升",
+      "register": "written"
+    },
+    {
+      "word": "版本",
+      "pos": "名詞",
+      "definition": "常用詞彙：版本",
+      "register": "written"
+    },
+    {
+      "word": "成熟",
+      "pos": "名詞",
+      "definition": "常用詞彙：成熟",
+      "register": "written"
+    },
+    {
+      "word": "南方",
+      "pos": "名詞",
+      "definition": "常用詞彙：南方",
+      "register": "written"
+    },
+    {
+      "word": "涉及",
+      "pos": "名詞",
+      "definition": "常用詞彙：涉及",
+      "register": "written"
+    },
+    {
+      "word": "操作",
+      "pos": "名詞",
+      "definition": "常用詞彙：操作",
+      "register": "written"
+    },
+    {
+      "word": "方便",
+      "pos": "名詞",
+      "definition": "常用詞彙：方便",
+      "register": "written"
+    },
+    {
+      "word": "全身",
+      "pos": "名詞",
+      "definition": "常用詞彙：全身",
+      "register": "written"
+    },
+    {
+      "word": "局面",
+      "pos": "名詞",
+      "definition": "常用詞彙：局面",
+      "register": "written"
+    },
+    {
+      "word": "突破",
+      "pos": "名詞",
+      "definition": "常用詞彙：突破",
+      "register": "written"
+    },
+    {
+      "word": "建造",
+      "pos": "名詞",
+      "definition": "常用詞彙：建造",
+      "register": "written"
+    },
+    {
+      "word": "士兵",
+      "pos": "名詞",
+      "definition": "常用詞彙：士兵",
+      "register": "written"
+    },
+    {
+      "word": "心情",
+      "pos": "名詞",
+      "definition": "常用詞彙：心情",
+      "register": "written"
+    },
+    {
+      "word": "湖南",
+      "pos": "名詞",
+      "definition": "常用詞彙：湖南",
+      "register": "written"
+    },
+    {
+      "word": "公斤",
+      "pos": "名詞",
+      "definition": "常用詞彙：公斤",
+      "register": "written"
+    },
+    {
+      "word": "依然",
+      "pos": "名詞",
+      "definition": "常用詞彙：依然",
+      "register": "written"
+    },
+    {
+      "word": "微笑",
+      "pos": "名詞",
+      "definition": "常用詞彙：微笑",
+      "register": "written"
+    },
+    {
+      "word": "棉花",
+      "pos": "名詞",
+      "definition": "常用詞彙：棉花",
+      "register": "written"
+    },
+    {
+      "word": "平台",
+      "pos": "名詞",
+      "definition": "常用詞彙：平台",
+      "register": "written"
+    },
+    {
+      "word": "成就",
+      "pos": "名詞",
+      "definition": "常用詞彙：成就",
+      "register": "written"
+    },
+    {
+      "word": "新型",
+      "pos": "名詞",
+      "definition": "常用詞彙：新型",
+      "register": "written"
+    },
+    {
+      "word": "大人",
+      "pos": "名詞",
+      "definition": "常用詞彙：大人",
+      "register": "written"
+    },
+    {
+      "word": "合同",
+      "pos": "名詞",
+      "definition": "常用詞彙：合同",
+      "register": "written"
+    },
+    {
+      "word": "直播",
+      "pos": "名詞",
+      "definition": "常用詞彙：直播",
+      "register": "written"
+    },
+    {
+      "word": "日期",
+      "pos": "名詞",
+      "definition": "常用詞彙：日期",
+      "register": "written"
+    },
+    {
+      "word": "高考",
+      "pos": "名詞",
+      "definition": "常用詞彙：高考",
+      "register": "written"
+    },
+    {
+      "word": "反而",
+      "pos": "名詞",
+      "definition": "常用詞彙：反而",
+      "register": "written"
+    },
+    {
+      "word": "公主",
+      "pos": "名詞",
+      "definition": "常用詞彙：公主",
+      "register": "written"
+    },
+    {
+      "word": "沿海",
+      "pos": "名詞",
+      "definition": "常用詞彙：沿海",
+      "register": "written"
+    },
+    {
+      "word": "痛苦",
+      "pos": "名詞",
+      "definition": "常用詞彙：痛苦",
+      "register": "written"
+    },
+    {
+      "word": "加速",
+      "pos": "名詞",
+      "definition": "常用詞彙：加速",
+      "register": "written"
+    },
+    {
+      "word": "不行",
+      "pos": "名詞",
+      "definition": "常用詞彙：不行",
+      "register": "written"
+    },
+    {
+      "word": "市民",
+      "pos": "名詞",
+      "definition": "常用詞彙：市民",
+      "register": "written"
+    },
+    {
+      "word": "之上",
+      "pos": "名詞",
+      "definition": "常用詞彙：之上",
+      "register": "written"
+    },
+    {
+      "word": "接近",
+      "pos": "名詞",
+      "definition": "常用詞彙：接近",
+      "register": "written"
+    },
+    {
+      "word": "重建",
+      "pos": "名詞",
+      "definition": "常用詞彙：重建",
+      "register": "written"
+    },
+    {
+      "word": "一生",
+      "pos": "名詞",
+      "definition": "常用詞彙：一生",
+      "register": "written"
+    },
+    {
+      "word": "使得",
+      "pos": "名詞",
+      "definition": "常用詞彙：使得",
+      "register": "written"
+    },
+    {
+      "word": "湖泊",
+      "pos": "名詞",
+      "definition": "常用詞彙：湖泊",
+      "register": "written"
+    },
+    {
+      "word": "加快",
+      "pos": "名詞",
+      "definition": "常用詞彙：加快",
+      "register": "written"
+    },
+    {
+      "word": "生存",
+      "pos": "名詞",
+      "definition": "常用詞彙：生存",
+      "register": "written"
+    },
+    {
+      "word": "大大",
+      "pos": "名詞",
+      "definition": "常用詞彙：大大",
+      "register": "written"
+    },
+    {
+      "word": "著作",
+      "pos": "名詞",
+      "definition": "常用詞彙：著作",
+      "register": "written"
+    },
+    {
+      "word": "客人",
+      "pos": "名詞",
+      "definition": "常用詞彙：客人",
+      "register": "written"
+    },
+    {
+      "word": "以外",
+      "pos": "名詞",
+      "definition": "常用詞彙：以外",
+      "register": "written"
+    },
+    {
+      "word": "原始",
+      "pos": "名詞",
+      "definition": "常用詞彙：原始",
+      "register": "written"
+    },
+    {
+      "word": "典型",
+      "pos": "名詞",
+      "definition": "常用詞彙：典型",
+      "register": "written"
+    },
+    {
+      "word": "上去",
+      "pos": "名詞",
+      "definition": "常用詞彙：上去",
+      "register": "written"
+    },
+    {
+      "word": "做法",
+      "pos": "名詞",
+      "definition": "常用詞彙：做法",
+      "register": "written"
+    },
+    {
+      "word": "害怕",
+      "pos": "名詞",
+      "definition": "常用詞彙：害怕",
+      "register": "written"
+    },
+    {
+      "word": "地址",
+      "pos": "名詞",
+      "definition": "常用詞彙：地址",
+      "register": "written"
+    },
+    {
+      "word": "支付",
+      "pos": "名詞",
+      "definition": "常用詞彙：支付",
+      "register": "written"
+    },
+    {
+      "word": "博士",
+      "pos": "名詞",
+      "definition": "常用詞彙：博士",
+      "register": "written"
+    },
+    {
+      "word": "居住",
+      "pos": "名詞",
+      "definition": "常用詞彙：居住",
+      "register": "written"
+    },
+    {
+      "word": "目光",
+      "pos": "名詞",
+      "definition": "常用詞彙：目光",
+      "register": "written"
+    },
+    {
+      "word": "食物",
+      "pos": "名詞",
+      "definition": "常用詞彙：食物",
+      "register": "written"
+    },
+    {
+      "word": "防止",
+      "pos": "名詞",
+      "definition": "常用詞彙：防止",
+      "register": "written"
+    },
+    {
+      "word": "太太",
+      "pos": "名詞",
+      "definition": "常用詞彙：太太",
+      "register": "written"
+    },
+    {
+      "word": "土壤",
+      "pos": "名詞",
+      "definition": "常用詞彙：土壤",
+      "register": "written"
+    },
+    {
+      "word": "依照",
+      "pos": "名詞",
+      "definition": "常用詞彙：依照",
+      "register": "written"
+    },
+    {
+      "word": "作家",
+      "pos": "名詞",
+      "definition": "常用詞彙：作家",
+      "register": "written"
+    },
+    {
+      "word": "行情",
+      "pos": "名詞",
+      "definition": "常用詞彙：行情",
+      "register": "written"
+    },
+    {
+      "word": "恐怕",
+      "pos": "名詞",
+      "definition": "常用詞彙：恐怕",
+      "register": "written"
+    },
+    {
+      "word": "幸福",
+      "pos": "名詞",
+      "definition": "常用詞彙：幸福",
+      "register": "written"
+    },
+    {
+      "word": "背景",
+      "pos": "名詞",
+      "definition": "常用詞彙：背景",
+      "register": "written"
+    },
+    {
+      "word": "死亡",
+      "pos": "名詞",
+      "definition": "常用詞彙：死亡",
+      "register": "written"
+    },
+    {
+      "word": "理由",
+      "pos": "名詞",
+      "definition": "常用詞彙：理由",
+      "register": "written"
+    },
+    {
+      "word": "部署",
+      "pos": "名詞",
+      "definition": "常用詞彙：部署",
+      "register": "written"
+    },
+    {
+      "word": "大概",
+      "pos": "名詞",
+      "definition": "常用詞彙：大概",
+      "register": "written"
+    },
+    {
+      "word": "同一",
+      "pos": "名詞",
+      "definition": "常用詞彙：同一",
+      "register": "written"
+    },
+    {
+      "word": "至今",
+      "pos": "名詞",
+      "definition": "常用詞彙：至今",
+      "register": "written"
+    },
+    {
+      "word": "年度",
+      "pos": "名詞",
+      "definition": "常用詞彙：年度",
+      "register": "written"
+    },
+    {
+      "word": "吸引",
+      "pos": "名詞",
+      "definition": "常用詞彙：吸引",
+      "register": "written"
+    },
+    {
+      "word": "案件",
+      "pos": "名詞",
+      "definition": "常用詞彙：案件",
+      "register": "written"
+    },
+    {
+      "word": "道理",
+      "pos": "名詞",
+      "definition": "常用詞彙：道理",
+      "register": "written"
+    },
+    {
+      "word": "全年",
+      "pos": "名詞",
+      "definition": "常用詞彙：全年",
+      "register": "written"
+    },
+    {
+      "word": "初步",
+      "pos": "名詞",
+      "definition": "常用詞彙：初步",
+      "register": "written"
+    },
+    {
+      "word": "最佳",
+      "pos": "名詞",
+      "definition": "常用詞彙：最佳",
+      "register": "written"
+    },
+    {
+      "word": "相似",
+      "pos": "名詞",
+      "definition": "常用詞彙：相似",
+      "register": "written"
+    },
+    {
+      "word": "可惜",
+      "pos": "名詞",
+      "definition": "常用詞彙：可惜",
+      "register": "written"
+    },
+    {
+      "word": "男子",
+      "pos": "名詞",
+      "definition": "常用詞彙：男子",
+      "register": "written"
+    },
+    {
+      "word": "不由得",
+      "pos": "名詞",
+      "definition": "常用詞彙：不由得",
+      "register": "written"
+    },
+    {
+      "word": "此刻",
+      "pos": "名詞",
+      "definition": "常用詞彙：此刻",
+      "register": "written"
+    },
+    {
+      "word": "原理",
+      "pos": "名詞",
+      "definition": "常用詞彙：原理",
+      "register": "written"
+    },
+    {
+      "word": "引用",
+      "pos": "名詞",
+      "definition": "常用詞彙：引用",
+      "register": "written"
+    },
+    {
+      "word": "明天",
+      "pos": "名詞",
+      "definition": "常用詞彙：明天",
+      "register": "written"
+    },
+    {
+      "word": "高原",
+      "pos": "名詞",
+      "definition": "常用詞彙：高原",
+      "register": "written"
+    },
+    {
+      "word": "授予",
+      "pos": "名詞",
+      "definition": "常用詞彙：授予",
+      "register": "written"
+    },
+    {
+      "word": "角度",
+      "pos": "名詞",
+      "definition": "常用詞彙：角度",
+      "register": "written"
+    },
+    {
+      "word": "大多",
+      "pos": "名詞",
+      "definition": "常用詞彙：大多",
+      "register": "written"
+    },
+    {
+      "word": "道德",
+      "pos": "名詞",
+      "definition": "常用詞彙：道德",
+      "register": "written"
+    },
+    {
+      "word": "剩下",
+      "pos": "名詞",
+      "definition": "常用詞彙：剩下",
+      "register": "written"
+    },
+    {
+      "word": "春秋",
+      "pos": "名詞",
+      "definition": "常用詞彙：春秋",
+      "register": "written"
+    },
+    {
+      "word": "值得",
+      "pos": "名詞",
+      "definition": "常用詞彙：值得",
+      "register": "written"
+    },
+    {
+      "word": "吩咐",
+      "pos": "名詞",
+      "definition": "常用詞彙：吩咐",
+      "register": "written"
+    },
+    {
+      "word": "品牌",
+      "pos": "名詞",
+      "definition": "常用詞彙：品牌",
+      "register": "written"
+    },
+    {
+      "word": "科研",
+      "pos": "名詞",
+      "definition": "常用詞彙：科研",
+      "register": "written"
+    },
+    {
+      "word": "上市",
+      "pos": "名詞",
+      "definition": "常用詞彙：上市",
+      "register": "written"
+    },
+    {
+      "word": "系列",
+      "pos": "名詞",
+      "definition": "常用詞彙：系列",
+      "register": "written"
+    },
+    {
+      "word": "回家",
+      "pos": "名詞",
+      "definition": "常用詞彙：回家",
+      "register": "written"
+    },
+    {
+      "word": "日益",
+      "pos": "名詞",
+      "definition": "常用詞彙：日益",
+      "register": "written"
+    },
+    {
+      "word": "色彩",
+      "pos": "名詞",
+      "definition": "常用詞彙：色彩",
+      "register": "written"
+    },
+    {
+      "word": "房子",
+      "pos": "名詞",
+      "definition": "常用詞彙：房子",
+      "register": "written"
+    },
+    {
+      "word": "河北",
+      "pos": "名詞",
+      "definition": "常用詞彙：河北",
+      "register": "written"
+    },
+    {
+      "word": "微微",
+      "pos": "名詞",
+      "definition": "常用詞彙：微微",
+      "register": "written"
+    },
+    {
+      "word": "之所以",
+      "pos": "名詞",
+      "definition": "常用詞彙：之所以",
+      "register": "written"
+    },
+    {
+      "word": "居然",
+      "pos": "名詞",
+      "definition": "常用詞彙：居然",
+      "register": "written"
+    },
+    {
+      "word": "研究所",
+      "pos": "名詞",
+      "definition": "常用詞彙：研究所",
+      "register": "written"
+    },
+    {
+      "word": "打算",
+      "pos": "名詞",
+      "definition": "常用詞彙：打算",
+      "register": "written"
+    },
+    {
+      "word": "依靠",
+      "pos": "名詞",
+      "definition": "常用詞彙：依靠",
+      "register": "written"
+    },
+    {
+      "word": "皇后",
+      "pos": "名詞",
+      "definition": "常用詞彙：皇后",
+      "register": "written"
+    },
+    {
+      "word": "中共",
+      "pos": "名詞",
+      "definition": "常用詞彙：中共",
+      "register": "written"
+    },
+    {
+      "word": "太子",
+      "pos": "名詞",
+      "definition": "常用詞彙：太子",
+      "register": "written"
+    },
+    {
+      "word": "通知",
+      "pos": "名詞",
+      "definition": "常用詞彙：通知",
+      "register": "written"
+    },
+    {
+      "word": "仿佛",
+      "pos": "名詞",
+      "definition": "常用詞彙：仿佛",
+      "register": "written"
+    },
+    {
+      "word": "基金",
+      "pos": "名詞",
+      "definition": "常用詞彙：基金",
+      "register": "written"
+    },
+    {
+      "word": "不得不",
+      "pos": "名詞",
+      "definition": "常用詞彙：不得不",
+      "register": "written"
+    },
+    {
+      "word": "投降",
+      "pos": "名詞",
+      "definition": "常用詞彙：投降",
+      "register": "written"
+    },
+    {
+      "word": "分享",
+      "pos": "名詞",
+      "definition": "常用詞彙：分享",
+      "register": "written"
+    },
+    {
+      "word": "上午",
+      "pos": "名詞",
+      "definition": "常用詞彙：上午",
+      "register": "written"
+    },
+    {
+      "word": "表演",
+      "pos": "名詞",
+      "definition": "常用詞彙：表演",
+      "register": "written"
+    },
+    {
+      "word": "而已",
+      "pos": "名詞",
+      "definition": "常用詞彙：而已",
+      "register": "written"
+    },
+    {
+      "word": "保存",
+      "pos": "名詞",
+      "definition": "常用詞彙：保存",
+      "register": "written"
+    },
+    {
+      "word": "消失",
+      "pos": "名詞",
+      "definition": "常用詞彙：消失",
+      "register": "written"
+    },
+    {
+      "word": "追求",
+      "pos": "名詞",
+      "definition": "常用詞彙：追求",
+      "register": "written"
+    },
+    {
+      "word": "大哥",
+      "pos": "名詞",
+      "definition": "常用詞彙：大哥",
+      "register": "written"
+    },
+    {
+      "word": "熟悉",
+      "pos": "名詞",
+      "definition": "常用詞彙：熟悉",
+      "register": "written"
+    },
+    {
+      "word": "人均",
+      "pos": "名詞",
+      "definition": "常用詞彙：人均",
+      "register": "written"
+    },
+    {
+      "word": "流行",
+      "pos": "名詞",
+      "definition": "常用詞彙：流行",
+      "register": "written"
+    },
+    {
+      "word": "合法",
+      "pos": "名詞",
+      "definition": "常用詞彙：合法",
+      "register": "written"
+    },
+    {
+      "word": "深刻",
+      "pos": "名詞",
+      "definition": "常用詞彙：深刻",
+      "register": "written"
+    },
+    {
+      "word": "繁殖",
+      "pos": "名詞",
+      "definition": "常用詞彙：繁殖",
+      "register": "written"
+    },
+    {
+      "word": "浙江",
+      "pos": "名詞",
+      "definition": "常用詞彙：浙江",
+      "register": "written"
+    },
+    {
+      "word": "奶奶",
+      "pos": "名詞",
+      "definition": "常用詞彙：奶奶",
+      "register": "written"
+    },
+    {
+      "word": "小子",
+      "pos": "名詞",
+      "definition": "常用詞彙：小子",
+      "register": "written"
+    },
+    {
+      "word": "犯罪",
+      "pos": "名詞",
+      "definition": "常用詞彙：犯罪",
+      "register": "written"
+    },
+    {
+      "word": "老婆",
+      "pos": "名詞",
+      "definition": "常用詞彙：老婆",
+      "register": "written"
+    },
+    {
+      "word": "等待",
+      "pos": "名詞",
+      "definition": "常用詞彙：等待",
+      "register": "written"
+    },
+    {
+      "word": "通信",
+      "pos": "名詞",
+      "definition": "常用詞彙：通信",
+      "register": "written"
+    },
+    {
+      "word": "最初",
+      "pos": "名詞",
+      "definition": "常用詞彙：最初",
+      "register": "written"
+    },
+    {
+      "word": "老百姓",
+      "pos": "名詞",
+      "definition": "常用詞彙：老百姓",
+      "register": "written"
+    },
+    {
+      "word": "要是",
+      "pos": "名詞",
+      "definition": "常用詞彙：要是",
+      "register": "written"
+    },
+    {
+      "word": "侵略",
+      "pos": "名詞",
+      "definition": "常用詞彙：侵略",
+      "register": "written"
+    },
+    {
+      "word": "所在地",
+      "pos": "名詞",
+      "definition": "常用詞彙：所在地",
+      "register": "written"
+    },
+    {
+      "word": "社稷",
+      "pos": "名詞",
+      "definition": "常用詞彙：社稷",
+      "register": "written"
+    },
+    {
+      "word": "提名",
+      "pos": "名詞",
+      "definition": "常用詞彙：提名",
+      "register": "written"
+    },
+    {
+      "word": "初期",
+      "pos": "名詞",
+      "definition": "常用詞彙：初期",
+      "register": "written"
+    },
+    {
+      "word": "官兵",
+      "pos": "名詞",
+      "definition": "常用詞彙：官兵",
+      "register": "written"
+    },
+    {
+      "word": "一方面",
+      "pos": "名詞",
+      "definition": "常用詞彙：一方面",
+      "register": "written"
+    },
+    {
+      "word": "包含",
+      "pos": "名詞",
+      "definition": "常用詞彙：包含",
+      "register": "written"
+    },
+    {
+      "word": "秩序",
+      "pos": "名詞",
+      "definition": "常用詞彙：秩序",
+      "register": "written"
+    },
+    {
+      "word": "含量",
+      "pos": "名詞",
+      "definition": "常用詞彙：含量",
+      "register": "written"
+    },
+    {
+      "word": "股票",
+      "pos": "名詞",
+      "definition": "常用詞彙：股票",
+      "register": "written"
+    },
+    {
+      "word": "一路",
+      "pos": "名詞",
+      "definition": "常用詞彙：一路",
+      "register": "written"
+    },
+    {
+      "word": "只得",
+      "pos": "名詞",
+      "definition": "常用詞彙：只得",
+      "register": "written"
+    },
+    {
+      "word": "注重",
+      "pos": "名詞",
+      "definition": "常用詞彙：注重",
+      "register": "written"
+    },
+    {
+      "word": "激烈",
+      "pos": "名詞",
+      "definition": "常用詞彙：激烈",
+      "register": "written"
+    },
+    {
+      "word": "太后",
+      "pos": "名詞",
+      "definition": "常用詞彙：太后",
+      "register": "written"
+    },
+    {
+      "word": "港口",
+      "pos": "名詞",
+      "definition": "常用詞彙：港口",
+      "register": "written"
+    },
+    {
+      "word": "主意",
+      "pos": "名詞",
+      "definition": "常用詞彙：主意",
+      "register": "written"
+    },
+    {
+      "word": "模型",
+      "pos": "名詞",
+      "definition": "常用詞彙：模型",
+      "register": "written"
+    },
+    {
+      "word": "埃及",
+      "pos": "名詞",
+      "definition": "常用詞彙：埃及",
+      "register": "written"
+    },
+    {
+      "word": "西班牙",
+      "pos": "名詞",
+      "definition": "常用詞彙：西班牙",
+      "register": "written"
+    },
+    {
+      "word": "主管",
+      "pos": "名詞",
+      "definition": "常用詞彙：主管",
+      "register": "written"
+    },
+    {
+      "word": "刺激",
+      "pos": "名詞",
+      "definition": "常用詞彙：刺激",
+      "register": "written"
+    },
+    {
+      "word": "未必",
+      "pos": "名詞",
+      "definition": "常用詞彙：未必",
+      "register": "written"
+    },
+    {
+      "word": "含有",
+      "pos": "名詞",
+      "definition": "常用詞彙：含有",
+      "register": "written"
+    },
+    {
+      "word": "本科",
+      "pos": "名詞",
+      "definition": "常用詞彙：本科",
+      "register": "written"
+    },
+    {
+      "word": "哪些",
+      "pos": "名詞",
+      "definition": "常用詞彙：哪些",
+      "register": "written"
+    },
+    {
+      "word": "忍不住",
+      "pos": "名詞",
+      "definition": "常用詞彙：忍不住",
+      "register": "written"
+    },
+    {
+      "word": "不用",
+      "pos": "名詞",
+      "definition": "常用詞彙：不用",
+      "register": "written"
+    },
+    {
+      "word": "商人",
+      "pos": "名詞",
+      "definition": "常用詞彙：商人",
+      "register": "written"
+    },
+    {
+      "word": "有限",
+      "pos": "名詞",
+      "definition": "常用詞彙：有限",
+      "register": "written"
+    },
+    {
+      "word": "中原",
+      "pos": "名詞",
+      "definition": "常用詞彙：中原",
+      "register": "written"
+    },
+    {
+      "word": "流域",
+      "pos": "名詞",
+      "definition": "常用詞彙：流域",
+      "register": "written"
+    },
+    {
+      "word": "自我",
+      "pos": "名詞",
+      "definition": "常用詞彙：自我",
+      "register": "written"
+    },
+    {
+      "word": "人工",
+      "pos": "名詞",
+      "definition": "常用詞彙：人工",
+      "register": "written"
+    },
+    {
+      "word": "味道",
+      "pos": "名詞",
+      "definition": "常用詞彙：味道",
+      "register": "written"
+    },
+    {
+      "word": "杭州",
+      "pos": "名詞",
+      "definition": "常用詞彙：杭州",
+      "register": "written"
+    },
+    {
+      "word": "深圳",
+      "pos": "名詞",
+      "definition": "常用詞彙：深圳",
+      "register": "written"
+    },
+    {
+      "word": "片刻",
+      "pos": "名詞",
+      "definition": "常用詞彙：片刻",
+      "register": "written"
+    },
+    {
+      "word": "立法",
+      "pos": "名詞",
+      "definition": "常用詞彙：立法",
+      "register": "written"
+    },
+    {
+      "word": "公安",
+      "pos": "名詞",
+      "definition": "常用詞彙：公安",
+      "register": "written"
+    },
+    {
+      "word": "所在",
+      "pos": "名詞",
+      "definition": "常用詞彙：所在",
+      "register": "written"
+    },
+    {
+      "word": "好吃",
+      "pos": "名詞",
+      "definition": "常用詞彙：好吃",
+      "register": "written"
+    },
+    {
+      "word": "享受",
+      "pos": "名詞",
+      "definition": "常用詞彙：享受",
+      "register": "written"
+    },
+    {
+      "word": "四周",
+      "pos": "名詞",
+      "definition": "常用詞彙：四周",
+      "register": "written"
+    },
+    {
+      "word": "其次",
+      "pos": "名詞",
+      "definition": "常用詞彙：其次",
+      "register": "written"
+    },
+    {
+      "word": "成都",
+      "pos": "名詞",
+      "definition": "常用詞彙：成都",
+      "register": "written"
+    },
+    {
+      "word": "享有",
+      "pos": "名詞",
+      "definition": "常用詞彙：享有",
+      "register": "written"
+    },
+    {
+      "word": "治理",
+      "pos": "名詞",
+      "definition": "常用詞彙：治理",
+      "register": "written"
+    },
+    {
+      "word": "白色",
+      "pos": "名詞",
+      "definition": "常用詞彙：白色",
+      "register": "written"
+    },
+    {
+      "word": "江湖",
+      "pos": "名詞",
+      "definition": "常用詞彙：江湖",
+      "register": "written"
+    },
+    {
+      "word": "君主",
+      "pos": "名詞",
+      "definition": "常用詞彙：君主",
+      "register": "written"
+    },
+    {
+      "word": "姐姐",
+      "pos": "名詞",
+      "definition": "常用詞彙：姐姐",
+      "register": "written"
+    },
+    {
+      "word": "出身",
+      "pos": "名詞",
+      "definition": "常用詞彙：出身",
+      "register": "written"
+    },
+    {
+      "word": "排列",
+      "pos": "名詞",
+      "definition": "常用詞彙：排列",
+      "register": "written"
+    },
+    {
+      "word": "少女",
+      "pos": "名詞",
+      "definition": "常用詞彙：少女",
+      "register": "written"
+    },
+    {
+      "word": "全世界",
+      "pos": "名詞",
+      "definition": "常用詞彙：全世界",
+      "register": "written"
+    },
+    {
+      "word": "太平洋",
+      "pos": "名詞",
+      "definition": "常用詞彙：太平洋",
+      "register": "written"
+    },
+    {
+      "word": "婚姻",
+      "pos": "名詞",
+      "definition": "常用詞彙：婚姻",
+      "register": "written"
+    },
+    {
+      "word": "人人",
+      "pos": "名詞",
+      "definition": "常用詞彙：人人",
+      "register": "written"
+    },
+    {
+      "word": "基本上",
+      "pos": "名詞",
+      "definition": "常用詞彙：基本上",
+      "register": "written"
+    },
+    {
+      "word": "物理",
+      "pos": "名詞",
+      "definition": "常用詞彙：物理",
+      "register": "written"
+    },
+    {
+      "word": "就算",
+      "pos": "名詞",
+      "definition": "常用詞彙：就算",
+      "register": "written"
+    },
+    {
+      "word": "商量",
+      "pos": "名詞",
+      "definition": "常用詞彙：商量",
+      "register": "written"
+    },
+    {
+      "word": "路上",
+      "pos": "名詞",
+      "definition": "常用詞彙：路上",
+      "register": "written"
+    },
+    {
+      "word": "只怕",
+      "pos": "名詞",
+      "definition": "常用詞彙：只怕",
+      "register": "written"
+    },
+    {
+      "word": "大街",
+      "pos": "名詞",
+      "definition": "常用詞彙：大街",
+      "register": "written"
+    },
+    {
+      "word": "山西",
+      "pos": "名詞",
+      "definition": "常用詞彙：山西",
+      "register": "written"
+    },
+    {
+      "word": "古老",
+      "pos": "名詞",
+      "definition": "常用詞彙：古老",
+      "register": "written"
+    },
+    {
+      "word": "污染",
+      "pos": "名詞",
+      "definition": "常用詞彙：污染",
+      "register": "written"
+    },
+    {
+      "word": "能量",
+      "pos": "名詞",
+      "definition": "常用詞彙：能量",
+      "register": "written"
+    },
+    {
+      "word": "身份",
+      "pos": "名詞",
+      "definition": "常用詞彙：身份",
+      "register": "written"
+    },
+    {
+      "word": "做到",
+      "pos": "名詞",
+      "definition": "常用詞彙：做到",
+      "register": "written"
+    },
+    {
+      "word": "新疆",
+      "pos": "名詞",
+      "definition": "常用詞彙：新疆",
+      "register": "written"
+    },
+    {
+      "word": "海外",
+      "pos": "名詞",
+      "definition": "常用詞彙：海外",
+      "register": "written"
+    },
+    {
+      "word": "伊拉克",
+      "pos": "名詞",
+      "definition": "常用詞彙：伊拉克",
+      "register": "written"
+    },
+    {
+      "word": "盆地",
+      "pos": "名詞",
+      "definition": "常用詞彙：盆地",
+      "register": "written"
+    },
+    {
+      "word": "地震",
+      "pos": "名詞",
+      "definition": "常用詞彙：地震",
+      "register": "written"
+    },
+    {
+      "word": "正好",
+      "pos": "名詞",
+      "definition": "常用詞彙：正好",
+      "register": "written"
+    },
+    {
+      "word": "一度",
+      "pos": "名詞",
+      "definition": "常用詞彙：一度",
+      "register": "written"
+    },
+    {
+      "word": "探索",
+      "pos": "名詞",
+      "definition": "常用詞彙：探索",
+      "register": "written"
+    },
+    {
+      "word": "富有",
+      "pos": "名詞",
+      "definition": "常用詞彙：富有",
+      "register": "written"
+    },
+    {
+      "word": "主力",
+      "pos": "名詞",
+      "definition": "常用詞彙：主力",
+      "register": "written"
+    },
+    {
+      "word": "好好",
+      "pos": "名詞",
+      "definition": "常用詞彙：好好",
+      "register": "written"
+    },
+    {
+      "word": "指示",
+      "pos": "名詞",
+      "definition": "常用詞彙：指示",
+      "register": "written"
+    },
+    {
+      "word": "信心",
+      "pos": "名詞",
+      "definition": "常用詞彙：信心",
+      "register": "written"
+    },
+    {
+      "word": "要素",
+      "pos": "名詞",
+      "definition": "常用詞彙：要素",
+      "register": "written"
+    },
+    {
+      "word": "情形",
+      "pos": "名詞",
+      "definition": "常用詞彙：情形",
+      "register": "written"
+    },
+    {
+      "word": "感受",
+      "pos": "名詞",
+      "definition": "常用詞彙：感受",
+      "register": "written"
+    },
+    {
+      "word": "呼吸",
+      "pos": "名詞",
+      "definition": "常用詞彙：呼吸",
+      "register": "written"
+    },
+    {
+      "word": "修建",
+      "pos": "名詞",
+      "definition": "常用詞彙：修建",
+      "register": "written"
+    },
+    {
+      "word": "自主",
+      "pos": "名詞",
+      "definition": "常用詞彙：自主",
+      "register": "written"
+    },
+    {
+      "word": "提醒",
+      "pos": "名詞",
+      "definition": "常用詞彙：提醒",
+      "register": "written"
+    },
+    {
+      "word": "透露",
+      "pos": "名詞",
+      "definition": "常用詞彙：透露",
+      "register": "written"
+    },
+    {
+      "word": "西藏",
+      "pos": "名詞",
+      "definition": "常用詞彙：西藏",
+      "register": "written"
+    },
+    {
+      "word": "佛教",
+      "pos": "名詞",
+      "definition": "常用詞彙：佛教",
+      "register": "written"
+    },
+    {
+      "word": "江西",
+      "pos": "名詞",
+      "definition": "常用詞彙：江西",
+      "register": "written"
+    },
+    {
+      "word": "延伸",
+      "pos": "名詞",
+      "definition": "常用詞彙：延伸",
+      "register": "written"
+    },
+    {
+      "word": "禁止",
+      "pos": "名詞",
+      "definition": "常用詞彙：禁止",
+      "register": "written"
+    },
+    {
+      "word": "有力",
+      "pos": "名詞",
+      "definition": "常用詞彙：有力",
+      "register": "written"
+    },
+    {
+      "word": "西安",
+      "pos": "名詞",
+      "definition": "常用詞彙：西安",
+      "register": "written"
+    },
+    {
+      "word": "近代",
+      "pos": "名詞",
+      "definition": "常用詞彙：近代",
+      "register": "written"
+    },
+    {
+      "word": "初中",
+      "pos": "名詞",
+      "definition": "常用詞彙：初中",
+      "register": "written"
+    },
+    {
+      "word": "友好",
+      "pos": "名詞",
+      "definition": "常用詞彙：友好",
+      "register": "written"
+    },
+    {
+      "word": "男性",
+      "pos": "名詞",
+      "definition": "常用詞彙：男性",
+      "register": "written"
+    },
+    {
+      "word": "想法",
+      "pos": "名詞",
+      "definition": "常用詞彙：想法",
+      "register": "written"
+    },
+    {
+      "word": "大叫",
+      "pos": "名詞",
+      "definition": "常用詞彙：大叫",
+      "register": "written"
+    },
+    {
+      "word": "差不多",
+      "pos": "名詞",
+      "definition": "常用詞彙：差不多",
+      "register": "written"
+    },
+    {
+      "word": "截止",
+      "pos": "名詞",
+      "definition": "常用詞彙：截止",
+      "register": "written"
+    },
+    {
+      "word": "前往",
+      "pos": "名詞",
+      "definition": "常用詞彙：前往",
+      "register": "written"
+    },
+    {
+      "word": "司法",
+      "pos": "名詞",
+      "definition": "常用詞彙：司法",
+      "register": "written"
+    },
+    {
+      "word": "大力",
+      "pos": "名詞",
+      "definition": "常用詞彙：大力",
+      "register": "written"
+    },
+    {
+      "word": "酒店",
+      "pos": "名詞",
+      "definition": "常用詞彙：酒店",
+      "register": "written"
+    },
+    {
+      "word": "性格",
+      "pos": "名詞",
+      "definition": "常用詞彙：性格",
+      "register": "written"
+    },
+    {
+      "word": "影片",
+      "pos": "名詞",
+      "definition": "常用詞彙：影片",
+      "register": "written"
+    },
+    {
+      "word": "不如",
+      "pos": "名詞",
+      "definition": "常用詞彙：不如",
+      "register": "written"
+    },
+    {
+      "word": "大批",
+      "pos": "名詞",
+      "definition": "常用詞彙：大批",
+      "register": "written"
+    },
+    {
+      "word": "手指",
+      "pos": "名詞",
+      "definition": "常用詞彙：手指",
+      "register": "written"
+    },
+    {
+      "word": "司令",
+      "pos": "名詞",
+      "definition": "常用詞彙：司令",
+      "register": "written"
+    },
+    {
+      "word": "提升",
+      "pos": "名詞",
+      "definition": "常用詞彙：提升",
+      "register": "written"
+    },
+    {
+      "word": "看法",
+      "pos": "名詞",
+      "definition": "常用詞彙：看法",
+      "register": "written"
+    },
+    {
+      "word": "黑暗",
+      "pos": "名詞",
+      "definition": "常用詞彙：黑暗",
+      "register": "written"
+    },
+    {
+      "word": "丘陵",
+      "pos": "名詞",
+      "definition": "常用詞彙：丘陵",
+      "register": "written"
+    },
+    {
+      "word": "悠久",
+      "pos": "名詞",
+      "definition": "常用詞彙：悠久",
+      "register": "written"
+    },
+    {
+      "word": "爸爸",
+      "pos": "名詞",
+      "definition": "常用詞彙：爸爸",
+      "register": "written"
+    },
+    {
+      "word": "兵力",
+      "pos": "名詞",
+      "definition": "常用詞彙：兵力",
+      "register": "written"
+    },
+    {
+      "word": "保留",
+      "pos": "名詞",
+      "definition": "常用詞彙：保留",
+      "register": "written"
+    },
+    {
+      "word": "效率",
+      "pos": "名詞",
+      "definition": "常用詞彙：效率",
+      "register": "written"
+    },
+    {
+      "word": "私人",
+      "pos": "名詞",
+      "definition": "常用詞彙：私人",
+      "register": "written"
+    },
+    {
+      "word": "小心",
+      "pos": "名詞",
+      "definition": "常用詞彙：小心",
+      "register": "written"
+    },
+    {
+      "word": "局部",
+      "pos": "名詞",
+      "definition": "常用詞彙：局部",
       "register": "written"
     }
   ]
