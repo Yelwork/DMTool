@@ -1,8 +1,56 @@
 {
-  "version": 2,
-  "policy": "hk_written_default",
-  "description": "register=written＝香港書面／港刊常用詞（含雪櫃、的士等港式詞彙）；colloquial＝純口語",
+  "version": 7,
+  "policy": "nouns_only_written_default",
+  "pos": "名詞",
   "candidates": [
+    {
+      "word": "伙記",
+      "pos": "名詞",
+      "definition": "茶餐廳或傳統店舖的侍應生",
+      "register": "colloquial"
+    },
+    {
+      "word": "屋企",
+      "pos": "名詞",
+      "definition": "廣東話口語，家、住所",
+      "register": "colloquial"
+    },
+    {
+      "word": "西多士",
+      "pos": "名詞",
+      "definition": "茶餐廳法式多士夾花生醬",
+      "register": "colloquial"
+    },
+    {
+      "word": "公仔麵",
+      "pos": "名詞",
+      "definition": "即食麵，香港常用叫法",
+      "register": "colloquial"
+    },
+    {
+      "word": "嘢食",
+      "pos": "名詞",
+      "definition": "廣東話口語，食物",
+      "register": "colloquial"
+    },
+    {
+      "word": "油炸鬼",
+      "pos": "名詞",
+      "definition": "油條的港式叫法",
+      "register": "colloquial"
+    },
+    {
+      "word": "餐蛋治",
+      "pos": "名詞",
+      "definition": "茶餐廳火腿蛋三文治",
+      "register": "colloquial"
+    },
+    {
+      "word": "叮叮車",
+      "pos": "名詞",
+      "definition": "香港電車口語",
+      "register": "colloquial"
+    },
     {
       "word": "茶餐廳",
       "pos": "名詞",
@@ -16,28 +64,10 @@
       "register": "written"
     },
     {
-      "word": "絲襪奶茶",
-      "pos": "名詞",
-      "definition": "香港特色飲品，以茶袋沖泡錫蘭紅茶加淡奶",
-      "register": "written"
-    },
-    {
       "word": "菠蘿油",
       "pos": "名詞",
       "definition": "香港經典麵包，熱菠蘿包夾冰凍牛油",
       "register": "written"
-    },
-    {
-      "word": "埋單",
-      "pos": "動詞",
-      "definition": "廣東話口語，在餐廳結帳付款",
-      "register": "colloquial"
-    },
-    {
-      "word": "伙記",
-      "pos": "名詞",
-      "definition": "茶餐廳或傳統店舖的侍應生",
-      "register": "colloquial"
     },
     {
       "word": "地鐵",
@@ -64,12 +94,6 @@
       "register": "written"
     },
     {
-      "word": "打機",
-      "pos": "動詞",
-      "definition": "廣東話口語，玩電子遊戲",
-      "register": "colloquial"
-    },
-    {
       "word": "雪櫃",
       "pos": "名詞",
       "definition": "香港口語，用來冷藏食物的電器",
@@ -85,36 +109,6 @@
       "word": "電梯",
       "pos": "名詞",
       "definition": "樓宇升降機",
-      "register": "written"
-    },
-    {
-      "word": "屋企",
-      "pos": "名詞",
-      "definition": "廣東話口語，家、住所",
-      "register": "colloquial"
-    },
-    {
-      "word": "返工",
-      "pos": "動詞",
-      "definition": "廣東話口語，上班工作",
-      "register": "colloquial"
-    },
-    {
-      "word": "放工",
-      "pos": "動詞",
-      "definition": "廣東話口語，下班",
-      "register": "colloquial"
-    },
-    {
-      "word": "傾偈",
-      "pos": "動詞",
-      "definition": "廣東話口語，聊天說話",
-      "register": "colloquial"
-    },
-    {
-      "word": "飲茶",
-      "pos": "動詞",
-      "definition": "香港文化，上酒樓吃點心喝茶",
       "register": "written"
     },
     {
@@ -170,18 +164,6 @@
       "pos": "名詞",
       "definition": "港式麵包，表面酥皮如菠蘿紋",
       "register": "written"
-    },
-    {
-      "word": "西多士",
-      "pos": "名詞",
-      "definition": "茶餐廳法式多士夾花生醬",
-      "register": "colloquial"
-    },
-    {
-      "word": "公仔麵",
-      "pos": "名詞",
-      "definition": "即食麵，香港常用叫法",
-      "register": "colloquial"
     },
     {
       "word": "手機",
@@ -304,12 +286,6 @@
       "register": "written"
     },
     {
-      "word": "士多啤梨",
-      "pos": "名詞",
-      "definition": "草莓的港式音譯",
-      "register": "written"
-    },
-    {
       "word": "芝士",
       "pos": "名詞",
       "definition": "乳酪乾酪的港式音譯",
@@ -325,24 +301,6 @@
       "word": "雞蛋",
       "pos": "名詞",
       "definition": "雞生的蛋",
-      "register": "written"
-    },
-    {
-      "word": "雞肉",
-      "pos": "名詞",
-      "definition": "雞的肉",
-      "register": "written"
-    },
-    {
-      "word": "牛肉",
-      "pos": "名詞",
-      "definition": "牛的肉",
-      "register": "written"
-    },
-    {
-      "word": "豬肉",
-      "pos": "名詞",
-      "definition": "豬的肉",
       "register": "written"
     },
     {
@@ -370,34 +328,10 @@
       "register": "written"
     },
     {
-      "word": "煲劇",
-      "pos": "動詞",
-      "definition": "連續追看電視劇",
-      "register": "colloquial"
-    },
-    {
       "word": "着數",
-      "pos": "形容詞",
-      "definition": "划算有好處",
-      "register": "colloquial"
-    },
-    {
-      "word": "嘢食",
       "pos": "名詞",
-      "definition": "廣東話口語，食物",
-      "register": "colloquial"
-    },
-    {
-      "word": "執笠",
-      "pos": "動詞",
-      "definition": "商店結業倒閉",
-      "register": "colloquial"
-    },
-    {
-      "word": "屈機",
-      "pos": "動詞",
-      "definition": "遊戲或比賽大勝碾壓",
-      "register": "colloquial"
+      "definition": "划算有好處",
+      "register": "written"
     },
     {
       "word": "花生",
@@ -409,30 +343,6 @@
       "word": "水魚",
       "pos": "名詞",
       "definition": "廣東話，冤大頭被騙的人",
-      "register": "colloquial"
-    },
-    {
-      "word": "擦鞋",
-      "pos": "動詞",
-      "definition": "拍馬屁奉承",
-      "register": "colloquial"
-    },
-    {
-      "word": "放飛機",
-      "pos": "動詞",
-      "definition": "爽約不赴約",
-      "register": "colloquial"
-    },
-    {
-      "word": "拍拖",
-      "pos": "動詞",
-      "definition": "談戀愛約會",
-      "register": "colloquial"
-    },
-    {
-      "word": "結婚",
-      "pos": "動詞",
-      "definition": "結成夫妻",
       "register": "written"
     },
     {
@@ -481,12 +391,6 @@
       "word": "司機",
       "pos": "名詞",
       "definition": "駕駛車輛的人",
-      "register": "written"
-    },
-    {
-      "word": "飛機",
-      "pos": "名詞",
-      "definition": "航空器",
       "register": "written"
     },
     {
@@ -568,12 +472,6 @@
       "register": "written"
     },
     {
-      "word": "廁所",
-      "pos": "名詞",
-      "definition": "洗手間",
-      "register": "written"
-    },
-    {
       "word": "浴缸",
       "pos": "名詞",
       "definition": "沖涼泡澡用",
@@ -625,6 +523,6684 @@
       "word": "波鞋",
       "pos": "名詞",
       "definition": "香港口語，運動鞋",
+      "register": "written"
+    },
+    {
+      "word": "身材",
+      "pos": "名詞",
+      "definition": "身體外形比例",
+      "register": "written"
+    },
+    {
+      "word": "雲吞",
+      "pos": "名詞",
+      "definition": "港式雲吞麵常見餡料小食",
+      "register": "written"
+    },
+    {
+      "word": "燒鵝",
+      "pos": "名詞",
+      "definition": "粵式燒臘鵝肉",
+      "register": "written"
+    },
+    {
+      "word": "叉燒",
+      "pos": "名詞",
+      "definition": "粵式蜜汁豬肉燒臘",
+      "register": "written"
+    },
+    {
+      "word": "白切雞",
+      "pos": "名詞",
+      "definition": "粵式清蒸或水浸雞肉",
+      "register": "written"
+    },
+    {
+      "word": "豉油雞",
+      "pos": "名詞",
+      "definition": "粵式豉油浸煮雞肉",
+      "register": "written"
+    },
+    {
+      "word": "煲仔飯",
+      "pos": "名詞",
+      "definition": "瓦煲煮的港式飯",
+      "register": "written"
+    },
+    {
+      "word": "炸兩",
+      "pos": "名詞",
+      "definition": "腸粉捲油條",
+      "register": "written"
+    },
+    {
+      "word": "蘿蔔糕",
+      "pos": "名詞",
+      "definition": "粵式年糕類點心",
+      "register": "written"
+    },
+    {
+      "word": "馬拉糕",
+      "pos": "名詞",
+      "definition": "港式蒸蛋糕",
+      "register": "written"
+    },
+    {
+      "word": "蛋散",
+      "pos": "名詞",
+      "definition": "傳統油炸甜食",
+      "register": "written"
+    },
+    {
+      "word": "老婆餅",
+      "pos": "名詞",
+      "definition": "港式酥餅",
+      "register": "written"
+    },
+    {
+      "word": "雞尾包",
+      "pos": "名詞",
+      "definition": "港式甜麵包",
+      "register": "written"
+    },
+    {
+      "word": "常餐",
+      "pos": "名詞",
+      "definition": "茶餐廳套餐",
+      "register": "written"
+    },
+    {
+      "word": "凍檸茶",
+      "pos": "名詞",
+      "definition": "冰檸檬茶",
+      "register": "written"
+    },
+    {
+      "word": "熱檸茶",
+      "pos": "名詞",
+      "definition": "熱檸檬茶",
+      "register": "written"
+    },
+    {
+      "word": "咖啡",
+      "pos": "名詞",
+      "definition": "咖啡飲品",
+      "register": "written"
+    },
+    {
+      "word": "豆漿",
+      "pos": "名詞",
+      "definition": "黃豆製飲品",
+      "register": "written"
+    },
+    {
+      "word": "豆腐花",
+      "pos": "名詞",
+      "definition": "嫩豆腐甜品",
+      "register": "written"
+    },
+    {
+      "word": "紅豆冰",
+      "pos": "名詞",
+      "definition": "港式冰品",
+      "register": "written"
+    },
+    {
+      "word": "綿綿冰",
+      "pos": "名詞",
+      "definition": "刨冰甜品",
+      "register": "written"
+    },
+    {
+      "word": "魚蛋粉",
+      "pos": "名詞",
+      "definition": "魚蛋配粉麵小食",
+      "register": "written"
+    },
+    {
+      "word": "車仔麵",
+      "pos": "名詞",
+      "definition": "港式配料麵",
+      "register": "written"
+    },
+    {
+      "word": "米線",
+      "pos": "名詞",
+      "definition": "米製細麵",
+      "register": "written"
+    },
+    {
+      "word": "河粉",
+      "pos": "名詞",
+      "definition": "寬米皮粉",
+      "register": "written"
+    },
+    {
+      "word": "伊麵",
+      "pos": "名詞",
+      "definition": "粵式煎麵",
+      "register": "written"
+    },
+    {
+      "word": "炒飯",
+      "pos": "名詞",
+      "definition": "蛋炒飯等",
+      "register": "written"
+    },
+    {
+      "word": "炒麵",
+      "pos": "名詞",
+      "definition": "乾炒或濕炒麵",
+      "register": "written"
+    },
+    {
+      "word": "小籠包",
+      "pos": "名詞",
+      "definition": "灌湯包子",
+      "register": "written"
+    },
+    {
+      "word": "餃子",
+      "pos": "名詞",
+      "definition": "餡料麵皮食品",
+      "register": "written"
+    },
+    {
+      "word": "拉麵",
+      "pos": "名詞",
+      "definition": "日本風味湯麵",
+      "register": "written"
+    },
+    {
+      "word": "壽喜燒",
+      "pos": "名詞",
+      "definition": "日式鍋物",
+      "register": "written"
+    },
+    {
+      "word": "蝦餃",
+      "pos": "名詞",
+      "definition": "粵式蝦餡點心",
+      "register": "written"
+    },
+    {
+      "word": "鳳爪",
+      "pos": "名詞",
+      "definition": "粵式蒸雞腳點心",
+      "register": "written"
+    },
+    {
+      "word": "流沙包",
+      "pos": "名詞",
+      "definition": "鹹蛋黃奶黃包",
+      "register": "written"
+    },
+    {
+      "word": "奶皇包",
+      "pos": "名詞",
+      "definition": "奶黃餡包子",
+      "register": "written"
+    },
+    {
+      "word": "叉燒飯",
+      "pos": "名詞",
+      "definition": "叉燒配白飯",
+      "register": "written"
+    },
+    {
+      "word": "蛋治",
+      "pos": "名詞",
+      "definition": "蛋三文治",
+      "register": "written"
+    },
+    {
+      "word": "多士",
+      "pos": "名詞",
+      "definition": "烤麵包片",
+      "register": "written"
+    },
+    {
+      "word": "小巴",
+      "pos": "名詞",
+      "definition": "香港公共小型巴士",
+      "register": "written"
+    },
+    {
+      "word": "渡輪",
+      "pos": "名詞",
+      "definition": "海上客運渡船",
+      "register": "written"
+    },
+    {
+      "word": "巴士站",
+      "pos": "名詞",
+      "definition": "巴士上下客處",
+      "register": "written"
+    },
+    {
+      "word": "火車站",
+      "pos": "名詞",
+      "definition": "鐵路車站",
+      "register": "written"
+    },
+    {
+      "word": "地鐵站",
+      "pos": "名詞",
+      "definition": "港鐵車站",
+      "register": "written"
+    },
+    {
+      "word": "停車場",
+      "pos": "名詞",
+      "definition": "泊車地方",
+      "register": "written"
+    },
+    {
+      "word": "隧道",
+      "pos": "名詞",
+      "definition": "行車或行人隧道",
+      "register": "written"
+    },
+    {
+      "word": "迴旋處",
+      "pos": "名詞",
+      "definition": "圓形路口",
+      "register": "written"
+    },
+    {
+      "word": "紅磡",
+      "pos": "名詞",
+      "definition": "九龍地區",
+      "register": "written"
+    },
+    {
+      "word": "旺角",
+      "pos": "名詞",
+      "definition": "九龍繁華區",
+      "register": "written"
+    },
+    {
+      "word": "銅鑼灣",
+      "pos": "名詞",
+      "definition": "港島購物區",
+      "register": "written"
+    },
+    {
+      "word": "中環",
+      "pos": "名詞",
+      "definition": "港島商業中心",
+      "register": "written"
+    },
+    {
+      "word": "尖沙咀",
+      "pos": "名詞",
+      "definition": "九龍南部旅遊區",
+      "register": "written"
+    },
+    {
+      "word": "深水埗",
+      "pos": "名詞",
+      "definition": "九龍西部地區",
+      "register": "written"
+    },
+    {
+      "word": "觀塘",
+      "pos": "名詞",
+      "definition": "九龍東部地區",
+      "register": "written"
+    },
+    {
+      "word": "沙田",
+      "pos": "名詞",
+      "definition": "新界市鎮",
+      "register": "written"
+    },
+    {
+      "word": "荃灣",
+      "pos": "名詞",
+      "definition": "新界西市鎮",
+      "register": "written"
+    },
+    {
+      "word": "屯門",
+      "pos": "名詞",
+      "definition": "新界西北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "大埔",
+      "pos": "名詞",
+      "definition": "新界東北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "元朗",
+      "pos": "名詞",
+      "definition": "新界西北市鎮",
+      "register": "written"
+    },
+    {
+      "word": "將軍澳",
+      "pos": "名詞",
+      "definition": "新界東市鎮",
+      "register": "written"
+    },
+    {
+      "word": "東涌",
+      "pos": "名詞",
+      "definition": "大嶼山市鎮",
+      "register": "written"
+    },
+    {
+      "word": "赤鱲角",
+      "pos": "名詞",
+      "definition": "香港國際機場所在",
+      "register": "written"
+    },
+    {
+      "word": "太平山",
+      "pos": "名詞",
+      "definition": "港島山峰名勝",
+      "register": "written"
+    },
+    {
+      "word": "迪士尼",
+      "pos": "名詞",
+      "definition": "香港迪士尼樂園",
+      "register": "written"
+    },
+    {
+      "word": "圖書館",
+      "pos": "名詞",
+      "definition": "借書閱讀場所",
+      "register": "written"
+    },
+    {
+      "word": "博物館",
+      "pos": "名詞",
+      "definition": "展覧文物場所",
+      "register": "written"
+    },
+    {
+      "word": "體育館",
+      "pos": "名詞",
+      "definition": "運動場館",
+      "register": "written"
+    },
+    {
+      "word": "游泳池",
+      "pos": "名詞",
+      "definition": "游泳設施",
+      "register": "written"
+    },
+    {
+      "word": "球場",
+      "pos": "名詞",
+      "definition": "球類運動場地",
+      "register": "written"
+    },
+    {
+      "word": "洗衣機",
+      "pos": "名詞",
+      "definition": "洗衣電器",
+      "register": "written"
+    },
+    {
+      "word": "乾衣機",
+      "pos": "名詞",
+      "definition": "乾衣電器",
+      "register": "written"
+    },
+    {
+      "word": "微波爐",
+      "pos": "名詞",
+      "definition": "微波加熱電器",
+      "register": "written"
+    },
+    {
+      "word": "電飯煲",
+      "pos": "名詞",
+      "definition": "煮飯電器",
+      "register": "written"
+    },
+    {
+      "word": "風扇",
+      "pos": "名詞",
+      "definition": "一般指電風扇；用電 推動摩打，令扇葉 轉動，吹出涼風嘅電器",
+      "register": "written"
+    },
+    {
+      "word": "螢幕",
+      "pos": "名詞",
+      "definition": "一種平面裝置，可以顯示出影像，係電視、示波器、電腦 嘅顯示部分；電視螢幕",
+      "register": "written"
+    },
+    {
+      "word": "茶樓",
+      "pos": "名詞",
+      "definition": "以飲茶 為主，有售賣點心 嘅中式食肆；呢間茶樓啲點心好出名",
+      "register": "written"
+    },
+    {
+      "word": "計程車",
+      "pos": "名詞",
+      "definition": "的士；飲咗酒唔應該揸車。一個人嘅話，可以乘坐公共交通工具或者的士",
+      "register": "written"
+    },
+    {
+      "word": "短訊",
+      "pos": "名詞",
+      "definition": "用通訊設備發出嘅文本訊息；唔知點解佢部機收唔到短訊",
+      "register": "written"
+    },
+    {
+      "word": "冤大頭",
+      "pos": "名詞",
+      "definition": "形容人洗咗啲唔需要洗嘅錢，造成浪費，引申為上當、錢財被騙去嘅人；今次比佢呃到，做咗冤大頭，絕對無",
+      "register": "written"
+    },
+    {
+      "word": "草莓",
+      "pos": "名詞",
+      "definition": "即係士多啤梨；士多啤梨蛋糕",
+      "register": "written"
+    },
+    {
+      "word": "路由器",
+      "pos": "名詞",
+      "definition": "一種網絡設備，用嚟轉送網絡訊息同決定訊息傳送路徑，部份路由器包含防火牆 功能",
+      "register": "written"
+    },
+    {
+      "word": "寬頻",
+      "pos": "名詞",
+      "definition": "比撥號上網 快嘅連接互聯網 方法，曾經有機構定義寬頻為某一個傳送速度以上，隨住撥號上網嘅淘汰同流",
+      "register": "written"
+    },
+    {
+      "word": "鍵盤",
+      "pos": "名詞",
+      "definition": "用打字機、電報機、電腦 等等嘅時候，用作輸入指令同資訊嘅一組掣；我電腦個鍵盤壞咗，而家打唔到字",
+      "register": "written"
+    },
+    {
+      "word": "暖爐",
+      "pos": "名詞",
+      "definition": "取暖用嘅器具；以前係燒柴，而家用電發熱",
+      "register": "written"
+    },
+    {
+      "word": "食物",
+      "pos": "名詞",
+      "definition": "食得嘅嘢；高纖食物",
+      "register": "written"
+    },
+    {
+      "word": "中國",
+      "pos": "名詞",
+      "definition": "國家名；位於亞洲 東部；現行政權全名係中華人民共和國，首都係北京；日本 地區名；全名係中國地方，",
+      "register": "written"
+    },
+    {
+      "word": "國家",
+      "pos": "名詞",
+      "definition": "一種政治單位，包含領土 及喺度居住嘅人民；有一個行政管理機構負責管理領土，並且擁有對外同對內嘅主",
+      "register": "written"
+    },
+    {
+      "word": "工作",
+      "pos": "名詞",
+      "definition": "一啲需要你用心力或者體力去完成嘅活動；做研究工作",
+      "register": "written"
+    },
+    {
+      "word": "問題",
+      "pos": "名詞",
+      "definition": "期待答案或者資訊嘅句子；隨便問問題，我會盡量答",
+      "register": "written"
+    },
+    {
+      "word": "地方",
+      "pos": "名詞",
+      "definition": "行政區域，例如國家、城市、屋邨；我去過好多地方",
+      "register": "written"
+    },
+    {
+      "word": "全國",
+      "pos": "名詞",
+      "definition": "全個國家；風行全國",
+      "register": "written"
+    },
+    {
+      "word": "公司",
+      "pos": "名詞",
+      "definition": "從事生產或者提供服務，從而賺錢嘅機構；開公司",
+      "register": "written"
+    },
+    {
+      "word": "人民",
+      "pos": "名詞",
+      "definition": "集合起嚟構成一個國家 或地區 嘅人；政府嘅權力應該由人民賦予",
+      "register": "written"
+    },
+    {
+      "word": "社會",
+      "pos": "名詞",
+      "definition": "一班住埋一齊嘅人嘅群體；文明社會",
+      "register": "written"
+    },
+    {
+      "word": "地區",
+      "pos": "名詞",
+      "definition": "大面積嘅地理範圍；地區資訊",
+      "register": "written"
+    },
+    {
+      "word": "技術",
+      "pos": "名詞",
+      "definition": "關乎包括科技、新知識、系統方法學上嘅技能；電子技術",
+      "register": "written"
+    },
+    {
+      "word": "美國",
+      "pos": "名詞",
+      "definition": "國家名，全名係「美利堅合眾國」；國土主要位於北美洲，包括加拿大 以南墨西哥 以北嘅48個州，以及",
+      "register": "written"
+    },
+    {
+      "word": "文化",
+      "pos": "名詞",
+      "definition": "人類喺歷史發展過程中創造嘅總成果；中國嘅歷史有五千年嘅文化",
+      "register": "written"
+    },
+    {
+      "word": "企業",
+      "pos": "名詞",
+      "definition": "以賺錢為目的嘅組織；企業管理",
+      "register": "written"
+    },
+    {
+      "word": "北京",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 北部，係中華人民共和國 首都同埋直轄市",
+      "register": "written"
+    },
+    {
+      "word": "歷史",
+      "pos": "名詞",
+      "definition": "真實發生過並且經記錄同整理嘅事件行為；香港歷史",
+      "register": "written"
+    },
+    {
+      "word": "世界",
+      "pos": "名詞",
+      "definition": "地球或者宇宙；世界盃",
+      "register": "written"
+    },
+    {
+      "word": "現在",
+      "pos": "名詞",
+      "definition": "呢一刻；我現在宣佈，冠軍嘅得主係陳大文先生",
+      "register": "written"
+    },
+    {
+      "word": "一些",
+      "pos": "名詞",
+      "definition": "一啲；少嘅數量；一啲食物",
+      "register": "written"
+    },
+    {
+      "word": "時間",
+      "pos": "名詞",
+      "definition": "過去、現在、未來所流轉嘅維度；時間唔等人",
+      "register": "written"
+    },
+    {
+      "word": "情況",
+      "pos": "名詞",
+      "definition": "一件事嘅狀態 同埋局面；照目前嘅情況睇嚟，我哋唯有取消行程",
+      "register": "written"
+    },
+    {
+      "word": "湖北",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 中南部嘅省份，簡稱「鄂」；省會係武漢",
+      "register": "written"
+    },
+    {
+      "word": "關係",
+      "pos": "名詞",
+      "definition": "人同人或者人同事物之間嘅聯繫；師生關係",
+      "register": "written"
+    },
+    {
+      "word": "領導",
+      "pos": "名詞",
+      "definition": "組織中具有較大影響力嘅人，擁有話事權；中國最高領導",
+      "register": "written"
+    },
+    {
+      "word": "時候",
+      "pos": "名詞",
+      "definition": "某一個大概嘅時間範圍；聽日呢個時候，我已經喺大陸喇",
+      "register": "written"
+    },
+    {
+      "word": "學院",
+      "pos": "名詞",
+      "definition": "一種學校，提供專上教育，又或者提供專業或職業訓練；工業學院",
+      "register": "written"
+    },
+    {
+      "word": "會議",
+      "pos": "名詞",
+      "definition": "一班人正式咁聚埋一齊，去傾同決定一啲嘢，例如係生意、政策；主持會議",
+      "register": "written"
+    },
+    {
+      "word": "部分",
+      "pos": "名詞",
+      "definition": "整體入面嘅其中一啲個體；一部分",
+      "register": "written"
+    },
+    {
+      "word": "活動",
+      "pos": "名詞",
+      "definition": "有目的而連續嘅動作或者事件；課外活動",
+      "register": "written"
+    },
+    {
+      "word": "需要",
+      "pos": "名詞",
+      "definition": "為咗達成某啲目的而要做嘅事，或者要嘅嘢；基本需要",
+      "register": "written"
+    },
+    {
+      "word": "方面",
+      "pos": "名詞",
+      "definition": "一件事物嘅另一部法，或者另一個睇法；另一方面",
+      "register": "written"
+    },
+    {
+      "word": "組織",
+      "pos": "名詞",
+      "definition": "一班人為咗某啲目標而建立嘅團體；三合會係一個黑社會組織",
+      "register": "written"
+    },
+    {
+      "word": "工業",
+      "pos": "名詞",
+      "definition": "利用人手或者機器，將原材料 整成產品 嘅產業，經濟學上稱為第二產業；輕工業",
+      "register": "written"
+    },
+    {
+      "word": "日本",
+      "pos": "名詞",
+      "definition": "國家名；位於東亞，由北海道、本州、九州 同埋四國 四個主要島嶼同其他島嶼組成，首都係東京；屬於已",
+      "register": "written"
+    },
+    {
+      "word": "城市",
+      "pos": "名詞",
+      "definition": "人口密集、工商業發達嘅地區；城市規劃",
+      "register": "written"
+    },
+    {
+      "word": "以上",
+      "pos": "名詞",
+      "definition": "喺某個地方、位置、時間或者標準之上；一百人以上",
+      "register": "written"
+    },
+    {
+      "word": "政治",
+      "pos": "名詞",
+      "definition": "一個團體甚至族群決定適用於整個群體規則嘅進程；政治犯",
+      "register": "written"
+    },
+    {
+      "word": "委員會",
+      "pos": "名詞",
+      "definition": "獲委任 專責處理某啲事務嘅一組人；獨立委員會",
+      "register": "written"
+    },
+    {
+      "word": "記者",
+      "pos": "名詞",
+      "definition": "傳媒 裏面，搜集、調查、編寫、報導新聞 嘅人；香港記者協會",
+      "register": "written"
+    },
+    {
+      "word": "國際",
+      "pos": "名詞",
+      "definition": "全世界；世界各國；揚威國際",
+      "register": "written"
+    },
+    {
+      "word": "機關",
+      "pos": "名詞",
+      "definition": "複雜而有好多零件嘅裝置；機關槍",
+      "register": "written"
+    },
+    {
+      "word": "武漢",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 中部，係湖北 嘅省會",
+      "register": "written"
+    },
+    {
+      "word": "根據",
+      "pos": "名詞",
+      "definition": "一句説話或者一段文字嘅以為歸依嘅證據 或者既有知識；講嘢要有根據",
+      "register": "written"
+    },
+    {
+      "word": "法律",
+      "pos": "名詞",
+      "definition": "用嚟限制同主導人類喺社會上嘅行為嘅守則；通常由政權制訂，有一定正當性，違反會受懲罰；遵守法律係所",
+      "register": "written"
+    },
+    {
+      "word": "中心",
+      "pos": "名詞",
+      "definition": "同外圍嘅每一點嘅距離都一樣嘅位置；荷花嘅中心有個蓮蓬",
+      "register": "written"
+    },
+    {
+      "word": "要求",
+      "pos": "名詞",
+      "definition": "向其他人提出，一啲想要嘅野；你嘅要求並唔合理",
+      "register": "written"
+    },
+    {
+      "word": "政府",
+      "pos": "名詞",
+      "definition": "喺一個國家／地區入面，負責制定法律、執行法律、管理國家／地區嘅機構；中央政府",
+      "register": "written"
+    },
+    {
+      "word": "人口",
+      "pos": "名詞",
+      "definition": "某區域裏面居住 人數；人口老化",
+      "register": "written"
+    },
+    {
+      "word": "產品",
+      "pos": "名詞",
+      "definition": "生產 嘅貨品；投入資源、成本按量製造出嚟賣嘅物品；產品目錄",
+      "register": "written"
+    },
+    {
+      "word": "面積",
+      "pos": "名詞",
+      "definition": "平面或者曲面嘅大細；實用面積",
+      "register": "written"
+    },
+    {
+      "word": "各種",
+      "pos": "名詞",
+      "definition": "唔同種類；多種；各種工具",
+      "register": "written"
+    },
+    {
+      "word": "我國",
+      "pos": "名詞",
+      "definition": "自己所屬嘅國家",
+      "register": "written"
+    },
+    {
+      "word": "作用",
+      "pos": "名詞",
+      "definition": "一樣嘢嘅用途、效果；正面作用",
+      "register": "written"
+    },
+    {
+      "word": "皇帝",
+      "pos": "名詞",
+      "definition": "帝國 嘅元首；皇帝要以國民為先",
+      "register": "written"
+    },
+    {
+      "word": "行政",
+      "pos": "名詞",
+      "definition": "國家、團體、公司等嘅管理同經營；特別行政區",
+      "register": "written"
+    },
+    {
+      "word": "職業",
+      "pos": "名詞",
+      "definition": "一個人主要打嘅工，比較穩定，會將大部分做嘢嘅時間都擺落去，而且有人工出；職業病",
+      "register": "written"
+    },
+    {
+      "word": "制度",
+      "pos": "名詞",
+      "definition": "一套相互協調而規範個體行為嘅規則；教育制度",
+      "register": "written"
+    },
+    {
+      "word": "以後",
+      "pos": "名詞",
+      "definition": "喺呢一刻之後；喺某一刻之後；將來；從此以後",
+      "register": "written"
+    },
+    {
+      "word": "世紀",
+      "pos": "名詞",
+      "definition": "一百年，由100嘅倍數嘅年份之後嗰一年嘅元旦 起，直至下個100嘅倍數嘅年份嘅除夕；前面加上數字",
+      "register": "written"
+    },
+    {
+      "word": "之後",
+      "pos": "名詞",
+      "definition": "以後；遲啲；未來嘅時間；之後我想帶飯返工",
+      "register": "written"
+    },
+    {
+      "word": "主席",
+      "pos": "名詞",
+      "definition": "一個團體嘅阿頭；機構或者委員會嘅領袖；主持會議嘅人；集團主席",
+      "register": "written"
+    },
+    {
+      "word": "系統",
+      "pos": "名詞",
+      "definition": "由多個部份組成，形成網絡，而各部份之間按一定方法原則互動嘅結構；電腦系統",
+      "register": "written"
+    },
+    {
+      "word": "民族",
+      "pos": "名詞",
+      "definition": "由有共同血統、共同生活、共同語言、共同宗教、或者相同風俗習慣等原因而產生一個共同身份認同嘅團體；",
+      "register": "written"
+    },
+    {
+      "word": "大學",
+      "pos": "名詞",
+      "definition": "提供專上教育 嘅機構，可以頒發學士、碩士、博士 學位；大學生",
+      "register": "written"
+    },
+    {
+      "word": "政體",
+      "pos": "名詞",
+      "definition": "政治體制；政府運作嘅模式、架構",
+      "register": "written"
+    },
+    {
+      "word": "人員",
+      "pos": "名詞",
+      "definition": "做嘢嘅人；專業人員",
+      "register": "written"
+    },
+    {
+      "word": "計劃",
+      "pos": "名詞",
+      "definition": "實行事情之前擬定嘅方案、步驟；我哋應該準備一個臨時應變計劃",
+      "register": "written"
+    },
+    {
+      "word": "時期",
+      "pos": "名詞",
+      "definition": "有某種特徵又持續得比較長嘅時間；非常時期",
+      "register": "written"
+    },
+    {
+      "word": "表示",
+      "pos": "名詞",
+      "definition": "明確咁表達自己嘅立場、態度、心意等等；專門指對鍾意嘅人送禮物、表白、求婚呢類行為",
+      "register": "written"
+    },
+    {
+      "word": "機構",
+      "pos": "名詞",
+      "definition": "有相當人數同比較正式嘅組織、團體；慈善機構",
+      "register": "written"
+    },
+    {
+      "word": "當時",
+      "pos": "名詞",
+      "definition": "嗰陣時；指事件喺過去發生嘅時間點；我當時好開心",
+      "register": "written"
+    },
+    {
+      "word": "大家",
+      "pos": "名詞",
+      "definition": "學術、文藝領域知識豐厚而深入嘅人；書法大家",
+      "register": "written"
+    },
+    {
+      "word": "長江",
+      "pos": "名詞",
+      "definition": "河名；源於青藏高原，由西向東流，最後至上海 到東海，係中國最長嘅河流",
+      "register": "written"
+    },
+    {
+      "word": "東西",
+      "pos": "名詞",
+      "definition": "東方 同西方",
+      "register": "written"
+    },
+    {
+      "word": "能力",
+      "pos": "名詞",
+      "definition": "對某項技能 或者權力 嘅掌握；能力不足",
+      "register": "written"
+    },
+    {
+      "word": "革命",
+      "pos": "名詞",
+      "definition": "推翻舊政權並改變政治制度，通常會喺脅逼之下發生；法國大革命",
+      "register": "written"
+    },
+    {
+      "word": "基礎",
+      "pos": "名詞",
+      "definition": "事物嘅起點 / 開始；係一個重要嘅部分去支撐住嗰樣事物；打好基礎",
+      "register": "written"
+    },
+    {
+      "word": "運動",
+      "pos": "名詞",
+      "definition": "可以令身體健康嘅身體活動；我每朝都會做運動",
+      "register": "written"
+    },
+    {
+      "word": "目前",
+      "pos": "名詞",
+      "definition": "喺現時、而家呢一刻；你哋唔好嘈喇，目前最緊要嘅係保持冷靜",
+      "register": "written"
+    },
+    {
+      "word": "過程",
+      "pos": "名詞",
+      "definition": "事情發展所經過嘅程序、階段；青春期係成長過程必經階段",
+      "register": "written"
+    },
+    {
+      "word": "方法",
+      "pos": "名詞",
+      "definition": "為咗解決問題所用嘅方式同埋步驟；有咩方法可以令佢開心啲呢？",
+      "register": "written"
+    },
+    {
+      "word": "單位",
+      "pos": "名詞",
+      "definition": "量度嘅標準，例如公斤、厘米等；厘米係量度長度嘅單位",
+      "register": "written"
+    },
+    {
+      "word": "孩子",
+      "pos": "名詞",
+      "definition": "即係細路仔；男孩子",
+      "register": "written"
+    },
+    {
+      "word": "資源",
+      "pos": "名詞",
+      "definition": "用嚟達成某啲目的嘅物品、材料，甚至乎人力；天然資源",
+      "register": "written"
+    },
+    {
+      "word": "過去",
+      "pos": "名詞",
+      "definition": "相對而家之前嘅時間；過去式",
+      "register": "written"
+    },
+    {
+      "word": "條件",
+      "pos": "名詞",
+      "definition": "合約上必須遵守嘅條文；貿易條件",
+      "register": "written"
+    },
+    {
+      "word": "工程",
+      "pos": "名詞",
+      "definition": "關於製造、建築等等，要經過詳細計劃嘅工作；水利工程",
+      "register": "written"
+    },
+    {
+      "word": "環境",
+      "pos": "名詞",
+      "definition": "周遭嘅地區、範圍、狀況；我啱啱搬嚟，仲熟習緊啲環境",
+      "register": "written"
+    },
+    {
+      "word": "方式",
+      "pos": "名詞",
+      "definition": "做事嘅一套方法、風格或者習慣；指一個人點樣做一件事；每個人嘅做事方式都唔同",
+      "register": "written"
+    },
+    {
+      "word": "報告",
+      "pos": "名詞",
+      "definition": "經過自己親身經驗，或者調查過之後，將自己所知道相關嘅嘢，詳細噉話畀人知嘅文件；佢交咗一份報告俾我",
+      "register": "written"
+    },
+    {
+      "word": "軍事",
+      "pos": "名詞",
+      "definition": "同戰爭 或者軍隊 有關聯嘅事項；軍事法庭",
+      "register": "written"
+    },
+    {
+      "word": "部門",
+      "pos": "名詞",
+      "definition": "機構組織入面有特定功能嘅分支單位；跨部門小組",
+      "register": "written"
+    },
+    {
+      "word": "上海",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 東部沿海嘅直轄市",
+      "register": "written"
+    },
+    {
+      "word": "農業",
+      "pos": "名詞",
+      "definition": "大量培育植物同養殖動物嘅行業；本地農業",
+      "register": "written"
+    },
+    {
+      "word": "專業",
+      "pos": "名詞",
+      "definition": "大學入面學生嘅主修",
+      "register": "written"
+    },
+    {
+      "word": "準備",
+      "pos": "名詞",
+      "definition": "令某個人或者某件事狀態更加適合嘅事前工夫；心理準備",
+      "register": "written"
+    },
+    {
+      "word": "旅遊",
+      "pos": "名詞",
+      "definition": "去外地觀光、玩、睇風景；旅遊保險",
+      "register": "written"
+    },
+    {
+      "word": "今天",
+      "pos": "名詞",
+      "definition": "即係今日",
+      "register": "written"
+    },
+    {
+      "word": "中央",
+      "pos": "名詞",
+      "definition": "線、平面或者空間正中間嗰點，平均嚟講同外圍等距嘅點；廣場嘅中央",
+      "register": "written"
+    },
+    {
+      "word": "價值",
+      "pos": "名詞",
+      "definition": "賣方所標明或買方願意為某事物付出嘅金額；呢隻戒指價值港幣一萬蚊",
+      "register": "written"
+    },
+    {
+      "word": "國務院",
+      "pos": "名詞",
+      "definition": "中國嘅最高國家行政機關；美國負責外交嘅部門，譯做國務院；除咗美國之外，某啲國家嘅政府機構都會譯做",
+      "register": "written"
+    },
+    {
+      "word": "科技",
+      "pos": "名詞",
+      "definition": "科學 同技術 嘅合稱；創新科技處",
+      "register": "written"
+    },
+    {
+      "word": "內容",
+      "pos": "名詞",
+      "definition": "文章、戲劇、檔案等載體入面嘅資訊；文章內容",
+      "register": "written"
+    },
+    {
+      "word": "思想",
+      "pos": "名詞",
+      "definition": "對事物嘅一套有系統嘅諗法；思想成熟",
+      "register": "written"
+    },
+    {
+      "word": "事情",
+      "pos": "名詞",
+      "definition": "事物嘅實際情形；呢件事情唔係你想像中咁簡單",
+      "register": "written"
+    },
+    {
+      "word": "任務",
+      "pos": "名詞",
+      "definition": "由其他人指派去做嘅一件工作或者一件事；暗殺總統唔係一件容易嘅任務",
+      "register": "written"
+    },
+    {
+      "word": "選舉",
+      "pos": "名詞",
+      "definition": "揀出代表嘅活動；舉行總統選舉",
+      "register": "written"
+    },
+    {
+      "word": "形式",
+      "pos": "名詞",
+      "definition": "事物嘅組織結構或者表現方式；藝術形式",
+      "register": "written"
+    },
+    {
+      "word": "變化",
+      "pos": "名詞",
+      "definition": "當一啲事物產生新嘅狀況嘅時候；冰遇上熱力嘅時候佢嘅形態會有變化",
+      "register": "written"
+    },
+    {
+      "word": "心中",
+      "pos": "名詞",
+      "definition": "心入面；感覺同諗法當中；唔使多講喇，在心中",
+      "register": "written"
+    },
+    {
+      "word": "戰爭",
+      "pos": "名詞",
+      "definition": "用士兵、武器同策略分出勝負嘅衝突；中日戰爭",
+      "register": "written"
+    },
+    {
+      "word": "政策",
+      "pos": "名詞",
+      "definition": "行政或者政治上採取嘅安排；教育政策",
+      "register": "written"
+    },
+    {
+      "word": "資本",
+      "pos": "名詞",
+      "definition": "用嚟投資或者做生意，一開頭要有嘅錢 同其他資源；資本主義",
+      "register": "written"
+    },
+    {
+      "word": "年代",
+      "pos": "名詞",
+      "definition": "十年；泛指以年 為單位而可以做指標 嘅階段；80年代",
+      "register": "written"
+    },
+    {
+      "word": "期間",
+      "pos": "名詞",
+      "definition": "響一段時間以內；暑假期間，自修室只會響下午開放",
+      "register": "written"
+    },
+    {
+      "word": "權力",
+      "pos": "名詞",
+      "definition": "影響、控制一樣嘢而維護或者得到利益嘅能力、力量；權力令人腐化；絕對權力令人絕對腐化",
+      "register": "written"
+    },
+    {
+      "word": "先生",
+      "pos": "名詞",
+      "definition": "對男士嘅稱謂；林先生",
+      "register": "written"
+    },
+    {
+      "word": "自治區",
+      "pos": "名詞",
+      "definition": "主權國家統治下有自治 權嘅地區",
+      "register": "written"
+    },
+    {
+      "word": "結構",
+      "pos": "名詞",
+      "definition": "事物構成嘅基礎；大廈嘅結構",
+      "register": "written"
+    },
+    {
+      "word": "英國",
+      "pos": "名詞",
+      "definition": "國家名；全名係「大不列顛及北愛爾蘭聯合王國」，簡稱「聯合王國」或「不列顛」；係由大不列顛島上嘅英",
+      "register": "written"
+    },
+    {
+      "word": "結果",
+      "pos": "名詞",
+      "definition": "事件發展到最後嘅境況；呢件事嘅結果，真係令人心痛",
+      "register": "written"
+    },
+    {
+      "word": "投資",
+      "pos": "名詞",
+      "definition": "為求換取回報，喺資金以至時間心血嘅付出；投資組合",
+      "register": "written"
+    },
+    {
+      "word": "水平",
+      "pos": "名詞",
+      "definition": "標準；樓價已回落到合理水平",
+      "register": "written"
+    },
+    {
+      "word": "主任",
+      "pos": "名詞",
+      "definition": "一間機構或組織之中，負責主持某項目同埋負責任嘅人；文化部主任",
+      "register": "written"
+    },
+    {
+      "word": "藝術",
+      "pos": "名詞",
+      "definition": "利用唔同嘅技巧，製作出一啲符合美學，而且可以表達自己諗法嘅嘢；常見嘅類型有繪畫、雕刻、戲劇、音樂",
+      "register": "written"
+    },
+    {
+      "word": "項目",
+      "pos": "名詞",
+      "definition": "事物嘅分類、細項；田徑項目 )",
+      "register": "written"
+    },
+    {
+      "word": "服務",
+      "pos": "名詞",
+      "definition": "幫人、社會做嘅嘢；社會服務",
+      "register": "written"
+    },
+    {
+      "word": "人大",
+      "pos": "名詞",
+      "definition": "人民代表大會嘅簡稱，喺中華人民共和國 全國至地方各級都有設立；通常專指全國人民代表大會，係國家嘅",
+      "register": "written"
+    },
+    {
+      "word": "個人",
+      "pos": "名詞",
+      "definition": "個別人士；指唔附帶身份、關係、名銜，淨係用自己嘅身份；用佢個人嘅名義",
+      "register": "written"
+    },
+    {
+      "word": "重點",
+      "pos": "名詞",
+      "definition": "物理學槓桿 原理中加咗重物嘅一點",
+      "register": "written"
+    },
+    {
+      "word": "原因",
+      "pos": "名詞",
+      "definition": "促使某件事發生、出現嘅源頭；致死嘅原因係失血過多",
+      "register": "written"
+    },
+    {
+      "word": "公民",
+      "pos": "名詞",
+      "definition": "政治實體裏面，享有法律規定下嘅權利同需要承擔義務嘅人；身為香港嘅公民，要對香港有承擔",
+      "register": "written"
+    },
+    {
+      "word": "新聞",
+      "pos": "名詞",
+      "definition": "最新嘅消息；新聞報道",
+      "register": "written"
+    },
+    {
+      "word": "國內",
+      "pos": "名詞",
+      "definition": "本國範圍裏面；國內市場",
+      "register": "written"
+    },
+    {
+      "word": "部隊",
+      "pos": "名詞",
+      "definition": "軍隊嘅組成部分；先頭部隊",
+      "register": "written"
+    },
+    {
+      "word": "集團",
+      "pos": "名詞",
+      "definition": "由一班有共同目的嘅人所組成嘅組織；貿易集團",
+      "register": "written"
+    },
+    {
+      "word": "信息",
+      "pos": "名詞",
+      "definition": "一啲可以話比你知情況、事件嘅資訊、事實；傳遞信息",
+      "register": "written"
+    },
+    {
+      "word": "範圍",
+      "pos": "名詞",
+      "definition": "時空上或者概念上劃有界限、受到某種約束或者影響嘅部份；考試範圍",
+      "register": "written"
+    },
+    {
+      "word": "農民",
+      "pos": "名詞",
+      "definition": "從事農業嘅人，多數指喺農村從事比較傳統同小規模嘅農業嘅人；對以前嘅農民嚟講，打風落雨係一個災難",
+      "register": "written"
+    },
+    {
+      "word": "價格",
+      "pos": "名詞",
+      "definition": "商家為商品訂嘅價錢；價格高昂",
+      "register": "written"
+    },
+    {
+      "word": "地位",
+      "pos": "名詞",
+      "definition": "同其他人／物比較之下嘅身份；社會地位",
+      "register": "written"
+    },
+    {
+      "word": "勞動",
+      "pos": "名詞",
+      "definition": "為咗生產而付出嘅人力，尤其是體力上面；勞動節",
+      "register": "written"
+    },
+    {
+      "word": "控制",
+      "pos": "名詞",
+      "definition": "對事物或人嘅掌握、權力；聲線嘅控制",
+      "register": "written"
+    },
+    {
+      "word": "目標",
+      "pos": "名詞",
+      "definition": "暫時仲未做到但你想達到嘅結果；定一個學習目標",
+      "register": "written"
+    },
+    {
+      "word": "基地",
+      "pos": "名詞",
+      "definition": "做一啲行動嘅根據地；核心地區；總部；裏面通常會有好多重要嘅機密；空軍基地",
+      "register": "written"
+    },
+    {
+      "word": "農村",
+      "pos": "名詞",
+      "definition": "以農業為主嘅村落；我從來都冇去過農村",
+      "register": "written"
+    },
+    {
+      "word": "傳統",
+      "pos": "名詞",
+      "definition": "世代相傳嘅習慣；中國傳統節日",
+      "register": "written"
+    },
+    {
+      "word": "法國",
+      "pos": "名詞",
+      "definition": "國家名；位於西歐，係歐盟 嘅成員，首都係巴黎；今年暑假，我會去法國旅行",
+      "register": "written"
+    },
+    {
+      "word": "軍隊",
+      "pos": "名詞",
+      "definition": "為政治目的服務嘅軍事 組織；美國嘅軍隊認第二，冇人敢認第一",
+      "register": "written"
+    },
+    {
+      "word": "土地",
+      "pos": "名詞",
+      "definition": "土地公；民間信仰嘅地方保護神，源於對自然嘅崇拜；拜一拜土地先啦",
+      "register": "written"
+    },
+    {
+      "word": "規模",
+      "pos": "名詞",
+      "definition": "某啲組織或者人造物件嘅大細；呢間公司個規模好大",
+      "register": "written"
+    },
+    {
+      "word": "眼睛",
+      "pos": "名詞",
+      "definition": "視覺器官，可以接收光線再變成神經信號，喺腦部再變成影像",
+      "register": "written"
+    },
+    {
+      "word": "左右",
+      "pos": "名詞",
+      "definition": "物理上左 同右 兩邊；引伸為形勢、取態上兩個相反嘅趨向；左右兩邊",
+      "register": "written"
+    },
+    {
+      "word": "身上",
+      "pos": "名詞",
+      "definition": "喺身上面；帶住嘅；我而家身上得一部電話",
+      "register": "written"
+    },
+    {
+      "word": "專家",
+      "pos": "名詞",
+      "definition": "精通某方面嘅人；喺某個範疇知識淵博或者技能純熟嘅人；心臟科專家",
+      "register": "written"
+    },
+    {
+      "word": "分析",
+      "pos": "名詞",
+      "definition": "全面噉去了解事物嘅過程；聽完佢嘅分析之後，我放心咗好多",
+      "register": "written"
+    },
+    {
+      "word": "統治",
+      "pos": "名詞",
+      "definition": "運用權力對國家同人民作出嘅控制；結束獨裁統治",
+      "register": "written"
+    },
+    {
+      "word": "鐵路",
+      "pos": "名詞",
+      "definition": "畀地鐵、火車、電車 行嘅路軌；條鐵路斷咗！",
+      "register": "written"
+    },
+    {
+      "word": "交通",
+      "pos": "名詞",
+      "definition": "各種用嚟運輸嘅手段、工具、方法；交通工具",
+      "register": "written"
+    },
+    {
+      "word": "時代",
+      "pos": "名詞",
+      "definition": "歷史發展嘅時期；封建時代",
+      "register": "written"
+    },
+    {
+      "word": "皇上",
+      "pos": "名詞",
+      "definition": "古時臣民對皇帝 嘅稱呼",
+      "register": "written"
+    },
+    {
+      "word": "辦法",
+      "pos": "名詞",
+      "definition": "解決問題或處理某事嘅方法；以下係一啲減少家居垃圾嘅辦法",
+      "register": "written"
+    },
+    {
+      "word": "心裏",
+      "pos": "名詞",
+      "definition": "心入面諗緊，而未必表現出嚟嘅；友誼一路喺你同我心裏面",
+      "register": "written"
+    },
+    {
+      "word": "人物",
+      "pos": "名詞",
+      "definition": "個人；佢係個英雄人物",
+      "register": "written"
+    },
+    {
+      "word": "詞條",
+      "pos": "名詞",
+      "definition": "收錄嘅詞語 同埋佢嘅解釋；呢條詞條寫到噉嘅樣，執下佢啦",
+      "register": "written"
+    },
+    {
+      "word": "收入",
+      "pos": "名詞",
+      "definition": "賺到嘅錢；總收入",
+      "register": "written"
+    },
+    {
+      "word": "城邦",
+      "pos": "名詞",
+      "definition": "國家型態；國家同城市範圍相同；斯巴達係古希臘以驍勇善戰聞名嘅城邦",
+      "register": "written"
+    },
+    {
+      "word": "聲音",
+      "pos": "名詞",
+      "definition": "動物 對於空氣 或其他媒介振動 嘅感覺認知，通常由耳 接收；唔好發出任何聲音",
+      "register": "written"
+    },
+    {
+      "word": "意見",
+      "pos": "名詞",
+      "definition": "諗法；主張；建議；我想聽吓你嘅意見",
+      "register": "written"
+    },
+    {
+      "word": "今日",
+      "pos": "名詞",
+      "definition": "而家呢刻所屬嘅日子；由對上一個午夜十二點至到即將嚟臨嘅午夜十二點呢段時間；今日幾多號呀？",
+      "register": "written"
+    },
+    {
+      "word": "發言人",
+      "pos": "名詞",
+      "definition": "代表團體、機構發言 嘅人；外交部發言人",
+      "register": "written"
+    },
+    {
+      "word": "工人",
+      "pos": "名詞",
+      "definition": "從事體力勞動嘅人，工作範圍通常係建築業或者其他工業；清潔工人",
+      "register": "written"
+    },
+    {
+      "word": "汽車",
+      "pos": "名詞",
+      "definition": "交通工具；通常由車架同四個或以上嘅轆組成，靠軚盤嚟控制方向，踩油門控制摩打 起動嚟移動嘅現代交通",
+      "register": "written"
+    },
+    {
+      "word": "敵人",
+      "pos": "名詞",
+      "definition": "有利益衝突，起紛爭嘅人或者心態；懶惰係成功嘅敵人",
+      "register": "written"
+    },
+    {
+      "word": "商品",
+      "pos": "名詞",
+      "definition": "可以喺市面上買賣嘅物品；商品説明條例",
+      "register": "written"
+    },
+    {
+      "word": "力量",
+      "pos": "名詞",
+      "definition": "力氣；動力；勢力；神奇力量",
+      "register": "written"
+    },
+    {
+      "word": "事業",
+      "pos": "名詞",
+      "definition": "人所從事，對個人或社會有一定目標、影響嘅活動；開創一番事業",
+      "register": "written"
+    },
+    {
+      "word": "戰略",
+      "pos": "名詞",
+      "definition": "軍事 上嘅策略；喺同人競爭 時用嚟達成各種目標、解決各種問題嘅策略；通常都係全面 而且長遠 嘅；",
+      "register": "written"
+    },
+    {
+      "word": "標準",
+      "pos": "名詞",
+      "definition": "一啲制度或社會定落嚟用嚟判斷某樣嘢好壞嘅尺；判斷層次嘅條件；雙重標準",
+      "register": "written"
+    },
+    {
+      "word": "今年",
+      "pos": "名詞",
+      "definition": "宜家依一刻所處於嘅年份，由嗰年嘅一月開始去到十二月嘅一段時間；今年係乜嘢年啊？",
+      "register": "written"
+    },
+    {
+      "word": "程度",
+      "pos": "名詞",
+      "definition": "一樣嘢嘅強弱或者水平；事情發展嘅狀況；呢個城市嘅文化程度好高",
+      "register": "written"
+    },
+    {
+      "word": "國民黨",
+      "pos": "名詞",
+      "definition": "通常指中國國民黨；由孫中山創立，以青天白日為徽號，以三民主義 為基本黨綱",
+      "register": "written"
+    },
+    {
+      "word": "消息",
+      "pos": "名詞",
+      "definition": "對於人或事嘅近況報道；小道消息",
+      "register": "written"
+    },
+    {
+      "word": "機會",
+      "pos": "名詞",
+      "definition": "事情發生嘅可能性；今晚有機會落雨",
+      "register": "written"
+    },
+    {
+      "word": "父親",
+      "pos": "名詞",
+      "definition": "爸爸；父母入面男性嘅一方；男性監護人；父親節",
+      "register": "written"
+    },
+    {
+      "word": "經驗",
+      "pos": "名詞",
+      "definition": "過去做過、經歷過嘅事；教學經驗",
+      "register": "written"
+    },
+    {
+      "word": "根本",
+      "pos": "名詞",
+      "definition": "事物嘅開始、根源或者不可或缺嘅部份；學習應該由根本開始",
+      "register": "written"
+    },
+    {
+      "word": "領域",
+      "pos": "名詞",
+      "definition": "即係領土；學術思想範疇、社會活動嘅範圍",
+      "register": "written"
+    },
+    {
+      "word": "幹部",
+      "pos": "名詞",
+      "definition": "組織嘅主要成員或者管理階層；植物嘅主體部分",
+      "register": "written"
+    },
+    {
+      "word": "印度",
+      "pos": "名詞",
+      "definition": "國家名；位於南亞，首都係新德里；「四大文明古國」之一，亦係佛教 嘅發源地",
+      "register": "written"
+    },
+    {
+      "word": "如今",
+      "pos": "名詞",
+      "definition": "而家；呢一刻；事到如今",
+      "register": "written"
+    },
+    {
+      "word": "大會",
+      "pos": "名詞",
+      "definition": "負責舉辦某次活動嘅組織；由於天雨關係，大會決定取消今次嘅户外活動",
+      "register": "written"
+    },
+    {
+      "word": "兄弟",
+      "pos": "名詞",
+      "definition": "同一對父母所生嘅男子，佢哋係彼此嘅兄弟；兄弟如手足",
+      "register": "written"
+    },
+    {
+      "word": "德國",
+      "pos": "名詞",
+      "definition": "國家名；全名為「德意志聯邦共和國」，位於歐洲 中部，首都係柏林",
+      "register": "written"
+    },
+    {
+      "word": "階段",
+      "pos": "名詞",
+      "definition": "每完成一件事、過程嘅步驟或排序；現階段",
+      "register": "written"
+    },
+    {
+      "word": "憲法",
+      "pos": "名詞",
+      "definition": "國家制度同法律嘅基本原則，係國家成立嘅法律基礎；有啲國家會將憲法寫落一份文件，嗰份文件亦叫做「憲",
+      "register": "written"
+    },
+    {
+      "word": "原則",
+      "pos": "名詞",
+      "definition": "人對行為嘅規限；決定會唔會做某啲嘢嘅界線；有原則",
+      "register": "written"
+    },
+    {
+      "word": "法規",
+      "pos": "名詞",
+      "definition": "有法律 基礎嘅規則；香港比較少噉講",
+      "register": "written"
+    },
+    {
+      "word": "人類",
+      "pos": "名詞",
+      "definition": "人；通常指成個人類種族；人類可以從錯誤中學習",
+      "register": "written"
+    },
+    {
+      "word": "目的",
+      "pos": "名詞",
+      "definition": "一個動作或者計劃嘅期待嘅結果；我哋無論用乜嘢方法，都要達到我哋嘅目的",
+      "register": "written"
+    },
+    {
+      "word": "兒子",
+      "pos": "名詞",
+      "definition": "某人所養育嘅男性；佢係我個仔",
+      "register": "written"
+    },
+    {
+      "word": "建議",
+      "pos": "名詞",
+      "definition": "講出嚟，希望其他人跟住做嘅意見；你嘅建議幾好，我哋就噉做啦",
+      "register": "written"
+    },
+    {
+      "word": "歐洲",
+      "pos": "名詞",
+      "definition": "七大洲 之一，面積係全世界第六大；佢諗住去歐洲旅行",
+      "register": "written"
+    },
+    {
+      "word": "作品",
+      "pos": "名詞",
+      "definition": "有藝術成分嘅創作成品，包括藝術、文學、音樂等等；藝術作品",
+      "register": "written"
+    },
+    {
+      "word": "材料",
+      "pos": "名詞",
+      "definition": "物料；成份；你準備好晒整蛋糕啲材料未啊？",
+      "register": "written"
+    },
+    {
+      "word": "委員",
+      "pos": "名詞",
+      "definition": "獲委任 合作專責處理某啲事務嘅人員；委員會 成員；當然委員",
+      "register": "written"
+    },
+    {
+      "word": "現象",
+      "pos": "名詞",
+      "definition": "一件有研究價值嘅可重複事件，呢件事件會按照既定嘅規則發生，畀人類去觀察同研究係點樣運作；譬如日蝕",
+      "register": "written"
+    },
+    {
+      "word": "特點",
+      "pos": "名詞",
+      "definition": "令一樣嘢特別或可被辯識嘅性質；廣東菜有咩特點？",
+      "register": "written"
+    },
+    {
+      "word": "現代",
+      "pos": "名詞",
+      "definition": "現今 嘅時代，時間範圍包括現今同埋一部分嘅過去，要睇番講嘢嘅場合語境先判斷得到時間範圍；現代人",
+      "register": "written"
+    },
+    {
+      "word": "資料",
+      "pos": "名詞",
+      "definition": "就咁睇無咩意義，但經過整理同分析之後，能夠帶畀人一啲資訊 嘅材料；參考資料",
+      "register": "written"
+    },
+    {
+      "word": "同志",
+      "pos": "名詞",
+      "definition": "同一志向嘅人；清末民初開始，開始專指同一政治志向嘅人；我哋寧願死都唔會出賣自己嘅同志",
+      "register": "written"
+    },
+    {
+      "word": "直轄市",
+      "pos": "名詞",
+      "definition": "國家之下嘅一級行政區劃；唔係隸屬於省、州，而係由中央政府直接管轄 嘅城市，通常喺政治、經濟、文化",
+      "register": "written"
+    },
+    {
+      "word": "勝利",
+      "pos": "名詞",
+      "definition": "得到成功、達到目的；打敗咗對方；民主嘅勝利",
+      "register": "written"
+    },
+    {
+      "word": "人數",
+      "pos": "名詞",
+      "definition": "人嘅數量；呢份工好受歡迎，申請人數好多",
+      "register": "written"
+    },
+    {
+      "word": "姑娘",
+      "pos": "名詞",
+      "definition": "對女性護士 嘅稱呼；男性嘅護士可以叫「阿sir」；可唔可以幫我叫個姑娘嚟呀？",
+      "register": "written"
+    },
+    {
+      "word": "家庭",
+      "pos": "名詞",
+      "definition": "因為血緣、婚姻、領養等關係而組成嘅共同生活單位；組織家庭",
+      "register": "written"
+    },
+    {
+      "word": "之前",
+      "pos": "名詞",
+      "definition": "以前；過去咗嘅時間；佢之前揾過我",
+      "register": "written"
+    },
+    {
+      "word": "武器",
+      "pos": "名詞",
+      "definition": "用作攻擊或破壞嘅工具、裝置；攻擊性武器",
+      "register": "written"
+    },
+    {
+      "word": "市長",
+      "pos": "名詞",
+      "definition": "一個政府職位，一個市 行政上最大權力嘅官員",
+      "register": "written"
+    },
+    {
+      "word": "產業",
+      "pos": "名詞",
+      "definition": "用資金同勞力嚟去生產物品或者服務嘅行業；我名下嘅產業",
+      "register": "written"
+    },
+    {
+      "word": "公路",
+      "pos": "名詞",
+      "definition": "一種主要道路；側邊未必有行人路，沿路有特定設施及標準；流量、長度同橫跨嘅區域通常都多過普通車路；",
+      "register": "written"
+    },
+    {
+      "word": "人才",
+      "pos": "名詞",
+      "definition": "有能力嘅人；擁有專業知識或技能嘅人；你年紀輕輕已經咁幫得手，果然係人才！",
+      "register": "written"
+    },
+    {
+      "word": "意義",
+      "pos": "名詞",
+      "definition": "語言或者符號所表達嘅內容、含意、道理；呢個故事嘅意義係教大家做人唔好貪心",
+      "register": "written"
+    },
+    {
+      "word": "長期",
+      "pos": "名詞",
+      "definition": "長時間；經歷唔少時間；屬於長遠 嘅情況；要解決呢個長期存在嘅問題，我哋一定要緊密合作",
+      "register": "written"
+    },
+    {
+      "word": "大道",
+      "pos": "名詞",
+      "definition": "大路；康莊大道",
+      "register": "written"
+    },
+    {
+      "word": "官員",
+      "pos": "名詞",
+      "definition": "有公權力 幫政府 處理行政事務嘅代表；政府官員",
+      "register": "written"
+    },
+    {
+      "word": "附近",
+      "pos": "名詞",
+      "definition": "距離唔遠嘅一帶；請問附近有冇郵局啊？",
+      "register": "written"
+    },
+    {
+      "word": "師父",
+      "pos": "名詞",
+      "definition": "拜師 過後嘅老師；師父，麻煩你教我點樣扎呢條鐵",
+      "register": "written"
+    },
+    {
+      "word": "古代",
+      "pos": "名詞",
+      "definition": "遙遠嘅過去年代；距離近代 同現代 比較久遠嘅年代；喺古代，啲人靠騎馬嚟旅行",
+      "register": "written"
+    },
+    {
+      "word": "物質",
+      "pos": "名詞",
+      "definition": "有體積、質量 嘅嘢，相對於物理學嘅能量、生物嘅意識、靈魂；化學物質",
+      "register": "written"
+    },
+    {
+      "word": "電話",
+      "pos": "名詞",
+      "definition": "一種可以接收同播放聲音，令兩地間能夠互相通話，傳達消息嘅工具；手提電話",
+      "register": "written"
+    },
+    {
+      "word": "網絡",
+      "pos": "名詞",
+      "definition": "由有關聯嘅個體組成嘅系統；交通網絡",
+      "register": "written"
+    },
+    {
+      "word": "利益",
+      "pos": "名詞",
+      "definition": "着數、益處；有時專指實質金錢上嘅得益；利益衝突",
+      "register": "written"
+    },
+    {
+      "word": "中學",
+      "pos": "名詞",
+      "definition": "提供中等教育、緊接小學 程度嘅學校；中一嘅入學年齡通常係十二歲左右。香港嘅中學要讀六年，喺最後一",
+      "register": "written"
+    },
+    {
+      "word": "人家",
+      "pos": "名詞",
+      "definition": "家庭；山上住咗一百户人家",
+      "register": "written"
+    },
+    {
+      "word": "知識",
+      "pos": "名詞",
+      "definition": "透過經驗同學習所知道嘅事理、資訊同技巧；知識淵博",
+      "register": "written"
+    },
+    {
+      "word": "動物",
+      "pos": "名詞",
+      "definition": "有血肉之軀、有移動能力嘅生命；同植物 相對；通常指人類以外嘅動物；野生動物",
+      "register": "written"
+    },
+    {
+      "word": "速度",
+      "pos": "名詞",
+      "definition": "一樣嘢嘅移動距離 除以所用時間；日常講嘅速度對應物理學 上純量嘅速率 ，而速度  係一個向量；行",
+      "register": "written"
+    },
+    {
+      "word": "總理",
+      "pos": "名詞",
+      "definition": "議會制國家嘅行政首長；國務院總理",
+      "register": "written"
+    },
+    {
+      "word": "設備",
+      "pos": "名詞",
+      "definition": "放置喺環境之中而又小型過設施 嘅工具、器材；先進嘅設備",
+      "register": "written"
+    },
+    {
+      "word": "女人",
+      "pos": "名詞",
+      "definition": "已經成年嘅女性；女人化妝化好耐㗎",
+      "register": "written"
+    },
+    {
+      "word": "股東",
+      "pos": "名詞",
+      "definition": "擁有公司股份 嘅人或者機構；股東大會",
+      "register": "written"
+    },
+    {
+      "word": "措施",
+      "pos": "名詞",
+      "definition": "針對某啲情況而用嘅方法；去達到目的而用嘅方法；避孕措施",
+      "register": "written"
+    },
+    {
+      "word": "電子",
+      "pos": "名詞",
+      "definition": "一種穩定嘅基本粒子，帶負電荷；同原子核 構成原子",
+      "register": "written"
+    },
+    {
+      "word": "方向",
+      "pos": "名詞",
+      "definition": "對照某樣事物以認清地理位置嘅指標，例如係前後左右，或者東南西北；方向正確",
+      "register": "written"
+    },
+    {
+      "word": "導彈",
+      "pos": "名詞",
+      "definition": "一種武器；係可以收發控制訊號，精準擊中目標嘅火箭；彈道導彈",
+      "register": "written"
+    },
+    {
+      "word": "平民",
+      "pos": "名詞",
+      "definition": "唔係掌握公權力、冇權貴出身嘅一般人；空襲釀成多名平民死亡",
+      "register": "written"
+    },
+    {
+      "word": "行業",
+      "pos": "名詞",
+      "definition": "職業嘅類別；按工作模式或者範疇嚟分；多指同工商業有關嘅職業；各行各業",
+      "register": "written"
+    },
+    {
+      "word": "貨幣",
+      "pos": "名詞",
+      "definition": "專門用嚟交易、兑換其他嘢嘅物件，例如各國發行嘅錢；加密貨幣",
+      "register": "written"
+    },
+    {
+      "word": "特色",
+      "pos": "名詞",
+      "definition": "某事物嘅特別之處、吸引人嘅地方；呢間餐廳有歌星演唱，好有特色",
+      "register": "written"
+    },
+    {
+      "word": "地理",
+      "pos": "名詞",
+      "definition": "研究地球嘅自然環境同人類嘅互動嘅學科；我主修地理",
+      "register": "written"
+    },
+    {
+      "word": "功能",
+      "pos": "名詞",
+      "definition": "一樣物件可以做到嘅嘢；部電視有好多功能",
+      "register": "written"
+    },
+    {
+      "word": "香港",
+      "pos": "名詞",
+      "definition": "城市名；位於東亞南海 北岸、珠江 口東側，西隔珠江同澳門、珠海 相望，北面沿河鄰近深圳；地域由香",
+      "register": "written"
+    },
+    {
+      "word": "性質",
+      "pos": "名詞",
+      "definition": "事物嘅特徵、特點、屬性；性質温和",
+      "register": "written"
+    },
+    {
+      "word": "母親",
+      "pos": "名詞",
+      "definition": "對阿媽 較為得體嘅稱呼；母親節",
+      "register": "written"
+    },
+    {
+      "word": "質量",
+      "pos": "名詞",
+      "definition": "物理學形容物質 有幾多嘢嘅一個絕對不變量，係一個純量 嘅量度，標準單位係公斤，通常符號係 m；喺",
+      "register": "written"
+    },
+    {
+      "word": "和平",
+      "pos": "名詞",
+      "definition": "和睦而融洽嘅狀態；心裏充滿和平同喜樂",
+      "register": "written"
+    },
+    {
+      "word": "身體",
+      "pos": "名詞",
+      "definition": "人或者動物嘅軀體、肉體；抹乾身體",
+      "register": "written"
+    },
+    {
+      "word": "面前",
+      "pos": "名詞",
+      "definition": "對象嘅方位喺前面，正正面對住；支筆咪喺你面前囉！",
+      "register": "written"
+    },
+    {
+      "word": "位置",
+      "pos": "名詞",
+      "definition": "一樣事物所在嘅地方、階層；妳而家喺咩嘢位置？我即刻飛的過嚟接妳",
+      "register": "written"
+    },
+    {
+      "word": "體系",
+      "pos": "名詞",
+      "definition": "相互關連嘅組織、理論嘅集合；銀行體系",
+      "register": "written"
+    },
+    {
+      "word": "安排",
+      "pos": "名詞",
+      "definition": "應對同處理將來嘅問題嘅計畫或者方法；特別交通安排",
+      "register": "written"
+    },
+    {
+      "word": "權利",
+      "pos": "名詞",
+      "definition": "一種概念，主張做一件事或者得到一樣嘢係正當、合理、合法或者合乎道德，所以有咁嘅資格同自由；行使公",
+      "register": "written"
+    },
+    {
+      "word": "考試",
+      "pos": "名詞",
+      "definition": "考核、測試考生程度嘅活動；我下星期有個考試，呢幾日都出唔到嚟",
+      "register": "written"
+    },
+    {
+      "word": "指導",
+      "pos": "名詞",
+      "definition": "指引同教導；喺老師嘅指導下，同學都喺公開試表現得好好",
+      "register": "written"
+    },
+    {
+      "word": "感覺",
+      "pos": "名詞",
+      "definition": "感知器官接收到嘅有關身體觸摸嘅資訊，或者經歷緊嘅情緒，例如恐懼令人心跳加速；愛嘅感覺",
+      "register": "written"
+    },
+    {
+      "word": "業務",
+      "pos": "名詞",
+      "definition": "生意；行業嘅工作事務；我哋開多咗兩間舖去拓展業務",
+      "register": "written"
+    },
+    {
+      "word": "植物",
+      "pos": "名詞",
+      "definition": "一啲有以下特徵嘅多細胞生物：有能力自己整嘢食畀自己用；將啲嘢食用糖 或者澱粉 等嘅形式儲起；啲細",
+      "register": "written"
+    },
+    {
+      "word": "狀態",
+      "pos": "名詞",
+      "definition": "物質、抽象概念喺一個特定時間點嘅性質、表狀；心理狀態",
+      "register": "written"
+    },
+    {
+      "word": "書記",
+      "pos": "名詞",
+      "definition": "負責文書行政工作嘅人；同文員；法庭書記",
+      "register": "written"
+    },
+    {
+      "word": "一陣",
+      "pos": "名詞",
+      "definition": "一段短時間，時間長度可以用分鐘 計算嘅；我玩咗一陣",
+      "register": "written"
+    },
+    {
+      "word": "反應",
+      "pos": "名詞",
+      "definition": "因某事件發生而產生嘅動作或行為；過敏反應",
+      "register": "written"
+    },
+    {
+      "word": "語言",
+      "pos": "名詞",
+      "definition": "一個由符號所組成嘅通訊系統；你識得講幾多隻語言啊？",
+      "register": "written"
+    },
+    {
+      "word": "當年",
+      "pos": "名詞",
+      "definition": "好耐之前嗰陣；當年呢度係一個遊樂場嚟㗎",
+      "register": "written"
+    },
+    {
+      "word": "以下",
+      "pos": "名詞",
+      "definition": "喺某個地方、位置、時間或者標準之下；三度以下",
+      "register": "written"
+    },
+    {
+      "word": "青年",
+      "pos": "名詞",
+      "definition": "後生仔；年輕人；青年旅舍",
+      "register": "written"
+    },
+    {
+      "word": "事件",
+      "pos": "名詞",
+      "definition": "發生嘅事；政治事件",
+      "register": "written"
+    },
+    {
+      "word": "某些",
+      "pos": "名詞",
+      "definition": "某啲、一啲；用嚟暗指一啲嘢，唔直接講出嚟，而聽嘅人會估到或者知道嘅",
+      "register": "written"
+    },
+    {
+      "word": "平原",
+      "pos": "名詞",
+      "definition": "海拔低，大塊嘅平地；珠江水資源豐富，四周圍又有一片片嘅平原，所以嗰頭好啱人類大規模咁聚居",
+      "register": "written"
+    },
+    {
+      "word": "蘇聯",
+      "pos": "名詞",
+      "definition": "國家名；歷史上存在嘅國家，橫跨歐洲 同亞洲，全名「蘇維埃社會主義共和國聯盟」，係世界上第一個共產",
+      "register": "written"
+    },
+    {
+      "word": "廣場",
+      "pos": "名詞",
+      "definition": "可以俾民眾聚集，廣闊嘅露天空間；亦都經常用嚟做購物中心、大廈嘅名；沙田站一出就係新城市廣場",
+      "register": "written"
+    },
+    {
+      "word": "解釋",
+      "pos": "名詞",
+      "definition": "用嚟闡述清楚一啲事實嘅説話；證據確鑿，你有咩解釋？",
+      "register": "written"
+    },
+    {
+      "word": "隊伍",
+      "pos": "名詞",
+      "definition": "為咗一齊做一件事而組織起嚟嘅人；救援隊伍",
+      "register": "written"
+    },
+    {
+      "word": "因素",
+      "pos": "名詞",
+      "definition": "會影響一件事情嘅參數；今次火燭好大機會有人為因素",
+      "register": "written"
+    },
+    {
+      "word": "教授",
+      "pos": "名詞",
+      "definition": "喺大學、大專任職嘅教師、學者入面，最高級嘅等級；佢係大學教授",
+      "register": "written"
+    },
+    {
+      "word": "男人",
+      "pos": "名詞",
+      "definition": "已經成年嘅男性；三個男人",
+      "register": "written"
+    },
+    {
+      "word": "雙方",
+      "pos": "名詞",
+      "definition": "兩邊持唔同立場、有各自利益嘅個人或團體；雙方達成共識",
+      "register": "written"
+    },
+    {
+      "word": "考生",
+      "pos": "名詞",
+      "definition": "參加考試嘅人；考生必須帶准考證先至可以入考場",
+      "register": "written"
+    },
+    {
+      "word": "各地",
+      "pos": "名詞",
+      "definition": "唔同嘅地方；世界各地",
+      "register": "written"
+    },
+    {
+      "word": "生物",
+      "pos": "名詞",
+      "definition": "任何有生命 嘅嘢，包括動物、植物、藻、真菌、微生物；史前生物",
+      "register": "written"
+    },
+    {
+      "word": "海軍",
+      "pos": "名詞",
+      "definition": "負責喺水度行動同埋作戰嘅軍隊；擁有嘅裝備除咗水上嘅軍艦同埋潛艇之外，仲有航空母艦嘅飛機，同埋各種",
+      "register": "written"
+    },
+    {
+      "word": "南京",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 東部，係江蘇 嘅省會",
+      "register": "written"
+    },
+    {
+      "word": "外國",
+      "pos": "名詞",
+      "definition": "自己國家 以外嘅國家；外國人",
+      "register": "written"
+    },
+    {
+      "word": "財產",
+      "pos": "名詞",
+      "definition": "擁有嘅生產資源；私人財產",
+      "register": "written"
+    },
+    {
+      "word": "用户",
+      "pos": "名詞",
+      "definition": "用某樣持續嘅服務，或者某一件產品嘅人，亦都可以指一户咁用一個服務嘅家庭；寬頻用户",
+      "register": "written"
+    },
+    {
+      "word": "方案",
+      "pos": "名詞",
+      "definition": "處理事情嘅具體計劃；發展商提出咗兩個重建方案",
+      "register": "written"
+    },
+    {
+      "word": "機械",
+      "pos": "名詞",
+      "definition": "利用力學原理構成嘅裝置；機械工程",
+      "register": "written"
+    },
+    {
+      "word": "手段",
+      "pos": "名詞",
+      "definition": "做事嘅方法、手法，通常有啲唔正當；唔好喺我面前耍呢啲卑鄙手段！",
+      "register": "written"
+    },
+    {
+      "word": "生命",
+      "pos": "名詞",
+      "definition": "動物或植物死 前嘅狀態，通常具有生長、生育、保持生命狀態嘅能力；生命體",
+      "register": "written"
+    },
+    {
+      "word": "體育",
+      "pos": "名詞",
+      "definition": "以鍛鍊體能、增進健康為主嘅教育；體育堂",
+      "register": "written"
+    },
+    {
+      "word": "居民",
+      "pos": "名詞",
+      "definition": "定居喺一個地方嘅人；永久居民",
+      "register": "written"
+    },
+    {
+      "word": "內部",
+      "pos": "名詞",
+      "definition": "組織、結構或者空間入面；內部調查",
+      "register": "written"
+    },
+    {
+      "word": "數量",
+      "pos": "名詞",
+      "definition": "一共有幾多；總數；或者「數 」；你數下一共仲有幾多枝水，俾個數量嚟",
+      "register": "written"
+    },
+    {
+      "word": "文學",
+      "pos": "名詞",
+      "definition": "廣義泛指一切思想嘅表現，而用文字 記述嘅著作；狹義就專指以藝術 嘅手法去表現思想、情感、或者想像",
+      "register": "written"
+    },
+    {
+      "word": "決議",
+      "pos": "名詞",
+      "definition": "經過表決 嘅議案；決議案",
+      "register": "written"
+    },
+    {
+      "word": "氣候",
+      "pos": "名詞",
+      "definition": "大氣層入面嘅各種現象喺長時間內嘅狀況，例如降雨量、温度、濕度、風向、風速 等；亞熱帶氣候",
+      "register": "written"
+    },
+    {
+      "word": "去年",
+      "pos": "名詞",
+      "definition": "今年之前嗰一年；舊年係我人生過得最開心嘅一年",
+      "register": "written"
+    },
+    {
+      "word": "文章",
+      "pos": "名詞",
+      "definition": "由句子 以至段落 組成帶出主旨 嘅書面語言單位；文章結構",
+      "register": "written"
+    },
+    {
+      "word": "心理",
+      "pos": "名詞",
+      "definition": "諗法，有時會指情緒；咁變態嘅嘢你都做得出，都唔知係乜嘢心理",
+      "register": "written"
+    },
+    {
+      "word": "女兒",
+      "pos": "名詞",
+      "definition": "某人所養育嘅女性；你個女仲讀緊書呀？",
+      "register": "written"
+    },
+    {
+      "word": "圖片",
+      "pos": "名詞",
+      "definition": "圖畫、照片、拓片 等嘅統稱；攝影師網羅各類圖片，展現香港唔同嘅風貌",
+      "register": "written"
+    },
+    {
+      "word": "總統",
+      "pos": "名詞",
+      "definition": "一個共和國嘅民選領袖，同時係國家嘅元首同首腦；美國總統",
+      "register": "written"
+    },
+    {
+      "word": "教師",
+      "pos": "名詞",
+      "definition": "教導 學生知識嘅人；全職教師",
+      "register": "written"
+    },
+    {
+      "word": "食品",
+      "pos": "名詞",
+      "definition": "加工或者包裝過嘅嘢食；微波爐食品",
+      "register": "written"
+    },
+    {
+      "word": "文明",
+      "pos": "名詞",
+      "definition": "人類文化、技術、生產及交易模式、社會組織等方面先進嘅狀態；文明搖籃",
+      "register": "written"
+    },
+    {
+      "word": "資金",
+      "pos": "名詞",
+      "definition": "用嚟管理、運用 嘅錢；籌集資金",
+      "register": "written"
+    },
+    {
+      "word": "中間",
+      "pos": "名詞",
+      "definition": "處於兩者之間；喺兩堂中間，有一個五分鐘嘅小息",
+      "register": "written"
+    },
+    {
+      "word": "夫人",
+      "pos": "名詞",
+      "definition": "對其他人妻子 嘅尊稱；陳夫人",
+      "register": "written"
+    },
+    {
+      "word": "大陸",
+      "pos": "名詞",
+      "definition": "面積大嘅陸地；歐洲大陸",
+      "register": "written"
+    },
+    {
+      "word": "職權",
+      "pos": "名詞",
+      "definition": "一個職位 所賦予人嘅權力，幫助佢執行職務；濫用職權",
+      "register": "written"
+    },
+    {
+      "word": "西方",
+      "pos": "名詞",
+      "definition": "向西 嘅方向；西面；歐美",
+      "register": "written"
+    },
+    {
+      "word": "對方",
+      "pos": "名詞",
+      "definition": "同你互動嘅人或者團體；對方嘅要求唔合理",
+      "register": "written"
+    },
+    {
+      "word": "討論",
+      "pos": "名詞",
+      "definition": "就一個題目交換意見或者辯論；學術討論",
+      "register": "written"
+    },
+    {
+      "word": "金融",
+      "pos": "名詞",
+      "definition": "資金嘅融通。所有喺市場上籌集資金、投資、融資都係金融活動，當中包括貨幣嘅發行、流通同回籠，貸款嘅",
+      "register": "written"
+    },
+    {
+      "word": "證明",
+      "pos": "名詞",
+      "definition": "顯示一樣嘢係真或者確認一樣嘢有效嘅物件；收入證明",
+      "register": "written"
+    },
+    {
+      "word": "區域",
+      "pos": "名詞",
+      "definition": "範圍；空間嘅劃分；區域法院",
+      "register": "written"
+    },
+    {
+      "word": "院長",
+      "pos": "名詞",
+      "definition": "一間機構嘅最高負責人，例如醫院、學院，又或者某啲政府機關等；文學院院長",
+      "register": "written"
+    },
+    {
+      "word": "計算機",
+      "pos": "名詞",
+      "definition": "指計數機；電腦 嘅另一個少用啲嘅名",
+      "register": "written"
+    },
+    {
+      "word": "錯誤",
+      "pos": "名詞",
+      "definition": "唔正確、有問題嘅嘢；佢犯咗一個好大嘅錯誤",
+      "register": "written"
+    },
+    {
+      "word": "運輸",
+      "pos": "名詞",
+      "definition": "將人或者物件，利用交通工具送去目標地點嘅活動；運輸處",
+      "register": "written"
+    },
+    {
+      "word": "主張",
+      "pos": "名詞",
+      "definition": "睇法；提議；擅作主張",
+      "register": "written"
+    },
+    {
+      "word": "商業",
+      "pos": "名詞",
+      "definition": "同人交易，以賺取營利為目的嘅行業嘅統稱；商業利益",
+      "register": "written"
+    },
+    {
+      "word": "天下",
+      "pos": "名詞",
+      "definition": "普天之下；全世界；天下嘅人民",
+      "register": "written"
+    },
+    {
+      "word": "貿易",
+      "pos": "名詞",
+      "definition": "經濟體或者組織之間因應所需要嘅錢、貨物 或者服務，而進行嘅交換行為；貿易公司",
+      "register": "written"
+    },
+    {
+      "word": "境內",
+      "pos": "名詞",
+      "definition": "邊境之內；境內旅遊",
+      "register": "written"
+    },
+    {
+      "word": "體制",
+      "pos": "名詞",
+      "definition": "體系、制度；通常指官方嘅制度模式；政治體制",
+      "register": "written"
+    },
+    {
+      "word": "財政",
+      "pos": "名詞",
+      "definition": "資產收支嘅管理；財政年度",
+      "register": "written"
+    },
+    {
+      "word": "成績",
+      "pos": "名詞",
+      "definition": "考試、測驗嘅評核結果；你派咗成績未呀？",
+      "register": "written"
+    },
+    {
+      "word": "音樂",
+      "pos": "名詞",
+      "definition": "由聲音組合而成嘅藝術；聽音樂",
+      "register": "written"
+    },
+    {
+      "word": "現代化",
+      "pos": "名詞",
+      "definition": "由傳統社會、經濟及政治制度，逐漸演變到現代、都市及工業社會嘅過程；1979年10月地下鐵通車，係",
+      "register": "written"
+    },
+    {
+      "word": "大臣",
+      "pos": "名詞",
+      "definition": "古代中國朝廷嘅高官；外交大臣",
+      "register": "written"
+    },
+    {
+      "word": "社區",
+      "pos": "名詞",
+      "definition": "一群具有社群意識嘅社會單位；譬如一個細嘅地區；社區服務",
+      "register": "written"
+    },
+    {
+      "word": "身子",
+      "pos": "名詞",
+      "definition": "健康；身體；財多身子弱",
+      "register": "written"
+    },
+    {
+      "word": "媒體",
+      "pos": "名詞",
+      "definition": "向大眾傳播訊息嘅媒介嘅統稱；好似電視、報章、新聞網站等等；大眾媒體",
+      "register": "written"
+    },
+    {
+      "word": "俄羅斯",
+      "pos": "名詞",
+      "definition": "國家名；全名係俄羅斯聯邦，又稱俄國；位於歐亞大陸北部，橫跨歐亞兩大洲，係全球面積最大嘅國家，首都",
+      "register": "written"
+    },
+    {
+      "word": "地面",
+      "pos": "名詞",
+      "definition": "地平線嘅上面；地面部隊",
+      "register": "written"
+    },
+    {
+      "word": "分子",
+      "pos": "名詞",
+      "definition": "具有某種特質，或者參與某種活動嘅人；知識分子",
+      "register": "written"
+    },
+    {
+      "word": "意思",
+      "pos": "名詞",
+      "definition": "語言或行為想表達嘅內容；呢個字係咩意思？",
+      "register": "written"
+    },
+    {
+      "word": "東北",
+      "pos": "名詞",
+      "definition": "東 同北 中間嘅方位、方向；東北偏東",
+      "register": "written"
+    },
+    {
+      "word": "弟子",
+      "pos": "名詞",
+      "definition": "拜一個人為師，跟隨佢學藝嘅人；我嘅弟子都已經學有所成，一個打十個",
+      "register": "written"
+    },
+    {
+      "word": "未來",
+      "pos": "名詞",
+      "definition": "而家 之後嘅時間；未過、未到嘅時間；計劃未來",
+      "register": "written"
+    },
+    {
+      "word": "壓力",
+      "pos": "名詞",
+      "definition": "作用面所承受嘅力同面積嘅比例，例如 氣壓；心入面受到威脅、壓迫嘅負面感覺",
+      "register": "written"
+    },
+    {
+      "word": "裏面",
+      "pos": "名詞",
+      "definition": "範圍以內嘅地方；物件嘅內部；落雨嘞，快啲返入裏面啦",
+      "register": "written"
+    },
+    {
+      "word": "數學",
+      "pos": "名詞",
+      "definition": "一門專係研究數量、變化、結構、空間、模型等概念嘅學科；阿明佢大學主修數學，份畢業論文講同微積分有",
+      "register": "written"
+    },
+    {
+      "word": "競爭",
+      "pos": "名詞",
+      "definition": "兩方或者數方之間嘅角力；佢哋會喺既定規則之下較量，分出勝負，贏嗰個通常都會攞到啲嘢走；公平競爭",
+      "register": "written"
+    },
+    {
+      "word": "宗教",
+      "pos": "名詞",
+      "definition": "人對於大自然、動物、超能力嘅信仰，通常將呢啲概念實化成神明 敬拜；民間宗教",
+      "register": "written"
+    },
+    {
+      "word": "比例",
+      "pos": "名詞",
+      "definition": "衡量某一部份喺整體裏面佔咗幾多嘅一個值；比重；個班嘅男女比例係二比五",
+      "register": "written"
+    },
+    {
+      "word": "故事",
+      "pos": "名詞",
+      "definition": "將一連串虛構或者真實嘅事件，經過修飾，加入個人觀點之後嘅描述；講故事",
+      "register": "written"
+    },
+    {
+      "word": "責任",
+      "pos": "名詞",
+      "definition": "一個人應該做嘅嘢；基於佢身份或者以前做過嘅事而定，可以出於法理或者道德，但係唔應該以利益嚟判斷；",
+      "register": "written"
+    },
+    {
+      "word": "糧食",
+      "pos": "名詞",
+      "definition": "可以畀人食嘅嘢；多數係粗生嘅農作物，例如禾稻類嘅麥、稻米之類；糧食短缺",
+      "register": "written"
+    },
+    {
+      "word": "政權",
+      "pos": "名詞",
+      "definition": "擁有一個國家嘅政治大權嘅組織，通常用嚟稱呼一啲獨裁政府；掌握政權",
+      "register": "written"
+    },
+    {
+      "word": "類型",
+      "pos": "名詞",
+      "definition": "有若干共同特徵嘅一組；每個類型都有一個型號代表",
+      "register": "written"
+    },
+    {
+      "word": "遺址",
+      "pos": "名詞",
+      "definition": "古人留低嘅建築物；起沙中線期間，考古專家喺土瓜灣掘咗好多宋元嘅遺址出嚟",
+      "register": "written"
+    },
+    {
+      "word": "南北",
+      "pos": "名詞",
+      "definition": "南方 同北方",
+      "register": "written"
+    },
+    {
+      "word": "亞洲",
+      "pos": "名詞",
+      "definition": "地球七大洲 之一，係面積最大、人口最多嘅一個洲；亞洲有好多個國家，中國係其中一個",
+      "register": "written"
+    },
+    {
+      "word": "女子",
+      "pos": "名詞",
+      "definition": "女性；商場門外有幾名可疑女子",
+      "register": "written"
+    },
+    {
+      "word": "大小",
+      "pos": "名詞",
+      "definition": "大細；尺寸；賭博嘅一種，賭大細",
+      "register": "written"
+    },
+    {
+      "word": "優勢",
+      "pos": "名詞",
+      "definition": "領先 其他人、其他嘢嘅形勢、佔上風；長處；優點；軍事優勢",
+      "register": "written"
+    },
+    {
+      "word": "人士",
+      "pos": "名詞",
+      "definition": "對不透露個人信息，例如名、身份嘅人比較正式嘅稱呼；受感染人士會被隔離一個星期",
+      "register": "written"
+    },
+    {
+      "word": "晚上",
+      "pos": "名詞",
+      "definition": "每日日落之後，日出之前嗰段時間；每一個夜晚，我將會遠望，無涯星海，點點星光",
+      "register": "written"
+    },
+    {
+      "word": "特徵",
+      "pos": "名詞",
+      "definition": "較為容易分辨、判斷到嘅特點；匪徒外貌嘅特徵",
+      "register": "written"
+    },
+    {
+      "word": "實驗",
+      "pos": "名詞",
+      "definition": "對假設 或者理論 嘅檢驗；實驗性",
+      "register": "written"
+    },
+    {
+      "word": "關鍵",
+      "pos": "名詞",
+      "definition": "一件事最重要嘅部分，係起到決定作用嘅因素；問題嘅關鍵",
+      "register": "written"
+    },
+    {
+      "word": "周圍",
+      "pos": "名詞",
+      "definition": "環繞住某個中心點嘅地帶；呢座大廈周圍嘅環境好複雜",
+      "register": "written"
+    },
+    {
+      "word": "樣子",
+      "pos": "名詞",
+      "definition": "外表；容貌；佢個樣好好睇",
+      "register": "written"
+    },
+    {
+      "word": "部長",
+      "pos": "名詞",
+      "definition": "部門 嘅領導；部長級官員",
+      "register": "written"
+    },
+    {
+      "word": "身邊",
+      "pos": "名詞",
+      "definition": "某個人嘅旁邊；我永遠都會喺你身邊照顧你",
+      "register": "written"
+    },
+    {
+      "word": "廣州",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 南方，珠江三角洲 嘅頂點，係廣東省 嘅省會，又叫做羊城、花城",
+      "register": "written"
+    },
+    {
+      "word": "蒙古",
+      "pos": "名詞",
+      "definition": "國家名；位於東亞 內陸，北接俄羅斯，南接中國，首都係烏蘭巴托",
+      "register": "written"
+    },
+    {
+      "word": "不足",
+      "pos": "名詞",
+      "definition": "缺點，做得唔好嘅地方；而家嘅公開試制度仲係有好多不足，冇辦法好好評估考生嘅程度",
+      "register": "written"
+    },
+    {
+      "word": "程序",
+      "pos": "名詞",
+      "definition": "處理一樣嘢嘅步驟、順序或者過程；法律程序",
+      "register": "written"
+    },
+    {
+      "word": "西北",
+      "pos": "名詞",
+      "definition": "西 同北 中間嘅方位、方向；西北偏西",
+      "register": "written"
+    },
+    {
+      "word": "父母",
+      "pos": "名詞",
+      "definition": "爸爸 同媽媽；父親 同母親；為人父母甚艱難啊！",
+      "register": "written"
+    },
+    {
+      "word": "品種",
+      "pos": "名詞",
+      "definition": "生物分類嘅單位種；尤其指同一個種入面喺特定情況下繁殖出嚟嘅一族；呢個品種嘅青蛙真係好稀有",
+      "register": "written"
+    },
+    {
+      "word": "道路",
+      "pos": "名詞",
+      "definition": "設計嚟畀車或者人行嘅長形空間；尖沙咀嘅主要道路實行咗封路措施",
+      "register": "written"
+    },
+    {
+      "word": "空軍",
+      "pos": "名詞",
+      "definition": "主要靠飛機嚟施展武力同支援嘅部隊；美國空軍",
+      "register": "written"
+    },
+    {
+      "word": "細胞",
+      "pos": "名詞",
+      "definition": "生物 嘅基本構成單位；神經細胞",
+      "register": "written"
+    },
+    {
+      "word": "空間",
+      "pos": "名詞",
+      "definition": "容納物質存在、活動嘅範圍、空位；空間感",
+      "register": "written"
+    },
+    {
+      "word": "形勢",
+      "pos": "名詞",
+      "definition": "周圍環境嘅情形；經濟形勢",
+      "register": "written"
+    },
+    {
+      "word": "西部",
+      "pos": "名詞",
+      "definition": "一個地方入面屬於西面嘅部份；唔應該同西方 或者西洋 混淆，呢個字冇專指歐美／西方世界嘅意思；香港",
+      "register": "written"
+    },
+    {
+      "word": "婦女",
+      "pos": "名詞",
+      "definition": "成年女性；懷孕婦女",
+      "register": "written"
+    },
+    {
+      "word": "股份",
+      "pos": "名詞",
+      "definition": "所持有嘅股票 份額；呢間公司我有5%股份",
+      "register": "written"
+    },
+    {
+      "word": "名稱",
+      "pos": "名詞",
+      "definition": "用嚟區別唔同人、動物、物件嘅叫法；不如你讀個書名出嚟吖？",
+      "register": "written"
+    },
+    {
+      "word": "化學",
+      "pos": "名詞",
+      "definition": "研究物質嘅性質、組成、結構、變化規律嘅學問；化學作用",
+      "register": "written"
+    },
+    {
+      "word": "兒童",
+      "pos": "名詞",
+      "definition": "未成年嘅人；比「細路」、「小朋友」更正式；兒童不宜",
+      "register": "written"
+    },
+    {
+      "word": "任期",
+      "pos": "名詞",
+      "definition": "擔任某個職位嘅時期、時限；下年特首嘅任期就屆滿",
+      "register": "written"
+    },
+    {
+      "word": "規劃",
+      "pos": "名詞",
+      "definition": "大致噉設計，而唔會包括每個細節；城市規劃",
+      "register": "written"
+    },
+    {
+      "word": "狀況",
+      "pos": "名詞",
+      "definition": "情況，情形；經濟狀況",
+      "register": "written"
+    },
+    {
+      "word": "需求",
+      "pos": "名詞",
+      "definition": "對一件貨品或者一樣服務嘅需要程度；市場需求",
+      "register": "written"
+    },
+    {
+      "word": "西南",
+      "pos": "名詞",
+      "definition": "西 同南 中間嘅方位、方向；西南偏西",
+      "register": "written"
+    },
+    {
+      "word": "貴族",
+      "pos": "名詞",
+      "definition": "社會上擁有特權嘅階層",
+      "register": "written"
+    },
+    {
+      "word": "美元",
+      "pos": "名詞",
+      "definition": "美國 嘅法定貨幣；我有一百萬美元",
+      "register": "written"
+    },
+    {
+      "word": "事務",
+      "pos": "名詞",
+      "definition": "公事上嘅工作、作業、程序；日常事務",
+      "register": "written"
+    },
+    {
+      "word": "名字",
+      "pos": "名詞",
+      "definition": "用嚟簡單識別一個概念、事物或者地方嘅稱號；名；呢首歌個名係一個謎",
+      "register": "written"
+    },
+    {
+      "word": "產量",
+      "pos": "名詞",
+      "definition": "出產嘅成品數量；增加產量",
+      "register": "written"
+    },
+    {
+      "word": "長安",
+      "pos": "名詞",
+      "definition": "地方名；位於中國陝西 省西安 市南部，由縣改為區；城市名；西安市嘅古稱",
+      "register": "written"
+    },
+    {
+      "word": "英雄",
+      "pos": "名詞",
+      "definition": "好多人認為佢好偉大嘅人物；原因可能係因為佢才能出眾，或者因為佢帶嚟勝利等等；民族英雄",
+      "register": "written"
+    },
+    {
+      "word": "海拔",
+      "pos": "名詞",
+      "definition": "地球上一點同海平面之間嘅垂直距離；海拔三千公尺",
+      "register": "written"
+    },
+    {
+      "word": "觀點",
+      "pos": "名詞",
+      "definition": "對一件事嘅立場 同睇法；大家有唔同嘅觀點都係好正常嘅",
+      "register": "written"
+    },
+    {
+      "word": "實力",
+      "pos": "名詞",
+      "definition": "力量；美國有雄厚軍事實力",
+      "register": "written"
+    },
+    {
+      "word": "中部",
+      "pos": "名詞",
+      "definition": "中間 部份；中部泰語",
+      "register": "written"
+    },
+    {
+      "word": "全球",
+      "pos": "名詞",
+      "definition": "成個地球；世界各地；全球化",
+      "register": "written"
+    },
+    {
+      "word": "條例",
+      "pos": "名詞",
+      "definition": "法律文件，通常由地區政府或地區立法機關頒佈嘅；喺香港，一般由立法會 通過嘅成文法都稱為條例；性別",
+      "register": "written"
+    },
+    {
+      "word": "數據",
+      "pos": "名詞",
+      "definition": "數字形式嘅原始資料；就業數據",
+      "register": "written"
+    },
+    {
+      "word": "女性",
+      "pos": "名詞",
+      "definition": "性別 之一，相對於 男性；女性主義",
+      "register": "written"
+    },
+    {
+      "word": "職工",
+      "pos": "名詞",
+      "definition": "職員 同工人；職工代表",
+      "register": "written"
+    },
+    {
+      "word": "朝廷",
+      "pos": "名詞",
+      "definition": "漢字文化圈裏面，皇帝制度下嘅中央政府；或者有皇帝居住，中央政府辦公嘅主要地方；朝廷入面守衞森嚴，",
+      "register": "written"
+    },
+    {
+      "word": "日子",
+      "pos": "名詞",
+      "definition": "某一個特定嘅日期；我哋定一個日子去旅行",
+      "register": "written"
+    },
+    {
+      "word": "條約",
+      "pos": "名詞",
+      "definition": "國家之間簽訂嘅正式協議；呢兩個國家啱啱簽訂咗和平條約，結束咗戰爭",
+      "register": "written"
+    },
+    {
+      "word": "協議",
+      "pos": "名詞",
+      "definition": "經過商量之後，共同取得嘅一致意見同約定；達成協議",
+      "register": "written"
+    },
+    {
+      "word": "限制",
+      "pos": "名詞",
+      "definition": "某個規定嘅範圍；食晏有時間限制",
+      "register": "written"
+    },
+    {
+      "word": "現實",
+      "pos": "名詞",
+      "definition": "客觀存在嘅事實同狀況；唔係幻想出嚟嘅世界；現實生活",
+      "register": "written"
+    },
+    {
+      "word": "衣服",
+      "pos": "名詞",
+      "definition": "以布料縫製而成，用嚟覆蓋身體嘅物件；粵語通常叫衫",
+      "register": "written"
+    },
+    {
+      "word": "河南",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 中部嘅省份，喺山西、河北 同山東 南面，簡稱「豫」；省會係鄭州；地方名；廣州 ",
+      "register": "written"
+    },
+    {
+      "word": "態度",
+      "pos": "名詞",
+      "definition": "對人或者事嘅心態、諗法，同埋所反映出嚟嘅行為；態度認真",
+      "register": "written"
+    },
+    {
+      "word": "交流",
+      "pos": "名詞",
+      "definition": "透過人同人之間嘅互動同埋溝通，大家都將自己有嘅、非物質嘅嘢同對方分享嘅一個過程；文化交流",
+      "register": "written"
+    },
+    {
+      "word": "前面",
+      "pos": "名詞",
+      "definition": "人或者物面向緊嘅空間；佢坐咗喺前面",
+      "register": "written"
+    },
+    {
+      "word": "森林",
+      "pos": "名詞",
+      "definition": "普遍指樹木密集生長嘅一片土地，亦可以特指範圍大、樹冠密集，光線較陰暗嘅森林；唔好自己一個入森林呀",
+      "register": "written"
+    },
+    {
+      "word": "一部分",
+      "pos": "名詞",
+      "definition": "整體中嘅一個局部；武打片係香港文化嘅一部份",
+      "register": "written"
+    },
+    {
+      "word": "江南",
+      "pos": "名詞",
+      "definition": "中國地域名；泛指長江 以南嘅地區",
+      "register": "written"
+    },
+    {
+      "word": "上面",
+      "pos": "名詞",
+      "definition": "位置高啲嘅地方；物件嘅表面；我放咗本書喺張枱上面",
+      "register": "written"
+    },
+    {
+      "word": "工資",
+      "pos": "名詞",
+      "definition": "返工 所得嘅錢；最低工資",
+      "register": "written"
+    },
+    {
+      "word": "種類",
+      "pos": "名詞",
+      "definition": "擁有若干共通點嘅對象嘅集合；種類繁多",
+      "register": "written"
+    },
+    {
+      "word": "石油",
+      "pos": "名詞",
+      "definition": "一種化石燃料，係黑色好杰嘅液體，係一種非可再生能源；強調係未經提煉嘅時候會叫原油；石油儲量",
+      "register": "written"
+    },
+    {
+      "word": "地上",
+      "pos": "名詞",
+      "definition": "全世界；地球上面；地上最強",
+      "register": "written"
+    },
+    {
+      "word": "效果",
+      "pos": "名詞",
+      "definition": "一件事嘅正面影響、所獲得嘅正面結果；有理想嘅效果",
+      "register": "written"
+    },
+    {
+      "word": "團體",
+      "pos": "名詞",
+      "definition": "有共同目標嘅人所結合嘅集團、群組、組織；示威團體",
+      "register": "written"
+    },
+    {
+      "word": "核心",
+      "pos": "名詞",
+      "definition": "最基本、必要或者重要嘅部份；呢個問題嘅核心在於資金不足",
+      "register": "written"
+    },
+    {
+      "word": "電影",
+      "pos": "名詞",
+      "definition": "一段有故事性嘅影片，長度通常超過 60 分鐘；短啲嘅電影會叫短片，亦有人叫微電影；電影院",
+      "register": "written"
+    },
+    {
+      "word": "紡織",
+      "pos": "名詞",
+      "definition": "將纖維紡成線、再織成布嘅工藝或者產業；紡織業",
+      "register": "written"
+    },
+    {
+      "word": "形象",
+      "pos": "名詞",
+      "definition": "從一個人或者一種事物所辨識到嘅整體感覺以至諗法；自我形象",
+      "register": "written"
+    },
+    {
+      "word": "規律",
+      "pos": "名詞",
+      "definition": "規則、律例；守規律",
+      "register": "written"
+    },
+    {
+      "word": "平等",
+      "pos": "名詞",
+      "definition": "彼此同等、相等；爭取男女平等",
+      "register": "written"
+    },
+    {
+      "word": "山東",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 東部嘅省份，省會係濟南；簡稱「魯」",
+      "register": "written"
+    },
+    {
+      "word": "大部分",
+      "pos": "名詞",
+      "definition": "一個群體入面嘅大多數；大部份員工都有大學學歷",
+      "register": "written"
+    },
+    {
+      "word": "表面",
+      "pos": "名詞",
+      "definition": "物體同外界接觸嘅部分；物件內外嘅分界；月球表面凹凸不平",
+      "register": "written"
+    },
+    {
+      "word": "工具",
+      "pos": "名詞",
+      "definition": "做一件事嘅時候用到嘅器具；工具箱",
+      "register": "written"
+    },
+    {
+      "word": "網站",
+      "pos": "名詞",
+      "definition": "互聯網 上，放喺同一個伺服器，有相同基本域名而互相連結嘅網頁 嘅集合；呢個係我自己設計嘅網站",
+      "register": "written"
+    },
+    {
+      "word": "設施",
+      "pos": "名詞",
+      "definition": "佔地、比較大型、有指定功用、有時相互配合嘅工具；體育設施",
+      "register": "written"
+    },
+    {
+      "word": "天津",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 東北部沿海嘅直轄市，畀河北 省包圍",
+      "register": "written"
+    },
+    {
+      "word": "成果",
+      "pos": "名詞",
+      "definition": "一啲經歷過後嘅正面結果；我努力咗咁耐，終於有成果喇！",
+      "register": "written"
+    },
+    {
+      "word": "一系列",
+      "pos": "名詞",
+      "definition": "互相關連嘅事物，例如產品、劇集、優惠、措施、政策；一系列穩定樓市嘅政策",
+      "register": "written"
+    },
+    {
+      "word": "勢力",
+      "pos": "名詞",
+      "definition": "能夠隨自己心意，影響現狀或其他人行動嘅能力；勢力範圍",
+      "register": "written"
+    },
+    {
+      "word": "外交",
+      "pos": "名詞",
+      "definition": "國家 與國家之間正式互相交流、協商嘅事務；外交官",
+      "register": "written"
+    },
+    {
+      "word": "年底",
+      "pos": "名詞",
+      "definition": "每年嘅最後一段時間；年尾審查",
+      "register": "written"
+    },
+    {
+      "word": "文物",
+      "pos": "名詞",
+      "definition": "歷史遺留落嚟嘅物件，尤其是係有歷史價值、藝術價值嗰啲；文物展",
+      "register": "written"
+    },
+    {
+      "word": "高中",
+      "pos": "名詞",
+      "definition": "中學 由四年級至到六年級嘅高階教育；同初中 相對；高中生",
+      "register": "written"
+    },
+    {
+      "word": "下午",
+      "pos": "名詞",
+      "definition": "正午十二點之後，大概去到日落 之前，而日落之後就係夜晚；下午茶",
+      "register": "written"
+    },
+    {
+      "word": "地下",
+      "pos": "名詞",
+      "definition": "地面；枝筆跌咗落地下",
+      "register": "written"
+    },
+    {
+      "word": "昨天",
+      "pos": "名詞",
+      "definition": "即係尋日，今日 之前嗰一日；圖書館噚日冇開",
+      "register": "written"
+    },
+    {
+      "word": "成員",
+      "pos": "名詞",
+      "definition": "組織嘅一份子；有份組成組織嘅人；家庭成員",
+      "register": "written"
+    },
+    {
+      "word": "數字",
+      "pos": "名詞",
+      "definition": "數目；用嚟表達數 呢個概念嘅符號字串；枱面寫咗幾個數字",
+      "register": "written"
+    },
+    {
+      "word": "遊客",
+      "pos": "名詞",
+      "definition": "去啲唔係自己平時慣常生活嘅地方玩嘅人；每日都有好多遊客嚟香港",
+      "register": "written"
+    },
+    {
+      "word": "階級",
+      "pos": "名詞",
+      "definition": "同階層 ，但係就係指階級呢個現象。指依照經濟水準、職業屬性、生活方式、對生產資料嘅占有關係或社會",
+      "register": "written"
+    },
+    {
+      "word": "文字",
+      "pos": "名詞",
+      "definition": "語言 嘅書寫系統；字；文字學",
+      "register": "written"
+    },
+    {
+      "word": "城樓",
+      "pos": "名詞",
+      "definition": "古時起喺城市邊界嘅樓台，通常連住城牆",
+      "register": "written"
+    },
+    {
+      "word": "空中",
+      "pos": "名詞",
+      "definition": "同地面冇接觸嘅狀態；空中飛人",
+      "register": "written"
+    },
+    {
+      "word": "軟件",
+      "pos": "名詞",
+      "definition": "電腦運行嘅程式；防毒軟件",
+      "register": "written"
+    },
+    {
+      "word": "事實",
+      "pos": "名詞",
+      "definition": "真實發生嘅事；公認事實",
+      "register": "written"
+    },
+    {
+      "word": "地球",
+      "pos": "名詞",
+      "definition": "太陽系 嘅第三個行星，有一粒衞星。地球嘅地殼 有板塊活動，有海洋覆蓋住大部分表面，亦係目前已知唯",
+      "register": "written"
+    },
+    {
+      "word": "武裝",
+      "pos": "名詞",
+      "definition": "軍火武器；班武裝分子脅持緊首相",
+      "register": "written"
+    },
+    {
+      "word": "距離",
+      "pos": "名詞",
+      "definition": "兩點間嘅長度；步行距離",
+      "register": "written"
+    },
+    {
+      "word": "意大利",
+      "pos": "名詞",
+      "definition": "國家名；位處歐洲 南部嘅地中海 國家，首都係羅馬",
+      "register": "written"
+    },
+    {
+      "word": "妻子",
+      "pos": "名詞",
+      "definition": "男性嘅正式女配偶；你願唔願意娶佢為你嘅合法妻子？",
+      "register": "written"
+    },
+    {
+      "word": "媽媽",
+      "pos": "名詞",
+      "definition": "某人媽媽，即係生某人出嚟嘅女人，有時亦指唔係親生但履行養育責任嘅女性，即係養母 或者繼母；未婚媽",
+      "register": "written"
+    },
+    {
+      "word": "眼前",
+      "pos": "名詞",
+      "definition": "面前嘅；引申指而家、即刻嘅；珍惜眼前人",
+      "register": "written"
+    },
+    {
+      "word": "對象",
+      "pos": "名詞",
+      "definition": "動作或者想法嘅客體或者受者；呢間酒店嘅服務對象係外國人",
+      "register": "written"
+    },
+    {
+      "word": "朝鮮",
+      "pos": "名詞",
+      "definition": "朝鮮半島及周邊島嶼之統稱；國家名；全稱係朝鮮民主主義人民共和國；通稱北韓",
+      "register": "written"
+    },
+    {
+      "word": "失敗",
+      "pos": "名詞",
+      "definition": "達唔到原先個目標、唔成功嘅狀態或者處境；失敗乃成功之母",
+      "register": "written"
+    },
+    {
+      "word": "利潤",
+      "pos": "名詞",
+      "definition": "毛利，營業額扣除已銷售產品嘅成本；賺咗嘅錢；下半年公司嘅利潤比上半年上升百分之三",
+      "register": "written"
+    },
+    {
+      "word": "路線",
+      "pos": "名詞",
+      "definition": "由起點到終點中間經過嘅軌跡；倫敦地鐵路線圖真係好複雜",
+      "register": "written"
+    },
+    {
+      "word": "坦克",
+      "pos": "名詞",
+      "definition": "一種軍備；特點係有方便越野行駛嘅履帶、裝有火炮同具備一定程度嘅裝甲。又可以叫「坦克車」或者「戰車",
+      "register": "written"
+    },
+    {
+      "word": "尚書",
+      "pos": "名詞",
+      "definition": "古代嘅官職；户部尚書",
+      "register": "written"
+    },
+    {
+      "word": "概念",
+      "pos": "名詞",
+      "definition": "抽象嘅諗法、觀點；只係存在響腦海之中；你要明白基本嘅概念，先可以繼續討論落去",
+      "register": "written"
+    },
+    {
+      "word": "來源",
+      "pos": "名詞",
+      "definition": "一樣嘢嚟自嘅地方、途徑；資料來源",
+      "register": "written"
+    },
+    {
+      "word": "老人",
+      "pos": "名詞",
+      "definition": "年紀好大嘅人；老人福利",
+      "register": "written"
+    },
+    {
+      "word": "發佈會",
+      "pos": "名詞",
+      "definition": "向媒體、公眾發佈消息或者介紹產品嘅活動；新書發佈會",
+      "register": "written"
+    },
+    {
+      "word": "小姐",
+      "pos": "名詞",
+      "definition": "對女性嘅稱謂，通常係指未結婚嘅女性；喺唔知嗰位女性結咗婚未嘅情況下，亦可以咁叫佢；天氣小姐",
+      "register": "written"
+    },
+    {
+      "word": "哲學",
+      "pos": "名詞",
+      "definition": "透過理性反省問題前設嘅思考方法從而去解釋事物嘅學科；有好多分支，例如邏輯、形而上學、知識論、倫理",
+      "register": "written"
+    },
+    {
+      "word": "同學",
+      "pos": "名詞",
+      "definition": "喺同一間學校或班級一齊讀書嘅人；同學會",
+      "register": "written"
+    },
+    {
+      "word": "山地",
+      "pos": "名詞",
+      "definition": "山岳 重疊嘅地帶、多山嘅地方，或者指喺山上面；山地上面有好多原住民",
+      "register": "written"
+    },
+    {
+      "word": "辦公室",
+      "pos": "名詞",
+      "definition": "俾人返工、特別係會做文書工作嘅地方；呢個辦公室入面好多人講八卦搞辦公室政治㗎，小心啲",
+      "register": "written"
+    },
+    {
+      "word": "礦產",
+      "pos": "名詞",
+      "definition": "有商業價值、開採嘅礦物；日本係一個缺乏礦產嘅國家",
+      "register": "written"
+    },
+    {
+      "word": "哥哥",
+      "pos": "名詞",
+      "definition": "同一對阿爸阿媽生，年紀比自己大嘅男性；有時同父異母，或者同母異父，亦可以稱為哥哥；大佬；我哥哥成",
+      "register": "written"
+    },
+    {
+      "word": "危機",
+      "pos": "名詞",
+      "definition": "令現況可能會變得唔穩定或危險嘅事件；蟲害可能會令世界糧食出現危機",
+      "register": "written"
+    },
+    {
+      "word": "後面",
+      "pos": "名詞",
+      "definition": "人或者物體背面、比較難展現嘅一面，向住嘅方向、位置；當你面向北面嘅時候，南面就係你嘅後面；佢企喺",
+      "register": "written"
+    },
+    {
+      "word": "大事",
+      "pos": "名詞",
+      "definition": "影響好大嘅事；重要嘅事；國際大事回顧",
+      "register": "written"
+    },
+    {
+      "word": "金屬",
+      "pos": "名詞",
+      "definition": "鐵銀銅 等物質嘅統稱；金屬製品",
+      "register": "written"
+    },
+    {
+      "word": "成本",
+      "pos": "名詞",
+      "definition": "製造、銷售產品、經營生意 所需要嘅費用；營商成本",
+      "register": "written"
+    },
+    {
+      "word": "文件",
+      "pos": "名詞",
+      "definition": "記載咗正式資料嘅檔案，有時可以唔係紙本；重要文件",
+      "register": "written"
+    },
+    {
+      "word": "丈夫",
+      "pos": "名詞",
+      "definition": "正式男配偶；冇「老公」咁通俗，比「先生」更加正式；我丈夫經常要去外地出差",
+      "register": "written"
+    },
+    {
+      "word": "財富",
+      "pos": "名詞",
+      "definition": "財產；累積財富",
+      "register": "written"
+    },
+    {
+      "word": "首都",
+      "pos": "名詞",
+      "definition": "國家 行政中心位處嘅城市，譬如中央政府、國會、最高法院、外國大使館所在城市；中國嘅首都係北京",
+      "register": "written"
+    },
+    {
+      "word": "東南",
+      "pos": "名詞",
+      "definition": "東 同南 中間嘅方位、方向；東南亞",
+      "register": "written"
+    },
+    {
+      "word": "素質",
+      "pos": "名詞",
+      "definition": "事物本來嘅性質；本質；質素",
+      "register": "written"
+    },
+    {
+      "word": "打擊",
+      "pos": "名詞",
+      "definition": "損害；如果油價持續咁上升，經濟增長實會受到打擊",
+      "register": "written"
+    },
+    {
+      "word": "生態",
+      "pos": "名詞",
+      "definition": "唔同生物喺生活下嘅關係同狀態；生態學",
+      "register": "written"
+    },
+    {
+      "word": "廣東",
+      "pos": "名詞",
+      "definition": "地區名；位於中國東南部嘅省份；東面毗鄰福建，西面毗鄰廣西，北面毗鄰湖南、江西，南面近海；省會係廣",
+      "register": "written"
+    },
+    {
+      "word": "人生",
+      "pos": "名詞",
+      "definition": "人生存喺世界上嗰段時間；豐盛人生",
+      "register": "written"
+    },
+    {
+      "word": "一帶",
+      "pos": "名詞",
+      "definition": "附近嘅區域，通常會配合地方名詞嚟用；災區一帶好多賊",
+      "register": "written"
+    },
+    {
+      "word": "方針",
+      "pos": "名詞",
+      "definition": "大綱，大方向；政府提出以人為本嘅施政方針",
+      "register": "written"
+    },
+    {
+      "word": "紅色",
+      "pos": "名詞",
+      "definition": "一種顏色；鮮血 嘅顏色；三原色 之一",
+      "register": "written"
+    },
+    {
+      "word": "英語",
+      "pos": "名詞",
+      "definition": "英國嘅主要語言，亦係好多其他國家嘅官方語言或共通語；我學咗五年英語",
+      "register": "written"
+    },
+    {
+      "word": "象徵",
+      "pos": "名詞",
+      "definition": "代表某種抽象概念嘅具體符號；百合花係純潔嘅象徵",
+      "register": "written"
+    },
+    {
+      "word": "少數",
+      "pos": "名詞",
+      "definition": "為數唔多，只係一個群體入面一小部分；只有少數人可以俾得起呢個價錢",
+      "register": "written"
+    },
+    {
+      "word": "學者",
+      "pos": "名詞",
+      "definition": "精通某一個學術範疇，喺嗰方面讀咗好多書、鑽研咗好耐嘅人；著名學者",
+      "register": "written"
+    },
+    {
+      "word": "性命",
+      "pos": "名詞",
+      "definition": "生存嘅狀態；性命難保",
+      "register": "written"
+    },
+    {
+      "word": "疾病",
+      "pos": "名詞",
+      "definition": "對身體、心理、精神上不適嘅統稱；好多疾病都係由細菌引起嘅",
+      "register": "written"
+    },
+    {
+      "word": "百姓",
+      "pos": "名詞",
+      "definition": "人民；大眾；一般人；個暴君徵好多税，搞到啲百姓苦不堪言",
+      "register": "written"
+    },
+    {
+      "word": "院校",
+      "pos": "名詞",
+      "definition": "大學同獨立學院嘅通稱；大專院校",
+      "register": "written"
+    },
+    {
+      "word": "功夫",
+      "pos": "名詞",
+      "definition": "武術；打鬥嘅技巧；李小龍啲功夫好勁",
+      "register": "written"
+    },
+    {
+      "word": "起義",
+      "pos": "名詞",
+      "definition": "為正義而起兵對抗政權嘅行動；係正面、對行動表示同意嘅講法",
+      "register": "written"
+    },
+    {
+      "word": "機制",
+      "pos": "名詞",
+      "definition": "社會、自然現象、計劃裏面，系統點樣運行、變化嘅規律；評核機制",
+      "register": "written"
+    },
+    {
+      "word": "演出",
+      "pos": "名詞",
+      "definition": "喺台前或者喺鏡頭前嘅表演；首次演出",
+      "register": "written"
+    },
+    {
+      "word": "觀念",
+      "pos": "名詞",
+      "definition": "對事物嘅既有觀點 同諗法；道德觀念",
+      "register": "written"
+    },
+    {
+      "word": "營養",
+      "pos": "名詞",
+      "definition": "人體需要吸收嚟維持健康嘅物質；營養不良",
+      "register": "written"
+    },
+    {
+      "word": "職務",
+      "pos": "名詞",
+      "definition": "職位所面對嘅事務；職務訪問",
+      "register": "written"
+    },
+    {
+      "word": "現場",
+      "pos": "名詞",
+      "definition": "場合、場地現時 嘅情況；現場直播",
+      "register": "written"
+    },
+    {
+      "word": "海洋",
+      "pos": "名詞",
+      "definition": "裝住大量鹹水，覆蓋地球 大部份表面嘅地形，例如太平洋、大西洋 等等；海洋生物",
+      "register": "written"
+    },
+    {
+      "word": "對手",
+      "pos": "名詞",
+      "definition": "競賽或者爭鬥之中，同自己爭奪資源或者勝利嘅人；呢場比賽嘅對手好強勁",
+      "register": "written"
+    },
+    {
+      "word": "交易",
+      "pos": "名詞",
+      "definition": "交換物品或者服務嚟到各取所需嘅行為，由直接交換發展成用錢做媒介交換；公平交易",
+      "register": "written"
+    },
+    {
+      "word": "原料",
+      "pos": "名詞",
+      "definition": "用嚟製造、生產其他產品嘅物質",
+      "register": "written"
+    },
+    {
+      "word": "外面",
+      "pos": "名詞",
+      "definition": "範圍以外嘅地方；物件嘅外部、出面；出去外面玩啦，唔好阻住我做嘢！",
+      "register": "written"
+    },
+    {
+      "word": "桃花",
+      "pos": "名詞",
+      "definition": "桃 樹所開嘅花；新年流流就梗係要買返樖桃花啦！",
+      "register": "written"
+    },
+    {
+      "word": "事物",
+      "pos": "名詞",
+      "definition": "客觀存在嘅實物 或現象，多數唔係生物；普遍咁去講一樣物件而唔講佢嘅名",
+      "register": "written"
+    },
+    {
+      "word": "風險",
+      "pos": "名詞",
+      "definition": "造成危險、傷害、損失嘅機會；風險管理",
+      "register": "written"
+    },
+    {
+      "word": "奴隸",
+      "pos": "名詞",
+      "definition": "被當係財產管束嘅人，由主人、擁有人完全控制，強迫工作而冇人工；金錢嘅奴隸",
+      "register": "written"
+    },
+    {
+      "word": "少年",
+      "pos": "名詞",
+      "definition": "後生仔，十二歲至十八歲左右嘅年輕人；有時單指年輕男性；少年罪犯",
+      "register": "written"
+    },
+    {
+      "word": "教學",
+      "pos": "名詞",
+      "definition": "老師將知識 或者技能 傳授俾學生嘅過程；教學大綱",
+      "register": "written"
+    },
+    {
+      "word": "作者",
+      "pos": "名詞",
+      "definition": "從事寫作 嘅人；我係香港一份報紙嘅專欄作者",
+      "register": "written"
+    },
+    {
+      "word": "化工",
+      "pos": "名詞",
+      "definition": "即化學工業；指生產化學品嘅工業",
+      "register": "written"
+    },
+    {
+      "word": "論壇",
+      "pos": "名詞",
+      "definition": "公開俾大家發言嘅實體或網上平台；城市公開論壇",
+      "register": "written"
+    },
+    {
+      "word": "東方",
+      "pos": "名詞",
+      "definition": "向東 嘅方向；東面；太陽從東方升起",
+      "register": "written"
+    },
+    {
+      "word": "下面",
+      "pos": "名詞",
+      "definition": "位置低啲嘅地方；張牀下面有好多垃圾",
+      "register": "written"
+    },
+    {
+      "word": "非洲",
+      "pos": "名詞",
+      "definition": "地球七大洲 之一；位於歐洲 南面，亞洲 西面，跨越赤道，面積係七大洲入面第二大。世界上最古老嘅人",
+      "register": "written"
+    },
+    {
+      "word": "和尚",
+      "pos": "名詞",
+      "definition": "佛教出家 男性；家屬請咗和尚嚟做法事",
+      "register": "written"
+    },
+    {
+      "word": "興趣",
+      "pos": "名詞",
+      "definition": "得閒嗰陣鍾意做嘅事；嗜好；集郵係佢嘅興趣",
+      "register": "written"
+    },
+    {
+      "word": "温度",
+      "pos": "名詞",
+      "definition": "物體冷熱嘅程度，數值越高物體越熱，數值越低物體越凍；九十度係沖咖啡嘅最佳温度",
+      "register": "written"
+    },
+    {
+      "word": "國民",
+      "pos": "名詞",
+      "definition": "國家入面，擁有公民權利嘅人；國民生產總值",
+      "register": "written"
+    },
+    {
+      "word": "省長",
+      "pos": "名詞",
+      "definition": "一個政府職位，一個省 行政上最大權力嘅官員",
+      "register": "written"
+    },
+    {
+      "word": "機器",
+      "pos": "名詞",
+      "definition": "由不同零件組成，可以用嚟取代人手，完成特定工作嘅裝置；部機器壞咗，而家要人手做喇",
+      "register": "written"
+    },
+    {
+      "word": "患者",
+      "pos": "名詞",
+      "definition": "病人；患上某個疾病 嘅人；長期病患者",
+      "register": "written"
+    },
+    {
+      "word": "病人",
+      "pos": "名詞",
+      "definition": "病 咗嘅人；留院病人",
+      "register": "written"
+    },
+    {
+      "word": "寶玉",
+      "pos": "名詞",
+      "definition": "珍貴嘅玉",
+      "register": "written"
+    },
+    {
+      "word": "情緒",
+      "pos": "名詞",
+      "definition": "人對外界或者內在刺激而作出嘅反應，係由感覺，思想同行為綜合而成嘅生理同心理狀態，例如喜怒哀樂等；",
+      "register": "written"
+    },
+    {
+      "word": "大學生",
+      "pos": "名詞",
+      "definition": "喺大學 接受緊專上教育嘅學生；有時候「大專生」都會被統稱為「大學生」；身為大學生一定要做齊大學五",
+      "register": "written"
+    },
+    {
+      "word": "民間",
+      "pos": "名詞",
+      "definition": "人民自己方面；民眾自身，唔係官方嘅；民間故事",
+      "register": "written"
+    },
+    {
+      "word": "主人",
+      "pos": "名詞",
+      "definition": "物件、寵物、僕人嘅擁有者；間屋嘅主人",
+      "register": "written"
+    },
+    {
+      "word": "依據",
+      "pos": "名詞",
+      "definition": "引援某一外在嘅確立傳統嚟支持論點嘅論證手法；你嘅決定有咩依據先？",
+      "register": "written"
+    },
+    {
+      "word": "國外",
+      "pos": "名詞",
+      "definition": "本國範圍以外；國外市場",
+      "register": "written"
+    },
+    {
+      "word": "北方",
+      "pos": "名詞",
+      "definition": "向北 嘅方向；北面；我係北方人",
+      "register": "written"
+    },
+    {
+      "word": "太監",
+      "pos": "名詞",
+      "definition": "職官名，係明代最高級嘅宦官；因為清代只保留太監職稱，所以後來又泛指宦官；孫耀庭係中國史上最後一位",
+      "register": "written"
+    },
+    {
+      "word": "秘密",
+      "pos": "名詞",
+      "definition": "唔可以公開，唔可以俾信任嘅人之外嘅人知嘅事；守秘密",
+      "register": "written"
+    },
+    {
+      "word": "前提",
+      "pos": "名詞",
+      "definition": "做一件事之前必須達成、滿足嘅事項；幫你都唔係唔得，不過前提係，你要應承我一件事⋯⋯",
+      "register": "written"
+    },
+    {
+      "word": "街道",
+      "pos": "名詞",
+      "definition": "城鎮中俾人同車通行嘅道路；街道指南",
+      "register": "written"
+    },
+    {
+      "word": "夏天",
+      "pos": "名詞",
+      "definition": "季節，四季入面嘅第二季。北半球嘅夏季約莫係六至八月，而南半球約莫係十二至二月天氣比較炎熱、多雨；",
+      "register": "written"
+    },
+    {
+      "word": "伊朗",
+      "pos": "名詞",
+      "definition": "國家名；位於西亞中東，首都係德黑蘭；波斯即係而家嘅伊朗",
+      "register": "written"
+    },
+    {
+      "word": "模式",
+      "pos": "名詞",
+      "definition": "運作嘅方式或者狀態；睡眠模式",
+      "register": "written"
+    },
+    {
+      "word": "演習",
+      "pos": "名詞",
+      "definition": "同演練 ，但係表演成份無咁高；火警演習",
+      "register": "written"
+    },
+    {
+      "word": "性能",
+      "pos": "名詞",
+      "definition": "泛指一樣機器嘅綜合能力同表現；呢架車嘅性能都幾好",
+      "register": "written"
+    },
+    {
+      "word": "年齡",
+      "pos": "名詞",
+      "definition": "表示一個人幾多歲 嘅數目；退休年齡",
+      "register": "written"
+    },
+    {
+      "word": "感情",
+      "pos": "名詞",
+      "definition": "兩樣嘢之間嘅吸引力，呢樣吸引力唔可以用常理解讀，感情係一種由衷嘅好感；佢哋兩個嘅感情好好㗎！",
+      "register": "written"
+    },
+    {
+      "word": "費用",
+      "pos": "名詞",
+      "definition": "金錢上嘅支出；交通費用",
+      "register": "written"
+    },
+    {
+      "word": "志願",
+      "pos": "名詞",
+      "definition": "心入面希望將來可以做到嘅嘢；理想、志向、願望；我細個嗰陣嘅志願係做巴士司機",
+      "register": "written"
+    },
+    {
+      "word": "客户",
+      "pos": "名詞",
+      "definition": "幫襯舖頭 或者服務 嘅人，係服務提供者對畀錢嘅人嘅正式啲嘅稱呼；尊貴客户",
+      "register": "written"
+    },
+    {
+      "word": "王朝",
+      "pos": "名詞",
+      "definition": "統治住一個地方嘅世襲政權；呢個王朝係由佢一手建立嘅",
+      "register": "written"
+    },
+    {
+      "word": "校長",
+      "pos": "名詞",
+      "definition": "學校 日常行政運作嘅最高負責人；大學校長",
+      "register": "written"
+    },
+    {
+      "word": "首次",
+      "pos": "名詞",
+      "definition": "第一次；以前冇嘅經歷；首次置業貸款",
+      "register": "written"
+    },
+    {
+      "word": "宮廷",
+      "pos": "名詞",
+      "definition": "皇室專用嘅大型住所；指喺皇室或者後宮發生嘅事",
+      "register": "written"
+    },
+    {
+      "word": "整體",
+      "pos": "名詞",
+      "definition": "由多個個體形成嘅一大個完整組合、團體；整體利益",
+      "register": "written"
+    },
+    {
+      "word": "四川",
+      "pos": "名詞",
+      "definition": "地方名；位於中國 西南部嘅省份，簡稱「川」或「蜀」；省會係成都",
+      "register": "written"
+    },
+    {
+      "word": "區別",
+      "pos": "名詞",
+      "definition": "差別；唔同嘅地方；我見唔到呢兩樣嘢有咩區別",
+      "register": "written"
+    },
+    {
+      "word": "風格",
+      "pos": "名詞",
+      "definition": "一貫嘅做事方式或者手法；個人風格",
+      "register": "written"
+    },
+    {
+      "word": "巴黎",
+      "pos": "名詞",
+      "definition": "城市名；位於法國 中北部，係法國嘅首都，亦係法國最大嘅城市",
+      "register": "written"
+    },
+    {
+      "word": "早期",
+      "pos": "名詞",
+      "definition": "最初嘅階段；早期發展",
+      "register": "written"
+    },
+    {
+      "word": "員工",
+      "pos": "名詞",
+      "definition": "俾某間公司或者組織聘請入咗去做嘢嘅人；個老闆對員工好好",
+      "register": "written"
+    },
+    {
+      "word": "版本",
+      "pos": "名詞",
+      "definition": "同一樣嘢嘅唔同樣式，可能係推出時間、內容、出版方等等嘅差異；呢首歌有兩個版本",
+      "register": "written"
+    },
+    {
+      "word": "南方",
+      "pos": "名詞",
+      "definition": "向南 嘅方向；南面；南部",
+      "register": "written"
+    },
+    {
+      "word": "空氣",
+      "pos": "名詞",
+      "definition": "畀地球引力牽制住嘅氣體，形成咗大氣層，主要由氮氣 同氧氣 組成，對生物極之重要；郊外嘅空氣真係零",
+      "register": "written"
+    },
+    {
+      "word": "國防",
+      "pos": "名詞",
+      "definition": "防範國家受外部勢力入侵嘅有關事務；國防部",
+      "register": "written"
+    },
+    {
+      "word": "旁邊",
+      "pos": "名詞",
+      "definition": "左右兩邊而距離非常之近嘅位置；路嘅旁邊",
+      "register": "written"
+    },
+    {
+      "word": "藥物",
+      "pos": "名詞",
+      "definition": "藥 較為正式嘅叫法；危險藥物",
+      "register": "written"
+    },
+    {
+      "word": "全身",
+      "pos": "名詞",
+      "definition": "成個身體；由頭到腳；全身鏡",
+      "register": "written"
+    },
+    {
+      "word": "門口",
+      "pos": "名詞",
+      "definition": "大門；出入口；你好出門口喇，唔係就遲到㗎喇",
+      "register": "written"
+    },
+    {
+      "word": "候選人",
+      "pos": "名詞",
+      "definition": "選舉競逐嘅參加者；參選 嘅個人；一共有一百名候選人競逐二十個直選議席",
+      "register": "written"
+    },
+    {
+      "word": "局面",
+      "pos": "名詞",
+      "definition": "一件事嘅現時狀況；形勢；呢個難堪嘅局面就等我嚟應付啦",
+      "register": "written"
+    },
+    {
+      "word": "突破",
+      "pos": "名詞",
+      "definition": "技術研究嘅重大進展；科技上嘅突破 )",
+      "register": "written"
+    },
+    {
+      "word": "士兵",
+      "pos": "名詞",
+      "definition": "代表國家作戰，係軍隊入面效力嘅人；政府啱先舉行咗祭祀國殤典禮，向為國捐軀嘅士兵致上哀悼嘅思念",
+      "register": "written"
+    },
+    {
+      "word": "議會",
+      "pos": "名詞",
+      "definition": "立法機關嘅一種形式，由選舉產生一啲代表成為 議員，參加立法會議。習慣上，我哋叫法國、香港等地嘅立",
+      "register": "written"
+    },
+    {
+      "word": "心情",
+      "pos": "名詞",
+      "definition": "心入面嘅短期情緒狀態；我冇心情同你玩",
+      "register": "written"
+    },
+    {
+      "word": "帝國",
+      "pos": "名詞",
+      "definition": "一個君主 制嘅多民族或／及統治多個王國 嘅國家；大清帝國",
+      "register": "written"
+    },
+    {
+      "word": "湖南",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 中南部嘅省份，簡稱「湘」；省會係長沙",
+      "register": "written"
+    },
+    {
+      "word": "標誌",
+      "pos": "名詞",
+      "definition": "表明主體特徵嘅記號；香港有好多交通標誌",
+      "register": "written"
+    },
+    {
+      "word": "棉花",
+      "pos": "名詞",
+      "definition": "本身係植物嘅種子纖維，可以用嚟造布，再用嚟整衫褲，亦有醫藥等其他嘅用途；當再唔係一嚿嚿嘅形態嘅話",
+      "register": "written"
+    },
+    {
+      "word": "戰士",
+      "pos": "名詞",
+      "definition": "士兵；軍人；武士；太空戰士",
+      "register": "written"
+    },
+    {
+      "word": "大多數",
+      "pos": "名詞",
+      "definition": "事物嘅大部分；沉默大多數",
+      "register": "written"
+    },
+    {
+      "word": "規範",
+      "pos": "名詞",
+      "definition": "被普遍接受嘅標準；道德規範",
+      "register": "written"
+    },
+    {
+      "word": "平台",
+      "pos": "名詞",
+      "definition": "工程用嘅架空工作台；喺大廈或者建築群，高過地面嘅開放空間",
+      "register": "written"
+    },
+    {
+      "word": "成就",
+      "pos": "名詞",
+      "definition": "成績；造詣；才幹；佢哋為佢哋仔女嘅成就而自豪",
+      "register": "written"
+    },
+    {
+      "word": "證券",
+      "pos": "名詞",
+      "definition": "一種表示財產權嘅有價憑證，包括股票、債券、認股證 等；證券交易所",
+      "register": "written"
+    },
+    {
+      "word": "大人",
+      "pos": "名詞",
+      "definition": "過咗青春期，生理上發育成熟 嘅人；細路仔出街都係有大人陪住好啲",
+      "register": "written"
+    },
+    {
+      "word": "合同",
+      "pos": "名詞",
+      "definition": "即係合約；我今日上公司簽合同",
+      "register": "written"
+    },
+    {
+      "word": "日期",
+      "pos": "名詞",
+      "definition": "用數字 表達嘅某一日；最佳食用日期",
+      "register": "written"
+    },
+    {
+      "word": "戰場",
+      "pos": "名詞",
+      "definition": "打仗嘅地方；戰場中屍橫遍野",
+      "register": "written"
+    },
+    {
+      "word": "高考",
+      "pos": "名詞",
+      "definition": "即係香港高級程度會考；係香港以前嘅教育制度，讀完中七要考嘅公開試；考得好嘅先至可以升讀大學；喺2",
+      "register": "written"
+    },
+    {
+      "word": "股權",
+      "pos": "名詞",
+      "definition": "股票 所代表嘅權益；股東 權益",
+      "register": "written"
+    },
+    {
+      "word": "軍警",
+      "pos": "名詞",
+      "definition": "隸屬軍隊嘅警察，通常會兼任憲兵 同普通警隊嘅職務；軍警喺街頭維持秩序，確保市民安全",
+      "register": "written"
+    },
+    {
+      "word": "平時",
+      "pos": "名詞",
+      "definition": "一般嘅時候、狀況；好似平時噉畫就得㗎喇",
+      "register": "written"
+    },
+    {
+      "word": "裝置",
+      "pos": "名詞",
+      "definition": "儀器；設備；安全裝置",
+      "register": "written"
+    },
+    {
+      "word": "簡稱",
+      "pos": "名詞",
+      "definition": "專名嘅簡略表示方式；香港簡稱為「港」；香港電台簡稱「港台」",
+      "register": "written"
+    },
+    {
+      "word": "公主",
+      "pos": "名詞",
+      "definition": "皇室、王室 女性成員，或王子 嘅老婆；佢係一個公主",
+      "register": "written"
+    },
+    {
+      "word": "沿海",
+      "pos": "名詞",
+      "definition": "沿住海岸一帶；沿海城鎮",
+      "register": "written"
+    },
+    {
+      "word": "重慶",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 中西部嘅直轄市，東接湖北，東南接湖南，南接貴州，西接四川，北接陝西",
+      "register": "written"
+    },
+    {
+      "word": "轉變",
+      "pos": "名詞",
+      "definition": "描述而家狀況同之前狀況唔同咗嘅現象；氣候轉變",
+      "register": "written"
+    },
+    {
+      "word": "共產黨",
+      "pos": "名詞",
+      "definition": "奉行共產主義 嘅政黨；蘇聯共產黨",
+      "register": "written"
+    },
+    {
+      "word": "市民",
+      "pos": "名詞",
+      "definition": "城市入面嘅居民；定居喺某座城市嘅人；香港市民",
+      "register": "written"
+    },
+    {
+      "word": "勞動力",
+      "pos": "名詞",
+      "definition": "能夠投入勞動 嘅人口；勞動力市場",
+      "register": "written"
+    },
+    {
+      "word": "醫療",
+      "pos": "名詞",
+      "definition": "泛指一切同 治療 病人相關嘅事務，包括檢查、做手術、配藥等等；醫療事故",
+      "register": "written"
+    },
+    {
+      "word": "一生",
+      "pos": "名詞",
+      "definition": "成世人；存活喺世上嘅時間，由出世到死亡嘅時間；吸毒會毀咗你嘅一生",
+      "register": "written"
+    },
+    {
+      "word": "湖泊",
+      "pos": "名詞",
+      "definition": "同湖；天然湖泊",
+      "register": "written"
+    },
+    {
+      "word": "審查",
+      "pos": "名詞",
+      "definition": "對一樣嘢係咪妥當或者正確嘅評核；政治審查",
+      "register": "written"
+    },
+    {
+      "word": "規則",
+      "pos": "名詞",
+      "definition": "進行某一種活動時，一啲做得、唔做得嘅嘢，做嘅程序；交通規則",
+      "register": "written"
+    },
+    {
+      "word": "記錄",
+      "pos": "名詞",
+      "definition": "一個用手寫、電腦打或者錄影出嚟嘅資料，方便之後睇返；天氣記錄",
+      "register": "written"
+    },
+    {
+      "word": "工廠",
+      "pos": "名詞",
+      "definition": "用嚟生產、加工產品嘅地方或者建築物，會擺放機器、原材料之類生產所需嘅嘢；汽車工廠",
+      "register": "written"
+    },
+    {
+      "word": "大大",
+      "pos": "名詞",
+      "definition": "對某人表示佩服支持或者向人求助嗰陣用嘅稱呼；唔該咁多位大大幫手填份問卷",
+      "register": "written"
+    },
+    {
+      "word": "祖國",
+      "pos": "名詞",
+      "definition": "出世、成長、生活而有所認同嘅國家；我好愛我嘅祖國！",
+      "register": "written"
+    },
+    {
+      "word": "時刻",
+      "pos": "名詞",
+      "definition": "時間點或者短時期；快樂嘅時刻",
+      "register": "written"
+    },
+    {
+      "word": "著作",
+      "pos": "名詞",
+      "definition": "文字、書面作品",
+      "register": "written"
+    },
+    {
+      "word": "客人",
+      "pos": "名詞",
+      "definition": "探訪一個地方嘅人、受招待嘅人；可以係餐廳嘅顧客，或者屋企嘅來賓；招呼客人",
+      "register": "written"
+    },
+    {
+      "word": "醫學",
+      "pos": "名詞",
+      "definition": "關於醫療 嘅學科；醫學院",
+      "register": "written"
+    },
+    {
+      "word": "學科",
+      "pos": "名詞",
+      "definition": "學習內容嘅領域；要修讀八個唔同嘅學科",
+      "register": "written"
+    },
+    {
+      "word": "儀式",
+      "pos": "名詞",
+      "definition": "喺特定場合按程序舉行、有象徵意義嘅活動，例如係象徵過渡同轉變；畢業儀式",
+      "register": "written"
+    },
+    {
+      "word": "醫藥",
+      "pos": "名詞",
+      "definition": "藥；由 醫生 配方，用嚟治療疾病，或者減低痛楚，有機會以好多唔同形式出現，譬如係藥丸、藥水、藥膏",
+      "register": "written"
+    },
+    {
+      "word": "做法",
+      "pos": "名詞",
+      "definition": "製作 嘅方法；整法；蛋糕嘅做法好簡單",
+      "register": "written"
+    },
+    {
+      "word": "立場",
+      "pos": "名詞",
+      "definition": "對某件事、某個議題嘅觀點、諗法；立場一致嘅人當然會互相支持啦",
+      "register": "written"
+    },
+    {
+      "word": "地址",
+      "pos": "名詞",
+      "definition": "用嚟幫人揾到某個地方嘅資訊；通常由國家、城市、地區、街道、街道號碼、建築物名稱、房間編號等組成；",
+      "register": "written"
+    },
+    {
+      "word": "資格",
+      "pos": "名詞",
+      "definition": "一個人嘅能力或者技巧達到某個境界所需要嘅客觀而公認嘅條件；取消資格",
+      "register": "written"
+    },
+    {
+      "word": "韓國",
+      "pos": "名詞",
+      "definition": "國家名；通稱南韓，全稱大韓民國，首都係首爾；位於東亞 朝鮮半島南部，而家同北面嘅北韓 分治",
+      "register": "written"
+    },
+    {
+      "word": "博士",
+      "pos": "名詞",
+      "definition": "大學頒授嘅最高學位；博士論文",
+      "register": "written"
+    },
+    {
+      "word": "目光",
+      "pos": "名詞",
+      "definition": "視線；眼神；鋭利嘅目光",
+      "register": "written"
+    },
+    {
+      "word": "動力",
+      "pos": "名詞",
+      "definition": "推進嘅力量；加強人才培訓會為香港經濟提供新嘅動力",
+      "register": "written"
+    },
+    {
+      "word": "太太",
+      "pos": "名詞",
+      "definition": "老婆；喺婚姻入面女性嘅一方；我係你太太嘅朋友啊！",
+      "register": "written"
+    },
+    {
+      "word": "土壤",
+      "pos": "名詞",
+      "definition": "泥土；可以俾植物生長嘅地方；引申為一個俾某啲嘢發展或者成長嘅環境；改良土壤",
+      "register": "written"
+    },
+    {
+      "word": "作家",
+      "pos": "名詞",
+      "definition": "從事寫作，而且喺呢方面有一定成就嘅人；通常比「作者」多幾分敬意；作家協會",
+      "register": "written"
+    },
+    {
+      "word": "行情",
+      "pos": "名詞",
+      "definition": "物品或者服務喺市場上嘅一般價格；街市行情",
+      "register": "written"
+    },
+    {
+      "word": "人馬",
+      "pos": "名詞",
+      "definition": "本指士兵 同馬，借指軍隊；全部人馬都已經安全過河",
+      "register": "written"
+    },
+    {
+      "word": "種種",
+      "pos": "名詞",
+      "definition": "各種各類；凡此種種",
+      "register": "written"
+    },
+    {
+      "word": "動作",
+      "pos": "名詞",
+      "definition": "用身體各個部位擺出嘅狀態、形勢；動作片",
+      "register": "written"
+    },
+    {
+      "word": "幸福",
+      "pos": "名詞",
+      "definition": "因為滿足 而得到嘅快樂；幸福唔需要刻意去追求，幸福自然會嚟揾你",
+      "register": "written"
+    },
+    {
+      "word": "背景",
+      "pos": "名詞",
+      "definition": "喺舞台或者現實襯托主體嘅景物、佈景、環境；呢張相嘅背景係一啲椰樹",
+      "register": "written"
+    },
+    {
+      "word": "江蘇",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 東面嘅沿海省份，簡稱「蘇」；省會係南京",
+      "register": "written"
+    },
+    {
+      "word": "死亡",
+      "pos": "名詞",
+      "definition": "生命 嘅結束；佢仍然勇敢面對死亡",
+      "register": "written"
+    },
+    {
+      "word": "理由",
+      "pos": "名詞",
+      "definition": "一件事嘅道理、緣起或者依據；你有乜理由要我道歉啊？我冇做錯",
+      "register": "written"
+    },
+    {
+      "word": "部署",
+      "pos": "名詞",
+      "definition": "已經準備就緒嘅計劃；我哋唔可以俾佢打亂部署，唔係就會前功盡廢",
+      "register": "written"
+    },
+    {
+      "word": "集體",
+      "pos": "名詞",
+      "definition": "一班人一齊參與一個活動或者做一樣嘢；集體回憶",
+      "register": "written"
+    },
+    {
+      "word": "畢業生",
+      "pos": "名詞",
+      "definition": "喺某學校或某程度完成學業，讀完一個課程，並得到及格成績同証書嘅人；中學畢業生",
+      "register": "written"
+    },
+    {
+      "word": "年紀",
+      "pos": "名詞",
+      "definition": "年齡、歲數；一把年紀",
+      "register": "written"
+    },
+    {
+      "word": "人體",
+      "pos": "名詞",
+      "definition": "人嘅身體；實驗室裏面擺咗個人體模型",
+      "register": "written"
+    },
+    {
+      "word": "國王",
+      "pos": "名詞",
+      "definition": "君主制國家嘅領袖，通常以世襲制繼承王位",
+      "register": "written"
+    },
+    {
+      "word": "年度",
+      "pos": "名詞",
+      "definition": "就機構事務而言嘅十二個月，呢十二個月可以係成年，亦都可以係橫跨兩年；財政年度",
+      "register": "written"
+    },
+    {
+      "word": "手術",
+      "pos": "名詞",
+      "definition": "外科 醫生用刀、剪、針線等醫療器具喺病人身體進行切除、縫合等治療嘅方法，以恢復或者改善身體功能；",
+      "register": "written"
+    },
+    {
+      "word": "案件",
+      "pos": "名詞",
+      "definition": "關於訴訟嘅事件；將案件列為縱火謀殺案處理",
+      "register": "written"
+    },
+    {
+      "word": "道理",
+      "pos": "名詞",
+      "definition": "理由；佢講嘅嘢幾有道理",
+      "register": "written"
+    },
+    {
+      "word": "全年",
+      "pos": "名詞",
+      "definition": "完整嘅一年；全年無休",
+      "register": "written"
+    },
+    {
+      "word": "解放軍",
+      "pos": "名詞",
+      "definition": "中國人民解放軍嘅簡稱",
+      "register": "written"
+    },
+    {
+      "word": "小學",
+      "pos": "名詞",
+      "definition": "提供初等教育嘅學校，一般畀六至十二歲嘅小朋友讀；小學生",
+      "register": "written"
+    },
+    {
+      "word": "總額",
+      "pos": "名詞",
+      "definition": "總共嘅數額；貿易總額",
+      "register": "written"
+    },
+    {
+      "word": "男子",
+      "pos": "名詞",
+      "definition": "男人；現場有一名可疑男子",
+      "register": "written"
+    },
+    {
+      "word": "此刻",
+      "pos": "名詞",
+      "definition": "呢一個瞬間；此刻無價",
+      "register": "written"
+    },
+    {
+      "word": "原理",
+      "pos": "名詞",
+      "definition": "某個系統裏面，所有嘢都會遵守嘅規則；上數學堂有好多原理要記",
+      "register": "written"
+    },
+    {
+      "word": "高原",
+      "pos": "名詞",
+      "definition": "地勢好高、表面好平坦、好廣闊嘅土地；蒙古高原",
+      "register": "written"
+    },
+    {
+      "word": "明天",
+      "pos": "名詞",
+      "definition": "聽日；今日 之後嗰一日；聽日要交嘅功課做晒未啊？",
+      "register": "written"
+    },
+    {
+      "word": "陸軍",
+      "pos": "名詞",
+      "definition": "負責係陸地戰鬥嘅軍隊；管轄範圍好廣泛，由普通嘅步兵、坦克，去到直升機都屬於陸軍，有時仲會管埋登陸",
+      "register": "written"
+    },
+    {
+      "word": "水產",
+      "pos": "名詞",
+      "definition": "海、河、湖 中生產嘅食物，例如海鮮、海藻 等",
+      "register": "written"
+    },
+    {
+      "word": "角度",
+      "pos": "名詞",
+      "definition": "平面角弧度嘅量度單位，即度；觀點；立場",
+      "register": "written"
+    },
+    {
+      "word": "資產",
+      "pos": "名詞",
+      "definition": "人或組織所擁有，又能夠帶嚟經濟價值嘅資源；入息及資產限額",
+      "register": "written"
+    },
+    {
+      "word": "上級",
+      "pos": "名詞",
+      "definition": "上司；組織入面階級高啲嘅人；我會將你嘅投訴同我嘅上級反映㗎喇",
+      "register": "written"
+    },
+    {
+      "word": "道德",
+      "pos": "名詞",
+      "definition": "社會大多數人對行為舉止嘅非法律形式嘅規範同準則；違反道德嘅商業交易",
+      "register": "written"
+    },
+    {
+      "word": "黃河",
+      "pos": "名詞",
+      "definition": "河名；源於青海，由西向東流，最後至山東 到渤海；河水夾雜泥沙呈黃色",
+      "register": "written"
+    },
+    {
+      "word": "春秋",
+      "pos": "名詞",
+      "definition": "時代名稱，即係 春秋時代；大約涵括 西元前770～前476；之後係 戰國時代；一種編年體史書",
+      "register": "written"
+    },
+    {
+      "word": "電力",
+      "pos": "名詞",
+      "definition": "用嚟作為運作動力嘅電；電力公司",
+      "register": "written"
+    },
+    {
+      "word": "職能",
+      "pos": "名詞",
+      "definition": "人、事物或機關組織所應具有嘅作用或功能",
+      "register": "written"
+    },
+    {
+      "word": "學術",
+      "pos": "名詞",
+      "definition": "某學科嘅專門學習、思考、研究等活動嘅累積；學術研究",
+      "register": "written"
+    },
+    {
+      "word": "品牌",
+      "pos": "名詞",
+      "definition": "企業、產品或服務嘅名、標誌同形象；通常指啲出名啲嘅牌子；本地品牌",
+      "register": "written"
+    },
+    {
+      "word": "科研",
+      "pos": "名詞",
+      "definition": "科學研究 嘅縮寫；科研成就",
+      "register": "written"
+    },
+    {
+      "word": "低聲",
+      "pos": "名詞",
+      "definition": "講嘢音量好細；我細細聲同佢講：我唔會離開你㗎",
+      "register": "written"
+    },
+    {
+      "word": "分類",
+      "pos": "名詞",
+      "definition": "將人或者事物，按照特質編配過後嘅組合；子分類",
+      "register": "written"
+    },
+    {
+      "word": "季節",
+      "pos": "名詞",
+      "definition": "每年 循環出現，氣候 有明顯分別嘅時段；一年有四個季節：春、夏、秋、冬",
+      "register": "written"
+    },
+    {
+      "word": "系列",
+      "pos": "名詞",
+      "definition": "指書、雜誌、文章、歌曲等，圍繞住同一個主題，刻意放埋一齊嘅組合；武俠小説系列",
+      "register": "written"
+    },
+    {
+      "word": "色彩",
+      "pos": "名詞",
+      "definition": "視覺及心理對於物質發出或反射嘅光嘅認知，通常指顏色；色彩鮮明",
+      "register": "written"
+    },
+    {
+      "word": "房子",
+      "pos": "名詞",
+      "definition": "屋 嘅書面語；我嘅夢想係買一間屋",
+      "register": "written"
+    },
+    {
+      "word": "河北",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 華北嘅省份，渤海 以西、山西 以東、河南 及山東 以北、內蒙古 及遼寧 以南，",
+      "register": "written"
+    },
+    {
+      "word": "一會",
+      "pos": "名詞",
+      "definition": "一段短時間，時間長度大概用分鐘 計算；休息一陣",
+      "register": "written"
+    },
+    {
+      "word": "冠軍",
+      "pos": "名詞",
+      "definition": "喺一個比賽擊敗其餘參賽者，贏得勝利嘅人；比賽嘅第一名；冠軍得主係阿明！",
+      "register": "written"
+    },
+    {
+      "word": "選民",
+      "pos": "名詞",
+      "definition": "符合資格，有權喺政府舉行嘅選舉 入面投票嘅公民；登記做選民",
+      "register": "written"
+    },
+    {
+      "word": "研究所",
+      "pos": "名詞",
+      "definition": "做研究 嘅機構",
+      "register": "written"
+    },
+    {
+      "word": "打算",
+      "pos": "名詞",
+      "definition": "對會發生嘅事嘅計劃；我已經有最壞嘅打算",
+      "register": "written"
+    },
+    {
+      "word": "皇后",
+      "pos": "名詞",
+      "definition": "皇帝 嘅正室；富察皇后",
+      "register": "written"
+    },
+    {
+      "word": "協會",
+      "pos": "名詞",
+      "definition": "為咗促進某啲共同嘅嘢嘅發展而組成嘅團體；伸手助人協會",
+      "register": "written"
+    },
+    {
+      "word": "談判",
+      "pos": "名詞",
+      "definition": "為咗尋求共識而展開嘅討論；重新展開談判",
+      "register": "written"
+    },
+    {
+      "word": "消費者",
+      "pos": "名詞",
+      "definition": "消費 嘅人；使錢換取貨品或者服務嘅人；消費者權益",
+      "register": "written"
+    },
+    {
+      "word": "雲南",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 西南部嘅省份，簡稱「滇」或「雲」；省會係昆明",
+      "register": "written"
+    },
+    {
+      "word": "隊員",
+      "pos": "名詞",
+      "definition": "比賽之中或者分組之後同一隊伍嘅人；佢啲隊員都唔聽佢支笛",
+      "register": "written"
+    },
+    {
+      "word": "中共",
+      "pos": "名詞",
+      "definition": "中國共產黨嘅簡稱",
+      "register": "written"
+    },
+    {
+      "word": "太子",
+      "pos": "名詞",
+      "definition": "皇帝所生嘅仔入面，有皇位繼承權嗰一個；一個國家可以有好多個王子，但只會有一個太子",
+      "register": "written"
+    },
+    {
+      "word": "命運",
+      "pos": "名詞",
+      "definition": "一個人生命裏面注定嘅經歷同方向；接受命運嘅安排",
+      "register": "written"
+    },
+    {
+      "word": "小組",
+      "pos": "名詞",
+      "definition": "一班為數唔多，為咗某個目的相聚嘅人；工作小組",
+      "register": "written"
+    },
+    {
+      "word": "基金",
+      "pos": "名詞",
+      "definition": "一筆有特定用途嘅錢；教育基金",
+      "register": "written"
+    },
+    {
+      "word": "顏色",
+      "pos": "名詞",
+      "definition": "視覺及心理對於物質發出或反射嘅光嘅認知；色；佢嫌我買俾佢嗰盒粉彩太少顏色",
+      "register": "written"
+    },
+    {
+      "word": "頭髮",
+      "pos": "名詞",
+      "definition": "人頭殼上面生嘅毛髮；剪頭髮",
+      "register": "written"
+    },
+    {
+      "word": "三峽",
+      "pos": "名詞",
+      "definition": "瞿塘峽、巫峽、西陵峽嘅合稱；處於長江 上游，介乎四川、湖北 兩省之間",
+      "register": "written"
+    },
+    {
+      "word": "陝西",
+      "pos": "名詞",
+      "definition": "地區名；位於中國西北部嘅省份，簡稱「陝」或「秦」；省會係西安",
+      "register": "written"
+    },
+    {
+      "word": "表演",
+      "pos": "名詞",
+      "definition": "將情節 或者技藝 作為娛樂 嘅公開演出；表演藝術",
+      "register": "written"
+    },
+    {
+      "word": "上午",
+      "pos": "名詞",
+      "definition": "日出 到正午十二點之前，日出之前係凌晨；上午出發",
+      "register": "written"
+    },
+    {
+      "word": "黃金",
+      "pos": "名詞",
+      "definition": "即係 金 呢種元素；一両黃金",
+      "register": "written"
+    },
+    {
+      "word": "地圖",
+      "pos": "名詞",
+      "definition": "描繪指定範圍地形嘅圖像，會輔以文字、符號、圖案等標示，方便了解嗰一帶嘅環境，揾出某個地方或者路線",
+      "register": "written"
+    },
+    {
+      "word": "羅馬",
+      "pos": "名詞",
+      "definition": "城市名；位於意大利半島西岸中部，台伯河下游，係意大利 首都同文化、交通中心；梵蒂岡 就喺城內",
+      "register": "written"
+    },
+    {
+      "word": "網頁",
+      "pos": "名詞",
+      "definition": "放喺網上，俾人用瀏覽器 開出嚟睇嘅頁面；公司網頁",
+      "register": "written"
+    },
+    {
+      "word": "抗戰",
+      "pos": "名詞",
+      "definition": "抵抗其他國家入侵嘅戰爭；八年抗戰",
+      "register": "written"
+    },
+    {
+      "word": "大哥",
+      "pos": "名詞",
+      "definition": "兄弟姊妹之中最大嘅男性；我大哥今年三十歲",
+      "register": "written"
+    },
+    {
+      "word": "動態",
+      "pos": "名詞",
+      "definition": "情況同埋形勢變遷嘅發展狀態；科技新動態",
+      "register": "written"
+    },
+    {
+      "word": "今後",
+      "pos": "名詞",
+      "definition": "由而家 呢一刻開始；今後路向",
+      "register": "written"
+    },
+    {
+      "word": "趨勢",
+      "pos": "名詞",
+      "definition": "事物或局勢發展嘅動向；時勢嘅傾向；青少年嘅犯罪率有上升嘅趨勢",
+      "register": "written"
+    },
+    {
+      "word": "地勢",
+      "pos": "名詞",
+      "definition": "地形嘅面貌；草原嘅地勢平坦",
+      "register": "written"
+    },
+    {
+      "word": "風味",
+      "pos": "名詞",
+      "definition": "獨特、美好嘅味道或感覺；鄉村風味小菜",
+      "register": "written"
+    },
+    {
+      "word": "浙江",
+      "pos": "名詞",
+      "definition": "地名；位於中國 東部嘅省份，省會係杭州，簡稱「浙」",
+      "register": "written"
+    },
+    {
+      "word": "奶奶",
+      "pos": "名詞",
+      "definition": "奶 嘅BB話，可以指母乳或者動物乳類；夠鐘餵啤啤飲奶奶喇",
+      "register": "written"
+    },
+    {
+      "word": "地質",
+      "pos": "名詞",
+      "definition": "對了解地球歷史、結構有幫助嘅地貌；香港地質公園",
+      "register": "written"
+    },
+    {
+      "word": "小子",
+      "pos": "名詞",
+      "definition": "𡃁仔；用嚟蔑稱後生、經驗不足嘅人",
+      "register": "written"
+    },
+    {
+      "word": "老婆",
+      "pos": "名詞",
+      "definition": "妻子，同一個男性舉行結婚儀式之後，呢個女人就係呢位男性嘅老婆；喺現代社會有法律上嘅地位；你咁夜都",
+      "register": "written"
+    },
+    {
+      "word": "家長",
+      "pos": "名詞",
+      "definition": "未成年嘅人嘅父母；家長教師會",
+      "register": "written"
+    },
+    {
+      "word": "遺產",
+      "pos": "名詞",
+      "definition": "死者所遺留落嚟嘅財產；遺產税",
+      "register": "written"
+    },
+    {
+      "word": "風景",
+      "pos": "名詞",
+      "definition": "你喺一個地方度睇到嘅景色；香港嘅風景都幾靚",
+      "register": "written"
+    },
+    {
+      "word": "將領",
+      "pos": "名詞",
+      "definition": "高階級嘅軍人，軍隊嘅領導人",
+      "register": "written"
+    },
+    {
+      "word": "聯合國",
+      "pos": "名詞",
+      "definition": "第二次世界大戰之後，由中、美、英、蘇 同埋其他國家發起嘅政府間國際組織，宗旨係維護世界和平、安全",
+      "register": "written"
+    },
+    {
+      "word": "衙門",
+      "pos": "名詞",
+      "definition": "舊時對政府機構、或官吏辦公建築物嘅稱呼，又稱「牙門」；鐵打衙門流水官",
+      "register": "written"
+    },
+    {
+      "word": "人民幣",
+      "pos": "名詞",
+      "definition": "中華人民共和國 嘅法定貨幣；因為有太多大陸遊客，而家有好多舖頭都肯收人民幣",
+      "register": "written"
+    },
+    {
+      "word": "正義",
+      "pos": "名詞",
+      "definition": "正當嘅價值理由；正義感",
+      "register": "written"
+    },
+    {
+      "word": "社稷",
+      "pos": "名詞",
+      "definition": "借指國家，比較舊式；江山社稷",
+      "register": "written"
+    },
+    {
+      "word": "所在地",
+      "pos": "名詞",
+      "definition": "某人或者某物體所安置、所處嘅地方、位置；昔日東華痘局嘅所在地有一道拱形牌坊",
+      "register": "written"
+    },
+    {
+      "word": "後者",
+      "pos": "名詞",
+      "definition": "所述兩個人或者兩件物件嘅後一個；所述兩種情況嘅後一種；A 同 B 係市面上兩個主要嘅手機牌子，而",
+      "register": "written"
+    },
+    {
+      "word": "決策",
+      "pos": "名詞",
+      "definition": "政策上或者影響重大嘅決定；呢個決策對香港未來嘅發展好重要",
+      "register": "written"
+    },
+    {
+      "word": "初期",
+      "pos": "名詞",
+      "definition": "最初嘅階段、時期；過程當中最早嘅嗰一段時間；九十年代初期",
+      "register": "written"
+    },
+    {
+      "word": "官兵",
+      "pos": "名詞",
+      "definition": "隸屬朝廷或者中央政府嘅士兵；官兵殺到嚟喇，快啲走呀",
+      "register": "written"
+    },
+    {
+      "word": "首頁",
+      "pos": "名詞",
+      "definition": "開瀏覽器 一開始顯示嘅內容；網站嘅入口網頁",
+      "register": "written"
+    },
+    {
+      "word": "演員",
+      "pos": "名詞",
+      "definition": "演出劇集、話劇、舞台劇 或者電影 嘅人；以扮演唔同角色為職業嘅人；臨時演員",
+      "register": "written"
+    },
+    {
+      "word": "秩序",
+      "pos": "名詞",
+      "definition": "根據規則或者條理而順利進行嘅狀態；維持秩序",
+      "register": "written"
+    },
+    {
+      "word": "稱號",
+      "pos": "名詞",
+      "definition": "尊稱；名銜；榮譽；遊戲稱號",
+      "register": "written"
+    },
+    {
+      "word": "雷達",
+      "pos": "名詞",
+      "definition": "用微波、無線電波 反射訊號量度物件嘅距離、速度嘅技術同裝置；用途好廣泛，軍事偵察、觀測天氣、量度",
+      "register": "written"
+    },
+    {
+      "word": "廣告",
+      "pos": "名詞",
+      "definition": "一種宣傳嘅方式，用平面、錄像等等方法去推銷一樣嘢；賣廣告",
+      "register": "written"
+    },
+    {
+      "word": "含量",
+      "pos": "名詞",
+      "definition": "包含某樣物質嘅份量；牛奶嘅蛋白質含量好高",
+      "register": "written"
+    },
+    {
+      "word": "股票",
+      "pos": "名詞",
+      "definition": "代表公司股份嘅證券；股票交易所",
+      "register": "written"
+    },
+    {
+      "word": "遊戲",
+      "pos": "名詞",
+      "definition": "按照一套規則進行，用嚟調劑休憩嘅娛樂活動；遊戲規則",
+      "register": "written"
+    },
+    {
+      "word": "兩岸",
+      "pos": "名詞",
+      "definition": "指台灣海峽兩邊嘅台灣 同中國；兩岸關係",
+      "register": "written"
+    },
+    {
+      "word": "議案",
+      "pos": "名詞",
+      "definition": "喺 議會 提出，俾其他成員投票表決嘅提議；提出議案",
+      "register": "written"
+    },
+    {
+      "word": "太后",
+      "pos": "名詞",
+      "definition": "皇帝嘅母親，或者同朝上一任皇帝嘅正室；當朝太后",
+      "register": "written"
+    },
+    {
+      "word": "港口",
+      "pos": "名詞",
+      "definition": "畀船隻停泊嘅地方、城市，大型如貨櫃碼頭，小型如避風塘；香港係一個世界級嘅港口",
+      "register": "written"
+    },
+    {
+      "word": "主意",
+      "pos": "名詞",
+      "definition": "諗法；計劃；好主意",
+      "register": "written"
+    },
+    {
+      "word": "文藝",
+      "pos": "名詞",
+      "definition": "文化 同藝術 嘅合稱；文藝工作",
+      "register": "written"
+    },
+    {
+      "word": "模型",
+      "pos": "名詞",
+      "definition": "模仿實物外形整出嚟嘅嘢，通常比實物細，用嚟玩、收藏或者展示；模型車",
+      "register": "written"
+    },
+    {
+      "word": "埃及",
+      "pos": "名詞",
+      "definition": "國家名；國境跨越亞洲 同非洲 嘅阿拉伯 國家，接壤以色列、利比亞 同蘇丹；首都係開羅，境內有連接",
+      "register": "written"
+    },
+    {
+      "word": "西班牙",
+      "pos": "名詞",
+      "definition": "國家名；位於歐洲 西南部嘅伊比利亞半島，全名係西班牙王國，首都係馬德里",
+      "register": "written"
+    },
+    {
+      "word": "藥品",
+      "pos": "名詞",
+      "definition": "藥物，主要用嚟醫病或者改善身體狀況，用進食、注射、敷喺皮膚等等方式，令身體產生化學反應嘅物質；未",
+      "register": "written"
+    },
+    {
+      "word": "主管",
+      "pos": "名詞",
+      "definition": "喺機構入面管理一啲事務嘅人；部門主管",
+      "register": "written"
+    },
+    {
+      "word": "潛艇",
+      "pos": "名詞",
+      "definition": "可以潛入水入面同浮返上水面嘅船；船身可以抵受深海嘅水壓，而船艙有可以入水或者加壓排水嘅部分，以控",
+      "register": "written"
+    },
+    {
+      "word": "航線",
+      "pos": "名詞",
+      "definition": "航行 路線；飛機或者船嘅移動路線；開闢新航線",
+      "register": "written"
+    },
+    {
+      "word": "大軍",
+      "pos": "名詞",
+      "definition": "聲勢浩大嘅軍隊；喺寧錦之戰，廣東出身嘅將軍袁崇煥率領三萬人嘅軍隊抵擋十萬人嘅大軍",
+      "register": "written"
+    },
+    {
+      "word": "榮譽",
+      "pos": "名詞",
+      "definition": "一啲令自己或他人為自己自豪嘅嘢；榮譽勛章",
+      "register": "written"
+    },
+    {
+      "word": "前後",
+      "pos": "名詞",
+      "definition": "前面同埋後面；間屋前後都種咗啲樹喺度",
+      "register": "written"
+    },
+    {
+      "word": "大師",
+      "pos": "名詞",
+      "definition": "對一個領域技術精湛或知識豐富嘅人；大師風範",
+      "register": "written"
+    },
+    {
+      "word": "本科",
+      "pos": "名詞",
+      "definition": "由大學提供嘅學士課程；高等教育嘅最基本程度；讀完之後可以得到學士學位嘅課程；本科生",
+      "register": "written"
+    },
+    {
+      "word": "綠色",
+      "pos": "名詞",
+      "definition": "顏色；葉 同草 嘅顏色；頭先喺街度見到有個女人搽綠色眼影，成隻鬼咁",
+      "register": "written"
+    },
+    {
+      "word": "主體",
+      "pos": "名詞",
+      "definition": "主要、較重要嘅部份",
+      "register": "written"
+    },
+    {
+      "word": "商人",
+      "pos": "名詞",
+      "definition": "以做生意、買賣為職業嘅人；愛國商人",
+      "register": "written"
+    },
+    {
+      "word": "中原",
+      "pos": "名詞",
+      "definition": "黃河下游 一帶，包括現今大部分河南、山東 的西部，河北、山西 南部同陝西 東部；古代比喻佔領黃河",
+      "register": "written"
+    },
+    {
+      "word": "流域",
+      "pos": "名詞",
+      "definition": "水流過嘅區域；水系內主流及支流全部嘅集水區域；珠江流域",
+      "register": "written"
+    },
+    {
+      "word": "紅軍",
+      "pos": "名詞",
+      "definition": "共產黨 或者共產國家嘅軍隊；工農紅軍",
+      "register": "written"
+    },
+    {
+      "word": "將來",
+      "pos": "名詞",
+      "definition": "由呢一刻起之後嘅時間；冇人會估到將來會發生乜嘢事",
+      "register": "written"
+    },
+    {
+      "word": "山區",
+      "pos": "名詞",
+      "definition": "山林地區，通常指比較偏遠嘅地方；山區兒童",
+      "register": "written"
+    },
+    {
+      "word": "味道",
+      "pos": "名詞",
+      "definition": "物質喺口 入面刺激味蕾 嘅感受；好味道",
+      "register": "written"
+    },
+    {
+      "word": "杭州",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 東部，係浙江 嘅省會",
+      "register": "written"
+    },
+    {
+      "word": "片刻",
+      "pos": "名詞",
+      "definition": "一陣、一段短時間；稍後片刻",
+      "register": "written"
+    },
+    {
+      "word": "深圳",
+      "pos": "名詞",
+      "definition": "城市名；喺中國 嘅廣東 省，位於香港 嘅北面；亦都叫做鵬城；放假一齊上深圳揼骨囉？",
+      "register": "written"
+    },
+    {
+      "word": "途徑",
+      "pos": "名詞",
+      "definition": "達成某個目標嘅方法；病毒傳播途徑",
+      "register": "written"
+    },
+    {
+      "word": "公安",
+      "pos": "名詞",
+      "definition": "中國嘅執法機關嘅俗稱，責包括任維持公共安全、管理户籍同出入境等等",
+      "register": "written"
+    },
+    {
+      "word": "次數",
+      "pos": "名詞",
+      "definition": "同一種經驗嘅數量；出現嘅次數",
+      "register": "written"
+    },
+    {
+      "word": "詩人",
+      "pos": "名詞",
+      "definition": "作詩 嘅人；吟遊詩人",
+      "register": "written"
+    },
+    {
+      "word": "科學家",
+      "pos": "名詞",
+      "definition": "職業係鑽研 自然科學 嘅人",
+      "register": "written"
+    },
+    {
+      "word": "戰役",
+      "pos": "名詞",
+      "definition": "喺特定地點同時間發生嘅 戰鬥，係戰爭 嘅一部份；一場決勝負嘅戰役",
+      "register": "written"
+    },
+    {
+      "word": "四周",
+      "pos": "名詞",
+      "definition": "即係四周圍，指附近、圍繞嘅地方；環顧四周",
+      "register": "written"
+    },
+    {
+      "word": "成都",
+      "pos": "名詞",
+      "definition": "城市名；位於中國四川 省中部，係佢嘅省會；別稱「蓉城」、「錦城」、「天府之國」",
+      "register": "written"
+    },
+    {
+      "word": "課程",
+      "pos": "名詞",
+      "definition": "學校設立嘅科目教學進程；校外進修課程",
+      "register": "written"
+    },
+    {
+      "word": "皮膚",
+      "pos": "名詞",
+      "definition": "覆蓋住脊椎動物肌肉同內部組織嘅器官，有保温散熱，阻隔水份流入同流失同感覺嘅功用；喺人體係最大嘅器",
+      "register": "written"
+    },
+    {
+      "word": "經理",
+      "pos": "名詞",
+      "definition": "喺企業入面負責管理 行政嘅中高階職位，通常係需要管理下屬嘅職級；經理喺度做咗好多年",
+      "register": "written"
+    },
+    {
+      "word": "白色",
+      "pos": "名詞",
+      "definition": "顏色；光譜入面包含所有顏色嘅一種顏色，明度極高；雪 或者米粉 嘅顏色；我最鍾意嘅顏色係白色",
+      "register": "written"
+    },
+    {
+      "word": "戰術",
+      "pos": "名詞",
+      "definition": "戰爭嘅計謀；亦都引申成運動嘅策略；我哋下一場波再唔轉戰術實輸㗎喇",
+      "register": "written"
+    },
+    {
+      "word": "江湖",
+      "pos": "名詞",
+      "definition": "空間概念，穿梭各地嘅江河湖泊，比喻可通往各州各省嘅廣闊空間；闖蕩江湖",
+      "register": "written"
+    },
+    {
+      "word": "君主",
+      "pos": "名詞",
+      "definition": "國家嘅元首，通常世襲",
+      "register": "written"
+    },
+    {
+      "word": "姐姐",
+      "pos": "名詞",
+      "definition": "女性傭人；請返嚟屋企做家務嘅女性員工；女性清潔工",
+      "register": "written"
+    },
+    {
+      "word": "內閣",
+      "pos": "名詞",
+      "definition": "喺議會制國家，政府高級官員代表各部門商議政策嘅行政機構；影子內閣",
+      "register": "written"
+    },
+    {
+      "word": "衝突",
+      "pos": "名詞",
+      "definition": "紛爭；矛盾；利益衝突",
+      "register": "written"
+    },
+    {
+      "word": "騎兵",
+      "pos": "名詞",
+      "definition": "打咗格仔嘅成人影片",
+      "register": "written"
+    },
+    {
+      "word": "戰國",
+      "pos": "名詞",
+      "definition": "中國自周 元王元年起，至秦始皇 統一天下嘅時期。亦有認為係以周威烈王二十三年三家分晉為春秋 戰國",
+      "register": "written"
+    },
+    {
+      "word": "夫婦",
+      "pos": "名詞",
+      "definition": "老公 同老婆 嘅合稱；新婚夫婦",
+      "register": "written"
+    },
+    {
+      "word": "軍人",
+      "pos": "名詞",
+      "definition": "軍隊 入面嘅成員；參軍、從軍 嘅人；退伍軍人",
+      "register": "written"
+    },
+    {
+      "word": "少女",
+      "pos": "名詞",
+      "definition": "年輕女性；未成年少女",
+      "register": "written"
+    },
+    {
+      "word": "太平洋",
+      "pos": "名詞",
+      "definition": "海洋名；地球 五大洋中最大，位於美洲 同大洋洲、亞洲 之間",
+      "register": "written"
+    },
+    {
+      "word": "全世界",
+      "pos": "名詞",
+      "definition": "世界 上所有嘅嘢；通常係誇張手法，指某個範圍或範疇入面所有嘅人或事物；佢個人好自大，好似全世界圍",
+      "register": "written"
+    },
+    {
+      "word": "報紙",
+      "pos": "名詞",
+      "definition": "定期出版，主要刊登各類新聞嘅印刷品；免費報紙",
+      "register": "written"
+    },
+    {
+      "word": "婚姻",
+      "pos": "名詞",
+      "definition": "配偶 關係；人同人之間舉行具法律約束力嘅儀式，從而結合成伴侶嘅關係；婚姻介紹所",
+      "register": "written"
+    },
+    {
+      "word": "校園",
+      "pos": "名詞",
+      "definition": "學校範圍；綠色校園",
+      "register": "written"
+    },
+    {
+      "word": "物理",
+      "pos": "名詞",
+      "definition": "科學領域嘅一門，專係研究物質、能量、同埋喺時空入面嘅運動同佢哋之間嘅相互作用。物理學家通常用數學",
+      "register": "written"
+    },
+    {
+      "word": "長沙",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 中南部，係湖南 嘅省會",
+      "register": "written"
+    },
+    {
+      "word": "路上",
+      "pos": "名詞",
+      "definition": "前往某個地方嘅路途、嗰一段時間；路上小心",
+      "register": "written"
+    },
+    {
+      "word": "大街",
+      "pos": "名詞",
+      "definition": "城鎮中路面闊、繁華熱鬧嘅街道；大街小巷",
+      "register": "written"
+    },
+    {
+      "word": "山西",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 嘅省份，簡稱「晉」；省會係太原",
+      "register": "written"
+    },
+    {
+      "word": "讀者",
+      "pos": "名詞",
+      "definition": "睇某份刊物或某本書嘅人；讀者來信",
+      "register": "written"
+    },
+    {
+      "word": "政協",
+      "pos": "名詞",
+      "definition": "中國人民政治協商會議嘅簡稱；係由中國共產黨 領導唔同黨派、團體、界別及特邀人士參加嘅諮詢機構，唔",
+      "register": "written"
+    },
+    {
+      "word": "企圖",
+      "pos": "名詞",
+      "definition": "計劃同埋計劃之內嘅事；多數指一啲心懷不軌嘅計劃；你跟住我有咩企圖啊？",
+      "register": "written"
+    },
+    {
+      "word": "能量",
+      "pos": "名詞",
+      "definition": "一個物理系統對其他嘅物理系統做功 嘅能力，能使物體改變位置、形狀或狀態。常見嘅形式有熱能、電能、",
+      "register": "written"
+    },
+    {
+      "word": "工藝",
+      "pos": "名詞",
+      "definition": "利用原材料或者半成品加工而製造具藝術性嘅產品嘅技巧；傳統工藝",
+      "register": "written"
+    },
+    {
+      "word": "身份",
+      "pos": "名詞",
+      "definition": "個人喺社會、法律上地位；核實身份",
+      "register": "written"
+    },
+    {
+      "word": "協定",
+      "pos": "名詞",
+      "definition": "經過商量之後，各方都同意咗會遵守嘅條文；貿易協定",
+      "register": "written"
+    },
+    {
+      "word": "主題",
+      "pos": "名詞",
+      "definition": "成為重心畀人圍繞住佢發揮嘅事物；展覽會嘅主題係環保",
+      "register": "written"
+    },
+    {
+      "word": "海外",
+      "pos": "名詞",
+      "definition": "好遠嘅地方；其他國家；海外華僑",
+      "register": "written"
+    },
+    {
+      "word": "新疆",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 嘅省級行政區，全稱新疆維吾爾自治區；首府係烏魯木齊",
+      "register": "written"
+    },
+    {
+      "word": "伊拉克",
+      "pos": "名詞",
+      "definition": "國家名；位於中東，首都係巴格達；係石油輸出國，原油儲量係全球第三",
+      "register": "written"
+    },
+    {
+      "word": "簡介",
+      "pos": "名詞",
+      "definition": "簡單嘅介紹；電視節目簡介",
+      "register": "written"
+    },
+    {
+      "word": "盆地",
+      "pos": "名詞",
+      "definition": "四周圍土地都高過佢嘅地",
+      "register": "written"
+    },
+    {
+      "word": "地震",
+      "pos": "名詞",
+      "definition": "地殼 震動嘅現象，多數指一瞬間嘅強震；地震帶",
+      "register": "written"
+    },
+    {
+      "word": "天氣",
+      "pos": "名詞",
+      "definition": "大氣層 入面各種現象喺短時間內嘅狀況，例如降雨量、温度、濕度、風向、風速 等；報天氣",
+      "register": "written"
+    },
+    {
+      "word": "聯盟",
+      "pos": "名詞",
+      "definition": "組織或者國家之間簽署條約後，綁成嘅軍事、經濟、政治或者貿易共同體；軍事聯盟",
+      "register": "written"
+    },
+    {
+      "word": "函數",
+      "pos": "名詞",
+      "definition": "將某啲嘢輸入去，只會有一個答案 嘅過程，就叫函數；三角函數",
+      "register": "written"
+    },
+    {
+      "word": "主力",
+      "pos": "名詞",
+      "definition": "主要力量；主要嘅執行者；佢係我哋學校羽毛球隊嘅主力",
+      "register": "written"
+    },
+    {
+      "word": "圖案",
+      "pos": "名詞",
+      "definition": "有美術、裝飾性嘅圖形同埋色彩配搭而成；幾何圖案",
+      "register": "written"
+    },
+    {
+      "word": "萬歲",
+      "pos": "名詞",
+      "definition": "10000歲，同皇帝 講嘢嗰陣專用嘅祝賀詞；萬歲爺",
+      "register": "written"
+    },
+    {
+      "word": "面試",
+      "pos": "名詞",
+      "definition": "親身咁接受一啲考驗，或者答問題，試下個人適唔適合做一啲嘢；面試技巧",
+      "register": "written"
+    },
+    {
+      "word": "學會",
+      "pos": "名詞",
+      "definition": "就相同專業、興趣互相交流、分享嘅組織；數學學會",
+      "register": "written"
+    },
+    {
+      "word": "保險",
+      "pos": "名詞",
+      "definition": "一種合約，一方交付保險費俾另一方；而擔保人會就不可抗力引致嘅事故，賠償受保人嘅損害或損失；人壽保",
+      "register": "written"
+    },
+    {
+      "word": "學位",
+      "pos": "名詞",
+      "definition": "受過正式教育之後獲得嘅認可；應徵呢個職位一定要有碩士學位",
+      "register": "written"
+    },
+    {
+      "word": "指示",
+      "pos": "名詞",
+      "definition": "教人點樣做嘢嘅言語或者訊號；指示燈",
+      "register": "written"
+    },
+    {
+      "word": "王國",
+      "pos": "名詞",
+      "definition": "以國王 或女王 作為元首嘅國家；聯合王國",
+      "register": "written"
+    },
+    {
+      "word": "信心",
+      "pos": "名詞",
+      "definition": "對一樣嘢嘅肯定 同信任；有信心",
+      "register": "written"
+    },
+    {
+      "word": "要素",
+      "pos": "名詞",
+      "definition": "重要嘅元素；勤力係成功嘅要素之一",
+      "register": "written"
+    },
+    {
+      "word": "眼淚",
+      "pos": "名詞",
+      "definition": "淚腺分泌嘅液體，用嚟滋潤眼球或者沖走異物；亦會喺情縮激動嘅時候流出嚟，例如喊 或者笑；流眼淚",
+      "register": "written"
+    },
+    {
+      "word": "俄國",
+      "pos": "名詞",
+      "definition": "俄羅斯 嘅別稱",
+      "register": "written"
+    },
+    {
+      "word": "情形",
+      "pos": "名詞",
+      "definition": "一樣嘢嘅狀態；一系列唔同情況同條件嘅組合；呢個情形可能會持續一段長時間",
+      "register": "written"
+    },
+    {
+      "word": "氣氛",
+      "pos": "名詞",
+      "definition": "牽動人情緒嘅非具體環境；小朋友最好喺愉快嘅氣氛下學習",
+      "register": "written"
+    },
+    {
+      "word": "挑戰",
+      "pos": "名詞",
+      "definition": "唔係咁輕易做得到嘅事；呢個係民主國家不得不認真去對付嘅挑戰",
+      "register": "written"
+    },
+    {
+      "word": "鋼鐵",
+      "pos": "名詞",
+      "definition": "鋼 同鐵 嘅合稱；鋼鐵股",
+      "register": "written"
+    },
+    {
+      "word": "氣體",
+      "pos": "名詞",
+      "definition": "物質四種基本狀態之一；可以自由流動，冇固定嘅體積同形狀，形狀會跟住容器形狀改變嘅物質，比較容易壓",
+      "register": "written"
+    },
+    {
+      "word": "組合",
+      "pos": "名詞",
+      "definition": "將人或者事物加埋一齊嘅形式；投資組合",
+      "register": "written"
+    },
+    {
+      "word": "愛情",
+      "pos": "名詞",
+      "definition": "正常嚟講，「愛情」係存在喺兩個無直接血緣關係嘅人之間嘅 愛，以共同生活，發展出 親情 為最終目標",
+      "register": "written"
+    },
+    {
+      "word": "地帶",
+      "pos": "名詞",
+      "definition": "範圍；危險地帶，閒人勿進",
+      "register": "written"
+    },
+    {
+      "word": "西藏",
+      "pos": "名詞",
+      "definition": "地名，現時係中國 嘅省級行政區，全名西藏自治區，首府係拉薩",
+      "register": "written"
+    },
+    {
+      "word": "佛教",
+      "pos": "名詞",
+      "definition": "起源自印度，由釋迦牟尼 所創嘅宗教；主張生命係痛苦、煩惱，冇一樣嘢係恆久不變而獨立自存，只有消除",
+      "register": "written"
+    },
+    {
+      "word": "江西",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 嘅省份，東北接壤安徽，東接浙江，東南接福建，南接廣東，西接湖南，西北接湖北，簡",
+      "register": "written"
+    },
+    {
+      "word": "進程",
+      "pos": "名詞",
+      "definition": "事物進行、發展或者變化嘅過程；歷史進程",
+      "register": "written"
+    },
+    {
+      "word": "熱帶",
+      "pos": "名詞",
+      "definition": "太陽一年之間會喺地球嘅南回歸線 同北回歸線 之間徘徊；兩條回歸線中間嘅地區就係熱帶；熱帶雨林",
+      "register": "written"
+    },
+    {
+      "word": "領袖",
+      "pos": "名詞",
+      "definition": "指帶領、指導 其他人嘅人",
+      "register": "written"
+    },
+    {
+      "word": "西安",
+      "pos": "名詞",
+      "definition": "城市名；位於中國 中西部，係陝西 嘅省會",
+      "register": "written"
+    },
+    {
+      "word": "資本家",
+      "pos": "名詞",
+      "definition": "商人、地主、有錢人嘅統稱；資本家自古以嚟都中意剝削工人",
+      "register": "written"
+    },
+    {
+      "word": "近代",
+      "pos": "名詞",
+      "definition": "接近現時嘅歷史時代，各國定義唔同，例如中國將近代史定義為1840年第一次鴉片戰爭至1949年中華",
+      "register": "written"
+    },
+    {
+      "word": "事項",
+      "pos": "名詞",
+      "definition": "被分項嘅事情，通常係值得關注，有需要特別留意嘅嘢；重要事項",
+      "register": "written"
+    },
+    {
+      "word": "初中",
+      "pos": "名詞",
+      "definition": "中學 由一年級至到三年級嘅初階教育；同高中 相對；初中生",
+      "register": "written"
+    },
+    {
+      "word": "總數",
+      "pos": "名詞",
+      "definition": "數字加埋嘅結果；佢問我借左幾次錢，前前後後總數係七千蚊",
+      "register": "written"
+    },
+    {
+      "word": "希臘",
+      "pos": "名詞",
+      "definition": "國家名；位處歐洲 東南部，同愛琴海 相鄰；首都係雅典",
+      "register": "written"
+    },
+    {
+      "word": "男性",
+      "pos": "名詞",
+      "definition": "性別 嘅一種，相對於 女性",
+      "register": "written"
+    },
+    {
+      "word": "形態",
+      "pos": "名詞",
+      "definition": "外貌輪廓嘅狀態；形態優美",
+      "register": "written"
+    },
+    {
+      "word": "想法",
+      "pos": "名詞",
+      "definition": "諗法；對事物嘅睇法；佢自己有自己嘅想法，你唔使擔心佢喇",
+      "register": "written"
+    },
+    {
+      "word": "後期",
+      "pos": "名詞",
+      "definition": "最後嘅階段；後期製作",
+      "register": "written"
+    },
+    {
+      "word": "講話",
+      "pos": "名詞",
+      "definition": "演講；發表演講",
+      "register": "written"
+    },
+    {
+      "word": "症狀",
+      "pos": "名詞",
+      "definition": "人病嗰陣，身體嘅異常 狀態；發燒、頭痛、流鼻水係感冒嘅症狀",
+      "register": "written"
+    },
+    {
+      "word": "東京",
+      "pos": "名詞",
+      "definition": "城市名；日本 嘅首都；係日本乃至東亞政治、經濟、文化、交通等眾多領域嘅樞紐。古稱江户",
+      "register": "written"
+    },
+    {
+      "word": "司法",
+      "pos": "名詞",
+      "definition": "裁判、解釋法律；關於法院嘅嘢；司法覆核",
+      "register": "written"
+    },
+    {
+      "word": "戰鬥機",
+      "pos": "名詞",
+      "definition": "負責同其他飛機空戰嘅軍用飛機",
+      "register": "written"
+    },
+    {
+      "word": "酒店",
+      "pos": "名詞",
+      "definition": "有房租俾人作短暫住宿嘅地方；同旅館 比，價錢貴啲，設備好啲，而且服務多啲；五星級酒店",
+      "register": "written"
+    },
+    {
+      "word": "性格",
+      "pos": "名詞",
+      "definition": "待人處事嘅偏好；或者可以理解做內在嘅優點同缺點，可以影響一個人嘅喜好同埋言行，例如開朗嘅人鍾意同",
+      "register": "written"
+    },
+    {
+      "word": "影片",
+      "pos": "名詞",
+      "definition": "影像訊號，指以電子方式重現嘅各種連續影像嘅訊號；音樂影片",
+      "register": "written"
+    },
+    {
+      "word": "手指",
+      "pos": "名詞",
+      "definition": "人或者動物手 掌最尾嘅部分；你用手指摸下塊布",
+      "register": "written"
+    },
+    {
+      "word": "司令",
+      "pos": "名詞",
+      "definition": "負責指揮、落命令嘅官員；總司令",
+      "register": "written"
+    },
+    {
+      "word": "構造",
+      "pos": "名詞",
+      "definition": "一樣物嘢內裏嘅結構同組成嘅部份；個機械人嘅構造係點㗎？",
+      "register": "written"
+    },
+    {
+      "word": "總體",
+      "pos": "名詞",
+      "definition": "全部；總括；總體國家安全觀",
+      "register": "written"
+    },
+    {
+      "word": "場所",
+      "pos": "名詞",
+      "definition": "活動嘅地方、地點、處所；公共場所",
+      "register": "written"
+    },
+    {
+      "word": "網上",
+      "pos": "名詞",
+      "definition": "互聯網、網絡 上；網上有唔少謠言，唔好輕信",
+      "register": "written"
+    },
+    {
+      "word": "看法",
+      "pos": "名詞",
+      "definition": "諗法；對一件事點諗；觀點；你對呢件事嘅睇法係？",
+      "register": "written"
+    },
+    {
+      "word": "房間",
+      "pos": "名詞",
+      "definition": "建築物入面俾人居住或者用嚟放嘢嘅空間；一個單位入面嘅小間隔；呢個房間佈置得好精美",
+      "register": "written"
+    },
+    {
+      "word": "職位",
+      "pos": "名詞",
+      "definition": "工作崗位；今次招聘日將提供五百個職位",
+      "register": "written"
+    },
+    {
+      "word": "丘陵",
+      "pos": "名詞",
+      "definition": "高低起伏嘅地形，特別指唔夠山嶽 咁高、由多座山仔連綿形成嘅地形；連綿嘅丘陵上有好多座風車，形成壯",
+      "register": "written"
+    },
+    {
+      "word": "正門",
+      "pos": "名詞",
+      "definition": "一座或者一組建築物最大、主要嘅出入口；喺大學正門集合啦！",
+      "register": "written"
+    },
+    {
+      "word": "政黨",
+      "pos": "名詞",
+      "definition": "促進或者保存特定政治思想或者利益板塊而產生嘅政治團體；在野政黨",
+      "register": "written"
+    },
+    {
+      "word": "指標",
+      "pos": "名詞",
+      "definition": "用嚟標明方向、定點、數量等等數值嘅標示；生產嘅指標",
+      "register": "written"
+    },
+    {
+      "word": "董事會",
+      "pos": "名詞",
+      "definition": "公司 最高嘅管治組織，由多名董事 組成",
+      "register": "written"
+    },
+    {
+      "word": "市區",
+      "pos": "名詞",
+      "definition": "城市嘅區域；通常係熱鬧嘅核心地帶；市區重建",
+      "register": "written"
+    },
+    {
+      "word": "縣市",
+      "pos": "名詞",
+      "definition": "縣 同市 嘅合稱；南部縣市",
+      "register": "written"
+    },
+    {
+      "word": "爸爸",
+      "pos": "名詞",
+      "definition": "父親；父母入面男性嘅一方；爸爸返工好忙",
+      "register": "written"
+    },
+    {
+      "word": "輻射",
+      "pos": "名詞",
+      "definition": "一種傳遞或散發能量 嘅方式，以波 或粒子 嘅形式穿過空間或介質嚟傳遞或散發能量；喺一般人認知中，",
+      "register": "written"
+    },
+    {
+      "word": "兵力",
+      "pos": "名詞",
+      "definition": "軍隊嘅力量；可以動員嘅士兵、兵器嘅質素、數量等綜合力量；佢哋兵力唔夠，我哋可以集中優勢兵力打低佢",
+      "register": "written"
+    },
+    {
+      "word": "雜誌",
+      "pos": "名詞",
+      "definition": "定期嘅連續刊物，集合咗好多文章，介乎書 同報紙 之間；科技雜誌",
+      "register": "written"
+    },
+    {
+      "word": "總督",
+      "pos": "名詞",
+      "definition": "代表君主治理地方嘅最高級官吏；兩廣總督",
+      "register": "written"
+    },
+    {
+      "word": "效率",
+      "pos": "名詞",
+      "definition": "做嘢嘅快慢；提高行政效率",
+      "register": "written"
+    },
+    {
+      "word": "局部",
+      "pos": "名詞",
+      "definition": "整體之中嘅一部份；局部麻醉",
+      "register": "written"
+    },
+    {
+      "word": "談話",
+      "pos": "名詞",
+      "definition": "通常指政治家或者官員嘅討論、對話；拒絕透露談話內容",
+      "register": "written"
+    },
+    {
+      "word": "景點",
+      "pos": "名詞",
+      "definition": "遊客熱門遊覽到訪嘅地方；可以觀賞到風景嘅地方；旅遊景點",
+      "register": "written"
+    },
+    {
+      "word": "木材",
+      "pos": "名詞",
+      "definition": "用於生產嘅樹木材料；木材業",
+      "register": "written"
+    },
+    {
+      "word": "當前",
+      "pos": "名詞",
+      "definition": "目前；而家；當前形勢",
+      "register": "written"
+    },
+    {
+      "word": "靈魂",
+      "pos": "名詞",
+      "definition": "概念上控制生物意識、性格嘅載體，係一樣唔受現實影響，永遠存在嘅嘢；靈魂出竅",
+      "register": "written"
+    },
+    {
+      "word": "選手",
+      "pos": "名詞",
+      "definition": "參加比賽嘅代表者；參賽選手",
+      "register": "written"
+    },
+    {
+      "word": "主義",
+      "pos": "名詞",
+      "definition": "理念、思想；通常有一套比較完整嘅原則，被認可以應用於各情況嘅理念；個人主義",
+      "register": "written"
+    },
+    {
+      "word": "將士",
+      "pos": "名詞",
+      "definition": "軍隊入面嘅人",
+      "register": "written"
+    },
+    {
+      "word": "結論",
+      "pos": "名詞",
+      "definition": "討論或研究一個議題之後，最後嘅結果同埋總結；委員會傾咗五個鐘，終於有結論",
+      "register": "written"
+    },
+    {
+      "word": "密度",
+      "pos": "名詞",
+      "definition": "形容一樣嘢有幾密集、幾逼、相隔幾遠，物理學上通常表示做質量同佔用空間嘅比；人口密度",
+      "register": "written"
+    },
+    {
+      "word": "曹操",
+      "pos": "名詞",
+      "definition": "中國三國時期嘅歷史人物",
+      "register": "written"
+    },
+    {
+      "word": "軌道",
+      "pos": "名詞",
+      "definition": "俾火車、電車等行駛嘅路軌；火車軌道",
+      "register": "written"
+    },
+    {
+      "word": "個體",
+      "pos": "名詞",
+      "definition": "獨立、互不從屬嘅人或物件",
+      "register": "written"
+    },
+    {
+      "word": "姑姑",
+      "pos": "名詞",
+      "definition": "細路仔對陽具嘅叫法",
+      "register": "written"
+    },
+    {
+      "word": "決心",
+      "pos": "名詞",
+      "definition": "堅定噉選擇或者決定做一啲嘢嘅志向；下定決心，努力學習",
+      "register": "written"
+    },
+    {
+      "word": "高手",
+      "pos": "名詞",
+      "definition": "喺某方面才藝好高超嘅人；象棋高手",
+      "register": "written"
+    },
+    {
+      "word": "草原",
+      "pos": "名詞",
+      "definition": "生滿草、廣闊、平坦嘅地方；綠油油嘅草原",
+      "register": "written"
+    },
+    {
+      "word": "出入",
+      "pos": "名詞",
+      "definition": "唔同；差異；唔一致嘅地方；實際嚟睇演唱會嘅人數同報紙上面所寫嘅有啲出入",
+      "register": "written"
+    },
+    {
+      "word": "品德",
+      "pos": "名詞",
+      "definition": "一個人自己對道德嘅標準；品德教育",
+      "register": "written"
+    },
+    {
+      "word": "教主",
+      "pos": "名詞",
+      "definition": "宗教、教派嘅創始人或者首領；喺小説《倚天屠龍記》入面，主角張無忌做咗明教教主",
+      "register": "written"
+    },
+    {
+      "word": "老爺",
+      "pos": "名詞",
+      "definition": "老公嘅阿爸；丈夫嘅阿爸；家公；家翁；我老爺記性唔係太好",
+      "register": "written"
+    },
+    {
+      "word": "共和國",
+      "pos": "名詞",
+      "definition": "由民選代表組成嘅政府治理嘅國家",
+      "register": "written"
+    },
+    {
+      "word": "人群",
+      "pos": "名詞",
+      "definition": "同一個公眾地方偶然或者因共同目的聚集嘅人；人群管制",
+      "register": "written"
+    },
+    {
+      "word": "專題",
+      "pos": "名詞",
+      "definition": "研究討論嗰陣特定嘅主題；專題討論",
+      "register": "written"
+    },
+    {
+      "word": "差別",
+      "pos": "名詞",
+      "definition": "唔同嘅地方，兩者獨特嘅地方；呢兩本詞典有好大嘅差別",
+      "register": "written"
+    },
+    {
+      "word": "外資",
+      "pos": "名詞",
+      "definition": "外國嚟嘅資金 或者資本；外資公司",
+      "register": "written"
+    },
+    {
+      "word": "地點",
+      "pos": "名詞",
+      "definition": "一件事發生嘅地方或位置；呢間酒店係會議嘅理想地點",
+      "register": "written"
+    },
+    {
+      "word": "領土",
+      "pos": "名詞",
+      "definition": "一個主權所管轄嘅地域範圍，包括陸地、領空、水域同底土；領土完整",
+      "register": "written"
+    },
+    {
+      "word": "傾向",
+      "pos": "名詞",
+      "definition": "事物發展嘅趨勢；公司開始有衰落嘅傾向",
+      "register": "written"
+    },
+    {
+      "word": "英文",
+      "pos": "名詞",
+      "definition": "英國、美國 等國嘅主要語言、亦都係好多地方嘅人用嚟溝通嘅共通語，用拉丁字母書寫；喺香港，英文係法",
+      "register": "written"
+    },
+    {
+      "word": "頻率",
+      "pos": "名詞",
+      "definition": "喺一段時間之內某件事發生嘅次數；火山附近嘅地震頻率非常之高",
+      "register": "written"
+    },
+    {
+      "word": "病毒",
+      "pos": "名詞",
+      "definition": "一種靠寄生 生存嘅生命體，透過喺生物細胞入面自我複製，從而引起疾病，例如愛滋、流感 等；由病毒引",
+      "register": "written"
+    },
+    {
+      "word": "佈局",
+      "pos": "名詞",
+      "definition": "安排、規劃；完美嘅佈局",
+      "register": "written"
+    },
+    {
+      "word": "黑色",
+      "pos": "名詞",
+      "definition": "顏色；墨汁 嘅顏色；吸收晒可見光線嘅顏色；佢日日都著黑色衫，覺得噉樣好型",
+      "register": "written"
+    },
+    {
+      "word": "言語",
+      "pos": "名詞",
+      "definition": "口述 所表達嘅嘢；言語治療",
+      "register": "written"
+    },
+    {
+      "word": "軍閥",
+      "pos": "名詞",
+      "definition": "以軍事力量統治某地區，擁兵自重嘅軍人",
+      "register": "written"
+    },
+    {
+      "word": "荷蘭",
+      "pos": "名詞",
+      "definition": "國家名；位於歐洲 西北部；首都係阿姆斯特丹。國際法院位於荷蘭嘅海牙；梵高係荷蘭畫家",
+      "register": "written"
+    },
+    {
+      "word": "洛陽",
+      "pos": "名詞",
+      "definition": "城市名；位於中國河南 省",
+      "register": "written"
+    },
+    {
+      "word": "特產",
+      "pos": "名詞",
+      "definition": "某地方獨有或特別出名嘅產品；蠔係呢區嘅特產",
+      "register": "written"
+    },
+    {
+      "word": "陛下",
+      "pos": "名詞",
+      "definition": "對君主如皇帝、女皇、國王、女王嘅尊稱；女皇陛下",
+      "register": "written"
+    },
+    {
+      "word": "週期",
+      "pos": "名詞",
+      "definition": "回復返去原本狀態嘅時間；經濟週期",
+      "register": "written"
+    },
+    {
+      "word": "軍官",
+      "pos": "名詞",
+      "definition": "負責管理軍隊嘅人員統稱，可以喺前線做指揮，或者係幕後制定策略；英國軍官",
+      "register": "written"
+    },
+    {
+      "word": "實驗室",
+      "pos": "名詞",
+      "definition": "用嚟做實驗 嘅地方，多數會有專業嘅儀器同安全設施；入實驗室撳緊急掣",
+      "register": "written"
+    },
+    {
+      "word": "崗位",
+      "pos": "名詞",
+      "definition": "職責；職位；旺季就到，大家要緊守崗位",
+      "register": "written"
+    },
+    {
+      "word": "城鄉",
+      "pos": "名詞",
+      "definition": "城市同鄉村；城鄉差異",
+      "register": "written"
+    },
+    {
+      "word": "宇宙",
+      "pos": "名詞",
+      "definition": "包含所有時間、空間、物質同能量嘅整體；裏面有好多好多唔同嘅星系，地球就係其中一個星球；宇宙奇觀",
+      "register": "written"
+    },
+    {
+      "word": "法院",
+      "pos": "名詞",
+      "definition": "司法機構執行佢哋司法權嘅地方，可以喺嗰度進行審訊",
+      "register": "written"
+    },
+    {
+      "word": "指數",
+      "pos": "名詞",
+      "definition": "乘數 之中自乘嘅次數；將一啲感覺、概念量化表示出嚟嘅數字；將多種數據夾埋一齊再計一個簡化嘅數值",
+      "register": "written"
+    },
+    {
+      "word": "當中",
+      "pos": "名詞",
+      "definition": "響好多樣嘢之中；喺咁多樣興趣當中，佢最鍾意踢波",
+      "register": "written"
+    },
+    {
+      "word": "詔書",
+      "pos": "名詞",
+      "definition": "皇帝向臣民頒佈嘅書面公告或者命令",
+      "register": "written"
+    },
+    {
+      "word": "原子",
+      "pos": "名詞",
+      "definition": "組成一切物質最基本嘅嘢，並以一般化學 反應唔能夠進一步分解為止；由質子、中子 同電子 三種次原子",
+      "register": "written"
+    },
+    {
+      "word": "照片",
+      "pos": "名詞",
+      "definition": "用嚟儲存人、景物當下一刻狀態嘅工具；學生照片",
+      "register": "written"
+    },
+    {
+      "word": "胸口",
+      "pos": "名詞",
+      "definition": "即係人嘅胸 中間；佢胸口有個紋身",
+      "register": "written"
+    },
+    {
+      "word": "民政",
+      "pos": "名詞",
+      "definition": "民生事務；民政機關",
+      "register": "written"
+    },
+    {
+      "word": "犧牲",
+      "pos": "名詞",
+      "definition": "祭祀用嘅牲畜；為咗某種目的而放棄嘅利益",
+      "register": "written"
+    },
+    {
+      "word": "婆婆",
+      "pos": "名詞",
+      "definition": "媽媽 嘅媽媽；外婆；對老年女性嘅稱呼",
+      "register": "written"
+    },
+    {
+      "word": "身後",
+      "pos": "名詞",
+      "definition": "身體後面；喂，你身後有人",
+      "register": "written"
+    },
+    {
+      "word": "佈置",
+      "pos": "名詞",
+      "definition": "空間入面，物件同裝飾嘅擺放方式；間房嘅佈置",
+      "register": "written"
+    },
+    {
+      "word": "一身",
+      "pos": "名詞",
+      "definition": "單獨一個人或者一樣嘢；三千寵愛在一身",
+      "register": "written"
+    },
+    {
+      "word": "障礙",
+      "pos": "名詞",
+      "definition": "令人好難達成目標嘅嘢；視覺障礙",
+      "register": "written"
+    },
+    {
+      "word": "神色",
+      "pos": "名詞",
+      "definition": "反映心境嘅眼神、面色；神色自若",
+      "register": "written"
+    },
+    {
+      "word": "簽署",
+      "pos": "名詞",
+      "definition": "正式簽名；家長簽署",
+      "register": "written"
+    },
+    {
+      "word": "基督教",
+      "pos": "名詞",
+      "definition": "信奉上帝、以《聖經》為經典、基於耶穌基督 事蹟及教誨嘅宗教嘅統稱；主要宗派有天主教、東正教 同埋",
+      "register": "written"
+    },
+    {
+      "word": "大廳",
+      "pos": "名詞",
+      "definition": "客廳或者飯廳，屋企裏面用嚟食飯同招待客人嘅地方；唔使驚，阿嫲響大廳",
+      "register": "written"
+    },
+    {
+      "word": "歷代",
+      "pos": "名詞",
+      "definition": "以前嘅每一代嘅合稱；係一啲有咁上下歷史，又可以順序咁分到唔同世代嘅嘢先有嘅；歷朝歷代",
+      "register": "written"
+    },
+    {
+      "word": "排名",
+      "pos": "名詞",
+      "definition": "名稱嘅排列順序，通常會按照成績、結果等而定；佢成為網球男單世界排名第一嘅選手",
+      "register": "written"
+    },
+    {
+      "word": "目錄",
+      "pos": "名詞",
+      "definition": "陳列項目標題或者名稱嘅清單；產品目錄",
+      "register": "written"
+    },
+    {
+      "word": "倫敦",
+      "pos": "名詞",
+      "definition": "城市名；位於英國 東南部，座落泰晤士河 兩岸，係英國同英格蘭 嘅首都",
+      "register": "written"
+    },
+    {
+      "word": "長老",
+      "pos": "名詞",
+      "definition": "群體中輩份最高嘅權威",
+      "register": "written"
+    },
+    {
+      "word": "住房",
+      "pos": "名詞",
+      "definition": "房屋；住宅；呢個字喺香港甚少使用",
+      "register": "written"
+    },
+    {
+      "word": "球隊",
+      "pos": "名詞",
+      "definition": "參與球類運動嘅隊伍；由球員組成嘅隊伍；球隊而家要招多啲新血",
+      "register": "written"
+    },
+    {
+      "word": "能源",
+      "pos": "名詞",
+      "definition": "產生能量 嘅物質，一般指燃料、太陽能、水力、電力、食物 等等；再生能源",
+      "register": "written"
+    },
+    {
+      "word": "旅行社",
+      "pos": "名詞",
+      "definition": "幫客户安排旅行 行程嘅公司，通常都會舉辦旅行團；一間好推薦嘅旅行社",
+      "register": "written"
+    },
+    {
+      "word": "昨日",
+      "pos": "名詞",
+      "definition": "琴日；琴日去咗博物館",
+      "register": "written"
+    },
+    {
+      "word": "思維",
+      "pos": "名詞",
+      "definition": "諗嘢嘅方式同過程；思維模式",
+      "register": "written"
+    },
+    {
+      "word": "好處",
+      "pos": "名詞",
+      "definition": "令人、令事物有得益嘅地方；戒煙有咩好處？",
+      "register": "written"
+    },
+    {
+      "word": "夫妻",
+      "pos": "名詞",
+      "definition": "丈夫 同妻子；夫妻檔",
+      "register": "written"
+    },
+    {
+      "word": "大夫",
+      "pos": "名詞",
+      "definition": "醫生 舊時嘅講法",
+      "register": "written"
+    },
+    {
+      "word": "武林",
+      "pos": "名詞",
+      "definition": "武俠 嘅世界；武林高手",
+      "register": "written"
+    },
+    {
+      "word": "投資者",
+      "pos": "名詞",
+      "definition": "投資 嘅人；銀行嘅表現令投資者失去信心",
+      "register": "written"
+    },
+    {
+      "word": "差異",
+      "pos": "名詞",
+      "definition": "分別，唔同嘅地方；明顯差異",
+      "register": "written"
+    },
+    {
+      "word": "城鎮",
+      "pos": "名詞",
+      "definition": "市民 居住、工作嘅地方，細過城市 但大過鄉村；呢個城鎮近幾年發展得唔錯",
+      "register": "written"
+    },
+    {
+      "word": "當局",
+      "pos": "名詞",
+      "definition": "政府、政府性組織或者相關政府部門；衞生當局",
+      "register": "written"
+    },
+    {
+      "word": "沙漠",
+      "pos": "名詞",
+      "definition": "一種地形；地質以沙 為主嘅荒漠，非常之乾旱，一般植物 都生存唔到，當中有水同植物地區係綠洲；咩國",
+      "register": "written"
+    },
+    {
+      "word": "青島",
+      "pos": "名詞",
+      "definition": "城市名；係中國山東 省嘅一個沿海城市",
+      "register": "written"
+    },
+    {
+      "word": "節目",
+      "pos": "名詞",
+      "definition": "帶有慶祝或推廣意義嘅活動；一系列文化節目",
+      "register": "written"
+    },
+    {
+      "word": "效益",
+      "pos": "名詞",
+      "definition": "效果、益處；成本效益",
+      "register": "written"
+    },
+    {
+      "word": "物資",
+      "pos": "名詞",
+      "definition": "通常指有用、有利用價值嘅物件或資源；急救物資",
+      "register": "written"
+    },
+    {
+      "word": "內地",
+      "pos": "名詞",
+      "definition": "相對於香港澳門#，對中國大陸 嘅稱呼；相對於沿海或邊疆地區，對內陸地區嘅稱呼",
+      "register": "written"
+    },
+    {
+      "word": "宮女",
+      "pos": "名詞",
+      "definition": "服侍君主同皇室成員嘅女性",
+      "register": "written"
+    },
+    {
+      "word": "福建",
+      "pos": "名詞",
+      "definition": "地區名；位於中國 東南部沿海嘅省份；省會係福州；簡稱閩；福建人",
+      "register": "written"
+    },
+    {
+      "word": "戲劇",
+      "pos": "名詞",
+      "definition": "一種表演藝術；表演者會喺舞台上面，根據編寫好嘅劇本演繹故事，表演畀觀眾睇；演舞台戲劇",
+      "register": "written"
+    },
+    {
+      "word": "策略",
+      "pos": "名詞",
+      "definition": "計劃；預先諗定嘅一套行動方式；我哋嘅策略就係穩守突擊",
+      "register": "written"
+    },
+    {
+      "word": "中期",
+      "pos": "名詞",
+      "definition": "中間嘅階段；十九世紀中期",
+      "register": "written"
+    },
+    {
+      "word": "普查",
+      "pos": "名詞",
+      "definition": "普遍、全面嘅點算或者調查；人口普查",
+      "register": "written"
+    },
+    {
+      "word": "屍體",
+      "pos": "名詞",
+      "definition": "已死動物嘅軀體",
+      "register": "written"
+    },
+    {
+      "word": "局長",
+      "pos": "名詞",
+      "definition": "部門 嘅首長；教育局局長",
+      "register": "written"
+    },
+    {
+      "word": "模樣",
+      "pos": "名詞",
+      "definition": "即係樣；外貌；你咁嘅樣睇落好乞人憎",
+      "register": "written"
+    },
+    {
+      "word": "口味",
+      "pos": "名詞",
+      "definition": "對食物嘅偏好；重口味",
+      "register": "written"
+    },
+    {
+      "word": "妹妹",
+      "pos": "名詞",
+      "definition": "女性生殖器嘅俗稱",
+      "register": "written"
+    },
+    {
+      "word": "請求",
+      "pos": "名詞",
+      "definition": "向某人乞求，希望對方會做嘅事；可唔可以答應我呢個請求？",
+      "register": "written"
+    },
+    {
+      "word": "日前",
+      "pos": "名詞",
+      "definition": "近呢幾日；之前幾日入面；日前特首訪問華盛頓",
+      "register": "written"
+    },
+    {
+      "word": "上下",
+      "pos": "名詞",
+      "definition": "上升、下降 嘅方向；上下起伏",
+      "register": "written"
+    },
+    {
+      "word": "漢子",
+      "pos": "名詞",
+      "definition": "負責任、硬朗嘅男子；真漢子",
+      "register": "written"
+    },
+    {
+      "word": "耳朵",
+      "pos": "名詞",
+      "definition": "聽覺器官，多數指露喺外面嘅部分；豎起耳朵",
+      "register": "written"
+    },
+    {
+      "word": "水面",
+      "pos": "名詞",
+      "definition": "水 嘅表面；只要係由水構成嘅嘢，都可以咁用，例如海洋、湖泊嘅表面都叫水面；浮上水面",
+      "register": "written"
+    },
+    {
+      "word": "鄉村",
+      "pos": "名詞",
+      "definition": "鄉間 嘅村落；鄉村代表",
+      "register": "written"
+    },
+    {
+      "word": "人力",
+      "pos": "名詞",
+      "definition": "機構成員嘅勞動力，例如體力同腦力；人力資源",
+      "register": "written"
+    },
+    {
+      "word": "通道",
+      "pos": "名詞",
+      "definition": "畀人或者其他嘢通過嘅路；走火通道",
+      "register": "written"
+    },
+    {
+      "word": "明星",
+      "pos": "名詞",
+      "definition": "好出名嘅人，通常係演藝人員，例如演員、歌手；樓下好似有明星唱歌，場面好墟冚",
+      "register": "written"
+    },
+    {
+      "word": "主權",
+      "pos": "名詞",
+      "definition": "一個國家管治自身、至高無上嘅權力；主權移交",
+      "register": "written"
+    },
+    {
+      "word": "戰機",
+      "pos": "名詞",
+      "definition": "狹義指戰鬥機，廣義泛指具攻擊力之軍機；決定勝負嘅關鍵時刻",
+      "register": "written"
+    },
+    {
+      "word": "老子",
+      "pos": "名詞",
+      "definition": "歷史人物；春秋 時代嘅哲學家，後人奉為道家 同道教 始祖，神格化為「太上老君」；書名，即《道德經",
+      "register": "written"
+    },
+    {
+      "word": "車程",
+      "pos": "名詞",
+      "definition": "以陸上交通工具嘅行走速度嚟估算嘅路程、所需時間；搭火車由沙田去九龍塘，車程大概要十分鐘",
+      "register": "written"
+    },
+    {
+      "word": "效應",
+      "pos": "名詞",
+      "definition": "因為某啲嘢而導致 嘅現象；温室效應",
+      "register": "written"
+    },
+    {
+      "word": "宮殿",
+      "pos": "名詞",
+      "definition": "皇室、貴族或者宗教領袖所居住嘅豪華建築",
       "register": "written"
     }
   ]

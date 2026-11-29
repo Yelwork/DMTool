@@ -16,7 +16,8 @@ import sys
 from collections import OrderedDict
 from pathlib import Path
 
-ALLOWED_POS = {"名詞", "動詞", "形容詞", "副詞"}
+# 隱藏詞／提示詞／遊戲詞庫：只用名詞
+ALLOWED_POS = {"名詞"}
 EXCLUDED_LABELS = {"文言", "古語", "粗俗", "忌諱", "專有名詞", "人名"}
 GENERIC_ALIASES = {"東西", "地方", "時候", "事情", "意思"}
 SYNONYM_PATTERN = re.compile(
@@ -77,9 +78,9 @@ def is_valid_game_word(word: str, pos: str, label: str) -> bool:
 
 def check_target_candidate(word: str, pos: str, label: str) -> bool:
     is_hk_flavor = ("香港" in label) or ("口語" in label)
-    is_noun_or_verb = ("名詞" in pos) or ("動詞" in pos)
+    is_noun = "名詞" in pos
     good_length = 2 <= len(word) <= 3
-    return bool(is_hk_flavor and is_noun_or_verb and good_length)
+    return bool(is_hk_flavor and is_noun and good_length)
 
 
 def main() -> int:
