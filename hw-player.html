@@ -15,7 +15,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw19"></script>
+  <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
+  <script src="./js/local-rtdb.js?v=20261129-hw20"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw20"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -164,9 +166,24 @@
       messagingSenderId: "7240565044",
       appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
     };
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    let db = firebase.database();
+    let db = null;
     let usingLocalFallback = false;
+    function initFirebaseOrLocal() {
+      try {
+        if (typeof firebase !== 'undefined' && firebase.app) {
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          db = firebase.database();
+          return 'cloud';
+        }
+      } catch (e) {
+        console.warn('Firebase init failed', e);
+      }
+      return null;
+    }
+    if (!initFirebaseOrLocal()) {
+      // CDN 被擋／未載入：稍後 ensureFirebaseAuth 會裝本機 shim
+      usingLocalFallback = true;
+    }
 
     if (typeof HiddenWords === 'undefined' || !HiddenWords.HW) {
       document.getElementById('asset-status').textContent = '腳本載入失敗，請強制重新整理';
@@ -250,10 +267,11 @@
     };
 
     function bindConnectedStatus() {
+      if (!db) return;
       db.ref('.info/connected').on('value', (snap) => {
         const ok = !!snap.val() && authReady;
         const el = document.getElementById('fb-status');
-        const mode = usingLocalFallback ? '本機房' : '已連線';
+        const mode = usingLocalFallback || globalThis.__DMTOOL_LOCAL_RTDB__ ? '本機房' : '已連線';
         el.textContent = !authReady ? '登入中…' : (ok ? `${mode} · ${roomCode || '—'}` : '斷線');
         el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
       });
@@ -263,6 +281,13 @@
     (async function boot() {
       const st = document.getElementById('asset-status');
       try {
+        // Firebase CDN 失敗時頂層唔好 throw；呢度先確保有可用 db
+        if (typeof firebase === 'undefined' || !db) {
+          await HiddenWords.ensureFirebaseAuth(); // 會裝 local-rtdb
+          usingLocalFallback = true;
+          db = firebase.database();
+          bindConnectedStatus();
+        }
         const user = await HiddenWords.ensureFirebaseAuth();
         if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
           usingLocalFallback = true;
