@@ -16,8 +16,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
-  <script src="./js/local-rtdb.js?v=20261129-hw21"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw21"></script>
+  <script src="./js/local-rtdb.js?v=20261129-hw22"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw22"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -1055,16 +1055,21 @@
         const preferRankings = !!(HW.puzzle?.target_word &&
           HiddenWords.normalizeText(HW.puzzle.target_word) ===
             HiddenWords.normalizeText(HiddenWords.canonicalize(secret)));
-        // 長開 embedding：每次計分都走語意模型（未載入會先等 ensureEmbedder）
+        // 長開 embedding；CDN 失敗就退回釋義／字面計分，唔阻提示
         document.getElementById('hint-status').textContent = '語意計分中…';
         if (!HW.embedder) {
-          await HiddenWords.ensureEmbedder((m) => {
-            document.getElementById('hint-status').textContent = m;
-          });
+          try {
+            await HiddenWords.ensureEmbedder((m) => {
+              document.getElementById('hint-status').textContent = m;
+            });
+          } catch (embedErr) {
+            console.warn('embedder unavailable', embedErr);
+            document.getElementById('hint-status').textContent = 'Embedding 不可用，改用釋義計分…';
+          }
         }
         const scored = await HiddenWords.scoreSimilarity(text, secret, {
           preferRankings,
-          preferEmbed: true,
+          preferEmbed: !!HW.embedder,
           onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
         const percent = Math.round(scored.percent || 0);
