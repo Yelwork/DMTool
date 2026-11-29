@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw12"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw13"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -240,13 +240,20 @@
       try {
         await Promise.all([
           HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json'),
+          HiddenWords.loadLexicon(
+            './data/hidden-words/seed_words.csv',
+            './data/hidden-words/seed_aliases.csv',
+          ),
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => null),
           HiddenWords.loadPuzzle('./data/hidden-words/puzzles/latest.json').catch(() => null),
         ]);
         assetsReady = true;
-        st.textContent = '詞庫就緒（粵語名詞）';
+        const nLex = HiddenWords.HW.lexicon?.size || 0;
+        st.textContent = `詞庫就緒（${nLex} 詞 · 釋義計分）`;
         st.className = 'text-xs text-emerald-400';
         if (joined) render();
+        // 背景預熱 embedding（失敗無妨）
+        HiddenWords.ensureEmbedder(() => {}).catch(() => {});
       } catch (e) {
         st.textContent = '詞庫失敗：' + e.message;
         st.className = 'text-xs text-rose-400';
@@ -945,12 +952,17 @@
       scoringBusy = true; render();
       try {
         const preferRankings = !!(HW.puzzle?.target_word &&
-          HiddenWords.normalizeText(HW.puzzle.target_word) === HiddenWords.normalizeText(secret));
+          HiddenWords.normalizeText(HW.puzzle.target_word) ===
+            HiddenWords.normalizeText(HiddenWords.canonicalize(secret)));
         const scored = await HiddenWords.scoreSimilarity(text, secret, {
           preferRankings,
-          preferEmbed: false,
+          // 有預熱模型就用；未載入則靠釋義／culture，唔阻遊戲
+          preferEmbed: !!HW.embedder,
+          onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
         const percent = Math.round(scored.percent || 0);
+        document.getElementById('hint-status').textContent =
+          `計分：${percent}%（${scored.mode || '?'}）`;
         const hintId = 'h_' + Date.now();
         const best = Math.max(Number(raw?.bestHintPercent) || 0, percent);
         const bestText = percent >= (Number(raw?.bestHintPercent) || 0) ? (scored.display || text) : (raw?.bestHintText || text);
