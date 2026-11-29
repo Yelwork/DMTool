@@ -683,7 +683,7 @@
       document.getElementById('btn-hint').disabled = !canHint || scoringBusy;
       document.getElementById('hint-input').disabled = !canHint || scoringBusy;
       document.getElementById('hint-status').textContent = canHint
-        ? `15 分鐘內最多 10 個書面名詞（1–4 字）。≥${TARGET}% 即停並開猜；滿 10 個未達標則保留最高分線索開猜。`
+        ? `最多 ${MAX_HINTS} 個書面名詞（1–4 字）。≥${TARGET}% 即停並開猜；滿 ${MAX_HINTS} 個仍未達標 → 出題者 −1 分，並用最高分線索開猜。`
         : '';
 
       // guess UI — not for hinter
@@ -1281,18 +1281,19 @@
     }
 
     async function openGuessing(opts = {}) {
-      const best = Number(raw?.bestHintPercent) || 0;
-      const bestText = raw?.bestHintText || null;
+      const snap = (await ref().once('value')).val() || raw || {};
+      const best = Number(snap.bestHintPercent) || 0;
+      const bestText = snap.bestHintText || null;
       const finalClue = opts.keepBest && bestText
         ? { text: bestText, percent: best }
         : (best >= TARGET ? null : (bestText ? { text: bestText, percent: best } : null));
       // 開猜前確保每位在場玩家有皮斯欄（避免斷線被清走後用唔到）
-      const ids = Object.keys(raw?.players || {});
-      const pieces = { ...(raw?.pieces || {}) };
+      const ids = Object.keys(snap.players || {});
+      const pieces = { ...(snap.pieces || {}) };
       ids.forEach((id) => {
         if (pieces[id] == null) pieces[id] = START_PIECES;
       });
-      await ref().update({
+      const updates = {
         phase: 'guessing',
         guessMap: {},
         pieces,
@@ -1302,9 +1303,27 @@
         guessDeadline: Date.now() + GUESS_SECS * 1000,
         hintDeadline: null,
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
-      });
+      };
+      // 滿 10 個提示仍未達 95%：出題者 −1 分（× 大回合倍率）
+      if (opts.hintCapPenalty) {
+        const hid = snap.hinterId || (HiddenWords.asArray(snap.turnOrder).map(String)[Number(snap.turnIndex) || 0]);
+        const m = HiddenWords.scoreMultiplier(snap.bigRound || 1);
+        const penalty = 1 * m;
+        const scores = { ...(snap.scores || {}) };
+        if (hid) scores[hid] = (Number(scores[hid]) || 0) - penalty;
+        updates.scores = scores;
+        updates.lastHintCapPenalty = { hinterId: hid || null, points: penalty, at: Date.now() };
+      } else {
+        updates.lastHintCapPenalty = null;
+      }
+      await ref().update(updates);
       await ref().child('guessMap').set({});
       localPieceUsed = false;
+      if (opts.hintCapPenalty) {
+        const pts = updates.lastHintCapPenalty?.points || 1;
+        document.getElementById('hint-status').textContent =
+          `已用盡 ${MAX_HINTS} 個提示仍未達 ${TARGET}%：出題者 −${pts} 分，進入猜題`;
+      }
     }
 
     window.submitHint = async () => {
@@ -1319,7 +1338,12 @@
         alert('提示詞請用 1–4 個漢字書面名詞');
         return;
       }
-      if ((state.hintCount || 0) >= MAX_HINTS) return;
+      // 用寫入前快照計數，避免 listener 已更新 state 再 +1 導致第 9 個就開猜
+      const countBefore = Number(state.hintCount) || 0;
+      if (countBefore >= MAX_HINTS) {
+        alert(`已達上限 ${MAX_HINTS} 個提示`);
+        return;
+      }
       await maybeLoadLocalSecret();
       const secret = activeSecret();
       if (!secret) {
@@ -1354,18 +1378,19 @@
         });
         const percent = Math.round(scored.percent || 0);
         document.getElementById('hint-status').textContent =
-          `計分：${percent}%（${scored.mode || '?'}）`;
-        const hintId = 'h_' + Date.now();
-        const best = Math.max(Number(raw?.bestHintPercent) || 0, percent);
-        const bestText = percent >= (Number(raw?.bestHintPercent) || 0) ? (scored.display || text) : (raw?.bestHintText || text);
-        await ref().child('hints/' + hintId).set({
+          `計分：${percent}%（${scored.mode || '?'}）· 第 ${countBefore + 1}/${MAX_HINTS} 個`;
+        const hintRef = ref().child('hints').push();
+        const bestBefore = Number(raw?.bestHintPercent) || 0;
+        const best = Math.max(bestBefore, percent);
+        const bestText = percent >= bestBefore ? (scored.display || text) : (raw?.bestHintText || text);
+        await hintRef.set({
           text, display: scored.display || text, percent,
           rank: scored.rank ?? null, mode: scored.mode || 'fallback',
           by: playerId, at: firebase.database.ServerValue.TIMESTAMP,
         });
         await ref().update({
           bestHintPercent: best,
-          bestHintText: best >= (Number(raw?.bestHintPercent) || 0) ? (scored.display || text) : (raw?.bestHintText || null),
+          bestHintText: bestText,
           updatedAt: firebase.database.ServerValue.TIMESTAMP,
         });
         document.getElementById('hint-input').value = '';
@@ -1374,9 +1399,10 @@
           await openGuessing({ keepBest: false });
           return;
         }
-        const newCount = (state.hintCount || 0) + 1;
+        const newCount = countBefore + 1;
         if (newCount >= MAX_HINTS) {
-          await openGuessing({ keepBest: true });
+          // 第 10 個仍未達標：扣出題者 1 分，保留最高線索開猜
+          await openGuessing({ keepBest: true, hintCapPenalty: true });
         }
       } catch (e) {
         alert('計分失敗：' + e.message);
