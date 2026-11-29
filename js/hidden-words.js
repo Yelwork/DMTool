@@ -516,6 +516,55 @@
   }
 
   /**
+   * 品牌 → 品類聯想（惠康↔超級市場、匯豐↔銀行…）
+   * 合併入 culture 索引，令提示詞↔隱藏詞品牌關係可達 ≥92–96%。
+   */
+  async function loadBrandLinks(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('brand_links ' + res.status);
+    const data = await res.json();
+    return mergeBrandLinks(data);
+  }
+
+  function mergeBrandLinks(data) {
+    if (!data?.brands) return HW.culture;
+    if (!HW.culture?.byNorm) {
+      HW.culture = { raw: { edges: [], by_pair: {}, brands: data.brands }, byNorm: new Map() };
+    }
+    const byNorm = HW.culture.byNorm;
+    const put = (from, to, percent, brand) => {
+      const a = normalizeText(from);
+      const b = normalizeText(to);
+      if (!a || !b || a === b) return;
+      const score = Math.max(0, Math.min(1, Number(percent) / 100));
+      const edge = {
+        from,
+        to,
+        score,
+        percent: Number(percent),
+        tag: 'hk_brand',
+        bidirectional: true,
+        note: `品牌：${brand}↔${to === brand ? from : to}`,
+      };
+      const key = a + '\t' + b;
+      const prev = byNorm.get(key);
+      if (!prev || score > Number(prev.score)) byNorm.set(key, edge);
+    };
+    Object.keys(data.brands).forEach((brand) => {
+      const info = data.brands[brand] || {};
+      const pct = Number(info.percent) || 95;
+      (info.categories || []).forEach((cat) => {
+        if (!cat) return;
+        put(brand, cat, pct, brand);
+        put(cat, brand, pct, brand);
+      });
+    });
+    HW.culture.raw = { ...(HW.culture.raw || {}), brands: data.brands };
+    HW.brandLinks = data;
+    return HW.culture;
+  }
+
+  /**
    * 查稀疏 culture 邊（雙向已展開）。無邊 → null（唔抬權重）。
    */
   function lookupCultureEdge(a, b, culture = HW.culture) {
@@ -1305,6 +1354,8 @@
     setPuzzle,
     loadCultureLinks,
     setCultureLinks,
+    loadBrandLinks,
+    mergeBrandLinks,
     loadHybridIndex,
     loadNeighborIndex,
     lookupNeighborPercent,

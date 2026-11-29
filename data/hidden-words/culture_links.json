@@ -1189,6 +1189,411 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "購物場景：超級市場↔購物"
+    },
+    {
+      "from": "七十一",
+      "to": "超級市場",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：七十一↔超級市場"
+    },
+    {
+      "from": "大家樂",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大家樂↔茶餐廳"
+    },
+    {
+      "from": "大快活",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大快活↔茶餐廳"
+    },
+    {
+      "from": "美心",
+      "to": "茶餐廳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：美心↔茶餐廳"
+    },
+    {
+      "from": "麥當勞",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：麥當勞↔茶餐廳"
+    },
+    {
+      "from": "肯德基",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：肯德基↔茶餐廳"
+    },
+    {
+      "from": "譚仔",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：譚仔↔茶餐廳"
+    },
+    {
+      "from": "星巴克",
+      "to": "咖啡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔咖啡"
+    },
+    {
+      "from": "星巴克",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔茶餐廳"
+    },
+    {
+      "from": "萬寧",
+      "to": "藥品",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥品"
+    },
+    {
+      "from": "萬寧",
+      "to": "醫藥",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔醫藥"
+    },
+    {
+      "from": "萬寧",
+      "to": "藥物",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥物"
+    },
+    {
+      "from": "屈臣氏",
+      "to": "藥品",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥品"
+    },
+    {
+      "from": "屈臣氏",
+      "to": "醫藥",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔醫藥"
+    },
+    {
+      "from": "屈臣氏",
+      "to": "藥物",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥物"
+    },
+    {
+      "from": "匯豐",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔銀行"
+    },
+    {
+      "from": "匯豐",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔信用卡"
+    },
+    {
+      "from": "恒生",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔銀行"
+    },
+    {
+      "from": "恒生",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔信用卡"
+    },
+    {
+      "from": "中銀",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔銀行"
+    },
+    {
+      "from": "中銀",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔信用卡"
+    },
+    {
+      "from": "渣打",
+      "to": "銀行",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔銀行"
+    },
+    {
+      "from": "渣打",
+      "to": "信用卡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔信用卡"
+    },
+    {
+      "from": "國泰",
+      "to": "機場",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰↔機場"
+    },
+    {
+      "from": "國泰航空",
+      "to": "機場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰航空↔機場"
+    },
+    {
+      "from": "迪士尼",
+      "to": "公園",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：迪士尼↔公園"
+    },
+    {
+      "from": "海洋公園",
+      "to": "公園",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：海洋公園↔公園"
+    },
+    {
+      "from": "八達通",
+      "to": "港鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔港鐵"
+    },
+    {
+      "from": "八達通",
+      "to": "電車",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔電車"
+    },
+    {
+      "from": "八達通",
+      "to": "渡輪",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔渡輪"
+    },
+    {
+      "from": "維他奶",
+      "to": "奶茶",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：維他奶↔奶茶"
+    },
+    {
+      "from": "三星",
+      "to": "手機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔手機"
+    },
+    {
+      "from": "三星",
+      "to": "電話",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電話"
+    },
+    {
+      "from": "三星",
+      "to": "電視",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電視"
+    },
+    {
+      "from": "華為",
+      "to": "手機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔手機"
+    },
+    {
+      "from": "華為",
+      "to": "電話",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔電話"
+    },
+    {
+      "from": "小米",
+      "to": "手機",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔手機"
+    },
+    {
+      "from": "小米",
+      "to": "電話",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔電話"
+    },
+    {
+      "from": "豐田",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔汽車"
+    },
+    {
+      "from": "豐田",
+      "to": "的士",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔的士"
+    },
+    {
+      "from": "豐田",
+      "to": "巴士",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔巴士"
+    },
+    {
+      "from": "本田",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：本田↔汽車"
+    },
+    {
+      "from": "日產",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：日產↔汽車"
+    },
+    {
+      "from": "宜家",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：宜家↔超級市場"
+    },
+    {
+      "from": "無印良品",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：無印良品↔超級市場"
     }
   ],
   "by_pair": {
@@ -3531,6 +3936,816 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "購物場景：超級市場↔購物"
+    },
+    "七十一\t超級市場": {
+      "from": "七十一",
+      "to": "超級市場",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：七十一↔超級市場"
+    },
+    "超級市場\t七十一": {
+      "from": "超級市場",
+      "to": "七十一",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：七十一↔超級市場"
+    },
+    "大家樂\t茶餐廳": {
+      "from": "大家樂",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大家樂↔茶餐廳"
+    },
+    "茶餐廳\t大家樂": {
+      "from": "茶餐廳",
+      "to": "大家樂",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大家樂↔茶餐廳"
+    },
+    "大快活\t茶餐廳": {
+      "from": "大快活",
+      "to": "茶餐廳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大快活↔茶餐廳"
+    },
+    "茶餐廳\t大快活": {
+      "from": "茶餐廳",
+      "to": "大快活",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：大快活↔茶餐廳"
+    },
+    "美心\t茶餐廳": {
+      "from": "美心",
+      "to": "茶餐廳",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：美心↔茶餐廳"
+    },
+    "茶餐廳\t美心": {
+      "from": "茶餐廳",
+      "to": "美心",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：美心↔茶餐廳"
+    },
+    "麥當勞\t茶餐廳": {
+      "from": "麥當勞",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：麥當勞↔茶餐廳"
+    },
+    "茶餐廳\t麥當勞": {
+      "from": "茶餐廳",
+      "to": "麥當勞",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：麥當勞↔茶餐廳"
+    },
+    "肯德基\t茶餐廳": {
+      "from": "肯德基",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：肯德基↔茶餐廳"
+    },
+    "茶餐廳\t肯德基": {
+      "from": "茶餐廳",
+      "to": "肯德基",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：肯德基↔茶餐廳"
+    },
+    "譚仔\t茶餐廳": {
+      "from": "譚仔",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：譚仔↔茶餐廳"
+    },
+    "茶餐廳\t譚仔": {
+      "from": "茶餐廳",
+      "to": "譚仔",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：譚仔↔茶餐廳"
+    },
+    "星巴克\t咖啡": {
+      "from": "星巴克",
+      "to": "咖啡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔咖啡"
+    },
+    "咖啡\t星巴克": {
+      "from": "咖啡",
+      "to": "星巴克",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔咖啡"
+    },
+    "星巴克\t茶餐廳": {
+      "from": "星巴克",
+      "to": "茶餐廳",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔茶餐廳"
+    },
+    "茶餐廳\t星巴克": {
+      "from": "茶餐廳",
+      "to": "星巴克",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：星巴克↔茶餐廳"
+    },
+    "萬寧\t藥品": {
+      "from": "萬寧",
+      "to": "藥品",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥品"
+    },
+    "藥品\t萬寧": {
+      "from": "藥品",
+      "to": "萬寧",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥品"
+    },
+    "萬寧\t醫藥": {
+      "from": "萬寧",
+      "to": "醫藥",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔醫藥"
+    },
+    "醫藥\t萬寧": {
+      "from": "醫藥",
+      "to": "萬寧",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔醫藥"
+    },
+    "萬寧\t藥物": {
+      "from": "萬寧",
+      "to": "藥物",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥物"
+    },
+    "藥物\t萬寧": {
+      "from": "藥物",
+      "to": "萬寧",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：萬寧↔藥物"
+    },
+    "屈臣氏\t藥品": {
+      "from": "屈臣氏",
+      "to": "藥品",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥品"
+    },
+    "藥品\t屈臣氏": {
+      "from": "藥品",
+      "to": "屈臣氏",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥品"
+    },
+    "屈臣氏\t醫藥": {
+      "from": "屈臣氏",
+      "to": "醫藥",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔醫藥"
+    },
+    "醫藥\t屈臣氏": {
+      "from": "醫藥",
+      "to": "屈臣氏",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔醫藥"
+    },
+    "屈臣氏\t藥物": {
+      "from": "屈臣氏",
+      "to": "藥物",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥物"
+    },
+    "藥物\t屈臣氏": {
+      "from": "藥物",
+      "to": "屈臣氏",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：屈臣氏↔藥物"
+    },
+    "匯豐\t銀行": {
+      "from": "匯豐",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔銀行"
+    },
+    "銀行\t匯豐": {
+      "from": "銀行",
+      "to": "匯豐",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔銀行"
+    },
+    "匯豐\t信用卡": {
+      "from": "匯豐",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔信用卡"
+    },
+    "信用卡\t匯豐": {
+      "from": "信用卡",
+      "to": "匯豐",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：匯豐↔信用卡"
+    },
+    "恒生\t銀行": {
+      "from": "恒生",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔銀行"
+    },
+    "銀行\t恒生": {
+      "from": "銀行",
+      "to": "恒生",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔銀行"
+    },
+    "恒生\t信用卡": {
+      "from": "恒生",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔信用卡"
+    },
+    "信用卡\t恒生": {
+      "from": "信用卡",
+      "to": "恒生",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：恒生↔信用卡"
+    },
+    "中銀\t銀行": {
+      "from": "中銀",
+      "to": "銀行",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔銀行"
+    },
+    "銀行\t中銀": {
+      "from": "銀行",
+      "to": "中銀",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔銀行"
+    },
+    "中銀\t信用卡": {
+      "from": "中銀",
+      "to": "信用卡",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔信用卡"
+    },
+    "信用卡\t中銀": {
+      "from": "信用卡",
+      "to": "中銀",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：中銀↔信用卡"
+    },
+    "渣打\t銀行": {
+      "from": "渣打",
+      "to": "銀行",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔銀行"
+    },
+    "銀行\t渣打": {
+      "from": "銀行",
+      "to": "渣打",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔銀行"
+    },
+    "渣打\t信用卡": {
+      "from": "渣打",
+      "to": "信用卡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔信用卡"
+    },
+    "信用卡\t渣打": {
+      "from": "信用卡",
+      "to": "渣打",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：渣打↔信用卡"
+    },
+    "國泰\t機場": {
+      "from": "國泰",
+      "to": "機場",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰↔機場"
+    },
+    "機場\t國泰": {
+      "from": "機場",
+      "to": "國泰",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰↔機場"
+    },
+    "國泰航空\t機場": {
+      "from": "國泰航空",
+      "to": "機場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰航空↔機場"
+    },
+    "機場\t國泰航空": {
+      "from": "機場",
+      "to": "國泰航空",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：國泰航空↔機場"
+    },
+    "迪士尼\t公園": {
+      "from": "迪士尼",
+      "to": "公園",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：迪士尼↔公園"
+    },
+    "公園\t迪士尼": {
+      "from": "公園",
+      "to": "迪士尼",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：迪士尼↔公園"
+    },
+    "海洋公園\t公園": {
+      "from": "海洋公園",
+      "to": "公園",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：海洋公園↔公園"
+    },
+    "公園\t海洋公園": {
+      "from": "公園",
+      "to": "海洋公園",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：海洋公園↔公園"
+    },
+    "八達通\t港鐵": {
+      "from": "八達通",
+      "to": "港鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔港鐵"
+    },
+    "港鐵\t八達通": {
+      "from": "港鐵",
+      "to": "八達通",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔港鐵"
+    },
+    "八達通\t電車": {
+      "from": "八達通",
+      "to": "電車",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔電車"
+    },
+    "電車\t八達通": {
+      "from": "電車",
+      "to": "八達通",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔電車"
+    },
+    "八達通\t渡輪": {
+      "from": "八達通",
+      "to": "渡輪",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔渡輪"
+    },
+    "渡輪\t八達通": {
+      "from": "渡輪",
+      "to": "八達通",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：八達通↔渡輪"
+    },
+    "維他奶\t奶茶": {
+      "from": "維他奶",
+      "to": "奶茶",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：維他奶↔奶茶"
+    },
+    "奶茶\t維他奶": {
+      "from": "奶茶",
+      "to": "維他奶",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：維他奶↔奶茶"
+    },
+    "三星\t手機": {
+      "from": "三星",
+      "to": "手機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔手機"
+    },
+    "手機\t三星": {
+      "from": "手機",
+      "to": "三星",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔手機"
+    },
+    "三星\t電話": {
+      "from": "三星",
+      "to": "電話",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電話"
+    },
+    "電話\t三星": {
+      "from": "電話",
+      "to": "三星",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電話"
+    },
+    "三星\t電視": {
+      "from": "三星",
+      "to": "電視",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電視"
+    },
+    "電視\t三星": {
+      "from": "電視",
+      "to": "三星",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：三星↔電視"
+    },
+    "華為\t手機": {
+      "from": "華為",
+      "to": "手機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔手機"
+    },
+    "手機\t華為": {
+      "from": "手機",
+      "to": "華為",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔手機"
+    },
+    "華為\t電話": {
+      "from": "華為",
+      "to": "電話",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔電話"
+    },
+    "電話\t華為": {
+      "from": "電話",
+      "to": "華為",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：華為↔電話"
+    },
+    "小米\t手機": {
+      "from": "小米",
+      "to": "手機",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔手機"
+    },
+    "手機\t小米": {
+      "from": "手機",
+      "to": "小米",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔手機"
+    },
+    "小米\t電話": {
+      "from": "小米",
+      "to": "電話",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔電話"
+    },
+    "電話\t小米": {
+      "from": "電話",
+      "to": "小米",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：小米↔電話"
+    },
+    "豐田\t汽車": {
+      "from": "豐田",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔汽車"
+    },
+    "汽車\t豐田": {
+      "from": "汽車",
+      "to": "豐田",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔汽車"
+    },
+    "豐田\t的士": {
+      "from": "豐田",
+      "to": "的士",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔的士"
+    },
+    "的士\t豐田": {
+      "from": "的士",
+      "to": "豐田",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔的士"
+    },
+    "豐田\t巴士": {
+      "from": "豐田",
+      "to": "巴士",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔巴士"
+    },
+    "巴士\t豐田": {
+      "from": "巴士",
+      "to": "豐田",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：豐田↔巴士"
+    },
+    "本田\t汽車": {
+      "from": "本田",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：本田↔汽車"
+    },
+    "汽車\t本田": {
+      "from": "汽車",
+      "to": "本田",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：本田↔汽車"
+    },
+    "日產\t汽車": {
+      "from": "日產",
+      "to": "汽車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：日產↔汽車"
+    },
+    "汽車\t日產": {
+      "from": "汽車",
+      "to": "日產",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：日產↔汽車"
+    },
+    "宜家\t超級市場": {
+      "from": "宜家",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：宜家↔超級市場"
+    },
+    "超級市場\t宜家": {
+      "from": "超級市場",
+      "to": "宜家",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：宜家↔超級市場"
+    },
+    "無印良品\t超級市場": {
+      "from": "無印良品",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：無印良品↔超級市場"
+    },
+    "超級市場\t無印良品": {
+      "from": "超級市場",
+      "to": "無印良品",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_brand",
+      "bidirectional": true,
+      "note": "品牌：無印良品↔超級市場"
     }
   }
 }
