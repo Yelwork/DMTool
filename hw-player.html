@@ -27,6 +27,20 @@
     }
     .card { background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); }
     .pulse-hot { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 0 24px rgba(251, 191, 36, 0.15); }
+    .answer-reveal {
+      animation: answerPop 0.45s ease-out;
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.18), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .answer-reveal-word {
+      font-size: clamp(2.4rem, 12vw, 3.75rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+    @keyframes answerPop {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
     /* 避免 maxlength／系統樣式令中文 IME 無法組字；確保輸入框可點可打 */
     .hw-input {
       color: #f8fafc !important;
@@ -155,6 +169,13 @@
         </div>
       </div>
 
+      <!-- 三階段都估唔中（或回合完揭曉）：全員大字睇答案 -->
+      <div id="answer-reveal-box" class="hidden card rounded-2xl p-5 answer-reveal text-center space-y-2">
+        <div class="text-sm font-bold text-amber-300 tracking-wide">答案係</div>
+        <div id="answer-reveal-word" class="answer-reveal-word font-black text-amber-200"></div>
+        <div id="answer-reveal-note" class="text-xs text-slate-400"></div>
+      </div>
+
       <div id="ended-box" class="hidden card rounded-2xl p-4 space-y-2">
         <div class="text-lg font-black text-emerald-300">本局結束</div>
         <div id="final-scores" class="space-y-1"></div>
@@ -219,6 +240,8 @@
     const TARGET = HW.TARGET_PERCENT;
     const MAX_HINTS = HW.MAX_HINTS;
     const MAX_STAGES = HW.MAX_STAGES;
+    const RESOLVE_LINGER_MS = 4000;
+    const RESOLVE_REVEAL_MISS_MS = 10000; // 三階段都估唔中：答案顯示 10 秒
     const BIG_ROUNDS = HW.BIG_ROUNDS;
     const HINT_SECS = HW.HINT_SECONDS;
     const GUESS_SECS = HW.GUESS_SECONDS;
@@ -735,13 +758,25 @@
           }
           revHtml += guessRowsHtml(curRows);
         }
-        // 仍有下一階段：完全唔顯示隱藏詞；回合完結先揭曉
-        if (state.revealWord) {
-          revHtml += `<div class="text-xs text-slate-400 mt-2">隱藏詞：${escapeHtml(state.revealWord)}</div>`;
-        }
+        // 隱藏詞改由下方大字 answer-reveal-box 顯示
         document.getElementById('guess-reveal-list').innerHTML = revHtml || '<div class="text-slate-500">無人提交</div>';
       } else {
         reveal.classList.add('hidden');
+      }
+
+      // 揭曉答案：三階段都估唔中（或有人中完結）→ 全員大字顯示
+      const answerBox = document.getElementById('answer-reveal-box');
+      const showAnswer = state.phase === 'resolve' && !!state.revealWord;
+      answerBox.classList.toggle('hidden', !showAnswer);
+      if (showAnswer) {
+        document.getElementById('answer-reveal-word').textContent = state.revealWord;
+        const allMiss = !(state.winners || []).length;
+        const at = Number(raw?.resolveAt) || 0;
+        const linger = allMiss ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS;
+        const left = at ? Math.max(0, Math.ceil((linger - (Date.now() - at)) / 1000)) : Math.ceil(linger / 1000);
+        document.getElementById('answer-reveal-note').textContent = allMiss
+          ? `三階段都估唔中 · 顯示約 ${left} 秒`
+          : `有人估中 · ${left} 秒後繼續`;
       }
 
       const ended = document.getElementById('ended-box');
@@ -762,12 +797,28 @@
       let deadline = null;
       if (state?.phase === 'hinting') deadline = state.hintDeadline;
       if (state?.phase === 'guessing') deadline = state.guessDeadline;
-      if (!deadline) { el.textContent = ''; return; }
-      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      const m = Math.floor(left / 60);
-      const s = String(left % 60).padStart(2, '0');
-      el.textContent = `${m}:${s}`;
-      el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
+      if (!deadline) { el.textContent = ''; }
+      else {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        const m = Math.floor(left / 60);
+        const s = String(left % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+        el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
+      }
+
+      // 揭曉答案倒數（三階段估唔中 10 秒）
+      const note = document.getElementById('answer-reveal-note');
+      const box = document.getElementById('answer-reveal-box');
+      if (note && box && state?.phase === 'resolve' && state.revealWord && !box.classList.contains('hidden')) {
+        const allMiss = !(state.winners || []).length;
+        const at = Number(raw?.resolveAt) || 0;
+        const linger = Number(raw?.resolveLingerMs)
+          || (allMiss ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS);
+        const left = at ? Math.max(0, Math.ceil((linger - (Date.now() - at)) / 1000)) : Math.ceil(linger / 1000);
+        note.textContent = allMiss
+          ? `三階段都估唔中 · 顯示約 ${left} 秒`
+          : `有人估中 · ${left} 秒後繼續`;
+      }
     }
 
     window.joinRoom = async () => {
@@ -1596,7 +1647,9 @@
           // 仍有下一階段（全員錯）→ 唔揭隱藏詞；有人中或最後一階先揭
           const stageNum = Number(cur.stage) || 1;
           const willContinue = !winners.length && stageNum < MAX_STAGES;
+          const allMissFinal = !winners.length && stageNum >= MAX_STAGES;
           cur.revealWord = willContinue ? null : secret;
+          cur.resolveLingerMs = allMissFinal ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS;
           cur.phase = 'resolve';
           cur.resolveAt = Date.now();
           cur.updatedAt = Date.now();
@@ -1746,10 +1799,15 @@
         return;
       }
 
-      // resolve linger then advance
+      // resolve linger then advance（三階段都估唔中：答案停留 10 秒）
       if (state.phase === 'resolve') {
         const at = raw.resolveAt || 0;
-        if (at && Date.now() - at >= 4000) advanceAfterResolve();
+        const allMissFinal = !(state.winners || []).length
+          && (Number(state.stage) || 1) >= MAX_STAGES
+          && !!state.revealWord;
+        const linger = Number(raw.resolveLingerMs)
+          || (allMissFinal ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS);
+        if (at && Date.now() - at >= linger) advanceAfterResolve();
       }
     }
 
