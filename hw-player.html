@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw9"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw10"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -24,6 +24,16 @@
     }
     .card { background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); }
     .pulse-hot { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 0 24px rgba(251, 191, 36, 0.15); }
+    /* 避免 maxlength／系統樣式令中文 IME 無法組字；確保輸入框可點可打 */
+    .hw-input {
+      color: #f8fafc !important;
+      -webkit-text-fill-color: #f8fafc;
+      caret-color: #fbbf24;
+      pointer-events: auto !important;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: manipulation;
+    }
   </style>
 </head>
 <body class="p-4 pb-10">
@@ -40,12 +50,14 @@
     <div id="fb-status" class="text-xs text-slate-500">連線中…</div>
     <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
 
-    <section id="join-panel" class="card rounded-2xl p-4 space-y-3">
-      <label class="block text-sm font-bold">你的暱稱</label>
-      <input id="player-name" type="text" lang="zh-HK" maxlength="16" placeholder="例如 阿鋼"
-        class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
-      <button type="button" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
-      <p class="text-[11px] text-slate-500">房間 HW1 · 第一位進入者為房主</p>
+    <section id="join-panel" class="card rounded-2xl p-4 space-y-3 relative z-20">
+      <label for="player-name" class="block text-sm font-bold">你的暱稱</label>
+      <input id="player-name" type="text" lang="zh-HK" inputmode="text" enterkeyhint="done"
+        autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="例如 阿鋼"
+        class="hw-input w-full min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+      <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
+      <p class="text-[11px] text-slate-500">房間 HW1 · 第一位進入者為房主。名稱送出時再檢查長度（最多 16 字）。</p>
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
@@ -93,8 +105,8 @@
         <div id="hinter-box" class="hidden space-y-2 border-t border-slate-700 pt-3">
           <label class="block text-sm font-bold">輸入提示名詞</label>
           <div class="flex gap-2">
-            <input id="hint-input" type="text" lang="zh-HK" autocomplete="off" placeholder="必須係名詞"
-              class="flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+            <input id="hint-input" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="必須係名詞"
+              class="hw-input flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
             <button type="button" id="btn-hint" onclick="submitHint()" class="min-h-[44px] px-4 rounded-xl bg-amber-500 text-slate-900 font-black">送出</button>
           </div>
           <p id="hint-status" class="text-xs text-slate-400"></p>
@@ -102,11 +114,11 @@
 
         <div id="guess-box" class="hidden space-y-2 border-t border-slate-700 pt-3">
           <label class="block text-sm font-bold">寫下推測（同時亮牌）</label>
-          <input id="guess-input-1" type="text" lang="zh-HK" autocomplete="off" placeholder="答案 1"
-            class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
+          <input id="guess-input-1" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="答案 1"
+            class="hw-input w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
           <div id="guess-extra-wrap" class="hidden">
-            <input id="guess-input-2" type="text" lang="zh-HK" autocomplete="off" placeholder="額外答案（已用皮斯）"
-              class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
+            <input id="guess-input-2" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="額外答案（已用皮斯）"
+              class="hw-input w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="btn-piece" onclick="usePiece()" class="min-h-[40px] px-3 rounded-xl border border-violet-400 text-violet-200 text-sm font-black">用 1 皮斯 · 加一答</button>
@@ -139,8 +151,28 @@
       messagingSenderId: "7240565044",
       appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
     };
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
+    if (typeof HiddenWords === 'undefined' || !HiddenWords.HW) {
+      document.getElementById('asset-status').textContent = '腳本載入失敗，請強制重新整理';
+      document.getElementById('asset-status').className = 'text-xs text-rose-400';
+      // 仍然保留名稱輸入可用；唔 throw 以免整頁腳本中斷
+    }
+    if (typeof HiddenWords === 'undefined' || !HiddenWords.HW) {
+      // 最小後備，避免後面常數炸掉
+      window.HiddenWords = {
+        HW: {
+          DEFAULT_ROOM: 'HW1', TARGET_PERCENT: 95, MAX_HINTS: 10, MAX_STAGES: 3,
+          BIG_ROUNDS: 2, HINT_SECONDS: 900, GUESS_SECONDS: 300, START_PIECES: 3, MIN_PLAYERS: 2,
+        },
+        roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase()),
+        publicStateFromSnap: () => null,
+        loadCandidates: async () => null,
+        loadCultureLinks: async () => null,
+        loadPuzzle: async () => null,
+      };
+    }
 
     const HW = HiddenWords.HW;
     const ROOM = HW.DEFAULT_ROOM || 'HW1';
@@ -152,6 +184,7 @@
     const GUESS_SECS = HW.GUESS_SECONDS;
     const START_PIECES = HW.START_PIECES;
     const MIN_PLAYERS = HW.MIN_PLAYERS;
+    const NAME_MAX = 16;
 
     let roomCode = ROOM;
     let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
@@ -166,7 +199,16 @@
     let localPieceUsed = false;
 
     localStorage.setItem('hw_player_id', playerId);
-    document.getElementById('player-name').value = playerName;
+    const nameEl = document.getElementById('player-name');
+    nameEl.value = playerName;
+    nameEl.removeAttribute('readonly');
+    nameEl.removeAttribute('disabled');
+    nameEl.readOnly = false;
+    nameEl.disabled = false;
+    // 等一幀再 focus，避免被其他腳本搶焦點
+    setTimeout(() => {
+      try { nameEl.focus({ preventScroll: false }); } catch (_) { nameEl.focus(); }
+    }, 50);
 
     const phaseLabel = {
       lobby: '大廳',
@@ -444,10 +486,24 @@
 
     window.joinRoom = async () => {
       const name = (document.getElementById('player-name').value || '').trim();
-      if (!name) { alert('請輸入暱稱'); return; }
+      if (!name) {
+        alert('請輸入暱稱');
+        document.getElementById('player-name').focus();
+        return;
+      }
+      if ([...name].length > NAME_MAX) {
+        alert(`暱稱最多 ${NAME_MAX} 個字`);
+        return;
+      }
+      const btn = document.getElementById('btn-join');
+      if (btn) { btn.disabled = true; btn.textContent = '進入中…'; }
       playerName = name;
       localStorage.setItem('hw_player_name', name);
-      try { await ensureRoom(); } catch (e) { alert(e.message); return; }
+      try { await ensureRoom(); } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+        alert(e.message);
+        return;
+      }
 
       await ref().transaction((cur) => {
         if (!cur) {
@@ -878,11 +934,17 @@
     document.getElementById('hint-input').addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitHint();
     });
+    // 唔喺 composition 期間攔截；亦唔用 keypress（會影響 IME）
     document.getElementById('player-name').addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) joinRoom();
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        joinRoom();
+      }
     });
 
-    if (playerName) joinRoom();
+    // 唔再自動加入：每次都俾玩家確認／改名（避免以為輸入唔到）
+    // 若要快速重進，名稱會預填，撳「進入房間」即可
   </script>
 </body>
 </html>
