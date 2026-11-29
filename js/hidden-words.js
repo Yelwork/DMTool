@@ -306,10 +306,23 @@
     if (!HW.neighbors) return null;
     const hb = canonicalize(target);
     const ha = canonicalize(hint);
-    const inner = HW.neighbors.get(hb) || HW.neighbors.get(normalizeText(hb));
-    if (!inner) return null;
-    const pct = inner.get(ha) ?? inner.get(normalizeText(ha)) ?? inner.get(hint);
-    return pct == null ? null : Math.min(98, Math.max(1, Number(pct) || 0));
+    const hintKeys = [ha, normalizeText(ha), normalizeText(hint), hint].filter(Boolean);
+    const targetKeys = [hb, normalizeText(hb), normalizeText(target), target].filter(Boolean);
+    let best = null;
+    const pick = (outerKey, innerKeys) => {
+      const inner = HW.neighbors.get(outerKey) || HW.neighbors.get(normalizeText(outerKey));
+      if (!inner) return;
+      for (let i = 0; i < innerKeys.length; i++) {
+        const pct = inner.get(innerKeys[i]);
+        if (pct == null) continue;
+        const n = Number(pct) || 0;
+        if (best == null || n > best) best = n;
+      }
+    };
+    // 雙向取 max：新聞→報紙 可能 83，報紙→新聞 93 → 用 93
+    for (let i = 0; i < targetKeys.length; i++) pick(targetKeys[i], hintKeys);
+    for (let i = 0; i < hintKeys.length; i++) pick(hintKeys[i], targetKeys);
+    return best == null ? null : Math.min(98, Math.max(1, best));
   }
 
   function canonicalize(word) {
