@@ -35,6 +35,7 @@
     nounSet: null, // Set of allowed hint/target nouns
     lexicon: null, // Map canonical → { definition, pos, wordId }
     aliasToCanonical: null, // Map alias → canonical
+    shortToFull: null, // Map 短稱 → 書面全稱（信封唔用短稱）
   };
 
   function normalizeText(s) {
@@ -1125,8 +1126,50 @@
     if (!res.ok) throw new Error('candidates ' + res.status);
     const data = await res.json();
     HW.candidates = data;
+    // 候選 JSON 可內嵌 short_forms_removed；亦相容獨立 short_forms.json
+    const embedded = data.short_forms_removed || data.short_to_full || null;
+    if (embedded && typeof embedded === 'object') {
+      const m = new Map();
+      Object.keys(embedded).forEach((k) => {
+        const full = embedded[k];
+        if (k && full) m.set(normalizeText(k), String(full));
+      });
+      HW.shortToFull = m;
+    }
     rebuildNounSet();
     return data;
+  }
+
+  async function loadShortForms(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('short_forms ' + res.status);
+    const data = await res.json();
+    const raw = data.short_to_full || {};
+    const m = HW.shortToFull ? new Map(HW.shortToFull) : new Map();
+    Object.keys(raw).forEach((k) => {
+      const full = raw[k];
+      if (k && full) m.set(normalizeText(k), String(full));
+    });
+    HW.shortToFull = m;
+    // 短稱只作 alias，唔入信封；canonical 指去全稱
+    if (!HW.aliasToCanonical) HW.aliasToCanonical = new Map();
+    m.forEach((full, short) => {
+      HW.aliasToCanonical.set(short, full);
+      HW.aliasToCanonical.set(normalizeText(full), full);
+    });
+    return data;
+  }
+
+  function isShortForm(word) {
+    if (!HW.shortToFull || !HW.shortToFull.size) return false;
+    return HW.shortToFull.has(normalizeText(word));
+  }
+
+  function expandShortForm(word) {
+    if (!word) return word;
+    const n = normalizeText(word);
+    if (HW.shortToFull && HW.shortToFull.has(n)) return HW.shortToFull.get(n);
+    return word;
   }
 
   function rebuildNounSet() {
@@ -1276,6 +1319,9 @@
     isNounWord,
     isColloquialWord,
     wordRegister,
+    loadShortForms,
+    isShortForm,
+    expandShortForm,
     canonicalize,
     isAliasOf,
     definitionPercent,
