@@ -29,6 +29,18 @@ def build_embedding_prompt(word: str, definition: str) -> str:
     return f"香港廣東話詞彙：{word}。意思：{definition or ''}"
 
 
+def build_card_prompt(word: str, pos: str, sense: dict) -> str:
+    yue = sense.get("yue") or sense.get("definition") or ""
+    eng = sense.get("eng") or ""
+    eg = sense.get("eg") or ""
+    bits = [f"{word} ({pos or '名詞'}): {yue}"]
+    if eng:
+        bits.append(eng)
+    if eg:
+        bits.append(f"例句: {eg}")
+    return " | ".join(bits)
+
+
 def percentile_display(rank: int, n: int, near_band: int = 30) -> float:
     """
     遊戲門檻 95%：謎底鄰近帶（預設前 30 名）顯示 95–100，
@@ -190,18 +202,43 @@ def generate_ranking_lexical(
     return scored
 
 
-def encode_with_model(vocab: list[dict], model_name: str) -> list[list[float]]:
+def encode_with_model(
+    vocab: list[dict],
+    model_name: str,
+    *,
+    hybrid: dict | None = None,
+    cache_path: Path | None = None,
+) -> list[list[float]]:
     import numpy as np
     from sentence_transformers import SentenceTransformer
 
+    if cache_path and cache_path.exists():
+        print(f"載入 embedding 快取：{cache_path}")
+        arr = np.load(cache_path)
+        if len(arr) == len(vocab):
+            return [list(map(float, row)) for row in arr]
+        print("快取長度唔啱詞庫，重新計算…")
+
     print(f"正在載入模型：{model_name} ...")
     model = SentenceTransformer(model_name)
-    prompts = [
-        build_embedding_prompt(r["canonical_word"], r["definition"]) for r in vocab
-    ]
-    print("正在計算詞庫語意向量...")
+    senses = (hybrid or {}).get("senses") or {}
+    prompts = []
+    for r in vocab:
+        w = r["canonical_word"]
+        ss = senses.get(w) or []
+        if ss:
+            # 用第一個義項卡片；多義項 max 喺 generate 時可再擴
+            prompts.append(build_card_prompt(w, r.get("pos") or "名詞", ss[0]))
+        else:
+            prompts.append(build_embedding_prompt(w, r["definition"]))
+    print("正在計算詞庫語意向量（詞典卡片）...")
     embeddings = model.encode(prompts, normalize_embeddings=True, show_progress_bar=True)
-    return [list(map(float, row)) for row in np.asarray(embeddings)]
+    arr = np.asarray(embeddings)
+    if cache_path:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        np.save(cache_path, arr)
+        print(f"已寫入快取：{cache_path} ({cache_path.stat().st_size} bytes)")
+    return [list(map(float, row)) for row in arr]
 
 
 def dot(a: list[float], b: list[float]) -> float:
@@ -345,6 +382,16 @@ def main() -> int:
         action="store_true",
         help="純標準庫字符特徵（煙測／無 pip）",
     )
+    parser.add_argument(
+        "--hybrid",
+        action="store_true",
+        help="用 hybrid_index 卡片文字（多義項）做 lexical ranking；唔使 GPU",
+    )
+    parser.add_argument(
+        "--cache-embeddings",
+        default="",
+        help="embedding .npy 快取路徑（BGE-M3／MiniLM 可重用）",
+    )
     args = parser.parse_args()
 
     data_dir = Path(args.data_dir)
@@ -357,6 +404,11 @@ def main() -> int:
     culture_csv = data_dir / "seed_culture_links.csv"
     culture_links = read_culture_links(culture_csv)
     words_set = {r["canonical_word"] for r in vocab}
+    hybrid_path = data_dir / "hybrid_index.json"
+    hybrid = None
+    if hybrid_path.exists() and (args.hybrid or not args.lexical_only):
+        hybrid = json.loads(hybrid_path.read_text(encoding="utf-8"))
+        print(f"已載入 hybrid_index：{hybrid.get('stats')}")
 
     if args.target not in words_set:
         if args.target in aliases:
@@ -372,12 +424,42 @@ def main() -> int:
     if culture_links:
         print(f"已載入 culture_links：{len(culture_links)} 向")
 
-    if args.lexical_only:
-        print("使用 lexical-only 稀疏相似度（煙測）...")
-        ranking = generate_ranking_lexical(args.target, vocab, culture_links)
+    if args.hybrid or args.lexical_only:
+        # hybrid：用卡片 yue+eng 取代單行 definition 再走 lexical
+        if args.hybrid and hybrid:
+            senses = hybrid.get("senses") or {}
+            enriched = []
+            for r in vocab:
+                w = r["canonical_word"]
+                ss = senses.get(w) or []
+                if ss:
+                    defs = "；".join(
+                        filter(
+                            None,
+                            [
+                                (s.get("yue") or "")
+                                + ((" / " + s["eng"]) if s.get("eng") else "")
+                                for s in ss[:3]
+                            ],
+                        )
+                    )
+                    enriched.append({**r, "definition": defs or r["definition"]})
+                else:
+                    enriched.append(r)
+            vocab_for_lex = enriched
+            print("使用 hybrid 卡片 lexical ranking…")
+        else:
+            vocab_for_lex = vocab
+            print("使用 lexical-only 稀疏相似度（煙測）...")
+        ranking = generate_ranking_lexical(args.target, vocab_for_lex, culture_links)
     else:
         try:
-            embeddings = encode_with_model(vocab, args.model)
+            cache = Path(args.cache_embeddings) if args.cache_embeddings else (
+                data_dir / "cache" / f"emb_{(args.model or '').replace('/', '_')}.npy"
+            )
+            embeddings = encode_with_model(
+                vocab, args.model, hybrid=hybrid, cache_path=cache
+            )
             ranking = generate_ranking(
                 args.target, vocab, embeddings, culture_links
             )

@@ -40,17 +40,29 @@ python3 scripts/hidden-words/generate_rankings.py \
 #   --model BAAI/bge-m3
 ```
 
-## 查詢邏輯（與前端 `js/hidden-words.js` 一致）
+## 四層混合評分（words.hk）
 
-1. 輸入「冰箱」→ `aliases` → `word_id`（雪櫃）
-2. `(puzzle_id, word_id)` → rank / percent（同分同排名）
-3. **culture 邊**：`percent = max(base, culture_edge×100)`（例：謎底「波」、提示「乳房」→ ≥95）
-4. 找不到 → embedding vs 謎底 → 二分搜尋近似 rank
+前端 `js/hidden-words.js` 載入 `hybrid_index.json`：
+
+1. **圖譜層**：culture／詞典交叉引用（即係／#／sim）／粵拼同音／多義項 max-pool  
+2. **雙語卡片向量**：對 sense card（詞 + yue + eng + 例句）embedding，義項配對取 max  
+3. **港式文化覆寫**：`culture_links.json`（茶餐廳／港片／俗語等）  
+4. **Sigmoid 校準**：中心 0.46、k=12 → 1%–98%（同義 99–100）
 
 ```bash
+# 本機有粵典 all.csv（勿提交 raw）時重建索引：
+python3 scripts/hidden-words/build_hybrid_index.py --all-csv /path/to/all.csv
 python3 scripts/hidden-words/export_culture_links.py
-python3 scripts/hidden-words/generate_rankings.py --target 波 --date 2026-12-02 --lexical-only
+python3 -u scripts/hidden-words/build_neighbor_index.py --top-k 192
+python3 scripts/hidden-words/demo_hybrid_score.py --target 軌道
+
+# 有 GPU／可連 HuggingFace 時：
+python3 scripts/hidden-words/generate_rankings.py --target 軌道 --model BAAI/bge-m3 \
+  --cache-embeddings data/hidden-words/cache/emb_bge-m3.npy
 ```
+
+`neighbor_index.json`：每詞 Top-K 鄰居 percent，遊戲內 **O(1) 查表**（唔使等 embedding）。  
+BGE-M3 全庫向量仍建議本機跑；`generate_rankings.py` 已支援卡片 prompt + `.npy` 快取。
 
 ## 調校備註
 

@@ -1,13 +1,12 @@
 /**
- * 隱藏詞語（廣東話）— 共用：正規化、同義詞、稀疏 culture 邊、預計算排名、相似度、Firebase
+ * 隱藏詞語（廣東話）— 四層混合評分（words.hk 結構）
  *
- * 查分優先序：
- *  1) 稀疏 culture_links：final = max(base, culture_edge)（港式俚語，如 波↔乳房 ≥95）
- *  2) 預計算 puzzle rankings（aliases → word_id → O(1) 排名）
- *  3) 自訂 Score API
- *  4) 瀏覽器 embedding
- *  5) 字面 fallback
- * 詞庫外（OOV）：embedding vs 謎底 → 二分搜尋近似排名
+ *  1) 圖譜層：culture／詞典交叉引用／粵拼同音／多義項 max-pool
+ *  2) 雙語卡片向量：對 sense card（詞+yue+eng+例句）做 embedding，義項配對取 max
+ *  3) 港式文化覆寫表（culture_links）
+ *  4) 非線性 sigmoid 校準 → 1%–98%（同義／字面 99–100）
+ *
+ * 另：當日 puzzle rankings、Score API 仍可作加速／覆寫。
  */
 (function (global) {
   const HW = {
@@ -29,6 +28,9 @@
     scoreMode: 'fallback',
     puzzle: null,
     culture: null, // { by_pair, edges }
+    hybrid: null, // senses / jyutping / cross_refs
+    neighbors: null, // Map target → Map hint → percent (Top-K offline)
+    crossRef: null, // Map "a\\tb" → percent
     candidates: null,
     nounSet: null, // Set of allowed hint/target nouns
     lexicon: null, // Map canonical → { definition, pos, wordId }
@@ -63,13 +65,16 @@
     return dot / (Math.sqrt(na) * Math.sqrt(nb));
   }
 
-  function calibratePercent(cos) {
-    const c = Math.max(0, Math.min(1, Number(cos) || 0));
-    if (c >= 0.92) return 100;
-    if (c >= 0.78) return Math.round(95 + ((c - 0.78) / 0.14) * 4);
-    if (c >= 0.55) return Math.round(55 + ((c - 0.55) / 0.23) * 39);
-    const x = Math.max(0, Math.min(1, (c - 0.12) / 0.43));
-    return Math.round(55 * Math.pow(x, 0.85));
+  /**
+   * Layer 4：非線性 S 曲線（中心 0.46、k=12）→ 1%–98%
+   * bonus：近音粵拼等向量加權（例如 +0.15）
+   */
+  function calibratePercent(cos, bonus = 0) {
+    const raw = Math.max(0, Math.min(1, (Number(cos) || 0) + (Number(bonus) || 0)));
+    const k = 12;
+    const center = 0.46;
+    const sigmoid = 1 / (1 + Math.exp(-k * (raw - center)));
+    return Math.min(98, Math.max(1, Math.round(sigmoid * 98)));
   }
 
   function bigrams(s) {
@@ -161,21 +166,150 @@
     return inter / Math.sqrt(a.size * b.size);
   }
 
-  /** 釋義＋詞面特徵相似度 → 百分比（隨機謎底時主路徑） */
-  function definitionPercent(hint, target) {
-    const lex = HW.lexicon;
-    const ha = canonicalize(hint);
-    const hb = canonicalize(target);
-    const da = (lex && lex.get(ha)?.definition) || "";
-    const db = (lex && lex.get(hb)?.definition) || "";
-    const ga = featureGrams(ha + da);
-    const gb = featureGrams(hb + db);
-    const c = setCosine(ga, gb);
+  function defContainsWord(definition, word) {
+    const d = normalizeText(definition);
+    const w = normalizeText(word);
+    if (!d || !w || w.length < 2) return false;
+    return d.includes(w);
+  }
+
+  function mapDefCosine(c) {
     if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
     if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
     if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
     if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
     return Math.round(Math.max(0, c * 200));
+  }
+
+  function getSenses(word) {
+    const w = canonicalize(word);
+    const fromHybrid = HW.hybrid?.senses?.[w] || HW.hybrid?.senses?.[normalizeText(w)];
+    if (fromHybrid && fromHybrid.length) return fromHybrid;
+    const def = HW.lexicon?.get(w)?.definition;
+    if (def) {
+      return [{
+        yue: def,
+        eng: '',
+        eg: '',
+        card: `${w} (${HW.lexicon.get(w)?.pos || '名詞'}): ${def}`,
+      }];
+    }
+    return [{ yue: w, eng: '', eg: '', card: w }];
+  }
+
+  function sensePairPercent(ha, sa, hb, sb) {
+    const da = sa?.yue || '';
+    const db = sb?.yue || '';
+    let best = 0;
+    if (defContainsWord(db, ha)) best = Math.max(best, 93);
+    if (defContainsWord(da, hb)) best = Math.max(best, 58);
+    const hintVsTargetDef = db ? setCosine(featureGrams(ha), featureGrams(db)) : 0;
+    const targetVsHintDef = da ? setCosine(featureGrams(hb), featureGrams(da)) : 0;
+    best = Math.max(best, mapDefCosine(Math.max(hintVsTargetDef, targetVsHintDef)));
+    const ga = featureGrams(ha + da + (sa?.eng || ''));
+    const gb = featureGrams(hb + db + (sb?.eng || ''));
+    best = Math.max(best, mapDefCosine(setCosine(ga, gb)));
+    return best;
+  }
+
+  /**
+   * Layer 1 多義項：所有義項配對取 max（冷門義項命中可打高分）
+   */
+  function definitionPercent(hint, target) {
+    const ha = canonicalize(hint);
+    const hb = canonicalize(target);
+    const sensesA = getSenses(ha);
+    const sensesB = getSenses(hb);
+    let best = 0;
+    for (const sa of sensesA) {
+      for (const sb of sensesB) {
+        best = Math.max(best, sensePairPercent(ha, sa, hb, sb));
+      }
+    }
+    return best;
+  }
+
+  function lookupCrossRef(a, b) {
+    if (!HW.crossRef) return null;
+    const na = normalizeText(canonicalize(a));
+    const nb = normalizeText(canonicalize(b));
+    if (!na || !nb) return null;
+    return HW.crossRef.get(na + '\t' + nb)
+      || HW.crossRef.get(canonicalize(a) + '\t' + canonicalize(b))
+      || null;
+  }
+
+  function toneStripJp(jp) {
+    return String(jp || '').replace(/[1-6]/g, '');
+  }
+
+  /** Layer 1 粵拼：全同音保底；近音（聲韻同、調不同）回傳 cos bonus */
+  function jyutpingSignal(hint, target) {
+    const jpMap = HW.hybrid?.jyutping;
+    if (!jpMap) return null;
+    const ha = canonicalize(hint);
+    const hb = canonicalize(target);
+    const pa = jpMap[ha] || jpMap[normalizeText(ha)];
+    const pb = jpMap[hb] || jpMap[normalizeText(hb)];
+    if (!pa || !pb) return null;
+    if (pa === pb) {
+      return { percent: 92, mode: 'jyutping_exact', bonus: 0, jp: pa };
+    }
+    if (toneStripJp(pa) === toneStripJp(pb)) {
+      return { percent: 0, mode: 'jyutping_near', bonus: 0.15, jp: pa + '~' + pb };
+    }
+    return null;
+  }
+
+  async function loadHybridIndex(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('hybrid_index ' + res.status);
+    const data = await res.json();
+    HW.hybrid = data;
+    const map = new Map();
+    (data.cross_refs || []).forEach((e) => {
+      const pct = Math.round(Number(e.percent) || 96);
+      map.set(`${e.a}\t${e.b}`, pct);
+      map.set(`${e.b}\t${e.a}`, pct);
+      map.set(`${normalizeText(e.a)}\t${normalizeText(e.b)}`, pct);
+      map.set(`${normalizeText(e.b)}\t${normalizeText(e.a)}`, pct);
+    });
+    HW.crossRef = map;
+    return data;
+  }
+
+  /** 離線 Top-K 鄰居表（build_neighbor_index.py）→ O(1) 查 percent */
+  async function loadNeighborIndex(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('neighbor_index ' + res.status);
+    const data = await res.json();
+    const outer = new Map();
+    const top = data.top || {};
+    Object.keys(top).forEach((target) => {
+      const inner = new Map();
+      (top[target] || []).forEach((pair) => {
+        const hint = pair[0];
+        const pct = Math.round(Number(pair[1]) || 0);
+        if (hint && pct > 0) {
+          inner.set(hint, pct);
+          inner.set(normalizeText(hint), pct);
+        }
+      });
+      outer.set(target, inner);
+      outer.set(normalizeText(target), inner);
+    });
+    HW.neighbors = outer;
+    return data;
+  }
+
+  function lookupNeighborPercent(hint, target) {
+    if (!HW.neighbors) return null;
+    const hb = canonicalize(target);
+    const ha = canonicalize(hint);
+    const inner = HW.neighbors.get(hb) || HW.neighbors.get(normalizeText(hb));
+    if (!inner) return null;
+    const pct = inner.get(ha) ?? inner.get(normalizeText(ha)) ?? inner.get(hint);
+    return pct == null ? null : Math.min(98, Math.max(1, Number(pct) || 0));
   }
 
   function canonicalize(word) {
@@ -478,10 +612,32 @@
     return arr;
   }
 
-  async function scoreViaEmbed(hint, target, onProgress) {
+  async function scoreViaEmbed(hint, target, onProgress, opts = {}) {
     await ensureEmbedder(onProgress);
-    const [va, vb] = await Promise.all([embed(hint), embed(target)]);
-    return { percent: calibratePercent(cosine(va, vb)), cos: cosine(va, vb) };
+    // Layer 2：詞典卡片向量 — 義項 card 兩兩配對取 max cosine
+    const hCards = getSenses(hint).map((s) => s.card || s.yue || hint).slice(0, 4);
+    const tCards = getSenses(target).map((s) => s.card || s.yue || target).slice(0, 4);
+    const uniq = [...new Set([...hCards, ...tCards, hint, canonicalize(target) || target])];
+    const vectors = {};
+    for (const text of uniq) {
+      vectors[text] = await embed(text);
+    }
+    let bestCos = -1;
+    for (const hc of hCards) {
+      for (const tc of tCards) {
+        const c = cosine(vectors[hc], vectors[tc]);
+        if (c > bestCos) bestCos = c;
+      }
+    }
+    if (bestCos < 0) {
+      bestCos = cosine(vectors[hint], vectors[canonicalize(target) || target]);
+    }
+    const bonus = Number(opts.jyutpingBonus) || 0;
+    return {
+      percent: calibratePercent(bestCos, bonus),
+      cos: bestCos,
+      bonus,
+    };
   }
 
   /**
@@ -522,7 +678,7 @@
     if (na === nb || isAliasOf(hint, target)) {
       const canon = canonicalize(target);
       return {
-        percent: 100,
+        percent: na === nb ? 100 : 99,
         mode: na === nb ? 'exact' : 'alias',
         rank: 1,
         display: na === nb ? hint : `${hint}（${canon}）`,
@@ -541,12 +697,83 @@
     })();
 
     let base = null;
+    const take = (cand) => {
+      if (!cand) return;
+      if (!base || (cand.percent || 0) > (base.percent || 0)) base = cand;
+    };
 
-    // 1) 預計算排名（僅當謎底＝當日 puzzle）
+    // Layer 3 / 既有：culture 強覆寫（可提早封頂）
+    if (opts.preferCulture !== false) {
+      const edge = lookupCultureEdge(hint, target)
+        || lookupCultureEdge(canonicalize(hint), canonicalize(target));
+      if (edge && edge.percent >= 95) {
+        return {
+          percent: Math.min(98, edge.percent),
+          mode: 'culture',
+          display: hint,
+          canonical: canonicalize(target),
+          score: edge.score,
+          culture: edge,
+          cultureApplied: true,
+        };
+      }
+      if (edge) {
+        take({
+          percent: edge.percent,
+          mode: 'culture',
+          display: hint,
+          canonical: canonicalize(target),
+          score: edge.score,
+          culture: edge,
+          cultureApplied: true,
+        });
+      }
+    }
+
+    // O(1) 離線鄰居表（hybrid 預計算 Top-K）
+    {
+      const np = lookupNeighborPercent(hint, target);
+      if (np != null) {
+        take({
+          percent: np,
+          mode: 'neighbor',
+          display: hint,
+          canonical: canonicalize(target),
+          score: np / 100,
+        });
+      }
+    }
+
+    // Layer 1：詞典交叉引用
+    const xref = lookupCrossRef(hint, target);
+    if (xref != null) {
+      take({
+        percent: Math.min(98, Math.max(95, Number(xref) || 96)),
+        mode: 'cross_ref',
+        display: hint,
+        canonical: canonicalize(target),
+        score: (Number(xref) || 96) / 100,
+      });
+    }
+
+    // Layer 1：粵拼同音
+    const jpSig = jyutpingSignal(hint, target);
+    if (jpSig?.mode === 'jyutping_exact') {
+      take({
+        percent: jpSig.percent,
+        mode: jpSig.mode,
+        display: hint,
+        canonical: canonicalize(target),
+        score: jpSig.percent / 100,
+        jyutping: jpSig.jp,
+      });
+    }
+
+    // 預計算排名（當日 puzzle）
     if (puzzle && puzzleMatchesTarget && opts.preferRankings !== false) {
       const hit = lookupRanking(hint, puzzle);
       if (hit) {
-        base = {
+        take({
           percent: hit.percent,
           mode: 'rankings',
           rank: hit.rank,
@@ -555,44 +782,51 @@
           score: hit.score,
           vocabSize: hit.vocabSize,
           oov: false,
-        };
+        });
       }
     }
 
-    // 2) 外部 API
-    if (!base && getScoreApi()) {
+    // Score API
+    if (getScoreApi()) {
       try {
         const percent = await scoreViaApi(hint, target);
-        if (percent != null) base = { percent, mode: 'api' };
+        if (percent != null) take({ percent, mode: 'api', display: hint });
       } catch (e) {
         console.warn('HW score API failed', e);
       }
     }
 
-    // 3) 釋義／詞面特徵（隨機信封謎底主路徑）
+    // Layer 1：多義項釋義 max-pool + 字面
     {
       const defPct = definitionPercent(hint, target);
       const lexPct = lexicalPercent(hint, target);
       const localPct = Math.max(defPct, lexPct);
-      if (!base || localPct > (base.percent || 0)) {
-        base = {
-          percent: localPct,
-          mode: defPct >= lexPct ? 'definition' : 'fallback',
-          display: hint,
-          canonical: canonicalize(target),
-          score: localPct / 100,
-        };
-      }
+      take({
+        percent: localPct,
+        mode: defPct >= lexPct ? 'definition' : 'fallback',
+        display: hint,
+        canonical: canonicalize(target),
+        score: localPct / 100,
+      });
     }
 
-    // 4) Embedding（預設長開；opts.preferEmbed === false 先可關）
+    // Layer 2：雙語卡片 embedding（+ 近音 bonus）
     const wantEmbed = opts.preferEmbed !== false && opts.allowEmbed !== false;
     if (wantEmbed) {
       try {
-        const emb = await scoreViaEmbed(hint, canonicalize(target) || target, opts.onProgress);
-        if (!base || emb.percent > (base.percent || 0)) {
-          base = { percent: emb.percent, mode: 'embed', score: emb.cos, display: hint };
-        }
+        const emb = await scoreViaEmbed(
+          hint,
+          canonicalize(target) || target,
+          opts.onProgress,
+          { jyutpingBonus: jpSig?.mode === 'jyutping_near' ? jpSig.bonus : 0 },
+        );
+        take({
+          percent: emb.percent,
+          mode: jpSig?.mode === 'jyutping_near' ? 'embed_jyutping' : 'embed',
+          score: emb.cos,
+          display: hint,
+          jyutpingBonus: emb.bonus,
+        });
       } catch (e) {
         console.warn('HW embed failed', e);
       }
@@ -602,7 +836,7 @@
       base = { percent: lexicalPercent(hint, target), mode: 'fallback' };
     }
 
-    // 5) 稀疏 culture：max(base, edge)
+    // 再走一次 culture max（低於 95 嘅邊）
     if (opts.preferCulture !== false) {
       let best = applyCultureMax(base, hint, target);
       const c2 = applyCultureMax(best, canonicalize(hint), canonicalize(target));
@@ -953,8 +1187,14 @@
     setPuzzle,
     loadCultureLinks,
     setCultureLinks,
+    loadHybridIndex,
+    loadNeighborIndex,
+    lookupNeighborPercent,
     loadCandidates,
     loadLexicon,
+    getSenses,
+    jyutpingSignal,
+    calibratePercent,
     rebuildNounSet,
     nounPool,
     isNounWord,
