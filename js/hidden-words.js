@@ -72,6 +72,8 @@
 
   /** 非完全相同／非別名時嘅軟頂（100 只畀 exact） */
   const SOFT_MAX_PERCENT = 99;
+  /** 有效提示最低分：避免 embedding／釋義失手顯示 0% 好似壞咗 */
+  const MIN_HINT_PERCENT = 5;
 
   /** 高分段用 0.5 一格：95 / 96 / 96.5 / 97 / 98 / 99 */
   function snapPercent(p) {
@@ -81,7 +83,33 @@
     const step = n >= 90 ? 0.5 : 1;
     const snapped = Math.round(n / step) * step;
     const clipped = Math.min(SOFT_MAX_PERCENT, Math.max(0, snapped));
+    // 極細正數唔好 round 成 0（例如 0.4 → 1）
+    if (n > 0 && clipped <= 0) return step >= 1 ? 1 : step;
     return Math.round(clipped * 10) / 10;
+  }
+
+  /** 計分結果封底：empty／假詞倒序除外，真實提示至少 MIN_HINT_PERCENT */
+  function applyHintPercentFloor(result) {
+    if (!result) return { percent: 0, mode: 'empty' };
+    const mode = result.mode || '';
+    if (mode === 'empty' || mode === 'anagram_reject' || mode === 'exact' || mode === 'alias') {
+      return { ...result, percent: snapPercent(result.percent) };
+    }
+    const raw = Number(result.percent);
+    const p = Number.isFinite(raw) ? raw : 0;
+    if (p > 0 && p < MIN_HINT_PERCENT) {
+      return { ...result, percent: MIN_HINT_PERCENT, floored: true, rawPercent: p };
+    }
+    if (!(p > 0)) {
+      return {
+        ...result,
+        percent: MIN_HINT_PERCENT,
+        floored: true,
+        rawPercent: 0,
+        mode: mode || 'baseline',
+      };
+    }
+    return { ...result, percent: snapPercent(p) };
   }
 
   function formatPercent(p) {
@@ -828,15 +856,15 @@
       const edge = lookupCultureEdge(hint, target)
         || lookupCultureEdge(canonicalize(hint), canonicalize(target));
       if (edge && edge.percent >= 95) {
-        return {
-          percent: snapPercent(Math.min(SOFT_MAX_PERCENT, edge.percent)),
+        return applyHintPercentFloor({
+          percent: Math.min(SOFT_MAX_PERCENT, edge.percent),
           mode: 'culture',
           display: hint,
           canonical: canonicalize(target),
           score: edge.score,
           culture: edge,
           cultureApplied: true,
-        };
+        });
       }
       if (edge) {
         take({
@@ -970,11 +998,11 @@
       const c2 = applyCultureMax(best, canonicalize(hint), canonicalize(target));
       if ((c2.percent || 0) >= (best.percent || 0)) best = c2;
       HW.scoreMode = best.mode;
-      return { ...best, percent: snapPercent(best.percent) };
+      return applyHintPercentFloor(best);
     }
 
     HW.scoreMode = base.mode;
-    return base;
+    return applyHintPercentFloor(base);
   }
 
   function roomRef(db, code) {
@@ -1532,8 +1560,10 @@
     jyutpingSignal,
     snapPercent,
     formatPercent,
+    applyHintPercentFloor,
     calibratePercent,
     boostSemanticPercent,
+    MIN_HINT_PERCENT,
     rebuildNounSet,
     nounPool,
     isNounWord,
