@@ -75,7 +75,14 @@
           <div id="view-timer" class="text-right tabular-nums text-2xl font-black text-amber-300"></div>
         </div>
         <div id="view-turn" class="text-sm text-slate-300 whitespace-pre-line"></div>
-        <div id="scoreboard" class="flex flex-wrap gap-2"></div>
+        <div id="scoreboard-wrap" class="rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-700/80">
+            <div class="text-xs font-black text-slate-300">計分榜</div>
+            <div id="player-count" class="text-xs font-bold tabular-nums text-amber-200">0 人</div>
+          </div>
+          <div id="scoreboard" class="divide-y divide-slate-800"></div>
+          <div id="my-rank-banner" class="hidden px-3 py-2 border-t border-amber-500/30 bg-amber-500/10 text-xs font-bold text-amber-200"></div>
+        </div>
         <div id="host-actions" class="hidden space-y-2">
           <button type="button" id="btn-start" onclick="startGame()" class="w-full min-h-[48px] rounded-xl bg-emerald-500 text-slate-900 font-black">開始遊戲 · 派信封</button>
           <p class="text-[11px] text-slate-500">至少 2 人。抽籤決定出題次序；每人抽 5 個名詞信封。</p>
@@ -383,6 +390,86 @@
       return localSecret || myVault?.secret || '';
     }
 
+    /** 分數高者先行；同分跟出題次序／入房次序 */
+    function rankedPlayers() {
+      const turnOrder = (state?.turnOrder || []).map(String);
+      const turnIdx = {};
+      turnOrder.forEach((id, i) => { turnIdx[id] = i; });
+      return (state?.players || []).slice().sort((a, b) => {
+        const ds = scoreOf(b.id) - scoreOf(a.id);
+        if (ds) return ds;
+        const ta = turnIdx[a.id];
+        const tb = turnIdx[b.id];
+        if (ta != null || tb != null) return (ta ?? 999) - (tb ?? 999);
+        return (a.joinedAt || 0) - (b.joinedAt || 0);
+      });
+    }
+
+    function renderScoreboard() {
+      const players = state?.players || [];
+      const n = players.length;
+      document.getElementById('player-count').textContent = `${n} 人在場`;
+      const ranked = rankedPlayers();
+      const turnOrder = (state?.turnOrder || []).map(String);
+      const turnIdx = {};
+      turnOrder.forEach((id, i) => { turnIdx[id] = i; });
+      const board = document.getElementById('scoreboard');
+      if (!ranked.length) {
+        board.innerHTML = '<div class="px-3 py-3 text-sm text-slate-500 text-center">尚未有玩家</div>';
+        document.getElementById('my-rank-banner').classList.add('hidden');
+        return;
+      }
+      let myRank = 0;
+      board.innerHTML = ranked.map((p, i) => {
+        const rank = i + 1;
+        const me = p.id === playerId;
+        if (me) myRank = rank;
+        const seen = Number(p.lastSeen) || 0;
+        const stale = seen && (Date.now() - seen > PRESENCE_TIMEOUT_MS / 2);
+        const kickBtn = (isHost() && !me)
+          ? `<button type="button" data-kick="${escapeHtml(p.id)}" class="hw-kick shrink-0 text-[10px] font-black text-rose-300 underline">踢</button>`
+          : '';
+        const badges = [];
+        if (me) badges.push('<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-slate-900">你</span>');
+        if (p.id === state.hostId) badges.push('<span class="text-[10px] font-bold text-amber-300/90">房主</span>');
+        if (p.id === state.hinterId && state.phase !== 'lobby' && state.phase !== 'pick_word' && state.phase !== 'ended') {
+          badges.push('<span class="text-[10px] font-bold text-emerald-300">出題中</span>');
+        }
+        if (stale) badges.push('<span class="text-[10px] text-slate-500">離線?</span>');
+        const orderLabel = turnIdx[p.id] != null
+          ? `<span class="text-[10px] text-slate-500 tabular-nums">出題序 ${turnIdx[p.id] + 1}</span>`
+          : '';
+        const rowCls = me
+          ? 'bg-amber-500/15 ring-1 ring-inset ring-amber-400/50'
+          : 'bg-transparent';
+        return `<div class="flex items-center gap-2 px-3 py-2 ${rowCls}">
+          <div class="w-7 shrink-0 text-center text-sm font-black tabular-nums ${me ? 'text-amber-300' : 'text-slate-500'}">#${rank}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-black text-sm truncate ${me ? 'text-amber-100' : 'text-slate-200'}">${escapeHtml(p.name || '?')}</span>
+              ${badges.join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">${orderLabel}</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="text-base font-black tabular-nums ${me ? 'text-amber-200' : 'text-slate-100'}">${scoreOf(p.id)}<span class="text-[10px] font-bold text-slate-500 ml-0.5">分</span></div>
+            <div class="text-[10px] font-bold text-violet-300 tabular-nums">${piecesOf(p.id)} 皮斯</div>
+          </div>
+          ${kickBtn}
+        </div>`;
+      }).join('');
+      document.querySelectorAll('.hw-kick').forEach((btn) => {
+        btn.addEventListener('click', () => kickPlayer(btn.getAttribute('data-kick')));
+      });
+      const banner = document.getElementById('my-rank-banner');
+      if (myRank) {
+        banner.classList.remove('hidden');
+        banner.textContent = `你的名次：第 ${myRank} / ${n} 名 · ${scoreOf(playerId)} 分`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
     function hintRowHtml(h, i) {
       const hot = (h.percent || 0) >= TARGET;
       return `<div class="flex items-center justify-between gap-2 rounded-xl border ${hot ? 'border-amber-400 bg-amber-500/10 pulse-hot' : 'border-slate-600 bg-slate-900/60'} px-3 py-2">
@@ -474,20 +561,7 @@
           `出題：${hinter?.name || '—'}\n次序：${order}\n倍率 ×${mult()}`;
       }
 
-      document.getElementById('scoreboard').innerHTML = (state.players || []).map(p => {
-        const me = p.id === playerId;
-        const seen = Number(p.lastSeen) || 0;
-        const stale = seen && (Date.now() - seen > PRESENCE_TIMEOUT_MS / 2);
-        const kickBtn = (isHost() && !me)
-          ? `<button type="button" data-kick="${escapeHtml(p.id)}" class="hw-kick ml-1 text-[10px] font-black text-rose-300 underline">踢</button>`
-          : '';
-        const hostMark = p.id === state.hostId ? ' ·房主' : '';
-        const staleMark = stale ? ' ·離線?' : '';
-        return `<span class="inline-flex items-center text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name || '?')}${hostMark}${staleMark} <span class="tabular-nums ml-1">${scoreOf(p.id)}分</span> · <span class="text-violet-300">${piecesOf(p.id)}皮斯</span>${kickBtn}</span>`;
-      }).join('');
-      document.querySelectorAll('.hw-kick').forEach((btn) => {
-        btn.addEventListener('click', () => kickPlayer(btn.getAttribute('data-kick')));
-      });
+      renderScoreboard();
 
       const inLobby = state.phase === 'lobby';
       document.getElementById('host-actions').classList.toggle('hidden', !(isHost() && inLobby));
