@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw50"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw51"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -644,11 +644,27 @@
           correct: !!g.correct,
         };
       });
+      let bestPct = Number(snap?.bestHintPercent) || 0;
+      let bestText = snap?.bestHintText || '';
+      hints.forEach((h) => {
+        const p = Number(h.percent) || 0;
+        if (p >= bestPct) {
+          bestPct = p;
+          if (h.display || h.text) bestText = h.display || h.text;
+        }
+      });
+      let finalClue = snap?.finalClue || null;
+      // ≥95% 開猜時 finalClue 可能係 null；存檔仍保留最高提示，避免歷史得 0%/空白
+      if (!finalClue && bestText) {
+        finalClue = { text: bestText, percent: bestPct };
+      } else if (finalClue && !(Number(finalClue.percent) > 0) && bestPct > 0) {
+        finalClue = { text: finalClue.text || bestText, percent: bestPct };
+      }
       return {
         stage: Number(snap?.stage) || 1,
         hints,
-        finalClue: snap?.finalClue || null,
-        bestHintPercent: Number(snap?.bestHintPercent) || 0,
+        finalClue,
+        bestHintPercent: bestPct,
         guesses,
         winners: HiddenWords.asArray(snap?.winners),
       };
@@ -796,8 +812,20 @@
       }
 
       // hints（含過往階段存檔；全員錯咗進入下一階段都保留）
-      document.getElementById('hint-meta').textContent =
-        `${state.hintCount || 0}/${MAX_HINTS} · 最佳 ${fmtPct(state.bestHintPercent || 0)}%`;
+      // 「最佳」係本階段；換階段會歸零。同時顯示歷程最高，避免以為 99% 冇咗
+      {
+        const curBest = Number(state.bestHintPercent) || 0;
+        const histBest = (state.stageHistory || []).reduce((m, e) => {
+          const fromEntry = Number(e.bestHintPercent) || 0;
+          const fromHints = Math.max(0, ...((e.hints || []).map((h) => Number(h.percent) || 0)), 0);
+          const fromClue = Number(e.finalClue?.percent) || 0;
+          return Math.max(m, fromEntry, fromHints, fromClue);
+        }, 0);
+        const turnBest = Math.max(curBest, histBest);
+        document.getElementById('hint-meta').textContent = histBest > 0
+          ? `${state.hintCount || 0}/${MAX_HINTS} · 本階段 ${fmtPct(curBest)}% · 歷程最高 ${fmtPct(turnBest)}%`
+          : `${state.hintCount || 0}/${MAX_HINTS} · 本階段最佳 ${fmtPct(curBest)}%`;
+      }
       const finalClue = document.getElementById('final-clue');
       if (state.finalClue && (state.phase === 'guessing' || state.phase === 'resolve')) {
         finalClue.classList.remove('hidden');
@@ -1683,9 +1711,8 @@
       const snap = (await ref().once('value')).val() || raw || {};
       const best = Number(snap.bestHintPercent) || 0;
       const bestText = snap.bestHintText || null;
-      const finalClue = opts.keepBest && bestText
-        ? { text: bestText, percent: best }
-        : (best >= TARGET ? null : (bestText ? { text: bestText, percent: best } : null));
+      // 一律保留最高提示作最終線索（開猜／存檔／歷史顯示），唔好變 null／0%
+      const finalClue = bestText ? { text: bestText, percent: best } : null;
       // 開猜前確保每位在場玩家有皮斯欄（避免斷線被清走後用唔到）
       const ids = Object.keys(snap.players || {});
       const pieces = { ...(snap.pieces || {}) };
