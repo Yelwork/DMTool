@@ -1339,18 +1339,35 @@
     return false;
   }
 
-  function isNounWord(word, opts = {}) {
+  /**
+   * 提示詞：中文／粵語唔限名詞——動詞（淥／焗／炒）、形容詞（腥／脆／邪惡）都得。
+   * 只要係真實詞（hint_vocab／詞庫／品牌），1–4 漢字；假詞／倒序仍拒。
+   */
+  function isHintWord(word, opts = {}) {
     const n = normalizeText(word);
-    // 提示詞：1–4 個漢字
+    if (!n || !/^[\u4e00-\u9fff]{1,4}$/.test(n)) return false;
+    // 預設仍擋已標口語嘅信封詞（屋企／叮叮車）；可用 allowColloquial 放寬
+    if (opts.allowColloquial !== true && isColloquialWord(n)) return false;
+    // 詞表未載入時寬鬆；載入後必須係已知真實詞
+    const vocabReady = (HW.hintVocab && HW.hintVocab.size > 100)
+      || (HW.nounSet && HW.nounSet.size >= 50);
+    if (!vocabReady) return true;
+    return isKnownHintWord(word);
+  }
+
+  /** @deprecated 提示請用 isHintWord；保留畀舊呼叫／信封名詞檢查 */
+  function isNounWord(word, opts = {}) {
+    if (opts.forHint || opts.requireKnown) {
+      return isHintWord(word, {
+        allowColloquial: opts.writtenOnly === false || opts.allowColloquial === true,
+      });
+    }
+    const n = normalizeText(word);
     if (!n || !/^[\u4e00-\u9fff]{1,4}$/.test(n)) return false;
     if (opts.writtenOnly !== false && isColloquialWord(n)) return false;
-    if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
+    if (!HW.nounSet || HW.nounSet.size < 50) return true;
     if (HW.nounSet.has(n)) return true;
-    // 出題提示：必須係已知詞／品牌（唔好收「覺感」）
-    if (opts.requireKnown !== false) {
-      return isKnownHintWord(word);
-    }
-    // 兼容舊呼叫：允許 OOV
+    if (opts.requireKnown !== false) return isKnownHintWord(word);
     return true;
   }
 
@@ -1430,6 +1447,7 @@
     rebuildNounSet,
     nounPool,
     isNounWord,
+    isHintWord,
     isKnownHintWord,
     isBrandWord,
     isCharAnagram,
