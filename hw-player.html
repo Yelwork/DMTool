@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw42"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw43"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -177,12 +177,12 @@
         <div id="answer-reveal-note" class="text-xs text-slate-400"></div>
       </div>
 
-      <!-- 亮牌／揭曉後：全員撳 OK 或等 1 分鐘先繼續 -->
+      <!-- 最終結果：全員撳 OK 或等 1 分鐘；中間階段自動繼續（唔使撳） -->
       <div id="resolve-ack-box" class="hidden card rounded-2xl p-4 space-y-2 text-center">
-        <div class="text-sm font-black text-slate-200">結果已顯示</div>
+        <div class="text-sm font-black text-slate-200">最終結果</div>
         <div id="resolve-ack-note" class="text-xs text-slate-400"></div>
         <button type="button" id="btn-resolve-ack" onclick="ackResolve()"
-          class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black">OK · 繼續</button>
+          class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black">確定</button>
       </div>
 
       <!-- 聊天室 -->
@@ -248,7 +248,7 @@
       window.HiddenWords = {
         HW: {
           DEFAULT_ROOM: 'HW1', TARGET_PERCENT: 95, MAX_HINTS: 10, MAX_STAGES: 3,
-          BIG_ROUNDS: 2, HINT_SECONDS: 120, HINT_EXTEND_SECONDS: 120, GUESS_SECONDS: 300,
+          BIG_ROUNDS: 2, HINT_SECONDS: 120, HINT_EXTEND_SECONDS: 120, GUESS_SECONDS: 120,
           RESOLVE_ACK_MS: 60000, START_PIECES: 3, MIN_PLAYERS: 2,
         },
         roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/public'),
@@ -860,7 +860,7 @@
         ensurePiecesForPlayers().catch(() => {});
       }
       document.getElementById('guess-status').textContent = canGuess
-        ? (locked ? '已鎖定，等候同時亮牌…' : `5 分鐘內寫答案後鎖定。猜中 +${mult()} 分。`)
+        ? (locked ? '已鎖定，等候同時亮牌…' : `2 分鐘內寫答案後鎖定。猜中 +${mult()} 分。`)
         : (state.phase === 'guessing' && amHinter() ? '你是出題者，等候其他人猜。' : '');
 
       // reveal — 結算後全員可見各人答案；過往階段亦保留；未完結回合唔揭隱藏詞
@@ -900,11 +900,12 @@
           : '有人估中';
       }
 
-      // 結算確認：全員 OK 或 1 分鐘
+      // 最終結果先要確定；中間階段（進下一階段）自動繼續
       const ackBox = document.getElementById('resolve-ack-box');
       const inResolve = state.phase === 'resolve';
-      ackBox.classList.toggle('hidden', !inResolve);
-      if (inResolve) {
+      const needsAck = inResolve && resolveNeedsAck(raw || state);
+      ackBox.classList.toggle('hidden', !needsAck);
+      if (needsAck) {
         const acks = raw?.resolveAck || {};
         const ids = Object.keys(raw?.players || {});
         const done = ids.filter((id) => acks[id]).length;
@@ -915,7 +916,7 @@
           `確認 ${done}/${ids.length} · ${left} 秒後自動繼續`;
         const btnAck = document.getElementById('btn-resolve-ack');
         btnAck.disabled = iAcked;
-        btnAck.textContent = iAcked ? '已確認 · 等候其他人' : 'OK · 繼續';
+        btnAck.textContent = iAcked ? '已確定 · 等候其他人' : '確定';
       }
 
       renderChat();
@@ -947,8 +948,8 @@
         el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
       }
 
-      // 結算確認倒數
-      if (state?.phase === 'resolve') {
+      // 最終結果確認倒數
+      if (state?.phase === 'resolve' && resolveNeedsAck(raw || state)) {
         const note = document.getElementById('resolve-ack-note');
         if (note) {
           const acks = raw?.resolveAck || {};
@@ -959,6 +960,15 @@
           note.textContent = `確認 ${done}/${ids.length} · ${left} 秒後自動繼續`;
         }
       }
+    }
+
+    /** 最終結果（有人中／最後一階）先要確定；中間階段自動下一階段 */
+    function resolveNeedsAck(snap) {
+      if (!snap || snap.phase !== 'resolve') return false;
+      if (snap.resolveNeedsAck != null) return !!snap.resolveNeedsAck;
+      const winners = snap.winners || [];
+      const stage = Number(snap.stage) || 1;
+      return winners.length > 0 || stage >= MAX_STAGES;
     }
 
     function renderChat() {
@@ -1008,6 +1018,7 @@
 
     window.ackResolve = async () => {
       if (!joined || state?.phase !== 'resolve') return;
+      if (!resolveNeedsAck(raw || state)) return; // 中間階段唔使確定
       try {
         await ref().child('resolveAck/' + playerId).set(true);
       } catch (e) {
@@ -1598,6 +1609,7 @@
         finalClue: null,
         revealWord: null,
         winners: [],
+        resolveNeedsAck: false,
         hintDeadline: Date.now() + HINT_SECS * 1000,
         guessDeadline: null,
         resolveAck: {},
@@ -1939,12 +1951,12 @@
           });
           cur.guessesRevealed = true;
           cur.winners = winners;
-          // 仍有下一階段（全員錯）→ 唔揭隱藏詞；有人中或最後一階先揭
+          // 仍有下一階段（全員錯）→ 唔揭隱藏詞、唔使確定；有人中或最後一階先揭＋要確定
           const stageNum = Number(cur.stage) || 1;
           const willContinue = !winners.length && stageNum < MAX_STAGES;
-          const allMissFinal = !winners.length && stageNum >= MAX_STAGES;
           cur.revealWord = willContinue ? null : secret;
-          cur.resolveLingerMs = RESOLVE_ACK_MS;
+          cur.resolveNeedsAck = !willContinue;
+          cur.resolveLingerMs = willContinue ? RESOLVE_LINGER_MS : RESOLVE_ACK_MS;
           cur.resolveAck = {};
           cur.phase = 'resolve';
           cur.resolveAt = Date.now();
@@ -2095,14 +2107,20 @@
         return;
       }
 
-      // 結算：全員撳 OK，或最多等 1 分鐘先進入下一部分
+      // 結算：最終結果要全員確定（或 1 分鐘）；中間階段短暫停後自動下一階段
       if (state.phase === 'resolve') {
         const at = Number(raw.resolveAt) || 0;
-        const acks = raw.resolveAck || {};
-        const ids = Object.keys(raw.players || {});
-        const allAcked = ids.length > 0 && ids.every((id) => acks[id]);
-        const timedOut = at && Date.now() - at >= RESOLVE_ACK_MS;
-        if (allAcked || timedOut) advanceAfterResolve();
+        const linger = Number(raw.resolveLingerMs)
+          || (resolveNeedsAck(raw) ? RESOLVE_ACK_MS : RESOLVE_LINGER_MS);
+        if (resolveNeedsAck(raw)) {
+          const acks = raw.resolveAck || {};
+          const ids = Object.keys(raw.players || {});
+          const allAcked = ids.length > 0 && ids.every((id) => acks[id]);
+          const timedOut = at && Date.now() - at >= linger;
+          if (allAcked || timedOut) advanceAfterResolve();
+        } else if (at && Date.now() - at >= linger) {
+          advanceAfterResolve();
+        }
       }
     }
 
