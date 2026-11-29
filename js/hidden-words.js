@@ -1330,7 +1330,15 @@
     if (!res.ok) throw new Error('title_authors ' + res.status);
     const data = await res.json();
     const set = new Set();
-    [...(data.authors || []), ...(data.titles || []), ...(data.words || [])].forEach((w) => {
+    const buckets = [
+      ...(data.authors || []),
+      ...(data.titles || []),
+      ...(data.painters || []),
+      ...(data.artworks || []),
+      ...(data.history || []),
+      ...(data.words || []),
+    ];
+    buckets.forEach((w) => {
       const n = stripHintMarks(w);
       if (n) set.add(n);
     });
