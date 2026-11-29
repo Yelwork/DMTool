@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw27"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw29"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -75,7 +75,14 @@
           <div id="view-timer" class="text-right tabular-nums text-2xl font-black text-amber-300"></div>
         </div>
         <div id="view-turn" class="text-sm text-slate-300 whitespace-pre-line"></div>
-        <div id="scoreboard" class="flex flex-wrap gap-2"></div>
+        <div id="scoreboard-wrap" class="rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-700/80">
+            <div class="text-xs font-black text-slate-300">計分榜</div>
+            <div id="player-count" class="text-xs font-bold tabular-nums text-amber-200">0 人</div>
+          </div>
+          <div id="scoreboard" class="divide-y divide-slate-800"></div>
+          <div id="my-rank-banner" class="hidden px-3 py-2 border-t border-amber-500/30 bg-amber-500/10 text-xs font-bold text-amber-200"></div>
+        </div>
         <div id="host-actions" class="hidden space-y-2">
           <button type="button" id="btn-start" onclick="startGame()" class="w-full min-h-[48px] rounded-xl bg-emerald-500 text-slate-900 font-black">開始遊戲 · 派信封</button>
           <p class="text-[11px] text-slate-500">至少 2 人。抽籤決定出題次序；每人抽 5 個名詞信封。</p>
@@ -84,6 +91,12 @@
           <button type="button" id="btn-claim-host" onclick="claimHost()" class="w-full min-h-[40px] rounded-xl border border-amber-400/50 text-amber-200 text-sm font-black">接管房主</button>
           <button type="button" id="btn-reset-lobby" onclick="forceLobby()" class="w-full min-h-[40px] rounded-xl border border-slate-500 text-slate-300 text-sm font-bold">重置房間到大廳</button>
           <p id="lobby-hint" class="text-[11px] text-slate-500"></p>
+        </div>
+        <div class="pt-1">
+          <button type="button" id="btn-admin-reset" onclick="adminResetGame()"
+            class="w-full min-h-[40px] rounded-xl border border-rose-500/50 text-rose-200 text-sm font-black">
+            重設整個遊戲（需密碼）
+          </button>
         </div>
       </div>
 
@@ -108,12 +121,13 @@
           <div id="hint-meta" class="text-xs text-slate-400"></div>
         </div>
         <div id="final-clue" class="hidden text-sm rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2"></div>
+        <div id="stage-history" class="space-y-3"></div>
         <div id="hint-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
 
         <div id="hinter-box" class="hidden space-y-2 border-t border-slate-700 pt-3">
           <label class="block text-sm font-bold">輸入提示名詞</label>
           <div class="flex gap-2">
-            <input id="hint-input" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="必須係名詞"
+            <input id="hint-input" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1–4 個漢字書面名詞"
               class="hw-input flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
             <button type="button" id="btn-hint" onclick="submitHint()" class="min-h-[44px] px-4 rounded-xl bg-amber-500 text-slate-900 font-black">送出</button>
           </div>
@@ -382,6 +396,136 @@
       return localSecret || myVault?.secret || '';
     }
 
+    /** 分數高者先行；同分跟出題次序／入房次序 */
+    function rankedPlayers() {
+      const turnOrder = (state?.turnOrder || []).map(String);
+      const turnIdx = {};
+      turnOrder.forEach((id, i) => { turnIdx[id] = i; });
+      return (state?.players || []).slice().sort((a, b) => {
+        const ds = scoreOf(b.id) - scoreOf(a.id);
+        if (ds) return ds;
+        const ta = turnIdx[a.id];
+        const tb = turnIdx[b.id];
+        if (ta != null || tb != null) return (ta ?? 999) - (tb ?? 999);
+        return (a.joinedAt || 0) - (b.joinedAt || 0);
+      });
+    }
+
+    function renderScoreboard() {
+      const players = state?.players || [];
+      const n = players.length;
+      document.getElementById('player-count').textContent = `${n} 人在場`;
+      const ranked = rankedPlayers();
+      const turnOrder = (state?.turnOrder || []).map(String);
+      const turnIdx = {};
+      turnOrder.forEach((id, i) => { turnIdx[id] = i; });
+      const board = document.getElementById('scoreboard');
+      if (!ranked.length) {
+        board.innerHTML = '<div class="px-3 py-3 text-sm text-slate-500 text-center">尚未有玩家</div>';
+        document.getElementById('my-rank-banner').classList.add('hidden');
+        return;
+      }
+      let myRank = 0;
+      board.innerHTML = ranked.map((p, i) => {
+        const rank = i + 1;
+        const me = p.id === playerId;
+        if (me) myRank = rank;
+        const seen = Number(p.lastSeen) || 0;
+        const stale = seen && (Date.now() - seen > PRESENCE_TIMEOUT_MS / 2);
+        const kickBtn = (isHost() && !me)
+          ? `<button type="button" data-kick="${escapeHtml(p.id)}" class="hw-kick shrink-0 text-[10px] font-black text-rose-300 underline">踢</button>`
+          : '';
+        const badges = [];
+        if (me) badges.push('<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-slate-900">你</span>');
+        if (p.id === state.hostId) badges.push('<span class="text-[10px] font-bold text-amber-300/90">房主</span>');
+        if (p.id === state.hinterId && state.phase !== 'lobby' && state.phase !== 'pick_word' && state.phase !== 'ended') {
+          badges.push('<span class="text-[10px] font-bold text-emerald-300">出題中</span>');
+        }
+        if (stale) badges.push('<span class="text-[10px] text-slate-500">離線?</span>');
+        const orderLabel = turnIdx[p.id] != null
+          ? `<span class="text-[10px] text-slate-500 tabular-nums">出題序 ${turnIdx[p.id] + 1}</span>`
+          : '';
+        const rowCls = me
+          ? 'bg-amber-500/15 ring-1 ring-inset ring-amber-400/50'
+          : 'bg-transparent';
+        return `<div class="flex items-center gap-2 px-3 py-2 ${rowCls}">
+          <div class="w-7 shrink-0 text-center text-sm font-black tabular-nums ${me ? 'text-amber-300' : 'text-slate-500'}">#${rank}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-black text-sm truncate ${me ? 'text-amber-100' : 'text-slate-200'}">${escapeHtml(p.name || '?')}</span>
+              ${badges.join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">${orderLabel}</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="text-base font-black tabular-nums ${me ? 'text-amber-200' : 'text-slate-100'}">${scoreOf(p.id)}<span class="text-[10px] font-bold text-slate-500 ml-0.5">分</span></div>
+            <div class="text-[10px] font-bold text-violet-300 tabular-nums">${piecesOf(p.id)} 皮斯</div>
+          </div>
+          ${kickBtn}
+        </div>`;
+      }).join('');
+      document.querySelectorAll('.hw-kick').forEach((btn) => {
+        btn.addEventListener('click', () => kickPlayer(btn.getAttribute('data-kick')));
+      });
+      const banner = document.getElementById('my-rank-banner');
+      if (myRank) {
+        banner.classList.remove('hidden');
+        banner.textContent = `你的名次：第 ${myRank} / ${n} 名 · ${scoreOf(playerId)} 分`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function hintRowHtml(h, i) {
+      const hot = (h.percent || 0) >= TARGET;
+      return `<div class="flex items-center justify-between gap-2 rounded-xl border ${hot ? 'border-amber-400 bg-amber-500/10 pulse-hot' : 'border-slate-600 bg-slate-900/60'} px-3 py-2">
+        <div><div class="text-[10px] text-slate-500 font-bold">#${i + 1}</div><div class="font-black">${escapeHtml(h.display || h.text || '')}</div></div>
+        <div class="text-2xl font-black tabular-nums ${hot ? 'text-amber-300' : 'text-emerald-300'}">${h.percent ?? '—'}%</div>
+      </div>`;
+    }
+
+    function guessRowsHtml(rows) {
+      const list = (rows || []).filter(Boolean);
+      if (!list.length) return '<div class="text-slate-500 text-sm">無人提交</div>';
+      return list.map((g) => {
+        const texts = (g.texts || []).filter(Boolean);
+        const ok = g.correct ? '✅' : '❌';
+        return `<div class="flex justify-between gap-2 rounded-lg bg-slate-900/60 px-2 py-1"><span class="font-bold">${escapeHtml(g.name || g.id)}</span><span>${escapeHtml(texts.join(' / ') || '—')} ${ok}</span></div>`;
+      }).join('');
+    }
+
+    /** 結算後存檔：提示 + 各人答案，畀下一階段／全員繼續睇 */
+    function snapshotStageForHistory(snap) {
+      const hintsObj = snap?.hints || {};
+      const hints = Object.keys(hintsObj).sort().map((k) => {
+        const h = hintsObj[k] || {};
+        return {
+          id: k,
+          text: h.text || '',
+          display: h.display || h.text || '',
+          percent: Number(h.percent) || 0,
+        };
+      });
+      const map = snap?.guessMap || {};
+      const guesses = Object.keys(map).map((id) => {
+        const g = map[id] || {};
+        return {
+          id,
+          name: g.name || id,
+          texts: HiddenWords.asArray(g.texts).map(String),
+          correct: !!g.correct,
+        };
+      });
+      return {
+        stage: Number(snap?.stage) || 1,
+        hints,
+        finalClue: snap?.finalClue || null,
+        bestHintPercent: Number(snap?.bestHintPercent) || 0,
+        guesses,
+        winners: HiddenWords.asArray(snap?.winners),
+      };
+    }
+
     function render() {
       const panel = document.getElementById('game-panel');
       const join = document.getElementById('join-panel');
@@ -423,20 +567,7 @@
           `出題：${hinter?.name || '—'}\n次序：${order}\n倍率 ×${mult()}`;
       }
 
-      document.getElementById('scoreboard').innerHTML = (state.players || []).map(p => {
-        const me = p.id === playerId;
-        const seen = Number(p.lastSeen) || 0;
-        const stale = seen && (Date.now() - seen > PRESENCE_TIMEOUT_MS / 2);
-        const kickBtn = (isHost() && !me)
-          ? `<button type="button" data-kick="${escapeHtml(p.id)}" class="hw-kick ml-1 text-[10px] font-black text-rose-300 underline">踢</button>`
-          : '';
-        const hostMark = p.id === state.hostId ? ' ·房主' : '';
-        const staleMark = stale ? ' ·離線?' : '';
-        return `<span class="inline-flex items-center text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name || '?')}${hostMark}${staleMark} <span class="tabular-nums ml-1">${scoreOf(p.id)}分</span> · <span class="text-violet-300">${piecesOf(p.id)}皮斯</span>${kickBtn}</span>`;
-      }).join('');
-      document.querySelectorAll('.hw-kick').forEach((btn) => {
-        btn.addEventListener('click', () => kickPlayer(btn.getAttribute('data-kick')));
-      });
+      renderScoreboard();
 
       const inLobby = state.phase === 'lobby';
       document.getElementById('host-actions').classList.toggle('hidden', !(isHost() && inLobby));
@@ -501,7 +632,7 @@
         document.getElementById('secret-stage').textContent = `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`;
       }
 
-      // hints
+      // hints（含過往階段存檔；全員錯咗進入下一階段都保留）
       document.getElementById('hint-meta').textContent =
         `${state.hintCount || 0}/${MAX_HINTS} · 最佳 ${state.bestHintPercent || 0}%`;
       const finalClue = document.getElementById('final-clue');
@@ -511,17 +642,39 @@
       } else {
         finalClue.classList.add('hidden');
       }
+      const hist = state.stageHistory || [];
+      const curStage = Number(state.stage) || 1;
+      const histCoversCurrent = hist.some((e) => Number(e.stage) === curStage);
+      const histEl = document.getElementById('stage-history');
+      histEl.innerHTML = hist.map((entry) => {
+        const hintsHtml = (entry.hints || []).length
+          ? entry.hints.map((h, i) => hintRowHtml(h, i)).join('')
+          : '<div class="text-xs text-slate-500">（無提示）</div>';
+        const clue = entry.finalClue
+          ? `<div class="text-xs text-amber-200/90 mb-1">最終線索：<b>${escapeHtml(entry.finalClue.text || '')}</b> · ${entry.finalClue.percent}%</div>`
+          : '';
+        return `<div class="rounded-xl border border-slate-700/80 bg-slate-950/40 p-2 space-y-1">
+          <div class="text-[11px] font-black text-slate-400">第 ${entry.stage} 階段提示（已結算）</div>
+          ${clue}${hintsHtml}
+        </div>`;
+      }).join('');
       const list = document.getElementById('hint-list');
-      if (!state.hints.length) {
-        list.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">尚未有提示</div>';
+      // 結算中若已寫入 stageHistory，唔重複畫同一輪提示；否則仍顯示而家 hints
+      if (state.phase === 'resolve' && histCoversCurrent) {
+        list.innerHTML = '';
       } else {
-        list.innerHTML = state.hints.map((h, i) => {
-          const hot = (h.percent || 0) >= TARGET;
-          return `<div class="flex items-center justify-between gap-2 rounded-xl border ${hot ? 'border-amber-400 bg-amber-500/10 pulse-hot' : 'border-slate-600 bg-slate-900/60'} px-3 py-2">
-            <div><div class="text-[10px] text-slate-500 font-bold">#${i + 1}</div><div class="font-black">${escapeHtml(h.display || h.text || '')}</div></div>
-            <div class="text-2xl font-black tabular-nums ${hot ? 'text-amber-300' : 'text-emerald-300'}">${h.percent ?? '—'}%</div>
-          </div>`;
-        }).join('');
+        const stageLabel = hist.length
+          ? `<div class="text-[11px] font-black text-slate-400 mb-1">第 ${curStage} 階段提示</div>`
+          : (state.phase === 'resolve'
+            ? `<div class="text-[11px] font-black text-slate-400 mb-1">第 ${curStage} 階段提示</div>`
+            : '');
+        if (!state.hints.length) {
+          list.innerHTML = stageLabel + (hist.length
+            ? ''
+            : '<div class="text-sm text-slate-500 py-4 text-center">尚未有提示</div>');
+        } else {
+          list.innerHTML = stageLabel + state.hints.map((h, i) => hintRowHtml(h, i)).join('');
+        }
       }
 
       const hinterBox = document.getElementById('hinter-box');
@@ -530,7 +683,7 @@
       document.getElementById('btn-hint').disabled = !canHint || scoringBusy;
       document.getElementById('hint-input').disabled = !canHint || scoringBusy;
       document.getElementById('hint-status').textContent = canHint
-        ? `15 分鐘內最多 10 個名詞。≥${TARGET}% 即停並開猜；滿 10 個未達標則保留最高分線索開猜。`
+        ? `15 分鐘內最多 10 個書面名詞（1–4 字）。≥${TARGET}% 即停並開猜；滿 10 個未達標則保留最高分線索開猜。`
         : '';
 
       // guess UI — not for hinter
@@ -551,21 +704,32 @@
         ? (locked ? '已鎖定，等候同時亮牌…' : `5 分鐘內寫答案後鎖定。猜中 +${mult()} 分。`)
         : (state.phase === 'guessing' && amHinter() ? '你是出題者，等候其他人猜。' : '');
 
-      // reveal
+      // reveal — 結算後全員可見各人答案；過往階段亦保留；未完結回合唔揭隱藏詞
       const reveal = document.getElementById('guess-reveal');
-      const showRev = state.guessesRevealed && (state.phase === 'resolve' || state.phase === 'guessing');
-      reveal.classList.toggle('hidden', !showRev && state.phase !== 'resolve');
-      if (state.phase === 'resolve' || state.guessesRevealed) {
+      const curRows = Object.values(state.guessMap || {});
+      const showCurRev = state.guessesRevealed && (state.phase === 'resolve' || state.phase === 'guessing');
+      const showHistRev = hist.length > 0;
+      if (showHistRev || showCurRev || state.phase === 'resolve') {
         reveal.classList.remove('hidden');
-        const rows = Object.values(state.guessMap || {});
-        document.getElementById('guess-reveal-list').innerHTML = rows.length
-          ? rows.map(g => {
-              const texts = (g.texts || []).filter(Boolean);
-              const ok = g.correct ? '✅' : '❌';
-              return `<div class="flex justify-between gap-2 rounded-lg bg-slate-900/60 px-2 py-1"><span class="font-bold">${escapeHtml(g.name || g.id)}</span><span>${escapeHtml(texts.join(' / ') || '—')} ${ok}</span></div>`;
-            }).join('') +
-            `<div class="text-xs text-slate-400 mt-2">隱藏詞：${state.phase === 'resolve' || state.revealWord ? escapeHtml(state.revealWord || '（未揭）') : '（結算後揭曉）'}</div>`
-          : '<div class="text-slate-500">無人提交</div>';
+        let revHtml = '';
+        hist.forEach((entry) => {
+          revHtml += `<div class="text-[11px] font-black text-slate-400 mt-1">第 ${entry.stage} 階段答案</div>`;
+          revHtml += guessRowsHtml(entry.guesses || []);
+        });
+        // 若本階段已喺 history，唔重複畫而家 guessMap
+        if ((showCurRev || state.phase === 'resolve') && !histCoversCurrent) {
+          if (hist.length) {
+            revHtml += `<div class="text-[11px] font-black text-slate-400 mt-2">第 ${curStage} 階段答案</div>`;
+          }
+          revHtml += guessRowsHtml(curRows);
+        }
+        // 仍有下一階段：完全唔顯示隱藏詞；回合完結先揭曉
+        if (state.revealWord) {
+          revHtml += `<div class="text-xs text-slate-400 mt-2">隱藏詞：${escapeHtml(state.revealWord)}</div>`;
+        }
+        document.getElementById('guess-reveal-list').innerHTML = revHtml || '<div class="text-slate-500">無人提交</div>';
+      } else {
+        reveal.classList.add('hidden');
       }
 
       const ended = document.getElementById('ended-box');
@@ -895,6 +1059,7 @@
         pickReady: {},
         hints: {},
         guessMap: {},
+        stageHistory: [],
         guessesRevealed: false,
         revealWord: null,
         winners: [],
@@ -910,6 +1075,72 @@
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
       await ref().child('pickReady').set({});
+    };
+
+    const ADMIN_RESET_PASSWORD = 'admin';
+
+    /** 密碼保護：清晒分數／皮斯／局況，整場由零開始（保留在場玩家） */
+    window.adminResetGame = async () => {
+      if (!joined || !playerId) {
+        alert('請先加入房間');
+        return;
+      }
+      const pw = window.prompt('請輸入管理員密碼以重設整個遊戲：');
+      if (pw === null) return;
+      if (String(pw) !== ADMIN_RESET_PASSWORD) {
+        alert('密碼錯誤');
+        return;
+      }
+      if (!confirm('確定重設整個遊戲？\n會清掉所有分數、皮斯、提示、答案與進度，並回到大廳。')) return;
+      localSecret = '';
+      localPieceUsed = false;
+      const ids = Object.keys(raw?.players || {});
+      const scores = {};
+      const pieces = {};
+      ids.forEach((id) => {
+        scores[id] = 0;
+        pieces[id] = START_PIECES;
+      });
+      try {
+        await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
+        await ref().update({
+          phase: 'lobby',
+          bigRound: 1,
+          stage: 1,
+          pickRound: 1,
+          turnOrder: [],
+          turnIndex: 0,
+          hinterId: null,
+          pickReady: {},
+          hints: {},
+          guessMap: {},
+          stageHistory: [],
+          guessesRevealed: false,
+          revealWord: null,
+          winners: [],
+          bestHintPercent: 0,
+          bestHintText: null,
+          finalClue: null,
+          lastDefense: null,
+          resolveAt: null,
+          hintDeadline: null,
+          guessDeadline: null,
+          turnLog: [],
+          scores,
+          pieces,
+          hostId: playerId,
+          hostName: playerName,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+        await ref().child('hints').set({});
+        await ref().child('guessMap').set({});
+        await ref().child('pickReady').set({});
+        await ref().child('stageHistory').set([]);
+        alert('已重設整個遊戲，回到大廳。');
+      } catch (e) {
+        console.error(e);
+        alert('重設失敗：' + (e.message || e));
+      }
     };
 
     window.startGame = async () => {
@@ -966,6 +1197,7 @@
           pickReady: {},
           scores,
           pieces,
+          stageHistory: [],
           guessesRevealed: false,
           bestHintPercent: 0,
           bestHintText: null,
@@ -981,6 +1213,7 @@
         });
         await ref().child('hints').set({});
         await ref().child('guessMap').set({});
+        await ref().child('stageHistory').set([]);
         localSecret = '';
       } catch (e) {
         alert('開始失敗：' + e.message);
@@ -1005,6 +1238,18 @@
         console.warn('beginHinterTurn: no hinter', turnIndex, order);
         return;
       }
+      // 同一隱藏詞進入下一階段：保留已存檔提示；若結算未寫入則補存。換出題者則清空
+      let stageHistory = HiddenWords.asArray(snap.stageHistory);
+      if (Number(stage) === 1) {
+        stageHistory = [];
+      } else {
+        const prevStage = Number(snap.stage) || 1;
+        const last = stageHistory[stageHistory.length - 1];
+        if ((!last || Number(last.stage) !== prevStage)
+          && (snap.phase === 'resolve' || snap.guessesRevealed)) {
+          stageHistory = stageHistory.concat([snapshotStageForHistory(snap)]);
+        }
+      }
       // 公開局況唔帶 secret；出題者稍後由 vault 載入
       await ref().update({
         phase: 'hinting',
@@ -1012,6 +1257,7 @@
         stage,
         turnIndex,
         hinterId: hid,
+        stageHistory,
         guessesRevealed: false,
         bestHintPercent: 0,
         bestHintText: null,
@@ -1054,8 +1300,12 @@
       if (!(amHinter() && state.phase === 'hinting') || scoringBusy) return;
       const text = (document.getElementById('hint-input').value || '').trim();
       if (!text) return;
-      if (!HiddenWords.isNounWord(text)) {
-        alert('提示詞請用 2–4 個漢字（普通名詞為佳）');
+      if (HiddenWords.isColloquialWord && HiddenWords.isColloquialWord(text)) {
+        alert('請用書面語名詞（口語詞已過濾，例如唔好用「屋企」「叮叮車」）');
+        return;
+      }
+      if (!HiddenWords.isNounWord(text, { writtenOnly: true })) {
+        alert('提示詞請用 1–4 個漢字書面名詞');
         return;
       }
       if ((state.hintCount || 0) >= MAX_HINTS) return;
@@ -1200,18 +1450,28 @@
           });
           cur.guessesRevealed = true;
           cur.winners = winners;
-          cur.revealWord = secret;
+          // 仍有下一階段（全員錯）→ 唔揭隱藏詞；有人中或最後一階先揭
+          const stageNum = Number(cur.stage) || 1;
+          const willContinue = !winners.length && stageNum < MAX_STAGES;
+          cur.revealWord = willContinue ? null : secret;
           cur.phase = 'resolve';
           cur.resolveAt = Date.now();
           cur.updatedAt = Date.now();
 
+          // 結算即時存檔本階段提示＋各人答案（下一階段仍睇到；唔靠之後先 archive）
+          const hist = HiddenWords.asArray(cur.stageHistory);
+          const last = hist[hist.length - 1];
+          if (!last || Number(last.stage) !== stageNum) {
+            hist.push(snapshotStageForHistory(cur));
+            cur.stageHistory = hist;
+          }
+
           if (!winners.length) {
             // 防守分
-            const stage = Number(cur.stage) || 1;
-            const def = HiddenWords.defensePointsForStage(stage) * m;
+            const def = HiddenWords.defensePointsForStage(stageNum) * m;
             const hid = cur.hinterId || (cur.turnOrder || [])[cur.turnIndex || 0];
             if (hid) cur.scores[hid] = (Number(cur.scores[hid]) || 0) + def;
-            cur.lastDefense = { hinterId: hid, stage, points: def };
+            cur.lastDefense = { hinterId: hid, stage: stageNum, points: def };
           } else {
             cur.lastDefense = null;
           }
@@ -1260,6 +1520,7 @@
             pickReady: {},
             hints: {},
             guessMap: {},
+            stageHistory: [],
             guessesRevealed: false,
             revealWord: null,
             winners: [],
@@ -1360,6 +1621,7 @@
         turnOrder: [], turnIndex: 0, hinterId: null,
         pickReady: {},
         hints: {}, guessMap: {},
+        stageHistory: [],
         guessesRevealed: false,
         revealWord: null, winners: [],
         bestHintPercent: 0, finalClue: null,

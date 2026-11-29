@@ -1025,6 +1025,22 @@
       });
     }
     const winners = asArray(val.winners);
+    const stageHistory = asArray(val.stageHistory).map((entry) => {
+      const e = entry || {};
+      const histHints = asArray(e.hints).map((h) => ({ ...(h || {}) }));
+      const histGuesses = asArray(e.guesses).map((g) => ({
+        ...(g || {}),
+        texts: asArray((g || {}).texts).map(String),
+      }));
+      return {
+        stage: Number(e.stage) || 1,
+        hints: histHints,
+        finalClue: e.finalClue || null,
+        bestHintPercent: Number(e.bestHintPercent) || 0,
+        guesses: histGuesses,
+        winners: asArray(e.winners),
+      };
+    });
     return {
       code: val.code || '',
       phase: val.phase || 'lobby',
@@ -1041,6 +1057,7 @@
       guessDeadline: val.guessDeadline || null,
       hintCount: hints.length,
       hints,
+      stageHistory,
       guesses,
       guessMap,
       guessesRevealed: !!val.guessesRevealed,
@@ -1078,10 +1095,16 @@
 
   function rebuildNounSet() {
     const set = new Set();
+    const regMap = new Map();
     (HW.candidates?.candidates || []).forEach((c) => {
       const w = typeof c === 'string' ? c : c.word;
       const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
-      if (w && pos === '名詞') set.add(normalizeText(w));
+      const reg = typeof c === 'string' ? 'written' : c.register || 'written';
+      if (w && pos === '名詞') {
+        const n = normalizeText(w);
+        set.add(n);
+        regMap.set(n, reg);
+      }
     });
     if (HW.lexicon) {
       HW.lexicon.forEach((v, w) => {
@@ -1098,6 +1121,20 @@
       Object.keys(HW.puzzle.rankings_by_word).forEach((w) => set.add(normalizeText(w)));
     }
     HW.nounSet = set;
+    HW.registerByWord = regMap;
+  }
+
+  function wordRegister(word) {
+    const n = normalizeText(word);
+    if (!n) return null;
+    if (HW.registerByWord && HW.registerByWord.has(n)) {
+      return HW.registerByWord.get(n);
+    }
+    return null;
+  }
+
+  function isColloquialWord(word) {
+    return wordRegister(word) === 'colloquial';
   }
 
   function nounPool(opts = {}) {
@@ -1108,16 +1145,18 @@
       if (!w || pos !== '名詞') return false;
       if (opts.writtenOnly !== false && reg === 'colloquial') return false;
       const len = String(w).length;
-      return len >= 2 && len <= 3;
+      return len >= 1 && len <= 4;
     });
     return list.length
       ? list.map((c) => (typeof c === 'string' ? c : c.word))
       : ['茶餐廳', '雪櫃', '點心', '冷氣', '醫院', '電腦', '的士', '港鐵', '菠蘿油', '奶茶'];
   }
 
-  function isNounWord(word) {
+  function isNounWord(word, opts = {}) {
     const n = normalizeText(word);
-    if (!n || !/^[\u4e00-\u9fff]{2,4}$/.test(n)) return false;
+    // 提示詞：1–4 個漢字
+    if (!n || !/^[\u4e00-\u9fff]{1,4}$/.test(n)) return false;
+    if (opts.writtenOnly !== false && isColloquialWord(n)) return false;
     if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
     if (HW.nounSet.has(n)) return true;
     // 詞庫未收錄但係常見漢字複合詞：允許作提示（靠計分判斷遠近）
@@ -1198,6 +1237,8 @@
     rebuildNounSet,
     nounPool,
     isNounWord,
+    isColloquialWord,
+    wordRegister,
     canonicalize,
     isAliasOf,
     definitionPercent,
