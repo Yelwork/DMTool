@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw52"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw53"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -26,6 +26,13 @@
       min-height: 100vh;
     }
     .card { background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); }
+    #sticky-timer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
     .pulse-hot { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 0 24px rgba(251, 191, 36, 0.15); }
     .answer-reveal {
       animation: answerPop 0.45s ease-out;
@@ -78,6 +85,16 @@
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
+      <!-- 倒數置頂：滾動時都睇到 -->
+      <div id="sticky-timer-bar" class="hidden -mx-4 px-4 py-2.5 bg-slate-950/95 border-b border-amber-500/35">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div id="sticky-timer-label" class="text-[11px] font-bold text-slate-400">倒數</div>
+            <div id="sticky-timer-phase" class="text-xs font-black text-slate-200 truncate max-w-[14rem]"></div>
+          </div>
+          <div id="sticky-timer" class="tabular-nums text-3xl font-black text-amber-300 leading-none"></div>
+        </div>
+      </div>
       <div class="card rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -974,28 +991,58 @@
 
     function updateTimer() {
       const el = document.getElementById('view-timer');
+      const stickyBar = document.getElementById('sticky-timer-bar');
+      const stickyEl = document.getElementById('sticky-timer');
+      const stickyLabel = document.getElementById('sticky-timer-label');
+      const stickyPhase = document.getElementById('sticky-timer-phase');
       let deadline = null;
-      if (state?.phase === 'hinting') deadline = state.hintDeadline;
-      if (state?.phase === 'guessing') deadline = state.guessDeadline;
-      if (!deadline) { el.textContent = ''; }
-      else {
-        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-        const m = Math.floor(left / 60);
-        const s = String(left % 60).padStart(2, '0');
-        el.textContent = `${m}:${s}`;
-        el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
+      let label = '倒數';
+      if (state?.phase === 'hinting') {
+        deadline = state.hintDeadline;
+        label = '提示時限';
       }
-
+      if (state?.phase === 'guessing') {
+        deadline = state.guessDeadline;
+        label = '估詞時限';
+      }
       // 最終結果確認倒數
       if (state?.phase === 'resolve' && resolveNeedsAck(raw || state)) {
         const note = document.getElementById('resolve-ack-note');
+        const at = Number(raw?.resolveAt) || 0;
+        const leftAck = at ? Math.max(0, Math.ceil((RESOLVE_ACK_MS - (Date.now() - at)) / 1000)) : Math.ceil(RESOLVE_ACK_MS / 1000);
         if (note) {
           const acks = raw?.resolveAck || {};
           const ids = Object.keys(raw?.players || {});
           const done = ids.filter((id) => acks[id]).length;
-          const at = Number(raw?.resolveAt) || 0;
-          const left = at ? Math.max(0, Math.ceil((RESOLVE_ACK_MS - (Date.now() - at)) / 1000)) : Math.ceil(RESOLVE_ACK_MS / 1000);
-          note.textContent = `確認 ${done}/${ids.length} · ${left} 秒後自動繼續`;
+          note.textContent = `確認 ${done}/${ids.length} · ${leftAck} 秒後自動繼續`;
+        }
+        deadline = at ? at + RESOLVE_ACK_MS : Date.now() + RESOLVE_ACK_MS;
+        label = '確認繼續';
+      }
+
+      const phaseText = document.getElementById('view-phase')?.textContent || '';
+      if (!deadline) {
+        if (el) el.textContent = '';
+        if (stickyBar) stickyBar.classList.add('hidden');
+      } else {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        const m = Math.floor(left / 60);
+        const s = String(left % 60).padStart(2, '0');
+        const text = `${m}:${s}`;
+        const hot = left <= 30;
+        const cls = 'tabular-nums font-black ' + (hot ? 'text-rose-400' : 'text-amber-300');
+        if (el) {
+          el.textContent = text;
+          el.className = 'text-right text-2xl ' + cls;
+        }
+        if (stickyBar) {
+          stickyBar.classList.remove('hidden');
+          if (stickyEl) {
+            stickyEl.textContent = text;
+            stickyEl.className = 'text-3xl leading-none ' + cls;
+          }
+          if (stickyLabel) stickyLabel.textContent = label;
+          if (stickyPhase) stickyPhase.textContent = phaseText;
         }
       }
     }
@@ -1007,6 +1054,26 @@
       const winners = snap.winners || [];
       const stage = Number(snap.stage) || 1;
       return winners.length > 0 || stage >= MAX_STAGES;
+    }
+
+    function formatChatTime(at) {
+      const t = Number(at);
+      if (!t) return '';
+      try {
+        return new Intl.DateTimeFormat('zh-HK', {
+          timeZone: 'Asia/Hong_Kong',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date(t));
+      } catch (_) {
+        const d = new Date(t);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
     }
 
     function renderChat() {
@@ -1024,12 +1091,36 @@
       const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
       list.innerHTML = rows.map((m) => {
         const mine = m.by === playerId;
+        const sys = m.system || m.by === 'system';
+        const when = formatChatTime(m.at);
+        if (sys) {
+          return `<div class="rounded-lg px-2 py-1 bg-slate-900/40 text-center">
+            <div class="text-[10px] text-slate-500">${escapeHtml(when)}</div>
+            <div class="text-xs text-amber-200/90 font-bold">${escapeHtml(m.text || '')}</div>
+          </div>`;
+        }
         return `<div class="rounded-lg px-2 py-1 ${mine ? 'bg-amber-500/10' : 'bg-slate-900/50'}">
-          <span class="text-[10px] font-black ${mine ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(m.name || '?')}</span>
-          <span class="text-slate-200 ml-1">${escapeHtml(m.text || '')}</span>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-[10px] font-black ${mine ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(m.name || '?')}</span>
+            <span class="text-[10px] tabular-nums text-slate-500 shrink-0">${escapeHtml(when)}</span>
+          </div>
+          <div class="text-slate-200 text-sm">${escapeHtml(m.text || '')}</div>
         </div>`;
       }).join('');
       if (atBottom) list.scrollTop = list.scrollHeight;
+    }
+
+    async function postSystemChat(text) {
+      if (!joined || !text) return;
+      try {
+        await ref().child('chat').push({
+          text: String(text),
+          name: '系統',
+          by: 'system',
+          system: true,
+          at: firebase.database.ServerValue.TIMESTAMP,
+        });
+      } catch (_) { /* ignore */ }
     }
 
     window.sendChat = async () => {
@@ -1331,9 +1422,30 @@
       document.getElementById('join-panel').classList.remove('hidden');
     }
 
+    /** 玩家仲喺房而且近期有心跳（未斷線／跳牆） */
+    function playerPresenceOk(snap, pid, graceMs) {
+      if (!pid || !snap?.players?.[pid]) return false;
+      const seen = Number(snap.players[pid].lastSeen) || Number(snap.players[pid].joinedAt) || 0;
+      if (!seen) return false;
+      const limit = graceMs != null ? graceMs : PRESENCE_TIMEOUT_MS;
+      return Date.now() - seen < limit;
+    }
+
+    /** 由 fromIndex 起搵下一位仍在場嘅出題者；搵唔到 → -1 */
+    function findNextPresentIndex(order, fromIndex, snap) {
+      const list = HiddenWords.asArray(order).map(String);
+      for (let i = Math.max(0, Number(fromIndex) || 0); i < list.length; i++) {
+        if (playerPresenceOk(snap, list[i])) return i;
+      }
+      return -1;
+    }
+
     /** 從房間資料結構移除一位玩家（kick／逾時共用） */
     function stripPlayer(cur, pid) {
       if (!cur || !pid) return cur;
+      const wasHinter = cur.hinterId === pid;
+      const oldIdx = Number(cur.turnIndex) || 0;
+      const leftName = cur.players?.[pid]?.name || '玩家';
       if (cur.players) delete cur.players[pid];
       if (cur.scores) delete cur.scores[pid];
       if (cur.pieces) delete cur.pieces[pid];
@@ -1346,17 +1458,33 @@
         cur.hostId = next;
         cur.hostName = next && cur.players[next] ? cur.players[next].name : '';
       }
-      if (cur.hinterId === pid || (order.length && cur.turnIndex >= order.length)) {
-        // 出題者被移走：回大廳避免卡死
-        cur.phase = 'lobby';
-        cur.hinterId = null;
-        cur.turnIndex = 0;
-        cur.hintDeadline = null;
-        cur.guessDeadline = null;
+      const active = ['hinting', 'guessing', 'resolve'].includes(cur.phase);
+      if (wasHinter && active) {
+        // 開局後出題者跳牆／被踢：直接交俾下一位，唔回大廳
+        // 移除後同一 index 就係原本下一位
+        const idx = Math.min(oldIdx, Math.max(0, order.length - 1));
+        if (order.length) {
+          cur.turnIndex = idx;
+          cur.hinterId = order[idx];
+          cur.forceRestartHinter = true;
+          cur.skipNotice = `已跳過斷線玩家「${leftName}」，輪到下一位`;
+          cur.hintDeadline = null;
+          cur.guessDeadline = null;
+        } else {
+          cur.phase = 'lobby';
+          cur.hinterId = null;
+          cur.turnIndex = 0;
+          cur.hintDeadline = null;
+          cur.guessDeadline = null;
+        }
+      } else if (order.length && cur.turnIndex >= order.length) {
+        cur.turnIndex = Math.max(0, order.length - 1);
+        cur.hinterId = order[cur.turnIndex];
       } else if (order.length) {
         const idx = Math.min(Number(cur.turnIndex) || 0, order.length - 1);
         cur.turnIndex = idx;
-        cur.hinterId = order[idx];
+        if (!wasHinter) cur.hinterId = cur.hinterId;
+        else cur.hinterId = order[idx];
       }
       cur.updatedAt = Date.now();
       return cur;
@@ -1656,14 +1784,34 @@
     async function beginHinterTurn(turnIndex, bigRound, stage) {
       const snap = (await ref().once('value')).val() || raw || {};
       const order = HiddenWords.asArray(snap.turnOrder).map(String);
-      const hid = order[turnIndex];
+      let idx = Number(turnIndex) || 0;
+      let stageNum = Number(stage) || 1;
+      // 開局後若輪到已斷線／跳牆玩家 → 直接 skip
+      if (!playerPresenceOk(snap, order[idx])) {
+        const skipped = [];
+        while (idx < order.length && !playerPresenceOk(snap, order[idx])) {
+          skipped.push(order[idx]);
+          idx += 1;
+        }
+        if (skipped.length) {
+          const names = skipped.map((id) => snap.players?.[id]?.name || '玩家').join('、');
+          postSystemChat(`已跳過斷線玩家（${names || skipped.length + ' 人'}）`).catch(() => {});
+        }
+        if (idx >= order.length) {
+          // 後面冇人 → 下一大回合或完結
+          await advancePastTurnOrder(snap, Number(bigRound) || 1);
+          return;
+        }
+        stageNum = 1; // 換咗出題者，由第 1 階段起
+      }
+      const hid = order[idx];
       if (!hid) {
-        console.warn('beginHinterTurn: no hinter', turnIndex, order);
+        console.warn('beginHinterTurn: no hinter', idx, order);
         return;
       }
       // 同一隱藏詞進入下一階段：保留已存檔提示；若結算未寫入則補存。換出題者則清空
       let stageHistory = HiddenWords.asArray(snap.stageHistory);
-      if (Number(stage) === 1) {
+      if (Number(stageNum) === 1) {
         stageHistory = [];
       } else {
         const prevStage = Number(snap.stage) || 1;
@@ -1677,8 +1825,8 @@
       await ref().update({
         phase: 'hinting',
         bigRound,
-        stage,
-        turnIndex,
+        stage: stageNum,
+        turnIndex: idx,
         hinterId: hid,
         stageHistory,
         guessesRevealed: false,
@@ -1690,6 +1838,8 @@
         resolveNeedsAck: false,
         lastHintCapPenalty: null,
         lastDefense: null,
+        forceRestartHinter: false,
+        skipNotice: null,
         hintDeadline: Date.now() + HINT_SECS * 1000,
         guessDeadline: null,
         resolveAck: {},
@@ -1705,6 +1855,50 @@
         await maybeLoadLocalSecret();
         if (!localSecret) await restoreVaultFromBackup();
       }
+    }
+
+    /** 出題次序已無下一位在場玩家 → 入下一回合揀詞或完結 */
+    async function advancePastTurnOrder(snap, bigRound) {
+      const order = HiddenWords.asArray(snap?.turnOrder).map(String)
+        .filter((id) => playerPresenceOk(snap, id));
+      if (Number(bigRound) < BIG_ROUNDS) {
+        localSecret = '';
+        saveSecretBackup({ secret: null });
+        const first = findNextPresentIndex(snap.turnOrder || order, 0, snap);
+        await ref().update({
+          phase: 'pick_word',
+          pickRound: 2,
+          bigRound: 2,
+          stage: 1,
+          turnIndex: Math.max(0, first),
+          hinterId: first >= 0 ? (snap.turnOrder || order)[first] : null,
+          pickReady: {},
+          hints: {},
+          guessMap: {},
+          stageHistory: [],
+          guessesRevealed: false,
+          revealWord: null,
+          winners: [],
+          bestHintPercent: 0,
+          finalClue: null,
+          forceRestartHinter: false,
+          hintDeadline: null,
+          guessDeadline: null,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+        await ref().child('hints').set({});
+        await ref().child('guessMap').set({});
+        postSystemChat('餘下玩家已斷線，進入第二回合選詞').catch(() => {});
+        return;
+      }
+      await ref().update({
+        phase: 'ended',
+        hintDeadline: null,
+        guessDeadline: null,
+        forceRestartHinter: false,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      });
+      postSystemChat('餘下玩家已斷線，本局結束').catch(() => {});
     }
 
     async function openGuessing(opts = {}) {
@@ -2086,48 +2280,15 @@
           return;
         }
 
-        // 出題者回合完 → 下一位
-        const next = turnIndex + 1;
-        if (next < order.length) {
+        // 出題者回合完 → 下一位（自動 skip 已斷線）
+        const next = findNextPresentIndex(order, turnIndex + 1, cur);
+        if (next >= 0) {
           await beginHinterTurn(next, bigRound, 1);
           return;
         }
 
-        // 本大回合完
-        if (bigRound < BIG_ROUNDS) {
-          localSecret = '';
-          saveSecretBackup({ secret: null }); // 清當前秘密；保留 r1 pick
-          await ref().update({
-            phase: 'pick_word',
-            pickRound: 2,
-            bigRound: 2,
-            stage: 1,
-            turnIndex: 0,
-            hinterId: order[0],
-            pickReady: {},
-            hints: {},
-            guessMap: {},
-            stageHistory: [],
-            guessesRevealed: false,
-            revealWord: null,
-            winners: [],
-            bestHintPercent: 0,
-            finalClue: null,
-            hintDeadline: null,
-            guessDeadline: null,
-            updatedAt: firebase.database.ServerValue.TIMESTAMP,
-          });
-          await ref().child('hints').set({});
-          await ref().child('guessMap').set({});
-          return;
-        }
-
-        await ref().update({
-          phase: 'ended',
-          hintDeadline: null,
-          guessDeadline: null,
-          updatedAt: firebase.database.ServerValue.TIMESTAMP,
-        });
+        // 本大回合完（或後面冇人）
+        await advancePastTurnOrder(cur, bigRound);
       } finally {
         advancing = false;
       }
@@ -2161,14 +2322,44 @@
 
       if (!isHost()) return;
 
-      // 全員選詞完 → 開始第一位出題
+      // 出題者中途跳牆／斷線 → 直接 skip 去下一位
+      if (['hinting', 'guessing', 'resolve'].includes(state.phase)) {
+        const hid = state.hinterId;
+        const needRestart = !!raw.forceRestartHinter;
+        const offline = hid && !playerPresenceOk(raw, hid);
+        if ((needRestart || offline) && !advancing) {
+          (async () => {
+            advancing = true;
+            try {
+              const snap = (await ref().once('value')).val() || raw;
+              const notice = snap.skipNotice;
+              if (notice) postSystemChat(notice).catch(() => {});
+              await ref().update({ forceRestartHinter: false, skipNotice: null });
+              const order = HiddenWords.asArray(snap.turnOrder).map(String);
+              const br = Number(snap.bigRound) || 1;
+              let idx = Number(snap.turnIndex) || 0;
+              // 若而家呢位仍離線，由下一位起；forceRestart 時 index 已係下一位
+              if (!playerPresenceOk(snap, order[idx])) idx += 1;
+              const next = findNextPresentIndex(order, idx, snap);
+              if (next >= 0) await beginHinterTurn(next, br, 1);
+              else await advancePastTurnOrder(snap, br);
+            } catch (e) {
+              console.error(e);
+            } finally { advancing = false; }
+          })();
+          return;
+        }
+      }
+
+      // 全員選詞完 → 開始第一位出題（skip 斷線）
       if (state.phase === 'pick_word' && allPicked(raw?.pickRound || state.pickRound || 1)) {
         if (advancing) return;
         (async () => {
           advancing = true;
           try {
             const br = Number(raw.pickRound) === 2 ? 2 : 1;
-            await beginHinterTurn(0, br, 1);
+            const first = findNextPresentIndex(raw.turnOrder || [], 0, raw);
+            await beginHinterTurn(Math.max(0, first), br, 1);
           } catch (e) {
             console.error(e);
             alert('進入出題失敗：' + e.message);
