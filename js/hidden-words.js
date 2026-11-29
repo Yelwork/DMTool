@@ -188,6 +188,10 @@
       return Math.round(85 + 15 * ratio);
     }
     const shared = longestCommonSubstring(na, nb);
+    // 二字／三字詞共用一字都好關鍵（型格↔風格 共用「格」）
+    if (shared.length === 1 && na.length >= 2 && nb.length >= 2 && na.length <= 3 && nb.length <= 3) {
+      return Math.min(92, Math.round(80 + (2 / Math.max(na.length, nb.length)) * 10));
+    }
     if (shared.length < 2) return 0;
     // 共用「洗衣」(2字) vs 三字詞 → 約 90%+
     const cover = shared.length / Math.max(na.length, nb.length);
@@ -219,7 +223,18 @@
     const union = A.size + B.size - inter || 1;
     const j = inter / union;
     const bigramPct = Math.round(100 * Math.pow(j, 0.65));
-    return Math.max(compound, bigramPct);
+    // 短詞單字重疊（型格／風格）
+    let uniPct = 0;
+    if (na.length <= 3 && nb.length <= 3) {
+      const ca = new Set([...na]);
+      const cb = new Set([...nb]);
+      let share = 0;
+      ca.forEach((ch) => { if (cb.has(ch)) share++; });
+      if (share > 0) {
+        uniPct = Math.round(100 * (share / Math.max(ca.size, cb.size)) * 0.88);
+      }
+    }
+    return Math.max(compound, bigramPct, uniPct);
   }
 
   function featureGrams(text) {

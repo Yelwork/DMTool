@@ -1711,6 +1711,195 @@
       "tag": "hk_brand",
       "bidirectional": true,
       "note": "品牌：雅虎↔網站（雅虎↔科技）"
+    },
+    {
+      "from": "風格",
+      "to": "型格",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型格≈風格"
+    },
+    {
+      "from": "風格",
+      "to": "格調",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：格調"
+    },
+    {
+      "from": "風格",
+      "to": "時尚",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：時尚"
+    },
+    {
+      "from": "風格",
+      "to": "潮流",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：潮流"
+    },
+    {
+      "from": "風格",
+      "to": "造型",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：造型"
+    },
+    {
+      "from": "風格",
+      "to": "穿搭",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：穿搭"
+    },
+    {
+      "from": "風格",
+      "to": "品味",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：品味"
+    },
+    {
+      "from": "風格",
+      "to": "氣質",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：氣質"
+    },
+    {
+      "from": "風格",
+      "to": "型男",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型男"
+    },
+    {
+      "from": "風格",
+      "to": "打扮",
+      "score": 0.91,
+      "percent": 91.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：打扮"
+    },
+    {
+      "from": "風格",
+      "to": "外貌",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：外貌"
+    },
+    {
+      "from": "風格",
+      "to": "設計",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：設計"
+    },
+    {
+      "from": "風格",
+      "to": "可愛",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：可愛風／風格感"
+    },
+    {
+      "from": "風格",
+      "to": "卡哇伊",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：卡哇伊風"
+    },
+    {
+      "from": "風格",
+      "to": "虛擬",
+      "score": 0.86,
+      "percent": 86.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：虛擬風格／美學"
+    },
+    {
+      "from": "風格",
+      "to": "外向",
+      "score": 0.82,
+      "percent": 82.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：性格外向亦可聯想個人風格"
+    },
+    {
+      "from": "風格",
+      "to": "精神",
+      "score": 0.8,
+      "percent": 80.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：精神氣質"
+    },
+    {
+      "from": "時尚",
+      "to": "型格",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "時尚語意圈"
+    },
+    {
+      "from": "潮流",
+      "to": "型格",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "潮流語意圈"
+    },
+    {
+      "from": "造型",
+      "to": "型格",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "造型語意圈"
+    },
+    {
+      "from": "可愛",
+      "to": "卡哇伊",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "同義：可愛≈卡哇伊"
     }
   ],
   "by_pair": {
@@ -5097,6 +5286,384 @@
       "tag": "hk_brand",
       "bidirectional": true,
       "note": "品牌：雅虎↔網站（雅虎↔科技）"
+    },
+    "風格\t型格": {
+      "from": "風格",
+      "to": "型格",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型格≈風格"
+    },
+    "型格\t風格": {
+      "from": "型格",
+      "to": "風格",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型格≈風格"
+    },
+    "風格\t格調": {
+      "from": "風格",
+      "to": "格調",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：格調"
+    },
+    "格調\t風格": {
+      "from": "格調",
+      "to": "風格",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：格調"
+    },
+    "風格\t時尚": {
+      "from": "風格",
+      "to": "時尚",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：時尚"
+    },
+    "時尚\t風格": {
+      "from": "時尚",
+      "to": "風格",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：時尚"
+    },
+    "風格\t潮流": {
+      "from": "風格",
+      "to": "潮流",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：潮流"
+    },
+    "潮流\t風格": {
+      "from": "潮流",
+      "to": "風格",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：潮流"
+    },
+    "風格\t造型": {
+      "from": "風格",
+      "to": "造型",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：造型"
+    },
+    "造型\t風格": {
+      "from": "造型",
+      "to": "風格",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：造型"
+    },
+    "風格\t穿搭": {
+      "from": "風格",
+      "to": "穿搭",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：穿搭"
+    },
+    "穿搭\t風格": {
+      "from": "穿搭",
+      "to": "風格",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：穿搭"
+    },
+    "風格\t品味": {
+      "from": "風格",
+      "to": "品味",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：品味"
+    },
+    "品味\t風格": {
+      "from": "品味",
+      "to": "風格",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：品味"
+    },
+    "風格\t氣質": {
+      "from": "風格",
+      "to": "氣質",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：氣質"
+    },
+    "氣質\t風格": {
+      "from": "氣質",
+      "to": "風格",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：氣質"
+    },
+    "風格\t型男": {
+      "from": "風格",
+      "to": "型男",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型男"
+    },
+    "型男\t風格": {
+      "from": "型男",
+      "to": "風格",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：型男"
+    },
+    "風格\t打扮": {
+      "from": "風格",
+      "to": "打扮",
+      "score": 0.91,
+      "percent": 91.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：打扮"
+    },
+    "打扮\t風格": {
+      "from": "打扮",
+      "to": "風格",
+      "score": 0.91,
+      "percent": 91.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：打扮"
+    },
+    "風格\t外貌": {
+      "from": "風格",
+      "to": "外貌",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：外貌"
+    },
+    "外貌\t風格": {
+      "from": "外貌",
+      "to": "風格",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：外貌"
+    },
+    "風格\t設計": {
+      "from": "風格",
+      "to": "設計",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：設計"
+    },
+    "設計\t風格": {
+      "from": "設計",
+      "to": "風格",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：設計"
+    },
+    "風格\t可愛": {
+      "from": "風格",
+      "to": "可愛",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：可愛風／風格感"
+    },
+    "可愛\t風格": {
+      "from": "可愛",
+      "to": "風格",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：可愛風／風格感"
+    },
+    "風格\t卡哇伊": {
+      "from": "風格",
+      "to": "卡哇伊",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：卡哇伊風"
+    },
+    "卡哇伊\t風格": {
+      "from": "卡哇伊",
+      "to": "風格",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：卡哇伊風"
+    },
+    "風格\t虛擬": {
+      "from": "風格",
+      "to": "虛擬",
+      "score": 0.86,
+      "percent": 86.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：虛擬風格／美學"
+    },
+    "虛擬\t風格": {
+      "from": "虛擬",
+      "to": "風格",
+      "score": 0.86,
+      "percent": 86.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：虛擬風格／美學"
+    },
+    "風格\t外向": {
+      "from": "風格",
+      "to": "外向",
+      "score": 0.82,
+      "percent": 82.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：性格外向亦可聯想個人風格"
+    },
+    "外向\t風格": {
+      "from": "外向",
+      "to": "風格",
+      "score": 0.82,
+      "percent": 82.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：性格外向亦可聯想個人風格"
+    },
+    "風格\t精神": {
+      "from": "風格",
+      "to": "精神",
+      "score": 0.8,
+      "percent": 80.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：精神氣質"
+    },
+    "精神\t風格": {
+      "from": "精神",
+      "to": "風格",
+      "score": 0.8,
+      "percent": 80.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "風格語意圈：精神氣質"
+    },
+    "時尚\t型格": {
+      "from": "時尚",
+      "to": "型格",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "時尚語意圈"
+    },
+    "型格\t時尚": {
+      "from": "型格",
+      "to": "時尚",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "時尚語意圈"
+    },
+    "潮流\t型格": {
+      "from": "潮流",
+      "to": "型格",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "潮流語意圈"
+    },
+    "型格\t潮流": {
+      "from": "型格",
+      "to": "潮流",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "潮流語意圈"
+    },
+    "造型\t型格": {
+      "from": "造型",
+      "to": "型格",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "造型語意圈"
+    },
+    "型格\t造型": {
+      "from": "型格",
+      "to": "造型",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "造型語意圈"
+    },
+    "可愛\t卡哇伊": {
+      "from": "可愛",
+      "to": "卡哇伊",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "同義：可愛≈卡哇伊"
+    },
+    "卡哇伊\t可愛": {
+      "from": "卡哇伊",
+      "to": "可愛",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "semantic_style",
+      "bidirectional": true,
+      "note": "同義：可愛≈卡哇伊"
     }
   }
 }
