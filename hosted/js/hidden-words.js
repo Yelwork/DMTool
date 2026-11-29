@@ -1,0 +1,862 @@
+/**
+ * 隱藏詞語（廣東話）— 共用：正規化、同義詞、稀疏 culture 邊、預計算排名、相似度、Firebase
+ *
+ * 查分優先序：
+ *  1) 稀疏 culture_links：final = max(base, culture_edge)（港式俚語，如 波↔乳房 ≥95）
+ *  2) 預計算 puzzle rankings（aliases → word_id → O(1) 排名）
+ *  3) 自訂 Score API
+ *  4) 瀏覽器 embedding
+ *  5) 字面 fallback
+ * 詞庫外（OOV）：embedding vs 謎底 → 二分搜尋近似排名
+ */
+(function (global) {
+  const HW = {
+    FB_ROOT: 'hiddenWords',
+    DEFAULT_ROOM: 'HW1', // 預設共用房：玩家只需輸入名稱
+    TARGET_PERCENT: 95,
+    MAX_HINTS: 10,
+    MAX_STAGES: 3, // 每出題者最多 3 個提示階段
+    BIG_ROUNDS: 2, // 兩大回合
+    ENVELOPE_SIZE: 5, // 每人信封詞數
+    HINT_SECONDS: 15 * 60, // 每階段提供詞時限
+    GUESS_SECONDS: 5 * 60, // 猜題時限
+    START_PIECES: 3, // 開局皮斯
+    MIN_PLAYERS: 2,
+    PRESENCE_TIMEOUT_MS: 2 * 60 * 1000, // 2 分鐘無心跳 → 自動踢出
+    HEARTBEAT_MS: 15 * 1000, // 心跳間隔
+    embedder: null,
+    embedCache: new Map(),
+    scoreMode: 'fallback',
+    puzzle: null,
+    culture: null, // { by_pair, edges }
+    candidates: null,
+    nounSet: null, // Set of allowed hint/target nouns
+    lexicon: null, // Map canonical → { definition, pos, wordId }
+    aliasToCanonical: null, // Map alias → canonical
+  };
+
+  function normalizeText(s) {
+    return String(s || '')
+      .normalize('NFKC')
+      .replace(/[\u200b-\u200d\ufeff]/g, '')
+      .replace(/\s+/g, '')
+      .trim()
+      .toLowerCase();
+  }
+
+  function roomCode(len = 4) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function cosine(a, b) {
+    let dot = 0, na = 0, nb = 0;
+    const n = Math.min(a.length, b.length);
+    for (let i = 0; i < n; i++) {
+      dot += a[i] * b[i];
+      na += a[i] * a[i];
+      nb += b[i] * b[i];
+    }
+    if (!na || !nb) return 0;
+    return dot / (Math.sqrt(na) * Math.sqrt(nb));
+  }
+
+  function calibratePercent(cos) {
+    const c = Math.max(0, Math.min(1, Number(cos) || 0));
+    if (c >= 0.92) return 100;
+    if (c >= 0.78) return Math.round(95 + ((c - 0.78) / 0.14) * 4);
+    if (c >= 0.55) return Math.round(55 + ((c - 0.55) / 0.23) * 39);
+    const x = Math.max(0, Math.min(1, (c - 0.12) / 0.43));
+    return Math.round(55 * Math.pow(x, 0.85));
+  }
+
+  function bigrams(s) {
+    const t = normalizeText(s);
+    const set = new Set();
+    if (t.length <= 1) {
+      if (t) set.add(t);
+      return set;
+    }
+    for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+    return set;
+  }
+
+  /** 最長連續共用字串（處理 洗衣機↔洗衣店／洗衣服） */
+  function longestCommonSubstring(a, b) {
+    const s = normalizeText(a);
+    const t = normalizeText(b);
+    if (!s || !t) return "";
+    let best = "";
+    for (let i = 0; i < s.length; i++) {
+      for (let j = 0; j < t.length; j++) {
+        let k = 0;
+        while (i + k < s.length && j + k < t.length && s[i + k] === t[j + k]) k++;
+        if (k > best.length) best = s.slice(i, i + k);
+      }
+    }
+    return best;
+  }
+
+  function compoundOverlapPercent(a, b) {
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    if (na.includes(nb) || nb.includes(na)) {
+      const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
+      return Math.round(85 + 15 * ratio);
+    }
+    const shared = longestCommonSubstring(na, nb);
+    if (shared.length < 2) return 0;
+    // 共用「洗衣」(2字) vs 三字詞 → 約 90%+
+    const cover = shared.length / Math.max(na.length, nb.length);
+    const shortCover = shared.length / Math.min(na.length, nb.length);
+    const score = 0.55 * cover + 0.45 * shortCover;
+    if (shared.length >= 2 && shortCover >= 0.66) {
+      return Math.min(99, Math.round(88 + score * 12));
+    }
+    if (shared.length >= 2) {
+      return Math.min(94, Math.round(70 + score * 30));
+    }
+    return 0;
+  }
+
+  function lexicalPercent(a, b) {
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    const compound = compoundOverlapPercent(na, nb);
+    if (na.includes(nb) || nb.includes(na)) {
+      const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
+      return Math.max(compound, Math.round(70 + 25 * ratio));
+    }
+    const A = bigrams(na);
+    const B = bigrams(nb);
+    let inter = 0;
+    A.forEach((g) => { if (B.has(g)) inter++; });
+    const union = A.size + B.size - inter || 1;
+    const j = inter / union;
+    const bigramPct = Math.round(100 * Math.pow(j, 0.65));
+    return Math.max(compound, bigramPct);
+  }
+
+  function featureGrams(text) {
+    const t = normalizeText(text);
+    const set = new Set();
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ch >= "\u4e00" && ch <= "\u9fff") set.add(ch);
+      if (i + 1 < t.length) set.add(t.slice(i, i + 2));
+    }
+    return set;
+  }
+
+  function setCosine(a, b) {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    a.forEach((g) => { if (b.has(g)) inter++; });
+    return inter / Math.sqrt(a.size * b.size);
+  }
+
+  /** 釋義＋詞面特徵相似度 → 百分比（隨機謎底時主路徑） */
+  function definitionPercent(hint, target) {
+    const lex = HW.lexicon;
+    const ha = canonicalize(hint);
+    const hb = canonicalize(target);
+    const da = (lex && lex.get(ha)?.definition) || "";
+    const db = (lex && lex.get(hb)?.definition) || "";
+    const ga = featureGrams(ha + da);
+    const gb = featureGrams(hb + db);
+    const c = setCosine(ga, gb);
+    if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
+    if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
+    if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
+    if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
+    return Math.round(Math.max(0, c * 200));
+  }
+
+  function canonicalize(word) {
+    const raw = String(word || "").trim();
+    const key = normalizeText(raw);
+    if (!key) return raw;
+    if (HW.aliasToCanonical?.has(key)) return HW.aliasToCanonical.get(key);
+    if (HW.aliasToCanonical?.has(raw)) return HW.aliasToCanonical.get(raw);
+    if (HW.lexicon?.has(raw)) return raw;
+    if (HW.lexicon?.has(key)) return key;
+    // puzzle aliases
+    const resolved = resolveWord(raw, HW.puzzle);
+    if (resolved?.canonical) return resolved.canonical;
+    return raw;
+  }
+
+  function isAliasOf(hint, target) {
+    const a = normalizeText(canonicalize(hint));
+    const b = normalizeText(canonicalize(target));
+    return !!(a && b && a === b);
+  }
+
+  async function loadLexicon(wordsUrl, aliasesUrl) {
+    const res = await fetch(wordsUrl, { cache: "no-cache" });
+    if (!res.ok) throw new Error("lexicon " + res.status);
+    const text = await res.text();
+    const map = new Map();
+    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+    const header = lines.shift() || "";
+    const cols = header.split(",");
+    const iWord = cols.indexOf("canonical_word");
+    const iDef = cols.indexOf("definition");
+    const iPos = cols.indexOf("pos");
+    const iId = cols.indexOf("word_id");
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      // CSV 可能有引號；簡單 split 足夠（定義內少逗號；有則用 regex）
+      const row = parseCsvLine(line);
+      const word = (row[iWord] || "").trim();
+      if (!word) continue;
+      map.set(word, {
+        wordId: Number(row[iId]) || 0,
+        definition: (row[iDef] || "").trim(),
+        pos: (row[iPos] || "").trim(),
+      });
+    }
+    HW.lexicon = map;
+
+    const aliasMap = new Map();
+    // 自身
+    map.forEach((_, w) => aliasMap.set(normalizeText(w), w));
+    if (aliasesUrl) {
+      try {
+        const ares = await fetch(aliasesUrl, { cache: "no-cache" });
+        if (ares.ok) {
+          const atxt = await ares.text();
+          const alines = atxt.replace(/^\uFEFF/, "").split(/\r?\n/);
+          alines.shift();
+          const idToWord = new Map();
+          map.forEach((v, w) => idToWord.set(String(v.wordId), w));
+          for (const line of alines) {
+            if (!line.trim()) continue;
+            const row = parseCsvLine(line);
+            const alias = (row[0] || "").trim();
+            const wid = String(row[1] || "").trim();
+            const canon = idToWord.get(wid);
+            if (alias && canon) {
+              aliasMap.set(normalizeText(alias), canon);
+              aliasMap.set(alias, canon);
+            }
+          }
+        }
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    HW.aliasToCanonical = aliasMap;
+    rebuildNounSet();
+    return map;
+  }
+
+  function parseCsvLine(line) {
+    const out = [];
+    let cur = "";
+    let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (q && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else q = !q;
+        continue;
+      }
+      if (ch === "," && !q) {
+        out.push(cur);
+        cur = "";
+        continue;
+      }
+      cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function getScoreApi() {
+    try {
+      if (typeof localStorage === 'undefined') return '';
+      return (localStorage.getItem('hw_score_api') || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  async function loadPuzzle(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('puzzle ' + res.status);
+    const data = await res.json();
+    HW.puzzle = data;
+    rebuildNounSet();
+    return data;
+  }
+
+  function setPuzzle(data) {
+    HW.puzzle = data || null;
+    rebuildNounSet();
+    return HW.puzzle;
+  }
+
+  /**
+   * 載入稀疏俚語／文化聯想邊
+   */
+  async function loadCultureLinks(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('culture_links ' + res.status);
+    const data = await res.json();
+    return setCultureLinks(data);
+  }
+
+  function setCultureLinks(data) {
+    if (!data) {
+      HW.culture = null;
+      return null;
+    }
+    // 額外建 normalize key 索引，容許輕微字形差異
+    const byNorm = new Map();
+    const pairs = data.by_pair || {};
+    Object.keys(pairs).forEach((k) => {
+      const e = pairs[k];
+      const a = normalizeText(e.from || k.split('\t')[0]);
+      const b = normalizeText(e.to || k.split('\t')[1]);
+      if (!a || !b) return;
+      const key = a + '\t' + b;
+      const prev = byNorm.get(key);
+      if (!prev || Number(e.score) > Number(prev.score)) byNorm.set(key, e);
+    });
+    (data.edges || []).forEach((e) => {
+      const a = normalizeText(e.from);
+      const b = normalizeText(e.to);
+      if (!a || !b) return;
+      const score = Number(e.score);
+      const put = (x, y) => {
+        const key = x + '\t' + y;
+        const prev = byNorm.get(key);
+        if (!prev || score > Number(prev.score)) {
+          byNorm.set(key, { ...e, from: e.from, to: e.to, score });
+        }
+      };
+      put(a, b);
+      if (e.bidirectional !== false && e.bidirectional !== 0) put(b, a);
+    });
+    HW.culture = { raw: data, byNorm };
+    return HW.culture;
+  }
+
+  /**
+   * 查稀疏 culture 邊（雙向已展開）。無邊 → null（唔抬權重）。
+   */
+  function lookupCultureEdge(a, b, culture = HW.culture) {
+    if (!culture?.byNorm) return null;
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb || na === nb) return null;
+    const e = culture.byNorm.get(na + '\t' + nb);
+    if (!e) return null;
+    const score = Number(e.score);
+    const percent = Math.round(
+      Number.isFinite(e.percent) ? e.percent : score <= 1 ? score * 100 : score
+    );
+    return {
+      score,
+      percent: Math.max(0, Math.min(100, percent)),
+      tag: e.tag || 'cantonese_slang',
+      note: e.note || '',
+      from: e.from,
+      to: e.to,
+    };
+  }
+
+  function resolveWord(input, puzzle = HW.puzzle) {
+    const raw = String(input || '').trim();
+    const key = normalizeText(raw);
+    if (!key || !puzzle) return null;
+
+    const aliases = puzzle.aliases || {};
+    let wordId = aliases[raw] ?? aliases[key];
+    if (wordId == null) {
+      for (const [alias, wid] of Object.entries(aliases)) {
+        if (normalizeText(alias) === key) {
+          wordId = wid;
+          break;
+        }
+      }
+    }
+    if (wordId == null) return null;
+
+    const byId = puzzle.rankings_by_word_id || {};
+    const entry = byId[String(wordId)];
+    const canonical = entry?.canonical || null;
+    const display =
+      canonical && normalizeText(canonical) !== key
+        ? `${raw}（${canonical}）`
+        : raw || canonical;
+    return { wordId: Number(wordId), canonical, input: raw, display };
+  }
+
+  function lookupRanking(input, puzzle = HW.puzzle) {
+    const resolved = resolveWord(input, puzzle);
+    if (!resolved) return null;
+    const entry = (puzzle.rankings_by_word_id || {})[String(resolved.wordId)];
+    if (!entry) return null;
+    return {
+      ...resolved,
+      rank: entry.rank,
+      score: entry.score,
+      percent: Math.round(entry.percent ?? calibratePercent(entry.score)),
+      vocabSize: puzzle.vocab_size || Object.keys(puzzle.rankings_by_word_id || {}).length,
+    };
+  }
+
+  function estimateRankFromScore(score, scoresDesc) {
+    if (!scoresDesc || !scoresDesc.length) return null;
+    let lo = 0;
+    let hi = scoresDesc.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (scoresDesc[mid] >= score) lo = mid + 1;
+      else hi = mid;
+    }
+    return Math.max(1, Math.min(scoresDesc.length, lo + 1));
+  }
+
+  function scoresDescending(puzzle = HW.puzzle) {
+    if (!puzzle) return null;
+    if (puzzle._scoresDesc) return puzzle._scoresDesc;
+    const rows = Object.values(puzzle.rankings_by_word_id || {});
+    const scores = rows.map((r) => Number(r.score)).sort((a, b) => b - a);
+    puzzle._scoresDesc = scores;
+    return scores;
+  }
+
+  async function scoreViaApi(hint, target) {
+    const url = getScoreApi();
+    if (!url) return null;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hint, target, a: hint, b: target }),
+    });
+    if (!res.ok) throw new Error('score api ' + res.status);
+    const data = await res.json();
+    const p = Number(data.percent ?? data.score ?? data.similarity);
+    if (!Number.isFinite(p)) throw new Error('score api missing percent');
+    return Math.max(0, Math.min(100, Math.round(p <= 1 ? p * 100 : p)));
+  }
+
+  async function ensureEmbedder(onProgress) {
+    if (HW.embedder) return HW.embedder;
+    if (onProgress) onProgress('載入語意模型中（首次較慢）…');
+    const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    env.allowLocalModels = false;
+    HW.embedder = await pipeline('feature-extraction', 'Xenova/paraphrase-multilingual-MiniLM-L12-v2', {
+      progress_callback: (x) => {
+        if (!onProgress || !x) return;
+        if (x.status === 'progress' && x.total) {
+          onProgress(`模型 ${Math.round((100 * x.loaded) / x.total)}%`);
+        } else if (x.status) onProgress(String(x.status));
+      },
+    });
+    return HW.embedder;
+  }
+
+  async function embed(text) {
+    const key = normalizeText(text);
+    if (HW.embedCache.has(key)) return HW.embedCache.get(key);
+    const extractor = await ensureEmbedder();
+    const out = await extractor(text, { pooling: 'mean', normalize: true });
+    const arr = Array.from(out.data);
+    HW.embedCache.set(key, arr);
+    return arr;
+  }
+
+  async function scoreViaEmbed(hint, target, onProgress) {
+    await ensureEmbedder(onProgress);
+    const [va, vb] = await Promise.all([embed(hint), embed(target)]);
+    return { percent: calibratePercent(cosine(va, vb)), cos: cosine(va, vb) };
+  }
+
+  /**
+   * 將 base 結果同 culture 邊取 max（稀疏；無邊＝唔改）。
+   */
+  function applyCultureMax(base, hint, target) {
+    const edge = lookupCultureEdge(hint, target);
+    if (!edge) return base;
+    if (edge.percent <= (base.percent || 0)) {
+      return { ...base, culture: edge, cultureApplied: false };
+    }
+    const puzzle = HW.puzzle;
+    let rank = base.rank != null ? base.rank : null;
+    if (puzzle) {
+      const est = estimateRankFromScore(edge.score, scoresDescending(puzzle));
+      if (est != null) rank = est;
+    }
+    return {
+      percent: edge.percent,
+      mode: 'culture',
+      rank,
+      display: base.display || hint,
+      canonical: base.canonical,
+      score: edge.score,
+      vocabSize: base.vocabSize,
+      oov: base.oov,
+      culture: edge,
+      cultureApplied: true,
+      basePercent: base.percent,
+      baseMode: base.mode,
+    };
+  }
+
+  async function scoreSimilarity(hint, target, opts = {}) {
+    const na = normalizeText(hint);
+    const nb = normalizeText(target);
+    if (!na || !nb) return { percent: 0, mode: 'empty' };
+    if (na === nb || isAliasOf(hint, target)) {
+      const canon = canonicalize(target);
+      return {
+        percent: 100,
+        mode: na === nb ? 'exact' : 'alias',
+        rank: 1,
+        display: na === nb ? hint : `${hint}（${canon}）`,
+        canonical: canon,
+        score: 1,
+      };
+    }
+
+    const puzzle = opts.puzzle || HW.puzzle;
+    const puzzleMatchesTarget = (() => {
+      if (!puzzle?.target_word) return false;
+      if (normalizeText(puzzle.target_word) === nb) return true;
+      if (normalizeText(canonicalize(target)) === normalizeText(puzzle.target_word)) return true;
+      const t = resolveWord(target, puzzle);
+      return !!(t && Number(t.wordId) === Number(puzzle.target_word_id));
+    })();
+
+    let base = null;
+
+    // 1) 預計算排名（僅當謎底＝當日 puzzle）
+    if (puzzle && puzzleMatchesTarget && opts.preferRankings !== false) {
+      const hit = lookupRanking(hint, puzzle);
+      if (hit) {
+        base = {
+          percent: hit.percent,
+          mode: 'rankings',
+          rank: hit.rank,
+          display: hit.display,
+          canonical: hit.canonical,
+          score: hit.score,
+          vocabSize: hit.vocabSize,
+          oov: false,
+        };
+      }
+    }
+
+    // 2) 外部 API
+    if (!base && getScoreApi()) {
+      try {
+        const percent = await scoreViaApi(hint, target);
+        if (percent != null) base = { percent, mode: 'api' };
+      } catch (e) {
+        console.warn('HW score API failed', e);
+      }
+    }
+
+    // 3) 釋義／詞面特徵（隨機信封謎底主路徑）
+    {
+      const defPct = definitionPercent(hint, target);
+      const lexPct = lexicalPercent(hint, target);
+      const localPct = Math.max(defPct, lexPct);
+      if (!base || localPct > (base.percent || 0)) {
+        base = {
+          percent: localPct,
+          mode: defPct >= lexPct ? 'definition' : 'fallback',
+          display: hint,
+          canonical: canonicalize(target),
+          score: localPct / 100,
+        };
+      }
+    }
+
+    // 4) Embedding（預設長開；opts.preferEmbed === false 先可關）
+    const wantEmbed = opts.preferEmbed !== false && opts.allowEmbed !== false;
+    if (wantEmbed) {
+      try {
+        const emb = await scoreViaEmbed(hint, canonicalize(target) || target, opts.onProgress);
+        if (!base || emb.percent > (base.percent || 0)) {
+          base = { percent: emb.percent, mode: 'embed', score: emb.cos, display: hint };
+        }
+      } catch (e) {
+        console.warn('HW embed failed', e);
+      }
+    }
+
+    if (!base) {
+      base = { percent: lexicalPercent(hint, target), mode: 'fallback' };
+    }
+
+    // 5) 稀疏 culture：max(base, edge)
+    if (opts.preferCulture !== false) {
+      let best = applyCultureMax(base, hint, target);
+      const c2 = applyCultureMax(best, canonicalize(hint), canonicalize(target));
+      if ((c2.percent || 0) >= (best.percent || 0)) best = c2;
+      HW.scoreMode = best.mode;
+      return best;
+    }
+
+    HW.scoreMode = base.mode;
+    return base;
+  }
+
+  function roomRef(db, code) {
+    return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}`);
+  }
+
+  /** Firebase RTDB 會把 JS array 存成 {0:…,1:…}；讀返要還原 */
+  function asArray(val) {
+    if (val == null) return [];
+    if (Array.isArray(val)) return val.slice();
+    if (typeof val === 'object') {
+      return Object.keys(val)
+        .filter((k) => /^\d+$/.test(k))
+        .sort((a, b) => Number(a) - Number(b))
+        .map((k) => val[k]);
+    }
+    return [];
+  }
+
+  function normalizeEnvelopes(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach((pid) => {
+      out[pid] = asArray(raw[pid]).map(String);
+    });
+    return out;
+  }
+
+  function publicStateFromSnap(val) {
+    if (!val) return null;
+    const hints = val.hints
+      ? Object.keys(val.hints)
+          .sort()
+          .map((k) => ({ id: k, ...val.hints[k] }))
+      : [];
+    const guesses = val.guesses
+      ? Object.keys(val.guesses).map((k) => ({ id: k, ...val.guesses[k] }))
+      : [];
+    guesses.sort((a, b) => (a.at || 0) - (b.at || 0));
+    const players = [];
+    if (val.players) {
+      Object.keys(val.players).forEach((id) => {
+        players.push({ id, ...val.players[id] });
+      });
+      players.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+    }
+    const turnOrder = asArray(val.turnOrder).map(String);
+    const turnIndex = Number(val.turnIndex) || 0;
+    const guessMap = {};
+    if (val.guessMap) {
+      Object.keys(val.guessMap).forEach((id) => {
+        const g = val.guessMap[id] || {};
+        guessMap[id] = {
+          id,
+          ...g,
+          texts: asArray(g.texts).map(String),
+        };
+      });
+    }
+    const winners = asArray(val.winners);
+    return {
+      code: val.code || '',
+      phase: val.phase || 'lobby',
+      bigRound: Number(val.bigRound) || 1,
+      stage: Number(val.stage) || 1,
+      hostId: val.hostId || null,
+      hostName: val.hostName || '',
+      maxHints: val.maxHints || HW.MAX_HINTS,
+      maxStages: val.maxStages || HW.MAX_STAGES,
+      targetPercent: val.targetPercent || HW.TARGET_PERCENT,
+      hintSeconds: val.hintSeconds || HW.HINT_SECONDS,
+      guessSeconds: val.guessSeconds || HW.GUESS_SECONDS,
+      hintDeadline: val.hintDeadline || null,
+      guessDeadline: val.guessDeadline || null,
+      hintCount: hints.length,
+      hints,
+      guesses,
+      guessMap,
+      guessesRevealed: !!val.guessesRevealed,
+      players,
+      turnOrder,
+      turnIndex,
+      hinterId: turnOrder[turnIndex] || val.hinterId || null,
+      bestHintPercent: Number(val.bestHintPercent) || 0,
+      bestHintText: val.bestHintText || null,
+      finalClue: val.finalClue || null,
+      revealWord: val.revealWord || null,
+      winners,
+      scores: val.scores || {},
+      pieces: val.pieces || {},
+      envelopes: normalizeEnvelopes(val.envelopes),
+      picks: val.picks || {},
+      pickRound: Number(val.pickRound) || 1,
+      turnLog: asArray(val.turnLog),
+      updatedAt: val.updatedAt || 0,
+      scoreMode: val.scoreMode || null,
+      // secret 只在本機／出題者 UI 顯示
+      _secretTarget: val.secret?.target || null,
+    };
+  }
+
+  async function loadCandidates(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('candidates ' + res.status);
+    const data = await res.json();
+    HW.candidates = data;
+    rebuildNounSet();
+    return data;
+  }
+
+  function rebuildNounSet() {
+    const set = new Set();
+    (HW.candidates?.candidates || []).forEach((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
+      if (w && pos === '名詞') set.add(normalizeText(w));
+    });
+    if (HW.lexicon) {
+      HW.lexicon.forEach((v, w) => {
+        if (!v.pos || v.pos === '名詞') set.add(normalizeText(w));
+      });
+    }
+    if (HW.aliasToCanonical) {
+      HW.aliasToCanonical.forEach((_, a) => set.add(normalizeText(a)));
+    }
+    if (HW.puzzle?.aliases) {
+      Object.keys(HW.puzzle.aliases).forEach((a) => set.add(normalizeText(a)));
+    }
+    if (HW.puzzle?.rankings_by_word) {
+      Object.keys(HW.puzzle.rankings_by_word).forEach((w) => set.add(normalizeText(w)));
+    }
+    HW.nounSet = set;
+  }
+
+  function nounPool(opts = {}) {
+    const list = (HW.candidates?.candidates || []).filter((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
+      const reg = typeof c === 'string' ? 'written' : c.register || 'written';
+      if (!w || pos !== '名詞') return false;
+      if (opts.writtenOnly !== false && reg === 'colloquial') return false;
+      const len = String(w).length;
+      return len >= 2 && len <= 3;
+    });
+    return list.length
+      ? list.map((c) => (typeof c === 'string' ? c : c.word))
+      : ['茶餐廳', '雪櫃', '點心', '冷氣', '醫院', '電腦', '的士', '港鐵', '菠蘿油', '奶茶'];
+  }
+
+  function isNounWord(word) {
+    const n = normalizeText(word);
+    if (!n || !/^[\u4e00-\u9fff]{2,4}$/.test(n)) return false;
+    if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
+    if (HW.nounSet.has(n)) return true;
+    // 詞庫未收錄但係常見漢字複合詞：允許作提示（靠計分判斷遠近）
+    // 避免「洗衣店」等缺口直接被拒
+    return true;
+  }
+
+  function dealEnvelopes(playerIds, opts = {}) {
+    const pool = shuffle(nounPool(opts));
+    const size = opts.size || HW.ENVELOPE_SIZE;
+    const out = {};
+    let i = 0;
+    playerIds.forEach((pid) => {
+      const words = [];
+      while (words.length < size && i < pool.length) {
+        words.push(pool[i++]);
+      }
+      // 若詞庫唔夠，循環補
+      while (words.length < size) {
+        words.push(pool[words.length % pool.length]);
+      }
+      out[pid] = words;
+    });
+    return out;
+  }
+
+  function pickSecretWord(opts = {}) {
+    const pool = nounPool(opts);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  /** 大回合倍率：R1=1，R2=2 */
+  function scoreMultiplier(bigRound) {
+    return Number(bigRound) >= 2 ? 2 : 1;
+  }
+
+  /** 該階段防守分（未倍率） */
+  function defensePointsForStage(stage) {
+    const s = Math.max(1, Math.min(3, Number(stage) || 1));
+    return s; // 1 / 2 / 3
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  global.HiddenWords = {
+    HW,
+    normalizeText,
+    roomCode,
+    getScoreApi,
+    setScoreApi(url) {
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('hw_score_api', String(url || '').trim());
+        }
+      } catch (_) {
+        /* ignore */
+      }
+    },
+    loadPuzzle,
+    setPuzzle,
+    loadCultureLinks,
+    setCultureLinks,
+    loadCandidates,
+    loadLexicon,
+    rebuildNounSet,
+    nounPool,
+    isNounWord,
+    canonicalize,
+    isAliasOf,
+    definitionPercent,
+    dealEnvelopes,
+    pickSecretWord,
+    scoreMultiplier,
+    defensePointsForStage,
+    shuffle,
+    lookupCultureEdge,
+    resolveWord,
+    lookupRanking,
+    estimateRankFromScore,
+    ensureEmbedder,
+    scoreSimilarity,
+    lexicalPercent,
+    roomRef,
+    publicStateFromSnap,
+    asArray,
+    normalizeEnvelopes,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
