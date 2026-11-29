@@ -83,14 +83,55 @@
     return set;
   }
 
-  function lexicalPercent(a, b) {
+  /** 最長連續共用字串（處理 洗衣機↔洗衣店／洗衣服） */
+  function longestCommonSubstring(a, b) {
+    const s = normalizeText(a);
+    const t = normalizeText(b);
+    if (!s || !t) return "";
+    let best = "";
+    for (let i = 0; i < s.length; i++) {
+      for (let j = 0; j < t.length; j++) {
+        let k = 0;
+        while (i + k < s.length && j + k < t.length && s[i + k] === t[j + k]) k++;
+        if (k > best.length) best = s.slice(i, i + k);
+      }
+    }
+    return best;
+  }
+
+  function compoundOverlapPercent(a, b) {
     const na = normalizeText(a);
     const nb = normalizeText(b);
     if (!na || !nb) return 0;
     if (na === nb) return 100;
     if (na.includes(nb) || nb.includes(na)) {
       const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
-      return Math.round(70 + 25 * ratio);
+      return Math.round(85 + 15 * ratio);
+    }
+    const shared = longestCommonSubstring(na, nb);
+    if (shared.length < 2) return 0;
+    // 共用「洗衣」(2字) vs 三字詞 → 約 90%+
+    const cover = shared.length / Math.max(na.length, nb.length);
+    const shortCover = shared.length / Math.min(na.length, nb.length);
+    const score = 0.55 * cover + 0.45 * shortCover;
+    if (shared.length >= 2 && shortCover >= 0.66) {
+      return Math.min(99, Math.round(88 + score * 12));
+    }
+    if (shared.length >= 2) {
+      return Math.min(94, Math.round(70 + score * 30));
+    }
+    return 0;
+  }
+
+  function lexicalPercent(a, b) {
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    const compound = compoundOverlapPercent(na, nb);
+    if (na.includes(nb) || nb.includes(na)) {
+      const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
+      return Math.max(compound, Math.round(70 + 25 * ratio));
     }
     const A = bigrams(na);
     const B = bigrams(nb);
@@ -98,7 +139,8 @@
     A.forEach((g) => { if (B.has(g)) inter++; });
     const union = A.size + B.size - inter || 1;
     const j = inter / union;
-    return Math.round(100 * Math.pow(j, 0.65));
+    const bigramPct = Math.round(100 * Math.pow(j, 0.65));
+    return Math.max(compound, bigramPct);
   }
 
   function featureGrams(text) {
@@ -724,7 +766,10 @@
     const n = normalizeText(word);
     if (!n || !/^[\u4e00-\u9fff]{2,4}$/.test(n)) return false;
     if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
-    return HW.nounSet.has(n);
+    if (HW.nounSet.has(n)) return true;
+    // 詞庫未收錄但係常見漢字複合詞：允許作提示（靠計分判斷遠近）
+    // 避免「洗衣店」等缺口直接被拒
+    return true;
   }
 
   function dealEnvelopes(playerIds, opts = {}) {

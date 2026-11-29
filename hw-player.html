@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw14"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw15"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -950,7 +950,7 @@
       const text = (document.getElementById('hint-input').value || '').trim();
       if (!text) return;
       if (!HiddenWords.isNounWord(text)) {
-        alert('提示詞必須係名詞（詞庫內普通名詞）');
+        alert('提示詞請用 2–4 個漢字（普通名詞為佳）');
         return;
       }
       if ((state.hintCount || 0) >= MAX_HINTS) return;

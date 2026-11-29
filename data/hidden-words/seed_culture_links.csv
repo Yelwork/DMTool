@@ -86,3 +86,9 @@
 電腦,筆記簿電腦,0.97,hk_cluster,1,主題強關聯：電腦↔筆記簿電腦
 WiFi,寬頻,0.96,hk_cluster,1,主題強關聯：WiFi↔寬頻
 WiFi,路由器,0.95,hk_cluster,1,主題強關聯：WiFi↔路由器
+洗衣機,洗衣店,0.96,hk_cluster,1,洗衣相關
+洗衣機,洗衣舖,0.96,hk_cluster,1,洗衣相關
+洗衣機,洗衣房,0.94,hk_cluster,1,洗衣相關
+洗衣機,洗衣粉,0.93,hk_cluster,1,洗衣相關
+洗衣機,乾衣機,0.92,hk_cluster,1,洗衣相關
+洗衣店,洗衣舖,0.98,hk_cluster,1,同義

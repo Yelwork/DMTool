@@ -784,6 +784,60 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "主題強關聯：WiFi↔路由器"
+    },
+    {
+      "from": "洗衣機",
+      "to": "洗衣店",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    {
+      "from": "洗衣機",
+      "to": "洗衣舖",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    {
+      "from": "洗衣機",
+      "to": "洗衣房",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    {
+      "from": "洗衣機",
+      "to": "洗衣粉",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    {
+      "from": "洗衣機",
+      "to": "乾衣機",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    {
+      "from": "洗衣店",
+      "to": "洗衣舖",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "同義"
     }
   ],
   "by_pair": {
@@ -2352,6 +2406,114 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "主題強關聯：WiFi↔路由器"
+    },
+    "洗衣機\t洗衣店": {
+      "from": "洗衣機",
+      "to": "洗衣店",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣店\t洗衣機": {
+      "from": "洗衣店",
+      "to": "洗衣機",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣機\t洗衣舖": {
+      "from": "洗衣機",
+      "to": "洗衣舖",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣舖\t洗衣機": {
+      "from": "洗衣舖",
+      "to": "洗衣機",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣機\t洗衣房": {
+      "from": "洗衣機",
+      "to": "洗衣房",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣房\t洗衣機": {
+      "from": "洗衣房",
+      "to": "洗衣機",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣機\t洗衣粉": {
+      "from": "洗衣機",
+      "to": "洗衣粉",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣粉\t洗衣機": {
+      "from": "洗衣粉",
+      "to": "洗衣機",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣機\t乾衣機": {
+      "from": "洗衣機",
+      "to": "乾衣機",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "乾衣機\t洗衣機": {
+      "from": "乾衣機",
+      "to": "洗衣機",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "洗衣相關"
+    },
+    "洗衣店\t洗衣舖": {
+      "from": "洗衣店",
+      "to": "洗衣舖",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "同義"
+    },
+    "洗衣舖\t洗衣店": {
+      "from": "洗衣舖",
+      "to": "洗衣店",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "同義"
     }
   }
 }
