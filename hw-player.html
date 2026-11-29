@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw40"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw41"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -117,8 +117,9 @@
       <!-- 選詞 -->
       <div id="pick-box" class="hidden card rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-black" id="pick-title">挑選本回合隱藏詞</h2>
-        <p class="text-xs text-slate-400">信封內 5 個普通名詞，選 1 個；其餘留到下一回合。</p>
+        <p class="text-xs text-slate-400">信封內 5 個普通名詞，先揀 1 個，再撳「鎖定」。人數增減唔會清走你已鎖定嘅選擇。</p>
         <div id="pick-list" class="grid grid-cols-1 gap-2"></div>
+        <button type="button" id="btn-lock-pick" onclick="lockPick()" class="hidden w-full min-h-[48px] rounded-xl bg-emerald-500 text-slate-900 font-black">鎖定選擇</button>
         <p id="pick-status" class="text-xs text-slate-400"></p>
       </div>
 
@@ -292,6 +293,8 @@
     let scoringBusy = false;
     let advancing = false;
     let localPieceUsed = false;
+    /** 選詞階段：已揀但未鎖定（本機快取；vault.picks 為準） */
+    let localPendingPick = { r1: '', r2: '' };
     /** 辨識「今輪猜題」；換階段／換出題／新 deadline 就取消已用皮斯 UI */
     let lastPieceGuessKey = '';
     let heartbeatIv = null;
@@ -671,12 +674,11 @@
       if (state.phase === 'lobby') {
         document.getElementById('view-turn').textContent = `房間 ${(state.players || []).length} 人`;
       } else if (state.phase === 'pick_word') {
-        const done = (state.players || []).filter(p => state.picks?.[p.id]?.[myPickKey()]).length;
-        // count picks for current pickRound
+        // 以 pickReady（鎖定）為準；唔用 state.picks（公開 snap 故意留空）
         const key = state.pickRound === 2 ? 'r2' : 'r1';
-        const nDone = (state.players || []).filter(p => state.picks?.[p.id]?.[key]).length;
+        const nDone = (state.players || []).filter(p => state.pickReady?.[p.id]?.[key]).length;
         document.getElementById('view-turn').textContent =
-          `選詞中 ${nDone}/${(state.players || []).length}\n次序將為：${order || '（開始後抽籤）'}`;
+          `選詞中（已鎖定 ${nDone}/${(state.players || []).length}）\n次序：${order || '（開始後抽籤）'}`;
       } else if (state.phase === 'ended') {
         document.getElementById('view-turn').textContent = '兩大回合完結';
       } else {
@@ -714,30 +716,43 @@
         hint.textContent = '';
       }
 
-      // pick UI
+      // pick UI（vault.picks = 已揀；pickReady = 已鎖定。人數變動唔好當未選）
       const pickBox = document.getElementById('pick-box');
       const picking = state.phase === 'pick_word';
       pickBox.classList.toggle('hidden', !picking);
+      const lockPickBtn = document.getElementById('btn-lock-pick');
       if (picking) {
+        ensureEnvelopeIfPicking().catch(() => {});
         const key = state.pickRound === 2 ? 'r2' : 'r1';
         document.getElementById('pick-title').textContent =
           state.pickRound === 2 ? '第二回合：從剩餘詞選 1 個' : '第一回合：從信封選 1 個隱藏詞';
-        const already = state.picks?.[playerId]?.[key];
+        const locked = !!(state.pickReady?.[playerId]?.[key]);
+        const selected = myVault?.picks?.[key] || localPendingPick[key] || '';
         const choices = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
         const list = document.getElementById('pick-list');
-        if (already) {
-          list.innerHTML = `<div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-3 font-black">已選：${escapeHtml(already)} · 等候其他人</div>`;
+        if (locked && selected) {
+          list.innerHTML = `<div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-3 font-black">已鎖定：${escapeHtml(selected)} · 等候其他人</div>`;
+          lockPickBtn.classList.add('hidden');
         } else {
-          list.innerHTML = choices.map(w =>
-            `<button type="button" data-w="${escapeHtml(w)}" class="hw-pick min-h-[48px] rounded-xl border border-slate-600 bg-slate-900/80 px-3 text-left font-black hover:border-amber-400">${escapeHtml(w)}</button>`
-          ).join('');
-          list.querySelectorAll('.hw-pick').forEach(btn => {
-            btn.addEventListener('click', () => pickWord(btn.getAttribute('data-w')));
-          });
+          if (!choices.length) {
+            list.innerHTML = '<div class="text-sm text-slate-500 py-3 text-center">信封載入中…</div>';
+          } else {
+            list.innerHTML = choices.map((w) => {
+              const on = selected === w;
+              return `<button type="button" data-w="${escapeHtml(w)}" class="hw-pick min-h-[48px] rounded-xl border px-3 text-left font-black ${on ? 'border-amber-400 bg-amber-500/15 text-amber-100' : 'border-slate-600 bg-slate-900/80 hover:border-amber-400'}">${escapeHtml(w)}${on ? ' · 已揀' : ''}</button>`;
+            }).join('');
+            list.querySelectorAll('.hw-pick').forEach((btn) => {
+              btn.addEventListener('click', () => pickWord(btn.getAttribute('data-w')));
+            });
+          }
+          lockPickBtn.classList.toggle('hidden', !selected);
+          lockPickBtn.disabled = !selected;
+          lockPickBtn.textContent = selected ? `鎖定「${selected}」` : '鎖定選擇';
         }
-        const key2 = key;
-        const nDone = (state.players || []).filter(p => state.pickReady?.[p.id]?.[key2]).length;
-        document.getElementById('pick-status').textContent = `${nDone}/${(state.players || []).length} 人已選`;
+        const nDone = (state.players || []).filter((p) => state.pickReady?.[p.id]?.[key]).length;
+        document.getElementById('pick-status').textContent = `${nDone}/${(state.players || []).length} 人已鎖定`;
+      } else {
+        lockPickBtn.classList.add('hidden');
       }
 
       // secret for hinter — 只來自本機 vault，唔經公開 state
@@ -1104,10 +1119,10 @@
       myVault = null;
       if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
 
-      // 硬斷線：只移出在場名單；保留 vault（picks／secret），避免手機斷線後隱藏詞變「—」
+      // 硬斷線：只移出在場名單；保留 vault 同 pickReady（唔好因人數閃斷就清選擇）
       const pRef = ref().child('players/' + playerId);
       pRef.onDisconnect().remove();
-      ref().child('pickReady/' + playerId).onDisconnect().remove();
+      try { ref().child('pickReady/' + playerId).onDisconnect().cancel(); } catch (_) { /* ignore */ }
       try { vault().onDisconnect().cancel(); } catch (_) { /* ignore */ }
 
       startHeartbeat();
@@ -1131,6 +1146,8 @@
       });
       const vHandler = vault().on('value', (snap) => {
         myVault = snap.val() || null;
+        if (myVault?.picks?.r1) localPendingPick.r1 = String(myVault.picks.r1);
+        if (myVault?.picks?.r2) localPendingPick.r2 = String(myVault.picks.r2);
         if (myVault?.secret) {
           localSecret = String(myVault.secret);
           saveSecretBackup({
@@ -1487,21 +1504,64 @@
         await ref().child('guessMap').set({});
         await ref().child('stageHistory').set([]);
         localSecret = '';
+        localPendingPick = { r1: '', r2: '' };
         clearSecretBackup();
       } catch (e) {
         alert('開始失敗：' + e.message);
       }
     };
 
+    /** 選詞階段若遲入／vault 空 → 補派信封，唔清其他人已選 */
+    async function ensureEnvelopeIfPicking() {
+      if (!joined || state?.phase !== 'pick_word') return;
+      if (myEnvelope().length) return;
+      if (!HiddenWords.dealEnvelopes) return;
+      const dealt = HiddenWords.dealEnvelopes([playerId], { writtenOnly: true, size: HW.ENVELOPE_SIZE || 5 });
+      const words = dealt[playerId] || [];
+      if (!words.length) return;
+      const prev = myVault || {};
+      await vault().update({
+        envelope: words,
+        picks: prev.picks || {},
+        secret: prev.secret || null,
+      });
+    }
+
+    /** 第一步：揀詞（未鎖定，人數變動仍保留） */
     window.pickWord = async (word) => {
       if (state?.phase !== 'pick_word' || !word) return;
       const key = state.pickRound === 2 ? 'r2' : 'r1';
-      if (myVault?.picks?.[key] || state.pickReady?.[playerId]?.[key]) return;
+      if (state.pickReady?.[playerId]?.[key]) return; // 已鎖定唔改
       const allowed = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
-      if (!allowed.includes(word)) { alert('唔喺你嘅信封'); return; }
+      if (!allowed.length) {
+        await ensureEnvelopeIfPicking();
+      }
+      const allowed2 = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
+      if (!allowed2.includes(word)) { alert('唔喺你嘅信封'); return; }
+      localPendingPick[key] = word;
       await vault().child('picks/' + key).set(word);
       saveSecretBackup({ [key]: word });
-      await ref().child(`pickReady/${playerId}/${key}`).set(true);
+      render();
+    };
+
+    /** 第二步：鎖定選擇；鎖定後先算完成 */
+    window.lockPick = async () => {
+      if (state?.phase !== 'pick_word') return;
+      const key = state.pickRound === 2 ? 'r2' : 'r1';
+      if (state.pickReady?.[playerId]?.[key]) return;
+      const word = myVault?.picks?.[key] || localPendingPick[key] || '';
+      if (!word) {
+        alert('請先揀一個隱藏詞');
+        return;
+      }
+      try {
+        await vault().child('picks/' + key).set(word);
+        saveSecretBackup({ [key]: word });
+        await ref().child(`pickReady/${playerId}/${key}`).set(true);
+        render();
+      } catch (e) {
+        alert('鎖定失敗：' + (e.message || e));
+      }
     };
 
     async function beginHinterTurn(turnIndex, bigRound, stage) {
