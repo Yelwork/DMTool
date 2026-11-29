@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw37"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw38"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -425,6 +425,52 @@
       return localSecret || myVault?.secret || '';
     }
 
+    /** 本機備份：Firebase 斷線／重新整理唔好令隱藏詞變「—」 */
+    function secretBackupKey() {
+      return `hw_vault_${String(roomCode || '').toUpperCase()}_${playerId || ''}`;
+    }
+    function loadSecretBackup() {
+      try {
+        return JSON.parse(localStorage.getItem(secretBackupKey()) || 'null');
+      } catch (_) {
+        return null;
+      }
+    }
+    function saveSecretBackup(patch) {
+      if (!playerId || !roomCode) return;
+      try {
+        const prev = loadSecretBackup() || {};
+        const next = { ...prev, ...patch, at: Date.now() };
+        Object.keys(next).forEach((k) => {
+          if (next[k] == null || next[k] === '') delete next[k];
+        });
+        localStorage.setItem(secretBackupKey(), JSON.stringify(next));
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    function clearSecretBackup() {
+      try { localStorage.removeItem(secretBackupKey()); } catch (_) { /* ignore */ }
+    }
+    async function restoreVaultFromBackup() {
+      const bak = loadSecretBackup();
+      if (!bak || !joined) return '';
+      const pickKey = Number(state?.bigRound) === 2 ? 'r2' : 'r1';
+      // 優先用本大回合揀咗嘅詞，避免 r1 殘留污染 r2
+      const word = bak[pickKey] || (pickKey === 'r1' ? bak.secret : '') || '';
+      if (!word) return '';
+      localSecret = String(word);
+      try {
+        const patch = { secret: localSecret, [`picks/${pickKey}`]: localSecret };
+        if (bak.r1) patch['picks/r1'] = bak.r1;
+        if (bak.r2) patch['picks/r2'] = bak.r2;
+        await vault().update(patch);
+      } catch (e) {
+        console.warn('restoreVaultFromBackup', e);
+      }
+      return localSecret;
+    }
+
     /** 分數高者先行；同分跟出題次序／入房次序 */
     function rankedPlayers() {
       const turnOrder = (state?.turnOrder || []).map(String);
@@ -665,8 +711,29 @@
       const showSecret = amHinter() && (state.phase === 'hinting' || state.phase === 'guessing' || state.phase === 'resolve');
       secretBox.classList.toggle('hidden', !showSecret);
       if (showSecret) {
-        document.getElementById('secret-word').textContent = localSecret || myVault?.secret || '—';
-        document.getElementById('secret-stage').textContent = `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`;
+        const shown = localSecret || myVault?.secret || '';
+        document.getElementById('secret-word').textContent = shown || '—';
+        document.getElementById('secret-stage').textContent = shown
+          ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`
+          : '隱藏詞載入中…若一直係 —，請撳下方重試';
+        let retry = document.getElementById('secret-retry');
+        if (!shown) {
+          if (!retry) {
+            retry = document.createElement('button');
+            retry.id = 'secret-retry';
+            retry.type = 'button';
+            retry.className = 'mt-2 text-xs font-black text-amber-300 underline';
+            retry.textContent = '重新載入隱藏詞';
+            retry.onclick = () => {
+              localSecret = '';
+              maybeLoadLocalSecret().then(() => restoreVaultFromBackup()).then(() => render());
+            };
+            secretBox.appendChild(retry);
+          }
+          retry.classList.remove('hidden');
+        } else if (retry) {
+          retry.classList.add('hidden');
+        }
       }
 
       // hints（含過往階段存檔；全員錯咗進入下一階段都保留）
@@ -933,11 +1000,11 @@
       myVault = null;
       if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
 
-      // 硬斷線：只移出玩家名單／vault；分數同皮斯保留（唔好清到用唔到皮斯）
+      // 硬斷線：只移出在場名單；保留 vault（picks／secret），避免手機斷線後隱藏詞變「—」
       const pRef = ref().child('players/' + playerId);
       pRef.onDisconnect().remove();
       ref().child('pickReady/' + playerId).onDisconnect().remove();
-      vault().onDisconnect().remove();
+      try { vault().onDisconnect().cancel(); } catch (_) { /* ignore */ }
 
       startHeartbeat();
 
@@ -960,7 +1027,17 @@
       });
       const vHandler = vault().on('value', (snap) => {
         myVault = snap.val() || null;
-        if (myVault?.secret) localSecret = String(myVault.secret);
+        if (myVault?.secret) {
+          localSecret = String(myVault.secret);
+          saveSecretBackup({
+            secret: localSecret,
+            r1: myVault.picks?.r1 || undefined,
+            r2: myVault.picks?.r2 || undefined,
+          });
+        } else if (!myVault && amHinter()) {
+          // vault 被清／未同步：用本機備份救回，唔好顯示 —
+          restoreVaultFromBackup().catch(() => {});
+        }
         maybeLoadLocalSecret();
         if (joined) render();
       });
@@ -974,11 +1051,20 @@
       render();
     };
 
-    /** 出題者從自己 vault 取隱藏詞，永不寫入公開局況 */
+    /** 出題者從自己 vault／本機備份取隱藏詞，永不寫入公開局況 */
     async function maybeLoadLocalSecret() {
       if (!joined || !amHinter()) return;
       if (!(state?.phase === 'hinting' || state?.phase === 'guessing' || state?.phase === 'resolve')) return;
-      if (localSecret) return;
+      if (localSecret) {
+        // 已有本機詞：確保 vault 都有，避免下一階段／斷線後變 —
+        try {
+          if (!myVault?.secret || String(myVault.secret) !== String(localSecret)) {
+            await vault().update({ secret: localSecret });
+          }
+          saveSecretBackup({ secret: localSecret });
+        } catch (_) { /* ignore */ }
+        return;
+      }
       try {
         const pickKey = Number(state.bigRound) === 2 ? 'r2' : 'r1';
         let word = myVault?.picks?.[pickKey] || myVault?.secret || '';
@@ -986,9 +1072,14 @@
           const snap = await vault().child('picks/' + pickKey).once('value');
           word = snap.val() || '';
         }
+        if (!word) {
+          const bak = loadSecretBackup();
+          word = bak?.[pickKey] || (pickKey === 'r1' ? bak?.secret : '') || '';
+        }
         if (!word) return;
         localSecret = String(word);
-        await vault().update({ secret: localSecret });
+        saveSecretBackup({ secret: localSecret, [pickKey]: localSecret });
+        await vault().update({ secret: localSecret, [`picks/${pickKey}`]: localSecret });
       } catch (_) {
         /* ignore */
       }
@@ -1116,6 +1207,7 @@
       }
       if (!confirm('確定重置房間到大廳？進行中進度會清掉。')) return;
       localSecret = '';
+      clearSecretBackup();
       const ids = Object.keys(raw?.players || {});
       await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
@@ -1163,6 +1255,7 @@
       }
       if (!confirm('確定重設整個遊戲？\n會清掉所有分數、皮斯、提示、答案與進度，並回到大廳。')) return;
       localSecret = '';
+      clearSecretBackup();
       localPieceUsed = false;
       lastPieceGuessKey = '';
       const ids = Object.keys(raw?.players || {});
@@ -1286,6 +1379,7 @@
         await ref().child('guessMap').set({});
         await ref().child('stageHistory').set([]);
         localSecret = '';
+        clearSecretBackup();
       } catch (e) {
         alert('開始失敗：' + e.message);
       }
@@ -1298,6 +1392,7 @@
       const allowed = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
       if (!allowed.includes(word)) { alert('唔喺你嘅信封'); return; }
       await vault().child('picks/' + key).set(word);
+      saveSecretBackup({ [key]: word });
       await ref().child(`pickReady/${playerId}/${key}`).set(true);
     };
 
@@ -1343,9 +1438,10 @@
       await ref().child('guessMap').set({});
       localPieceUsed = false;
       lastPieceGuessKey = '';
+      // 唔好先清空 localSecret：vault 慢／斷線時會顯示「—」
       if (playerId === hid) {
-        localSecret = '';
         await maybeLoadLocalSecret();
+        if (!localSecret) await restoreVaultFromBackup();
       }
     }
 
@@ -1721,6 +1817,7 @@
         // 本大回合完
         if (bigRound < BIG_ROUNDS) {
           localSecret = '';
+          saveSecretBackup({ secret: null }); // 清當前秘密；保留 r1 pick
           await ref().update({
             phase: 'pick_word',
             pickRound: 2,
@@ -1829,6 +1926,7 @@
     window.resetToLobby = async () => {
       if (!isHost()) return;
       localSecret = '';
+      clearSecretBackup();
       const ids = Object.keys(raw?.players || {});
       await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
