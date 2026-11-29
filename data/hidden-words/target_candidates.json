@@ -1,56 +1,8 @@
 {
-  "version": 7,
-  "policy": "nouns_only_written_default",
+  "version": 8,
+  "policy": "nouns_only_written",
   "pos": "名詞",
   "candidates": [
-    {
-      "word": "伙記",
-      "pos": "名詞",
-      "definition": "茶餐廳或傳統店舖的侍應生",
-      "register": "colloquial"
-    },
-    {
-      "word": "屋企",
-      "pos": "名詞",
-      "definition": "廣東話口語，家、住所",
-      "register": "colloquial"
-    },
-    {
-      "word": "西多士",
-      "pos": "名詞",
-      "definition": "茶餐廳法式多士夾花生醬",
-      "register": "colloquial"
-    },
-    {
-      "word": "公仔麵",
-      "pos": "名詞",
-      "definition": "即食麵，香港常用叫法",
-      "register": "colloquial"
-    },
-    {
-      "word": "嘢食",
-      "pos": "名詞",
-      "definition": "廣東話口語，食物",
-      "register": "colloquial"
-    },
-    {
-      "word": "油炸鬼",
-      "pos": "名詞",
-      "definition": "油條的港式叫法",
-      "register": "colloquial"
-    },
-    {
-      "word": "餐蛋治",
-      "pos": "名詞",
-      "definition": "茶餐廳火腿蛋三文治",
-      "register": "colloquial"
-    },
-    {
-      "word": "叮叮車",
-      "pos": "名詞",
-      "definition": "香港電車口語",
-      "register": "colloquial"
-    },
     {
       "word": "茶餐廳",
       "pos": "名詞",
@@ -7203,5 +7155,6 @@
       "definition": "皇室、貴族或者宗教領袖所居住嘅豪華建築",
       "register": "written"
     }
-  ]
+  ],
+  "description": "名詞候選：只留書面語（口語已剔除）"
 }
