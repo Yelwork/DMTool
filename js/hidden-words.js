@@ -644,7 +644,7 @@
         return;
       }
       const s = document.createElement('script');
-      s.src = './js/local-rtdb.js?v=20261129-hw18';
+      s.src = './js/local-rtdb.js?v=20261129-hw24';
       s.async = true;
       s.dataset.dmtoolLocalRtdb = '1';
       s.onload = () => resolve();
@@ -666,7 +666,41 @@
     ]);
   }
 
-  /** 匿名登入；若 Firebase Anonymous 未開／失敗／逾時 → 本機房後備 */
+  function hasCloudFirebase() {
+    return (
+      typeof firebase !== 'undefined' &&
+      !!firebase.database &&
+      !!firebase.auth &&
+      !global.__DMTOOL_LOCAL_RTDB__
+    );
+  }
+
+  /** 雲端 RTDB 可用但匿名登入失敗時：用分頁 guest uid，唔轉本機房（跨裝置先睇到對方） */
+  function makeGuestCloudUser(reason) {
+    const KEY = 'dmtool_guest_uid';
+    let uid = null;
+    try {
+      uid = sessionStorage.getItem(KEY);
+      if (!uid) {
+        uid = 'g_' + Math.random().toString(36).slice(2, 12);
+        sessionStorage.setItem(KEY, uid);
+      }
+    } catch (_) {
+      uid = 'g_' + Math.random().toString(36).slice(2, 12);
+    }
+    return {
+      uid,
+      isAnonymous: true,
+      __guestCloud: true,
+      __fallbackReason: reason || 'guest',
+    };
+  }
+
+  /**
+   * 匿名登入；失敗時：
+   *  1) 雲端 SDK 仍在 → guest 雲端房（跨裝置同步）
+   *  2) SDK 都無 → 本機 localStorage（只限此裝置）
+   */
   async function ensureFirebaseAuth() {
     async function tryCloud() {
       if (typeof firebase === 'undefined' || !firebase.auth) {
@@ -688,12 +722,17 @@
       // configuration-not-found 有時會 hang；唔好無限等
       return await withTimeout(tryCloud(), 5000, 'Firebase Auth');
     } catch (err) {
+      const reason = (err && err.message) || String(err);
+      // 關鍵：唔好用本機 shim 覆蓋已載入嘅雲端 firebase，否則大家都入「本機房」睇唔到對方
+      if (hasCloudFirebase()) {
+        return makeGuestCloudUser(reason);
+      }
       await loadLocalRtdbScript();
       if (typeof global.DmtoolLocalRtdb?.install !== 'function') throw err;
       global.DmtoolLocalRtdb.install(global);
       const user = await tryCloud();
       user.__localFallback = true;
-      user.__fallbackReason = (err && err.message) || String(err);
+      user.__fallbackReason = reason;
       return user;
     }
   }

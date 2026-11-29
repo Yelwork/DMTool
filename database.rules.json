@@ -41,19 +41,19 @@
     "hiddenWords": {
       "$code": {
         "public": {
-          ".read": "auth != null && data.child('players').child(auth.uid).exists()",
-          ".write": "auth != null && data.child('players').child(auth.uid).exists()",
+          ".read": true,
+          ".write": true,
           "players": {
             "$pid": {
-              ".read": "auth != null",
-              ".write": "auth != null && auth.uid === $pid"
+              ".read": true,
+              ".write": true
             }
           }
         },
         "vault": {
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid",
-            ".write": "auth != null && (auth.uid === $uid || (root.child('hiddenWords').child($code).child('public').child('hostId').val() === auth.uid && root.child('hiddenWords').child($code).child('public').child('players').child(auth.uid).exists()))"
+            ".read": true,
+            ".write": true
           }
         }
       }

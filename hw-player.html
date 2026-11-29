@@ -16,8 +16,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
-  <script src="./js/local-rtdb.js?v=20261129-hw23"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw23"></script>
+  <script src="./js/local-rtdb.js?v=20261129-hw24"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw24"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -60,7 +60,7 @@
         placeholder="例如 阿鋼"
         class="hw-input w-full min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
       <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">開始玩</button>
-      <p class="text-[11px] text-slate-500">全場共用一間房；輸入暱稱即可加入。第一位進入者為房主。暱稱最多 16 字。</p>
+      <p class="text-[11px] text-slate-500">全場共用雲端房 HW1；輸入暱稱即可加入。若顯示「本機房」代表未連上雲端，其他手機睇唔到你。暱稱最多 16 字。</p>
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
@@ -161,6 +161,7 @@
     };
     let db = null;
     let usingLocalFallback = false;
+    let guestCloud = false;
     function initFirebaseOrLocal() {
       try {
         if (typeof firebase !== 'undefined' && firebase.app) {
@@ -257,9 +258,12 @@
       db.ref('.info/connected').on('value', (snap) => {
         const ok = !!snap.val() && authReady;
         const el = document.getElementById('fb-status');
-        const mode = usingLocalFallback || globalThis.__DMTOOL_LOCAL_RTDB__ ? '本機房' : '已連線';
+        const localOnly = usingLocalFallback || globalThis.__DMTOOL_LOCAL_RTDB__;
+        const mode = localOnly ? '本機房（僅此裝置）' : (guestCloud ? '雲端房' : '已連線');
         el.textContent = !authReady ? '登入中…' : (ok ? `${mode} · ${roomCode || '—'}` : '斷線');
-        el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
+        el.className = ok
+          ? (localOnly ? 'text-xs text-amber-400' : 'text-xs text-emerald-400')
+          : 'text-xs text-rose-400';
       });
     }
     bindConnectedStatus();
@@ -275,7 +279,12 @@
           bindConnectedStatus();
         }
         const user = await HiddenWords.ensureFirebaseAuth();
-        if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
+        if (user.__guestCloud) {
+          guestCloud = true;
+          usingLocalFallback = false;
+          db = firebase.database();
+          bindConnectedStatus();
+        } else if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
           usingLocalFallback = true;
           db = firebase.database();
           bindConnectedStatus();
@@ -294,7 +303,9 @@
         ]);
         assetsReady = true;
         const nLex = HiddenWords.HW.lexicon?.size || 0;
-        const modeBit = usingLocalFallback ? '本機房' : '雲端房';
+        const modeBit = usingLocalFallback
+          ? '本機房（僅此裝置，其他人睇唔到）'
+          : (guestCloud ? '雲端房' : '雲端房');
         st.textContent = `詞庫就緒（${nLex} 詞）· ${modeBit} · 載入語意模型中…`;
         st.className = 'text-xs text-amber-300';
         if (joined) render();
@@ -622,18 +633,31 @@
           if (!cur.players) cur.players = {};
           if (!cur.scores) cur.scores = {};
           if (!cur.pieces) cur.pieces = {};
+          // 入房時清走逾時幽靈玩家，避免 HW1 殘留令大家「睇唔到／無房主」
+          const nowJoin = Date.now();
+          const staleIds = Object.keys(cur.players).filter((pid) => {
+            if (pid === playerId) return false;
+            const seen = Number(cur.players[pid]?.lastSeen) || 0;
+            return !seen || nowJoin - seen >= PRESENCE_TIMEOUT_MS;
+          });
+          staleIds.forEach((pid) => stripPlayer(cur, pid));
           cur.players[playerId] = {
             ...(cur.players[playerId] || {}),
             name: playerName,
-            joinedAt: cur.players[playerId]?.joinedAt || Date.now(),
-            lastSeen: Date.now(),
+            joinedAt: cur.players[playerId]?.joinedAt || nowJoin,
+            lastSeen: nowJoin,
           };
           if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
           if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
           cur.code = roomCode;
 
-          const online = Object.keys(cur.players);
-          if (!cur.hostId || !online.includes(cur.hostId)) {
+          const online = Object.keys(cur.players || {});
+          const hostSeen = cur.hostId && cur.players[cur.hostId]
+            ? Number(cur.players[cur.hostId].lastSeen) || 0
+            : 0;
+          const hostFresh = cur.hostId && online.includes(cur.hostId)
+            && hostSeen && (nowJoin - hostSeen < PRESENCE_TIMEOUT_MS);
+          if (!hostFresh) {
             cur.hostId = playerId;
             cur.hostName = playerName;
           }
@@ -648,7 +672,14 @@
         });
       } catch (e) {
         if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
-        alert('加入失敗：' + e.message);
+        const msg = String(e && e.message || e);
+        if (/permission_denied|PERMISSION_DENIED/i.test(msg)) {
+          alert('加入失敗：雲端房間權限不足。請喺 Firebase Console 開啟 Anonymous Auth，或部署最新 database.rules.json（hiddenWords 允許公開讀寫）。\n\n' + msg);
+        } else if (usingLocalFallback) {
+          alert('加入失敗（本機房只限此裝置，其他手機睇唔到你）：' + msg);
+        } else {
+          alert('加入失敗：' + msg);
+        }
         return;
       }
 
