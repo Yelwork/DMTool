@@ -243,6 +243,8 @@
     let scoringBusy = false;
     let advancing = false;
     let localPieceUsed = false;
+    /** 辨識「今輪猜題」；換階段／換出題／新 deadline 就取消已用皮斯 UI */
+    let lastPieceGuessKey = '';
     let heartbeatIv = null;
     let lastPurgeAt = 0;
     let authReady = false;
@@ -697,14 +699,17 @@
       document.getElementById('guess-input-2').disabled = !canGuess || locked;
       document.getElementById('btn-lock').disabled = !canGuess || locked;
       const pieceBtn = document.getElementById('btn-piece');
-      const usedPiece = !!(myG && myG.usedPiece) || localPieceUsed;
+      // 本輪是否已用：以伺服器 guessMap 為準；localPieceUsed 只係即時樂觀狀態
+      const usedPiece = canGuess && (!!(myG && myG.usedPiece) || localPieceUsed);
       const pieceLeft = piecesOf(playerId);
-      // 已用皮斯時唔使再撳；未用則只要仲有皮斯就可撳
-      pieceBtn.disabled = !canGuess || locked || usedPiece || (!usedPiece && pieceLeft < 1);
-      pieceBtn.textContent = usedPiece ? '已用皮斯 · 可填第二答' : `用 1 皮斯 · 加一答（剩 ${pieceLeft}）`;
+      // 下一輪會取消 used；只有手上仲有皮斯先可再撳
+      pieceBtn.disabled = !canGuess || locked || usedPiece || pieceLeft < 1;
+      pieceBtn.textContent = usedPiece
+        ? '已用皮斯 · 可填第二答'
+        : (pieceLeft < 1 ? '皮斯已用完' : `用 1 皮斯 · 加一答（剩 ${pieceLeft}）`);
       document.getElementById('guess-extra-wrap').classList.toggle('hidden', !usedPiece);
       if (canGuess && !usedPiece && pieceLeft < 1 && raw?.players?.[playerId] && raw?.pieces?.[playerId] == null) {
-        // 背景補皮斯（唔阻塞 UI）
+        // 背景補皮斯欄位（唔阻塞 UI；唔會憑空加數量）
         ensurePiecesForPlayers().catch(() => {});
       }
       document.getElementById('guess-status').textContent = canGuess
@@ -888,6 +893,7 @@
           return;
         }
 
+        syncPieceRoundState();
         maybeLoadLocalSecret();
         render();
         maybeHostTick();
@@ -1099,6 +1105,7 @@
       if (!confirm('確定重設整個遊戲？\n會清掉所有分數、皮斯、提示、答案與進度，並回到大廳。')) return;
       localSecret = '';
       localPieceUsed = false;
+      lastPieceGuessKey = '';
       const ids = Object.keys(raw?.players || {});
       const scores = {};
       const pieces = {};
@@ -1275,6 +1282,8 @@
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
+      localPieceUsed = false;
+      lastPieceGuessKey = '';
       if (playerId === hid) {
         localSecret = '';
         await maybeLoadLocalSecret();
@@ -1319,7 +1328,9 @@
       }
       await ref().update(updates);
       await ref().child('guessMap').set({});
+      // 本機亦立即取消；其他玩家靠 syncPieceRoundState（新 guessDeadline）
       localPieceUsed = false;
+      lastPieceGuessKey = '';
       if (opts.hintCapPenalty) {
         const pts = updates.lastHintCapPenalty?.points || 1;
         document.getElementById('hint-status').textContent =
@@ -1433,6 +1444,38 @@
       await ref().child('pieces').update(patch);
     }
 
+    /**
+     * 換一輪猜題（新 deadline／新階段／離開 guessing）→ 取消「已用皮斯」。
+     * 皮斯數量唔補；下一輪要手上仲有剩先可再撳。
+     */
+    function syncPieceRoundState() {
+      const phase = state?.phase || '';
+      if (phase !== 'guessing') {
+        if (localPieceUsed || lastPieceGuessKey) {
+          localPieceUsed = false;
+          lastPieceGuessKey = '';
+          const g2 = document.getElementById('guess-input-2');
+          if (g2) g2.value = '';
+        }
+        return;
+      }
+      const key = [
+        Number(state.bigRound) || 0,
+        Number(state.stage) || 0,
+        Number(state.guessDeadline) || 0,
+        String(state.hinterId || ''),
+      ].join(':');
+      if (key === lastPieceGuessKey) return;
+      lastPieceGuessKey = key;
+      localPieceUsed = false;
+      const g2 = document.getElementById('guess-input-2');
+      if (g2) g2.value = '';
+      // 伺服器本輪未標記 usedPiece 時，唔好殘留上一輪 UI
+      if (!state.guessMap?.[playerId]?.usedPiece) {
+        document.getElementById('guess-extra-wrap')?.classList.add('hidden');
+      }
+    }
+
     window.usePiece = async () => {
       if (state?.phase !== 'guessing' || amHinter()) {
         alert(amHinter() ? '出題者唔可以用皮斯' : '而家唔係猜題階段');
@@ -1440,6 +1483,10 @@
       }
       if (localPieceUsed || state.guessMap?.[playerId]?.usedPiece) {
         document.getElementById('guess-extra-wrap').classList.remove('hidden');
+        return;
+      }
+      if (piecesOf(playerId) < 1) {
+        alert('皮斯不足');
         return;
       }
       try {
