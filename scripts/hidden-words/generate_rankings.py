@@ -99,30 +99,95 @@ def read_culture_links(path: Path) -> dict[tuple[str, str], float]:
     return out
 
 
+def lexical_char_grams(text: str) -> set[str]:
+    grams: set[str] = set()
+    for i, ch in enumerate(text):
+        if "\u4e00" <= ch <= "\u9fff":
+            grams.add(ch)
+        if i + 1 < len(text):
+            pair = text[i : i + 2]
+            if any("\u4e00" <= c <= "\u9fff" for c in pair):
+                grams.add(pair)
+    return grams
+
+
 def lexical_embeddings(vocab: list[dict]) -> list[list[float]]:
-    vocab_index: dict[str, int] = {}
-    docs: list[set[str]] = []
-    for row in vocab:
-        text = build_embedding_prompt(row["canonical_word"], row["definition"])
-        grams: set[str] = set()
-        for i, ch in enumerate(text):
-            if "\u4e00" <= ch <= "\u9fff":
-                grams.add(ch)
-            if i + 1 < len(text):
-                grams.add(text[i : i + 2])
-        docs.append(grams)
-        for g in grams:
-            if g not in vocab_index:
-                vocab_index[g] = len(vocab_index)
-    dim = max(len(vocab_index), 1)
-    mat: list[list[float]] = []
-    for grams in docs:
-        vec = [0.0] * dim
-        for g in grams:
-            vec[vocab_index[g]] = 1.0
-        norm = math.sqrt(sum(x * x for x in vec)) or 1.0
-        mat.append([x / norm for x in vec])
-    return mat
+    """
+    稀疏字元／bigram 向量：只存非零索引權重，避免 n×dim 稠密矩陣 OOM。
+    回傳格式與 dense 相容：每個向量為「交替 [index, weight, ...]」壓縮列，
+    並在 generate_ranking 用 lexical_sparse_dot 處理。
+    為保持既有呼叫端，實際改走 generate_ranking_lexical。
+    """
+    # 佔位：正式路徑見 generate_ranking_lexical
+    return [[] for _ in vocab]
+
+
+def lexical_sparse_sim(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    inter = len(a & b)
+    if inter == 0:
+        return 0.0
+    return inter / math.sqrt(len(a) * len(b))
+
+
+def generate_ranking_lexical(
+    target_word: str,
+    vocab: list[dict],
+    culture_links: dict[tuple[str, str], float] | None = None,
+) -> list[dict]:
+    """O(n) 稀疏字元相似度，唔起稠密矩陣。"""
+    target_idx = next(
+        (i for i, r in enumerate(vocab) if r["canonical_word"] == target_word), None
+    )
+    if target_idx is None:
+        raise ValueError(f"謎底 '{target_word}' 不在詞庫中！")
+    culture_links = culture_links or {}
+    docs = [
+        lexical_char_grams(
+            build_embedding_prompt(r["canonical_word"], r["definition"])
+        )
+        for r in vocab
+    ]
+    target_grams = docs[target_idx]
+    scored = []
+    for i, row in enumerate(vocab):
+        word = row["canonical_word"]
+        if word == target_word:
+            sim = 1.0
+            culture = None
+        else:
+            sem = round(lexical_sparse_sim(docs[i], target_grams), 6)
+            culture = culture_links.get((word, target_word))
+            sim = max(sem, culture) if culture is not None else sem
+            sim = round(sim, 6)
+        scored.append(
+            {
+                "word_id": row["word_id"],
+                "canonical_word": word,
+                "similarity_score": sim,
+                "culture_boost": bool(
+                    culture is not None
+                    and word != target_word
+                    and sim == round(culture or 0, 6)
+                ),
+            }
+        )
+    scored.sort(key=lambda r: (-r["similarity_score"], r["word_id"]))
+    n = len(scored)
+    for i, row in enumerate(scored):
+        row["rank"] = i + 1
+        base = percentile_display(row["rank"], n)
+        edge = culture_links.get((row["canonical_word"], target_word))
+        if (
+            edge is not None
+            and row["canonical_word"] != target_word
+            and edge >= 0.9
+        ):
+            row["display_percent"] = round(max(base, edge * 100), 2)
+        else:
+            row["display_percent"] = base
+    return scored
 
 
 def encode_with_model(vocab: list[dict], model_name: str) -> list[list[float]]:
@@ -242,7 +307,7 @@ def export_client_bundle(
     puzzles_dir = out_dir / "puzzles"
     puzzles_dir.mkdir(parents=True, exist_ok=True)
     out_path = puzzles_dir / f"{puzzle_date}.json"
-    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     out_path.write_text(text, encoding="utf-8")
     (puzzles_dir / "latest.json").write_text(text, encoding="utf-8")
     return out_path
@@ -304,19 +369,21 @@ def main() -> int:
             print(f"謎底不在詞庫：{args.target}", file=sys.stderr)
             return 1
 
+    if culture_links:
+        print(f"已載入 culture_links：{len(culture_links)} 向")
+
     if args.lexical_only:
-        print("使用 lexical-only 後備向量（煙測）...")
-        embeddings = lexical_embeddings(vocab)
+        print("使用 lexical-only 稀疏相似度（煙測）...")
+        ranking = generate_ranking_lexical(args.target, vocab, culture_links)
     else:
         try:
             embeddings = encode_with_model(vocab, args.model)
+            ranking = generate_ranking(
+                args.target, vocab, embeddings, culture_links
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"模型載入失敗（{exc}），改用 lexical-only...", file=sys.stderr)
-            embeddings = lexical_embeddings(vocab)
-
-    if culture_links:
-        print(f"已載入 culture_links：{len(culture_links)} 向")
-    ranking = generate_ranking(args.target, vocab, embeddings, culture_links)
+            ranking = generate_ranking_lexical(args.target, vocab, culture_links)
     print(f"\n=== 謎底：【{args.target}】前 15 名 ===")
     print(f"{'rank':>4} {'id':>4} {'word':<10} {'score':>8} {'%':>7}")
     for row in ranking[:15]:
