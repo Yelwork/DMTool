@@ -1025,6 +1025,22 @@
       });
     }
     const winners = asArray(val.winners);
+    const stageHistory = asArray(val.stageHistory).map((entry) => {
+      const e = entry || {};
+      const histHints = asArray(e.hints).map((h) => ({ ...(h || {}) }));
+      const histGuesses = asArray(e.guesses).map((g) => ({
+        ...(g || {}),
+        texts: asArray((g || {}).texts).map(String),
+      }));
+      return {
+        stage: Number(e.stage) || 1,
+        hints: histHints,
+        finalClue: e.finalClue || null,
+        bestHintPercent: Number(e.bestHintPercent) || 0,
+        guesses: histGuesses,
+        winners: asArray(e.winners),
+      };
+    });
     return {
       code: val.code || '',
       phase: val.phase || 'lobby',
@@ -1041,6 +1057,7 @@
       guessDeadline: val.guessDeadline || null,
       hintCount: hints.length,
       hints,
+      stageHistory,
       guesses,
       guessMap,
       guessesRevealed: !!val.guessesRevealed,
