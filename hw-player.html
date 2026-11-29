@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw10"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw11"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -73,9 +73,14 @@
         </div>
         <div id="view-turn" class="text-sm text-slate-300 whitespace-pre-line"></div>
         <div id="scoreboard" class="flex flex-wrap gap-2"></div>
-        <div id="host-actions" class="hidden">
+        <div id="host-actions" class="hidden space-y-2">
           <button type="button" id="btn-start" onclick="startGame()" class="w-full min-h-[48px] rounded-xl bg-emerald-500 text-slate-900 font-black">開始遊戲 · 派信封</button>
-          <p class="text-[11px] text-slate-500 mt-1">至少 2 人。抽籤決定出題次序；每人抽 5 個名詞信封。</p>
+          <p class="text-[11px] text-slate-500">至少 2 人。抽籤決定出題次序；每人抽 5 個名詞信封。</p>
+        </div>
+        <div id="lobby-tools" class="hidden space-y-2">
+          <button type="button" id="btn-claim-host" onclick="claimHost()" class="w-full min-h-[40px] rounded-xl border border-amber-400/50 text-amber-200 text-sm font-black">接管房主</button>
+          <button type="button" id="btn-reset-lobby" onclick="forceLobby()" class="w-full min-h-[40px] rounded-xl border border-slate-500 text-slate-300 text-sm font-bold">重置房間到大廳</button>
+          <p id="lobby-hint" class="text-[11px] text-slate-500"></p>
         </div>
       </div>
 
@@ -237,9 +242,11 @@
         assetsReady = true;
         st.textContent = '詞庫就緒（粵語名詞）';
         st.className = 'text-xs text-emerald-400';
+        if (joined) render();
       } catch (e) {
         st.textContent = '詞庫失敗：' + e.message;
         st.className = 'text-xs text-rose-400';
+        if (joined) render();
       }
     })();
 
@@ -247,8 +254,18 @@
       return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
     function ref() { return HiddenWords.roomRef(db, roomCode); }
+    function playerIds() {
+      return (state?.players || []).map(p => p.id);
+    }
+    function hostPresent() {
+      return !!(state?.hostId && playerIds().includes(state.hostId));
+    }
     function isHost() { return state && state.hostId === playerId; }
     function amHinter() { return state && state.hinterId === playerId; }
+    function canControlLobby() {
+      // 房主，或房主已唔喺房內時任何人都可接管／重置
+      return isHost() || (state && !hostPresent());
+    }
     function pmap() {
       const m = {};
       (state?.players || []).forEach(p => { m[p.id] = p; });
@@ -322,11 +339,33 @@
         return `<span class="text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name)} <span class="tabular-nums">${scoreOf(p.id)}分</span> · <span class="text-violet-300">${piecesOf(p.id)}皮斯</span></span>`;
       }).join('');
 
-      document.getElementById('host-actions').classList.toggle('hidden', !(isHost() && state.phase === 'lobby'));
+      const inLobby = state.phase === 'lobby';
+      document.getElementById('host-actions').classList.toggle('hidden', !(isHost() && inLobby));
       const btnStart = document.getElementById('btn-start');
       const n = (state.players || []).length;
       btnStart.disabled = n < MIN_PLAYERS || !assetsReady;
-      btnStart.textContent = n < MIN_PLAYERS ? `開始（尚差 ${MIN_PLAYERS - n} 人）` : (!assetsReady ? '詞庫載入中…' : '開始遊戲 · 派信封');
+      btnStart.textContent = n < MIN_PLAYERS
+        ? `開始（尚差 ${MIN_PLAYERS - n} 人）`
+        : (!assetsReady ? '詞庫載入中…' : '開始遊戲 · 派信封');
+
+      const tools = document.getElementById('lobby-tools');
+      const btnClaim = document.getElementById('btn-claim-host');
+      const btnReset = document.getElementById('btn-reset-lobby');
+      const hint = document.getElementById('lobby-hint');
+      // 大廳：非房主可隨時接管（舊房主可能已關分頁但仍留在名單）
+      const showClaim = !isHost() && inLobby;
+      const showReset = (isHost() || !hostPresent()) && !inLobby;
+      const showWait = !isHost() && inLobby;
+      tools.classList.toggle('hidden', !(showClaim || showReset || showWait));
+      btnClaim.classList.toggle('hidden', !showClaim);
+      btnReset.classList.toggle('hidden', !showReset);
+      if (showWait && !isHost()) {
+        hint.textContent = `等候房主「${state.hostName || '—'}」開始。若對方已離開，可「接管房主」。`;
+      } else if (showReset) {
+        hint.textContent = '若流程卡住，可重置到大廳再開一局。';
+      } else {
+        hint.textContent = '';
+      }
 
       // pick UI
       const pickBox = document.getElementById('pick-box');
@@ -505,38 +544,69 @@
         return;
       }
 
-      await ref().transaction((cur) => {
-        if (!cur) {
-          return {
-            code: roomCode, phase: 'lobby', bigRound: 1, stage: 1,
-            hostId: playerId, hostName: playerName,
-            players: { [playerId]: { name: playerName, joinedAt: Date.now() } },
-            scores: { [playerId]: 0 },
-            pieces: { [playerId]: START_PIECES },
-            envelopes: {}, picks: {}, hints: {}, guessMap: {},
-            turnOrder: [], turnIndex: 0,
-            maxHints: MAX_HINTS, maxStages: MAX_STAGES,
-            targetPercent: TARGET, hintSeconds: HINT_SECS, guessSeconds: GUESS_SECS,
-            secret: { target: '' }, updatedAt: Date.now(),
+      try {
+        await ref().transaction((cur) => {
+          if (!cur) {
+            return {
+              code: roomCode, phase: 'lobby', bigRound: 1, stage: 1,
+              hostId: playerId, hostName: playerName,
+              players: { [playerId]: { name: playerName, joinedAt: Date.now() } },
+              scores: { [playerId]: 0 },
+              pieces: { [playerId]: START_PIECES },
+              envelopes: {}, picks: {}, hints: {}, guessMap: {},
+              turnOrder: [], turnIndex: 0,
+              maxHints: MAX_HINTS, maxStages: MAX_STAGES,
+              targetPercent: TARGET, hintSeconds: HINT_SECS, guessSeconds: GUESS_SECS,
+              secret: { target: '' }, updatedAt: Date.now(),
+            };
+          }
+          if (!cur.players) cur.players = {};
+          if (!cur.scores) cur.scores = {};
+          if (!cur.pieces) cur.pieces = {};
+          cur.players[playerId] = {
+            ...(cur.players[playerId] || {}),
+            name: playerName,
+            joinedAt: cur.players[playerId]?.joinedAt || Date.now(),
           };
-        }
-        if (!cur.players) cur.players = {};
-        if (!cur.scores) cur.scores = {};
-        if (!cur.pieces) cur.pieces = {};
-        cur.players[playerId] = { ...(cur.players[playerId] || {}), name: playerName, joinedAt: cur.players[playerId]?.joinedAt || Date.now() };
-        if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
-        if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
-        if (!cur.hostId) { cur.hostId = playerId; cur.hostName = playerName; }
-        cur.updatedAt = Date.now();
-        return cur;
-      });
+          if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
+          if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
+
+          const online = Object.keys(cur.players);
+          // 無房主、或舊房主已唔喺玩家名單 → 接管
+          if (!cur.hostId || !online.includes(cur.hostId)) {
+            cur.hostId = playerId;
+            cur.hostName = playerName;
+          }
+          // 舊局卡喺 ended → 自動返大廳方便再開
+          if (cur.phase === 'ended') {
+            cur.phase = 'lobby';
+            cur.hintDeadline = null;
+            cur.guessDeadline = null;
+          }
+          cur.updatedAt = Date.now();
+          return cur;
+        });
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+        alert('加入失敗：' + e.message);
+        return;
+      }
 
       if (unsub) unsub();
       joined = true;
+      if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+
+      // 斷線時從房間移除自己；若自己係房主則清 hostId
+      const pRef = ref().child('players/' + playerId);
+      pRef.onDisconnect().remove();
+      ref().child('scores/' + playerId).onDisconnect().remove();
+      // host 清理用 transaction 太重；斷線後其他人可接管
+
       const handler = ref().on('value', (snap) => {
         raw = snap.val();
         state = HiddenWords.publicStateFromSnap(raw);
         if (state) state.code = roomCode;
+        // 房主已離線（唔喺 players）→ 自動讓第一位在線玩家可開始
         render();
         maybeHostTick();
       });
@@ -544,43 +614,123 @@
       render();
     };
 
-    window.startGame = async () => {
-      if (!isHost() || !assetsReady) return;
-      const players = state.players || [];
-      if (players.length < MIN_PLAYERS) { alert(`至少 ${MIN_PLAYERS} 人`); return; }
-      const ids = players.map(p => p.id);
-      const order = HiddenWords.shuffle(ids);
-      const envelopes = HiddenWords.dealEnvelopes(ids, { writtenOnly: true, size: HW.ENVELOPE_SIZE });
-      const scores = {}; const pieces = {};
-      ids.forEach(id => { scores[id] = 0; pieces[id] = START_PIECES; });
+    window.claimHost = async () => {
+      if (!joined) return;
+      if (isHost()) return;
+      if (!confirm(`確定接管房主？（而家房主：${state?.hostName || '無'}）`)) return;
       await ref().update({
-        phase: 'pick_word',
-        pickRound: 1,
+        hostId: playerId,
+        hostName: playerName,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      });
+    };
+
+    window.forceLobby = async () => {
+      if (!canControlLobby()) {
+        alert('只有房主（或無房主時）可以重置');
+        return;
+      }
+      if (!confirm('確定重置房間到大廳？進行中進度會清掉。')) return;
+      await ref().update({
+        phase: 'lobby',
         bigRound: 1,
         stage: 1,
-        turnOrder: order,
+        pickRound: 1,
+        turnOrder: [],
         turnIndex: 0,
-        hinterId: order[0],
-        envelopes,
+        hinterId: null,
+        envelopes: {},
         picks: {},
-        scores,
-        pieces,
         hints: {},
         guessMap: {},
         guessesRevealed: false,
+        secret: { target: '' },
+        revealWord: null,
+        winners: [],
         bestHintPercent: 0,
         bestHintText: null,
         finalClue: null,
-        revealWord: null,
-        winners: [],
-        secret: { target: '' },
         hintDeadline: null,
         guessDeadline: null,
-        turnLog: [],
+        hostId: playerId,
+        hostName: playerName,
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
+      await ref().child('envelopes').set({});
+      await ref().child('picks').set({});
+    };
+
+    window.startGame = async () => {
+      if (!assetsReady) {
+        alert('詞庫仍未載入完成，請稍等');
+        return;
+      }
+      if (!isHost()) {
+        alert('只有房主可以開始。若房主已離開，請先「接管房主」。');
+        return;
+      }
+      if (state?.phase !== 'lobby') {
+        alert('請先重置到大廳再開始');
+        return;
+      }
+      const players = state.players || [];
+      if (players.length < MIN_PLAYERS) {
+        alert(`至少需要 ${MIN_PLAYERS} 位玩家（而家 ${players.length} 人）`);
+        return;
+      }
+      const ids = players.map(p => p.id);
+      if (!HiddenWords.dealEnvelopes || !HiddenWords.shuffle) {
+        alert('遊戲腳本未就緒');
+        return;
+      }
+      const order = HiddenWords.shuffle(ids);
+      const envelopes = HiddenWords.dealEnvelopes(ids, { writtenOnly: true, size: HW.ENVELOPE_SIZE || 5 });
+      // 確認每人有詞
+      const empty = ids.filter(id => !envelopes[id] || !envelopes[id].length);
+      if (empty.length) {
+        alert('派信封失敗：詞庫不足');
+        return;
+      }
+      const scores = {}; const pieces = {};
+      ids.forEach(id => {
+        scores[id] = Number(state.scores?.[id]) || 0;
+        pieces[id] = Number(state.pieces?.[id]) || START_PIECES;
+      });
+      try {
+        await ref().update({
+          phase: 'pick_word',
+          pickRound: 1,
+          bigRound: 1,
+          stage: 1,
+          turnOrder: order,
+          turnIndex: 0,
+          hinterId: order[0],
+          envelopes,
+          scores,
+          pieces,
+          guessesRevealed: false,
+          bestHintPercent: 0,
+          bestHintText: null,
+          finalClue: null,
+          revealWord: null,
+          winners: [],
+          secret: { target: '' },
+          hintDeadline: null,
+          guessDeadline: null,
+          turnLog: [],
+          hostId: playerId,
+          hostName: playerName,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+        // 分開清 map，避免 update 合併殘留
+        await ref().child('picks').set({});
+        await ref().child('hints').set({});
+        await ref().child('guessMap').set({});
+      } catch (e) {
+        alert('開始失敗：' + e.message);
+      }
     };
 
     window.pickWord = async (word) => {
@@ -593,12 +743,20 @@
     };
 
     async function beginHinterTurn(turnIndex, bigRound, stage) {
-      const order = raw.turnOrder || [];
+      const snap = (await ref().once('value')).val() || raw || {};
+      const order = HiddenWords.asArray(snap.turnOrder).map(String);
       const hid = order[turnIndex];
-      if (!hid) return;
+      if (!hid) {
+        console.warn('beginHinterTurn: no hinter', turnIndex, order);
+        return;
+      }
       const pickKey = bigRound === 2 ? 'r2' : 'r1';
-      const secret = raw.picks?.[hid]?.[pickKey];
-      if (!secret) throw new Error('出題者尚未選詞');
+      const secret = snap.picks?.[hid]?.[pickKey];
+      if (!secret) {
+        console.warn('beginHinterTurn: missing secret', hid, pickKey, snap.picks);
+        alert('出題者尚未選詞，請等待選完');
+        return;
+      }
       await ref().update({
         phase: 'hinting',
         bigRound,
@@ -606,8 +764,6 @@
         turnIndex,
         hinterId: hid,
         secret: { target: secret },
-        hints: {},
-        guessMap: {},
         guessesRevealed: false,
         bestHintPercent: 0,
         bestHintText: null,
@@ -853,10 +1009,10 @@
     }
 
     function allPicked(pickRound) {
-      const key = pickRound === 2 ? 'r2' : 'r1';
+      const key = Number(pickRound) === 2 ? 'r2' : 'r1';
       const players = Object.keys(raw?.players || {});
       if (!players.length) return false;
-      return players.every(id => raw?.picks?.[id]?.[key]);
+      return players.every(id => !!(raw?.picks?.[id] && raw.picks[id][key]));
     }
 
     function allGuessersLocked() {
@@ -870,14 +1026,16 @@
       if (!joined || !state || !isHost() || !raw) return;
 
       // 全員選詞完 → 開始第一位出題
-      if (state.phase === 'pick_word' && allPicked(state.pickRound || 1)) {
+      if (state.phase === 'pick_word' && allPicked(raw?.pickRound || state.pickRound || 1)) {
         if (advancing) return;
         (async () => {
           advancing = true;
           try {
             const br = Number(raw.pickRound) === 2 ? 2 : 1;
-            // reshuffle order each big round? keep same order from start
             await beginHinterTurn(0, br, 1);
+          } catch (e) {
+            console.error(e);
+            alert('進入出題失敗：' + e.message);
           } finally { advancing = false; }
         })();
         return;
