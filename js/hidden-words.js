@@ -36,6 +36,8 @@
     lexicon: null, // Map canonical → { definition, pos, wordId }
     aliasToCanonical: null, // Map alias → canonical
     shortToFull: null, // Map 短稱 → 書面全稱（信封唔用短稱）
+    hintVocab: null, // Set：提示可用真實詞（words.hk 1–4 字；擋假詞）
+    brandLinks: null,
   };
 
   function normalizeText(s) {
@@ -1309,10 +1311,24 @@
     return Object.keys(brands).some((b) => normalizeText(b) === n);
   }
 
-  /** 提示必須係詞庫／別名／品牌入面嘅真實詞，唔收「覺感」呢類假詞 */
+  async function loadHintVocab(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('hint_vocab ' + res.status);
+    const data = await res.json();
+    const set = new Set();
+    (data.words || []).forEach((w) => {
+      const n = normalizeText(w);
+      if (n) set.add(n);
+    });
+    HW.hintVocab = set;
+    return set;
+  }
+
+  /** 提示必須係真實詞（words.hk／名詞庫／別名／品牌），唔收「覺感」呢類假詞 */
   function isKnownHintWord(word) {
     const n = normalizeText(word);
     if (!n) return false;
+    if (HW.hintVocab?.has(n)) return true;
     if (HW.nounSet?.has(n)) return true;
     const canon = canonicalize(word);
     if (HW.lexicon?.has(canon) || HW.lexicon?.has(word) || HW.lexicon?.has(n)) return true;
@@ -1417,6 +1433,7 @@
     isKnownHintWord,
     isBrandWord,
     isCharAnagram,
+    loadHintVocab,
     isColloquialWord,
     wordRegister,
     loadShortForms,
