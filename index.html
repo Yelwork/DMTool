@@ -468,95 +468,34 @@ if (window.caches) {
   <div class="bg-white rounded-xl shadow border p-4 sm:p-5 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="text-xl font-black text-gray-800"><i class="fa-solid fa-eye-slash mr-2 text-indigo-600"></i>隱藏詞語</h2>
-      <button type="button" onclick="hwOpenPlayerPage()" class="text-xs font-bold text-indigo-600 underline">開玩家頁</button>
+      <button type="button" onclick="hwOpenPlayerPage()" class="min-h-[40px] px-4 rounded-lg bg-indigo-600 text-white text-sm font-black">打開玩家遊戲</button>
     </div>
-    <div id="hw-fb-status" class="sr-only" aria-live="polite">Firebase：—</div>
-
-    <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-3 space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <label class="text-xs font-black text-amber-900">建議隱藏詞</label>
-        <button type="button" onclick="hwRefreshSuggestions()" class="min-h-[32px] px-2.5 rounded-lg border border-amber-300 bg-white text-amber-900 text-xs font-bold">換 5 個</button>
-      </div>
-      <label class="flex items-center gap-2 text-xs font-bold text-amber-950">
-        <input type="checkbox" id="hw-written-only" checked onchange="hwOnWrittenOnlyChange()" />
-        只用香港書面語
-      </label>
-      <div id="hw-suggest-list" class="flex flex-wrap gap-2"></div>
-      <p id="hw-suggest-status" class="sr-only">載入候選中…</p>
+    <p class="text-sm text-gray-600 leading-relaxed">
+      遊戲已移到玩家頁（參考《魔鬼的計謀 3》）：輸入名稱加入 HW1，<strong>第一位進入者為房主</strong>，可按「開始遊戲」。系統抽隱藏詞與出牌次序；提供詞者有 <strong>1 分鐘</strong>、最多 <strong>10</strong> 個名詞，達 <strong>95%</strong> 可開猜；未達標扣 1 分，猜中 +1 分，每人輪流一輪。
+    </p>
+    <div class="rounded-xl border border-indigo-100 bg-indigo-50/70 p-4 space-y-2 text-sm text-indigo-950">
+      <div class="font-black">玩家連結</div>
+      <code class="block text-xs break-all bg-white border rounded-lg px-3 py-2">./hw-player.html</code>
+      <button type="button" onclick="hwOpenPlayerPage()" class="w-full sm:w-auto min-h-[44px] px-4 rounded-lg bg-amber-500 text-gray-900 font-black">在新視窗開啟</button>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <div class="rounded-xl border bg-slate-50 p-3 space-y-2">
-        <label class="text-xs font-black text-gray-500">房間</label>
-        <div class="flex items-center gap-2">
-          <input id="hw-room" type="hidden" value="HW1" />
-          <div class="flex-1 min-h-[40px] border rounded-lg px-3 flex items-center font-black tracking-widest bg-white text-gray-800">HW1</div>
-          <button type="button" onclick="hwEnsureDefaultRoom({ openPlayer: true })" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">同步</button>
-        </div>
-        <p class="text-[11px] text-gray-500">預設一間房；玩家頁只需輸入名稱。</p>
-      </div>
-      <div class="rounded-xl border bg-amber-50 border-amber-200 p-3 space-y-2">
-        <label class="text-xs font-black text-amber-800">隱藏詞</label>
-        <!-- 唔用 type=password：會令中文輸入法失效；改用 CSS 遮罩 -->
-        <input id="hw-target" type="text" lang="zh-HK" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="hw-target-input w-full min-h-[40px] border rounded-lg px-3 font-bold" placeholder="例如：雪櫃" />
-        <label class="flex items-center gap-2 text-xs text-amber-900 font-bold"><input type="checkbox" id="hw-show-target" checked onchange="hwToggleTargetVisible()" /> 顯示</label>
-      </div>
-    </div>
-
-    <details class="rounded-xl border border-gray-200 bg-gray-50 p-3">
-      <summary class="text-sm font-black cursor-pointer text-gray-700">進階</summary>
-      <div class="flex flex-wrap items-end gap-2 mt-2">
-        <div class="flex-1 min-w-[200px]">
-          <label class="text-xs font-black text-gray-500">排名包</label>
-          <input id="hw-puzzle-url" class="w-full min-h-[40px] border rounded-lg px-3 text-sm font-bold" value="./data/hidden-words/puzzles/latest.json" />
-        </div>
-        <button type="button" onclick="hwLoadPuzzle()" class="min-h-[40px] px-3 rounded-lg bg-indigo-600 text-white text-sm font-black">載入</button>
-        <button type="button" onclick="hwUsePuzzleTarget()" class="min-h-[40px] px-3 rounded-lg border bg-white text-xs font-black">用謎底</button>
-      </div>
-      <p id="hw-puzzle-status" class="sr-only"></p>
-    </details>
-
-    <div class="rounded-xl border p-3 space-y-2">
-      <div class="flex flex-wrap gap-2 items-end">
-        <div class="flex-1 min-w-[180px]">
-          <label class="text-xs font-black text-gray-500">提示詞（自由輸入）</label>
-          <input id="hw-hint" type="text" lang="zh-HK" inputmode="text" autocomplete="off" class="w-full min-h-[44px] border rounded-lg px-3 font-bold outline-none focus:ring-2 focus:ring-indigo-300" placeholder="例如：入面好凍、擺嘢食…" />
-        </div>
-        <div class="w-24">
-          <label class="text-xs font-black text-gray-500">手動 %</label>
-          <input id="hw-manual-pct" type="number" min="0" max="100" class="w-full min-h-[44px] border rounded-lg px-2 text-center font-black" placeholder="自動" />
-        </div>
-        <button type="button" id="hw-btn-hint" onclick="hwSubmitHint()" class="min-h-[44px] px-4 rounded-lg bg-gray-900 text-white font-black">送出提示</button>
-      </div>
-      <p id="hw-score-status" class="text-xs text-gray-500">計分：未開始。可選載入語意模型，或設定外部 Score API。</p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="hwLoadEmbed()" class="min-h-[36px] px-3 rounded-lg border bg-white text-xs font-bold">載入語意模型</button>
-        <button type="button" onclick="hwSetPhase('hinting')" class="min-h-[36px] px-3 rounded-lg border bg-indigo-50 text-indigo-800 text-xs font-bold">開始出題</button>
-        <button type="button" onclick="hwSetPhase('guessing')" class="min-h-[36px] px-3 rounded-lg border bg-emerald-50 text-emerald-800 text-xs font-bold">進入猜詞</button>
-        <button type="button" onclick="hwReveal()" class="min-h-[36px] px-3 rounded-lg border bg-amber-50 text-amber-900 text-xs font-bold">揭曉並評分</button>
-        <button type="button" onclick="hwResetRound()" class="min-h-[36px] px-3 rounded-lg border bg-gray-50 text-xs font-bold">新一局</button>
-      </div>
-    </div>
-
-    <details class="rounded-xl border p-3 bg-gray-50">
-      <summary class="text-sm font-black cursor-pointer">進階：Score API（可選）</summary>
-      <p class="text-xs text-gray-500 mt-2">POST JSON <code>{"hint","target"}</code> → <code>{"percent":0-100}</code>。有設定就優先用 API，唔使靠瀏覽器模型。</p>
-      <div class="flex gap-2 mt-2">
-        <input id="hw-score-api" class="flex-1 min-h-[36px] border rounded-lg px-2 text-sm" placeholder="https://…/score" />
-        <button type="button" onclick="hwSaveScoreApi()" class="min-h-[36px] px-3 rounded-lg bg-white border text-xs font-bold">儲存</button>
-      </div>
-    </details>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <div>
-        <h3 class="text-sm font-black mb-2">提示板</h3>
-        <div id="hw-hint-board" class="space-y-1.5 max-h-80 overflow-y-auto"></div>
-      </div>
-      <div>
-        <h3 class="text-sm font-black mb-2">玩家猜測</h3>
-        <div id="hw-guess-board" class="space-y-1.5 max-h-80 overflow-y-auto"></div>
-        <div id="hw-players" class="mt-3 text-xs text-gray-500"></div>
-      </div>
+    <div class="hidden" aria-hidden="true">
+      <input id="hw-room" type="hidden" value="HW1" />
+      <input id="hw-target" type="text" />
+      <input id="hw-puzzle-url" value="./data/hidden-words/puzzles/latest.json" />
+      <input id="hw-hint" type="text" />
+      <input id="hw-manual-pct" type="number" />
+      <input id="hw-score-api" type="text" />
+      <input type="checkbox" id="hw-written-only" checked />
+      <input type="checkbox" id="hw-show-target" checked />
+      <div id="hw-suggest-list"></div>
+      <div id="hw-hint-board"></div>
+      <div id="hw-guess-board"></div>
+      <div id="hw-players"></div>
+      <div id="hw-fb-status"></div>
+      <div id="hw-puzzle-status"></div>
+      <div id="hw-score-status"></div>
+      <div id="hw-suggest-status"></div>
+      <button id="hw-btn-hint" type="button"></button>
     </div>
   </div>
 </div>
@@ -4353,7 +4292,7 @@ if ('serviceWorker' in navigator) {
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="./js/hidden-words.js?v=20261129-hw7"></script>
+<script src="./js/hidden-words.js?v=20261129-hw8"></script>
 <style>
   /* password type 會斷中文 IME；用 text + CSS 遮罩 */
   .hw-target-input.hw-masked {

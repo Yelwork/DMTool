@@ -15,11 +15,14 @@
     DEFAULT_ROOM: 'HW1', // 預設共用房：玩家只需輸入名稱
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
+    HINT_SECONDS: 60, // 提供詞時限（秒）
+    MIN_PLAYERS: 2,
     embedder: null,
     embedCache: new Map(),
     scoreMode: 'fallback',
     puzzle: null,
     culture: null, // { by_pair, edges }
+    candidates: null,
   };
 
   function normalizeText(s) {
@@ -417,26 +420,87 @@
 
   function publicStateFromSnap(val) {
     if (!val) return null;
-    const hints = val.hints ? Object.keys(val.hints).sort().map((k) => ({ id: k, ...val.hints[k] })) : [];
-    const guesses = val.guesses ? Object.keys(val.guesses).map((k) => ({ id: k, ...val.guesses[k] })) : [];
+    const hints = val.hints
+      ? Object.keys(val.hints)
+          .sort()
+          .map((k) => ({ id: k, ...val.hints[k] }))
+      : [];
+    const guesses = val.guesses
+      ? Object.keys(val.guesses).map((k) => ({ id: k, ...val.guesses[k] }))
+      : [];
     guesses.sort((a, b) => (a.at || 0) - (b.at || 0));
+    const players = [];
+    if (val.players) {
+      Object.keys(val.players).forEach((id) => {
+        players.push({ id, ...val.players[id] });
+      });
+      players.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+    }
+    const turnOrder = Array.isArray(val.turnOrder) ? val.turnOrder.slice() : [];
+    const turnIndex = Number(val.turnIndex) || 0;
     return {
       code: val.code || '',
       phase: val.phase || 'lobby',
       round: val.round || 1,
-      hostName: val.hostName || 'DM',
+      hostId: val.hostId || null,
+      hostName: val.hostName || '',
       maxHints: val.maxHints || HW.MAX_HINTS,
       targetPercent: val.targetPercent || HW.TARGET_PERCENT,
+      hintSeconds: val.hintSeconds || HW.HINT_SECONDS,
+      hintDeadline: val.hintDeadline || null,
       hintCount: hints.length,
       hints,
       guesses,
+      players,
+      turnOrder,
+      turnIndex,
+      hinterId: turnOrder[turnIndex] || val.hinterId || null,
+      bestHintPercent: Number(val.bestHintPercent) || 0,
       revealWord: val.revealWord || null,
       winners: val.winners || [],
+      scores: val.scores || {},
+      turnLog: val.turnLog || [],
       updatedAt: val.updatedAt || 0,
       scoreMode: val.scoreMode || null,
       puzzleDate: val.puzzleDate || null,
       puzzleUrl: val.puzzleUrl || null,
+      // secret 只在本機需要時讀；UI 唔應直接展示
+      _secretTarget: val.secret?.target || null,
     };
+  }
+
+  async function loadCandidates(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('candidates ' + res.status);
+    const data = await res.json();
+    HW.candidates = data;
+    return data;
+  }
+
+  function pickSecretWord(opts = {}) {
+    const list = (HW.candidates?.candidates || []).filter((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
+      const reg = typeof c === 'string' ? 'written' : c.register || 'written';
+      if (!w || pos !== '名詞') return false;
+      if (opts.writtenOnly !== false && reg === 'colloquial') return false;
+      const len = String(w).length;
+      return len >= 2 && len <= 3;
+    });
+    const pool = list.length
+      ? list
+      : [{ word: '茶餐廳' }, { word: '雪櫃' }, { word: '點心' }, { word: '冷氣' }];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    return typeof pick === 'string' ? pick : pick.word;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
   }
 
   global.HiddenWords = {
@@ -449,12 +513,17 @@
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('hw_score_api', String(url || '').trim());
         }
-      } catch (_) { /* ignore */ }
+      } catch (_) {
+        /* ignore */
+      }
     },
     loadPuzzle,
     setPuzzle,
     loadCultureLinks,
     setCultureLinks,
+    loadCandidates,
+    pickSecretWord,
+    shuffle,
     lookupCultureEdge,
     resolveWord,
     lookupRanking,

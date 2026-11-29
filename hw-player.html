@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>隱藏詞語 · 玩家</title>
+  <title>隱藏詞語</title>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
@@ -14,57 +14,100 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw7"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw8"></script>
   <style>
-    body { font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; }
+    body {
+      font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .card { background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); }
+    .pulse-hot { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 0 24px rgba(251, 191, 36, 0.15); }
   </style>
 </head>
-<body class="min-h-screen p-4">
+<body class="p-4 pb-10">
   <div class="max-w-lg mx-auto space-y-4">
     <header class="flex items-start justify-between gap-3">
       <div>
+        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-400/80">Hidden Words</p>
         <h1 class="text-2xl font-black tracking-tight">隱藏詞語</h1>
-        <p class="text-sm text-slate-400 mt-1">輸入名稱即可加入</p>
+        <p class="text-sm text-slate-400 mt-1">輸入名稱加入 · 房主開局 · 輪流提供詞</p>
       </div>
-      <a href="./player.html" class="text-xs font-bold text-slate-400 underline">地圖</a>
+      <a href="./player.html" class="text-xs font-bold text-slate-400 underline shrink-0">地圖</a>
     </header>
 
     <div id="fb-status" class="text-xs text-slate-500">連線中…</div>
+    <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
 
-    <section id="join-panel" class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4 space-y-3">
+    <!-- JOIN -->
+    <section id="join-panel" class="card rounded-2xl p-4 space-y-3">
       <label class="block text-sm font-bold">你的暱稱</label>
-      <input id="player-name" type="text" lang="zh-HK" maxlength="16" placeholder="例如 阿鋼" class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
-      <button type="button" onclick="joinRoom()" class="w-full min-h-[44px] rounded-xl bg-amber-500 text-slate-900 font-black">開始玩</button>
-      <p class="text-[11px] text-slate-500">自動加入預設房間 HW1</p>
+      <input id="player-name" type="text" lang="zh-HK" maxlength="16" placeholder="例如 阿鋼"
+        class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+      <button type="button" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
+      <p class="text-[11px] text-slate-500">自動加入房間 HW1。第一位進入者為房主。</p>
     </section>
 
-    <section id="game-panel" class="hidden rounded-2xl bg-slate-800/80 border border-slate-700 p-4 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-xs text-slate-400">你好，<span id="view-name" class="font-black text-amber-300"></span></div>
-          <div id="view-phase" class="text-sm font-bold mt-0.5"></div>
+    <!-- LOBBY / GAME -->
+    <section id="game-panel" class="hidden space-y-4">
+      <div class="card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-400">你好，<span id="view-name" class="font-black text-amber-300"></span>
+              <span id="host-badge" class="hidden ml-1 text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">房主</span>
+            </div>
+            <div id="view-phase" class="text-base font-black mt-0.5"></div>
+          </div>
+          <div id="view-timer" class="text-right tabular-nums text-2xl font-black text-amber-300"></div>
         </div>
-        <div id="view-meta" class="text-xs text-slate-400 text-right"></div>
-      </div>
-
-      <div>
-        <h2 class="text-sm font-black mb-2">提示紀錄</h2>
-        <div id="hint-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
-      </div>
-
-      <div id="guess-box" class="space-y-2 border-t border-slate-700 pt-3">
-        <label class="block text-sm font-bold">你的猜測</label>
-        <div class="flex gap-2">
-          <input id="guess-input" type="text" lang="zh-HK" inputmode="text" autocomplete="off" placeholder="自由輸入答案…" class="flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
-          <button type="button" id="btn-guess" onclick="submitGuess()" class="min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-900 font-black">提交</button>
+        <div id="view-turn" class="text-sm text-slate-300"></div>
+        <div id="scoreboard" class="flex flex-wrap gap-2"></div>
+        <div id="host-actions" class="hidden pt-1">
+          <button type="button" id="btn-start" onclick="startGame()" class="w-full min-h-[48px] rounded-xl bg-emerald-500 text-slate-900 font-black">開始遊戲</button>
+          <p class="text-[11px] text-slate-500 mt-1">至少 2 人。抽籤決定次序，每人輪流當提供詞者一輪。</p>
         </div>
-        <p id="guess-status" class="text-xs text-slate-400"></p>
       </div>
 
-      <div id="reveal-box" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/40 p-3">
-        <div class="text-xs font-bold text-amber-300">揭曉</div>
-        <div id="reveal-word" class="text-xl font-black mt-1"></div>
-        <div id="reveal-winners" class="text-sm text-slate-300 mt-1"></div>
+      <div class="card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black">提供詞紀錄</h2>
+          <div id="hint-meta" class="text-xs text-slate-400"></div>
+        </div>
+        <div id="hint-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+
+        <div id="hinter-box" class="hidden space-y-2 border-t border-slate-700 pt-3">
+          <label class="block text-sm font-bold">輸入提供詞（名詞）</label>
+          <div class="flex gap-2">
+            <input id="hint-input" type="text" lang="zh-HK" autocomplete="off" placeholder="例如：奶茶、冰室…"
+              class="flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+            <button type="button" id="btn-hint" onclick="submitHint()" class="min-h-[44px] px-4 rounded-xl bg-amber-500 text-slate-900 font-black">送出</button>
+          </div>
+          <button type="button" id="btn-stop" onclick="stopAt95()" class="hidden w-full min-h-[44px] rounded-xl border border-amber-400 text-amber-300 font-black">已達 95% · 停低開猜</button>
+          <p id="hint-status" class="text-xs text-slate-400"></p>
+        </div>
+
+        <div id="guess-box" class="hidden space-y-2 border-t border-slate-700 pt-3">
+          <label class="block text-sm font-bold">猜隱藏詞</label>
+          <div class="flex gap-2">
+            <input id="guess-input" type="text" lang="zh-HK" autocomplete="off" placeholder="輸入你認為的隱藏詞"
+              class="flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-emerald-400" />
+            <button type="button" id="btn-guess" onclick="submitGuess()" class="min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-900 font-black">猜！</button>
+          </div>
+          <p id="guess-status" class="text-xs text-slate-400"></p>
+        </div>
+      </div>
+
+      <div id="reveal-box" class="hidden card rounded-2xl p-4 pulse-hot">
+        <div class="text-xs font-bold text-amber-300">本回合揭曉</div>
+        <div id="reveal-word" class="text-2xl font-black mt-1"></div>
+        <div id="reveal-note" class="text-sm text-slate-300 mt-1"></div>
+      </div>
+
+      <div id="ended-box" class="hidden card rounded-2xl p-4 space-y-2">
+        <div class="text-lg font-black text-emerald-300">本局結束</div>
+        <div id="final-scores" class="space-y-1"></div>
+        <button type="button" id="btn-again" onclick="resetToLobby()" class="hidden w-full min-h-[44px] rounded-xl bg-slate-100 text-slate-900 font-black mt-2">回到大廳（房主）</button>
       </div>
     </section>
   </div>
@@ -83,32 +126,81 @@
     const db = firebase.database();
 
     const DEFAULT_ROOM = (HiddenWords.HW && HiddenWords.HW.DEFAULT_ROOM) || 'HW1';
-    const _hwParams = new URLSearchParams(location.search);
-    let roomCode = (_hwParams.get('room') || DEFAULT_ROOM).toUpperCase().replace(/[^A-Z0-9]/g, '') || DEFAULT_ROOM;
+    const TARGET_PCT = HiddenWords.HW.TARGET_PERCENT;
+    const MAX_HINTS = HiddenWords.HW.MAX_HINTS;
+    const HINT_SECS = HiddenWords.HW.HINT_SECONDS;
+    const MIN_PLAYERS = HiddenWords.HW.MIN_PLAYERS;
+
+    let roomCode = DEFAULT_ROOM;
     let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
     let state = null;
+    let rawSnap = null;
     let joined = false;
+    let assetsReady = false;
+    let scoringBusy = false;
+    let timerIv = null;
+    let advancing = false;
 
     localStorage.setItem('hw_player_id', playerId);
-    localStorage.setItem('hw_player_room', roomCode);
     document.getElementById('player-name').value = playerName;
 
-    db.ref('.info/connected').on('value', (snap) => {
-      document.getElementById('fb-status').textContent = snap.val() ? '已連線' : '斷線';
-      document.getElementById('fb-status').className = snap.val()
-        ? 'text-xs text-emerald-400'
-        : 'text-xs text-rose-400';
-    });
-
     const phaseLabel = {
-      lobby: '等候開始',
-      hinting: '出題中（聽提示）',
-      guessing: '猜測階段',
-      reveal: '已揭曉',
+      lobby: '大廳 · 等候開始',
+      hinting: '提供詞階段',
+      guessing: '猜詞階段',
+      reveal: '揭曉',
       ended: '本局結束',
     };
+
+    db.ref('.info/connected').on('value', (snap) => {
+      const ok = !!snap.val();
+      const el = document.getElementById('fb-status');
+      el.textContent = ok ? '已連線 · 房間 ' + roomCode : '斷線';
+      el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
+    });
+
+    (async function bootAssets() {
+      const st = document.getElementById('asset-status');
+      try {
+        await Promise.all([
+          HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json'),
+          HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => null),
+          HiddenWords.loadPuzzle('./data/hidden-words/puzzles/latest.json').catch(() => null),
+        ]);
+        assetsReady = true;
+        st.textContent = '詞庫就緒';
+        st.className = 'text-xs text-emerald-400';
+      } catch (e) {
+        st.textContent = '詞庫載入失敗：' + e.message;
+        st.className = 'text-xs text-rose-400';
+      }
+    })();
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function isHost() {
+      return !!(state && state.hostId === playerId);
+    }
+
+    function amHinter() {
+      return !!(state && state.hinterId === playerId && state.phase === 'hinting');
+    }
+
+    function playerMap() {
+      const m = {};
+      (state?.players || []).forEach(p => { m[p.id] = p; });
+      return m;
+    }
+
+    function scoreOf(pid) {
+      const s = state?.scores || {};
+      if (s[pid] != null) return Number(s[pid]) || 0;
+      return Number(playerMap()[pid]?.score) || 0;
+    }
 
     function render() {
       const panel = document.getElementById('game-panel');
@@ -120,79 +212,163 @@
       }
       join.classList.add('hidden');
       panel.classList.remove('hidden');
-      document.getElementById('view-name').textContent = playerName || '玩家';
-      document.getElementById('view-phase').textContent = phaseLabel[state.phase] || state.phase;
-      document.getElementById('view-meta').innerHTML = `提示 ${state.hintCount}/${state.maxHints}`;
 
+      document.getElementById('view-name').textContent = playerName || '玩家';
+      document.getElementById('host-badge').classList.toggle('hidden', !isHost());
+      document.getElementById('view-phase').textContent = phaseLabel[state.phase] || state.phase;
+
+      const pmap = playerMap();
+      const hinter = pmap[state.hinterId];
+      const orderNames = (state.turnOrder || []).map((id, i) => {
+        const n = pmap[id]?.name || id.slice(0, 4);
+        const mark = i === state.turnIndex ? '▶ ' : '';
+        return mark + n;
+      }).join(' → ');
+
+      if (state.phase === 'lobby') {
+        document.getElementById('view-turn').textContent =
+          `房間內 ${(state.players || []).length} 人` + (isHost() ? '（你是房主）' : '');
+      } else if (state.phase === 'ended') {
+        document.getElementById('view-turn').textContent = '全部回合完結';
+      } else {
+        document.getElementById('view-turn').textContent =
+          `回合 ${(state.turnIndex || 0) + 1}/${(state.turnOrder || []).length} · 提供詞：${hinter?.name || '—'}` +
+          (orderNames ? `\n次序：${orderNames}` : '');
+      }
+
+      // scores
+      const board = document.getElementById('scoreboard');
+      board.innerHTML = (state.players || []).map(p => {
+        const me = p.id === playerId;
+        return `<span class="text-xs font-bold px-2 py-1 rounded-lg ${me ? 'bg-amber-500/20 text-amber-200' : 'bg-slate-900/70 text-slate-300'}">${escapeHtml(p.name || '?')} <span class="tabular-nums">${scoreOf(p.id)}</span></span>`;
+      }).join('');
+
+      // host start
+      const hostAct = document.getElementById('host-actions');
+      hostAct.classList.toggle('hidden', !(isHost() && state.phase === 'lobby'));
+      const btnStart = document.getElementById('btn-start');
+      const n = (state.players || []).length;
+      btnStart.disabled = n < MIN_PLAYERS || !assetsReady;
+      btnStart.textContent = n < MIN_PLAYERS
+        ? `開始遊戲（尚差 ${MIN_PLAYERS - n} 人）`
+        : (!assetsReady ? '詞庫載入中…' : '開始遊戲');
+
+      // hints
+      document.getElementById('hint-meta').textContent =
+        `${state.hintCount || 0}/${state.maxHints || MAX_HINTS} · 最佳 ${state.bestHintPercent || 0}%`;
       const list = document.getElementById('hint-list');
       if (!state.hints.length) {
-        list.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">尚未有提示</div>';
+        list.innerHTML = '<div class="text-sm text-slate-500 py-6 text-center">尚未有提供詞</div>';
       } else {
         list.innerHTML = state.hints.map((h, i) => {
-          const hot = h.percent >= (state.targetPercent || 95);
+          const hot = (h.percent || 0) >= (state.targetPercent || TARGET_PCT);
           const show = h.display || h.text || '';
-          const rankBit = h.rank != null ? `<div class="text-[10px] text-slate-500 text-right">排名 #${h.rank}</div>` : '';
-          return `<div class="flex items-center justify-between gap-2 rounded-xl border ${hot ? 'border-amber-400 bg-amber-500/10' : 'border-slate-600 bg-slate-900/60'} px-3 py-2">
+          return `<div class="flex items-center justify-between gap-2 rounded-xl border ${hot ? 'border-amber-400 bg-amber-500/10 pulse-hot' : 'border-slate-600 bg-slate-900/60'} px-3 py-2">
             <div class="min-w-0">
               <div class="text-[10px] text-slate-500 font-bold">#${i + 1}</div>
               <div class="font-black truncate">${escapeHtml(show)}</div>
             </div>
-            <div class="text-right">
-              <div class="text-2xl font-black tabular-nums ${hot ? 'text-amber-300' : 'text-emerald-300'}">${h.percent ?? '—'}<span class="text-sm">%</span></div>
-              ${rankBit}
-            </div>
+            <div class="text-2xl font-black tabular-nums ${hot ? 'text-amber-300' : 'text-emerald-300'}">${h.percent ?? '—'}<span class="text-sm">%</span></div>
           </div>`;
         }).join('');
       }
 
-      const canGuess = state.phase === 'hinting' || state.phase === 'guessing';
+      // hinter controls
+      const hinterBox = document.getElementById('hinter-box');
+      const canHint = amHinter();
+      hinterBox.classList.toggle('hidden', !canHint);
+      document.getElementById('btn-hint').disabled = !canHint || scoringBusy;
+      document.getElementById('hint-input').disabled = !canHint || scoringBusy;
+      const canStop = canHint && (state.bestHintPercent || 0) >= (state.targetPercent || TARGET_PCT);
+      document.getElementById('btn-stop').classList.toggle('hidden', !canStop);
+      document.getElementById('hint-status').textContent = canHint
+        ? `1 分鐘內盡量提供相關名詞。達 ${TARGET_PCT}% 可停低開猜；滿 ${MAX_HINTS} 個仍未達標扣 1 分。`
+        : (state.phase === 'hinting' ? `等候 ${hinter?.name || '提供詞者'}…` : '');
+
+      // guess controls
+      const guessBox = document.getElementById('guess-box');
+      const canGuess = state.phase === 'guessing';
+      guessBox.classList.toggle('hidden', !canGuess);
       document.getElementById('btn-guess').disabled = !canGuess;
       document.getElementById('guess-input').disabled = !canGuess;
-
       const myGuess = (state.guesses || []).filter(g => g.playerId === playerId).pop();
-      document.getElementById('guess-status').textContent = myGuess
-        ? `已提交：${myGuess.text}${myGuess.correct === true ? ' ✅' : myGuess.correct === false ? ' ❌' : '（等候評分）'}`
-        : (canGuess ? '輸入猜測後提交' : '等候 DM 出題');
+      document.getElementById('guess-status').textContent = canGuess
+        ? (myGuess
+          ? `已提交：${myGuess.text}${myGuess.correct === true ? ' ✅' : myGuess.correct === false ? ' ❌' : ''}`
+          : '有人提供詞達 95%，大家一齊猜隱藏詞！猜中 +1 分')
+        : '';
 
+      // reveal
       const reveal = document.getElementById('reveal-box');
-      if (state.phase === 'reveal' || state.phase === 'ended') {
+      if (state.phase === 'reveal' || (state.revealWord && state.phase !== 'lobby' && state.phase !== 'hinting' && state.phase !== 'guessing')) {
+        // show during reveal transition; also ended uses ended-box
+      }
+      if (state.phase === 'reveal') {
         reveal.classList.remove('hidden');
-        document.getElementById('reveal-word').textContent = state.revealWord
-          ? `隱藏詞：${state.revealWord}`
-          : '等待 DM 揭曉';
-        const wins = (state.winners || []).map(w => w.name || w.playerId).join('、');
-        document.getElementById('reveal-winners').textContent = wins ? `猜中：${wins}` : '無人猜中';
+        document.getElementById('reveal-word').textContent = state.revealWord || '—';
+        document.getElementById('reveal-note').textContent = (state.winners || []).length
+          ? `猜中：${(state.winners || []).map(w => w.name || w.playerId).join('、')}`
+          : '本回合無人猜中／未開猜';
       } else {
         reveal.classList.add('hidden');
       }
+
+      // ended
+      const ended = document.getElementById('ended-box');
+      ended.classList.toggle('hidden', state.phase !== 'ended');
+      if (state.phase === 'ended') {
+        const ranked = (state.players || []).slice().sort((a, b) => scoreOf(b.id) - scoreOf(a.id));
+        document.getElementById('final-scores').innerHTML = ranked.map((p, i) =>
+          `<div class="flex justify-between font-bold"><span>${i + 1}. ${escapeHtml(p.name || '?')}</span><span class="tabular-nums">${scoreOf(p.id)} 分</span></div>`
+        ).join('');
+        document.getElementById('btn-again').classList.toggle('hidden', !isHost());
+      }
+
+      updateTimer();
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function updateTimer() {
+      const el = document.getElementById('view-timer');
+      if (!state || state.phase !== 'hinting' || !state.hintDeadline) {
+        el.textContent = '';
+        return;
+      }
+      const left = Math.max(0, Math.ceil((state.hintDeadline - Date.now()) / 1000));
+      el.textContent = left + 's';
+      el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 10 ? 'text-rose-400' : 'text-amber-300');
+    }
+
+    function ref() {
+      return HiddenWords.roomRef(db, roomCode);
     }
 
     async function ensureRoomExists() {
-      const ref = HiddenWords.roomRef(db, roomCode);
-      const snap = await ref.once('value');
-      if (snap.exists()) return;
-      // 玩家先到：建立空預設房，等 DM 填隱藏詞
-      await ref.set({
+      const snap = await ref().once('value');
+      if (snap.exists()) return snap.val();
+      await ref().set({
         code: roomCode,
         phase: 'lobby',
         round: 1,
-        hostName: 'DM',
-        maxHints: HiddenWords.HW.MAX_HINTS,
-        targetPercent: HiddenWords.HW.TARGET_PERCENT,
+        hostId: null,
+        hostName: '',
+        maxHints: MAX_HINTS,
+        targetPercent: TARGET_PCT,
+        hintSeconds: HINT_SECS,
         createdAt: firebase.database.ServerValue.TIMESTAMP,
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
         hints: {},
         guesses: {},
         players: {},
+        scores: {},
+        turnOrder: [],
+        turnIndex: 0,
         winners: [],
         revealWord: null,
         secret: { target: '' },
+        bestHintPercent: 0,
         defaultRoom: true,
       });
+      return (await ref().once('value')).val();
     }
 
     window.joinRoom = async () => {
@@ -203,9 +379,8 @@
         return;
       }
       playerName = name;
-      roomCode = DEFAULT_ROOM;
-      localStorage.setItem('hw_player_room', roomCode);
       localStorage.setItem('hw_player_name', playerName);
+      localStorage.setItem('hw_player_room', roomCode);
 
       try {
         await ensureRoomExists();
@@ -214,39 +389,342 @@
         return;
       }
 
-      if (unsub) { unsub(); unsub = null; }
-      const ref = HiddenWords.roomRef(db, roomCode);
-      await ref.child('players/' + playerId).update({
-        name: playerName,
-        joinedAt: firebase.database.ServerValue.TIMESTAMP,
+      // claim host if empty
+      await ref().transaction((cur) => {
+        if (!cur) {
+          return {
+            code: roomCode,
+            phase: 'lobby',
+            hostId: playerId,
+            hostName: playerName,
+            players: {
+              [playerId]: { name: playerName, score: 0, joinedAt: Date.now() },
+            },
+            scores: { [playerId]: 0 },
+            hints: {},
+            guesses: {},
+            turnOrder: [],
+            turnIndex: 0,
+            maxHints: MAX_HINTS,
+            targetPercent: TARGET_PCT,
+            hintSeconds: HINT_SECS,
+            secret: { target: '' },
+            bestHintPercent: 0,
+            updatedAt: Date.now(),
+          };
+        }
+        if (!cur.players) cur.players = {};
+        if (!cur.scores) cur.scores = {};
+        cur.players[playerId] = {
+          ...(cur.players[playerId] || {}),
+          name: playerName,
+          score: cur.scores[playerId] != null ? cur.scores[playerId] : (cur.players[playerId]?.score || 0),
+          joinedAt: cur.players[playerId]?.joinedAt || Date.now(),
+        };
+        if (cur.scores[playerId] == null) cur.scores[playerId] = cur.players[playerId].score || 0;
+        if (!cur.hostId) {
+          cur.hostId = playerId;
+          cur.hostName = playerName;
+        }
+        cur.updatedAt = Date.now();
+        return cur;
       });
+
+      if (unsub) { unsub(); unsub = null; }
       joined = true;
-      const handler = ref.on('value', snap => {
-        const val = snap.val();
-        state = HiddenWords.publicStateFromSnap(val);
+      const handler = ref().on('value', (snap) => {
+        rawSnap = snap.val();
+        state = HiddenWords.publicStateFromSnap(rawSnap);
         if (state) state.code = roomCode;
         render();
+        maybeHostAdvance();
       });
-      unsub = () => ref.off('value', handler);
+      unsub = () => ref().off('value', handler);
       render();
     };
 
-    window.submitGuess = () => {
-      if (!roomCode || !state || !joined) return;
+    window.startGame = async () => {
+      if (!isHost() || !assetsReady) return;
+      const players = state.players || [];
+      if (players.length < MIN_PLAYERS) {
+        alert(`至少需要 ${MIN_PLAYERS} 位玩家`);
+        return;
+      }
+      const order = HiddenWords.shuffle(players.map(p => p.id));
+      const secret = HiddenWords.pickSecretWord({ writtenOnly: true });
+      const deadline = Date.now() + HINT_SECS * 1000;
+      const scores = {};
+      players.forEach(p => { scores[p.id] = scoreOf(p.id); });
+
+      await ref().update({
+        phase: 'hinting',
+        round: 1,
+        turnOrder: order,
+        turnIndex: 0,
+        hinterId: order[0],
+        hints: null,
+        guesses: null,
+        winners: [],
+        revealWord: null,
+        bestHintPercent: 0,
+        hintDeadline: deadline,
+        secret: { target: secret },
+        scores,
+        turnLog: [],
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      });
+      // clear maps properly
+      await ref().child('hints').set({});
+      await ref().child('guesses').set({});
+    };
+
+    async function scoreHintText(text) {
+      const target = rawSnap?.secret?.target || state?._secretTarget;
+      if (!target) throw new Error('未有隱藏詞');
+      // 若 puzzle 謎底唔係今轉 secret，唔用 rankings
+      const preferRankings = !!(HiddenWords.HW.puzzle?.target_word &&
+        HiddenWords.normalizeText(HiddenWords.HW.puzzle.target_word) === HiddenWords.normalizeText(target));
+      return HiddenWords.scoreSimilarity(text, target, {
+        preferRankings,
+        preferEmbed: false, // 保持即時；靠 rankings／culture／lexical
+        onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
+      });
+    }
+
+    window.submitHint = async () => {
+      if (!amHinter() || scoringBusy) return;
+      const text = (document.getElementById('hint-input').value || '').trim();
+      if (!text) return;
+      if ((state.hintCount || 0) >= (state.maxHints || MAX_HINTS)) {
+        alert('已達 10 個提供詞上限');
+        return;
+      }
+      // 禁止直接輸入隱藏詞當提供詞
+      const secret = rawSnap?.secret?.target || '';
+      if (HiddenWords.normalizeText(text) === HiddenWords.normalizeText(secret)) {
+        alert('唔可以直接輸入隱藏詞本身');
+        return;
+      }
+
+      scoringBusy = true;
+      render();
+      try {
+        const scored = await scoreHintText(text);
+        const percent = Math.round(scored.percent || 0);
+        const hintId = 'h_' + Date.now();
+        const best = Math.max(state.bestHintPercent || 0, percent);
+        await ref().child('hints/' + hintId).set({
+          text,
+          display: scored.display || text,
+          percent,
+          rank: scored.rank != null ? scored.rank : null,
+          mode: scored.mode || 'fallback',
+          by: playerId,
+          at: firebase.database.ServerValue.TIMESTAMP,
+        });
+        await ref().update({
+          bestHintPercent: best,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        });
+        document.getElementById('hint-input').value = '';
+
+        const newCount = (state.hintCount || 0) + 1;
+        if (best < TARGET_PCT && newCount >= MAX_HINTS) {
+          await failTurnAndAdvance();
+        }
+      } catch (e) {
+        alert('計分失敗：' + e.message);
+      } finally {
+        scoringBusy = false;
+        render();
+      }
+    };
+
+    window.stopAt95 = async () => {
+      if (!amHinter()) return;
+      if ((state.bestHintPercent || 0) < TARGET_PCT) {
+        alert(`尚未達 ${TARGET_PCT}%`);
+        return;
+      }
+      await ref().update({
+        phase: 'guessing',
+        guesses: {},
+        winners: [],
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      });
+    };
+
+    window.submitGuess = async () => {
+      if (!state || state.phase !== 'guessing') return;
       const text = (document.getElementById('guess-input').value || '').trim();
       if (!text) return;
+      const secret = rawSnap?.secret?.target || '';
+      const correct = HiddenWords.normalizeText(text) === HiddenWords.normalizeText(secret) ||
+        (() => {
+          const resolved = HiddenWords.resolveWord(text, HiddenWords.HW.puzzle);
+          return resolved && HiddenWords.normalizeText(resolved.canonical || '') === HiddenWords.normalizeText(secret);
+        })();
+
       const guessId = playerId + '_' + Date.now();
-      HiddenWords.roomRef(db, roomCode).child('guesses/' + guessId).set({
+      await ref().child('guesses/' + guessId).set({
         playerId,
         name: playerName,
         text,
         at: firebase.database.ServerValue.TIMESTAMP,
-        correct: null,
-      }).then(() => {
-        document.getElementById('guess-input').value = '';
-      }).catch(err => alert('提交失敗：' + err.message));
+        correct,
+      });
+      document.getElementById('guess-input').value = '';
+
+      if (correct) {
+        // first correct wins +1 (transaction)
+        await ref().transaction((cur) => {
+          if (!cur || cur.phase !== 'guessing') return cur;
+          if ((cur.winners || []).length) return cur; // already scored
+          if (!cur.scores) cur.scores = {};
+          cur.scores[playerId] = (Number(cur.scores[playerId]) || 0) + 1;
+          if (cur.players?.[playerId]) cur.players[playerId].score = cur.scores[playerId];
+          cur.winners = [{ playerId, name: playerName }];
+          cur.revealWord = cur.secret?.target || text;
+          cur.phase = 'reveal';
+          cur.updatedAt = Date.now();
+          return cur;
+        });
+      }
     };
 
+    async function failTurnAndAdvance() {
+      if (!amHinter() && !isHost()) return;
+      await ref().transaction((cur) => {
+        if (!cur || cur.phase !== 'hinting') return cur;
+        if (!cur.scores) cur.scores = {};
+        const hid = (cur.turnOrder || [])[cur.turnIndex || 0];
+        if (hid) {
+          cur.scores[hid] = (Number(cur.scores[hid]) || 0) - 1;
+          if (cur.players?.[hid]) cur.players[hid].score = cur.scores[hid];
+        }
+        cur.revealWord = cur.secret?.target || null;
+        cur.phase = 'reveal';
+        cur.turnFail = true;
+        cur.updatedAt = Date.now();
+        const log = Array.isArray(cur.turnLog) ? cur.turnLog : [];
+        log.push({ hinterId: hid, fail: true, target: cur.secret?.target || null });
+        cur.turnLog = log;
+        return cur;
+      });
+    }
+
+    async function advanceAfterReveal() {
+      if (!isHost() || advancing) return;
+      advancing = true;
+      try {
+        await ref().transaction((cur) => {
+          if (!cur || cur.phase !== 'reveal') return cur;
+          const order = cur.turnOrder || [];
+          const next = (Number(cur.turnIndex) || 0) + 1;
+          if (next >= order.length) {
+            cur.phase = 'ended';
+            cur.hintDeadline = null;
+            cur.updatedAt = Date.now();
+            return cur;
+          }
+          cur.turnIndex = next;
+          cur.hinterId = order[next];
+          cur.phase = 'hinting';
+          cur.hints = {};
+          cur.guesses = {};
+          cur.winners = [];
+          cur.revealWord = null;
+          cur.bestHintPercent = 0;
+          cur.turnFail = false;
+          cur.secret = { target: HiddenWords.pickSecretWord({ writtenOnly: true }) };
+          cur.hintDeadline = Date.now() + (cur.hintSeconds || HINT_SECS) * 1000;
+          cur.updatedAt = Date.now();
+          return cur;
+        });
+      } finally {
+        advancing = false;
+      }
+    }
+
+    function maybeHostAdvance() {
+      if (!joined || !state || !isHost()) return;
+
+      // timer expiry during hinting
+      if (state.phase === 'hinting' && state.hintDeadline && Date.now() >= state.hintDeadline) {
+        (async () => {
+          if (advancing) return;
+          advancing = true;
+          try {
+            await ref().transaction((cur) => {
+              if (!cur || cur.phase !== 'hinting') return cur;
+              if (cur.hintDeadline && Date.now() < cur.hintDeadline) return cur;
+              const best = Number(cur.bestHintPercent) || 0;
+              if (best >= (cur.targetPercent || TARGET_PCT)) {
+                cur.phase = 'guessing';
+                cur.guesses = cur.guesses || {};
+                cur.updatedAt = Date.now();
+                return cur;
+              }
+              // fail -1
+              if (!cur.scores) cur.scores = {};
+              const hid = (cur.turnOrder || [])[cur.turnIndex || 0];
+              if (hid) {
+                cur.scores[hid] = (Number(cur.scores[hid]) || 0) - 1;
+                if (cur.players?.[hid]) cur.players[hid].score = cur.scores[hid];
+              }
+              cur.revealWord = cur.secret?.target || null;
+              cur.phase = 'reveal';
+              cur.turnFail = true;
+              cur.updatedAt = Date.now();
+              return cur;
+            });
+          } finally {
+            advancing = false;
+          }
+        })();
+        return;
+      }
+
+      // auto advance after short reveal
+      if (state.phase === 'reveal') {
+        if (!maybeHostAdvance._revealAt) maybeHostAdvance._revealAt = Date.now();
+        if (Date.now() - maybeHostAdvance._revealAt >= 3500) {
+          maybeHostAdvance._revealAt = null;
+          advanceAfterReveal();
+        }
+      } else {
+        maybeHostAdvance._revealAt = null;
+      }
+    }
+
+    window.resetToLobby = async () => {
+      if (!isHost()) return;
+      await ref().update({
+        phase: 'lobby',
+        turnOrder: [],
+        turnIndex: 0,
+        hinterId: null,
+        hints: {},
+        guesses: {},
+        winners: [],
+        revealWord: null,
+        secret: { target: '' },
+        bestHintPercent: 0,
+        hintDeadline: null,
+        turnFail: false,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+      });
+    };
+
+    if (timerIv) clearInterval(timerIv);
+    timerIv = setInterval(() => {
+      updateTimer();
+      maybeHostAdvance();
+    }, 250);
+
+    document.getElementById('hint-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitHint();
+    });
     document.getElementById('guess-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitGuess();
     });
@@ -254,7 +732,6 @@
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) joinRoom();
     });
 
-    // 已有暱稱：自動加入預設房
     if (playerName) joinRoom();
   </script>
 </body>
