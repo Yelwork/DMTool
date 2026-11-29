@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "policy": "nouns_only_written",
+  "version": 10,
+  "policy": "nouns_only_written_fullform",
   "pos": "名詞",
   "candidates": [
     {
@@ -154,7 +154,7 @@
       "register": "written"
     },
     {
-      "word": "超市",
+      "word": "超級市場",
       "pos": "名詞",
       "definition": "超級市場自助購物",
       "register": "written"
@@ -1372,7 +1372,7 @@
       "register": "written"
     },
     {
-      "word": "政體",
+      "word": "政治體制",
       "pos": "名詞",
       "definition": "政治體制；政府運作嘅模式、架構",
       "register": "written"
@@ -1750,7 +1750,7 @@
       "register": "written"
     },
     {
-      "word": "人大",
+      "word": "人民代表大會",
       "pos": "名詞",
       "definition": "人民代表大會嘅簡稱，喺中華人民共和國 全國至地方各級都有設立；通常專指全國人民代表大會，係國家嘅",
       "register": "written"
@@ -5152,9 +5152,9 @@
       "register": "written"
     },
     {
-      "word": "科研",
+      "word": "科學研究",
       "pos": "名詞",
-      "definition": "科學研究 嘅縮寫；科研成就",
+      "definition": "有系統咁用科學方法進行嘅研究工作",
       "register": "written"
     },
     {
@@ -5266,7 +5266,7 @@
       "register": "written"
     },
     {
-      "word": "中共",
+      "word": "中國共產黨",
       "pos": "名詞",
       "definition": "中國共產黨嘅簡稱",
       "register": "written"
@@ -7154,7 +7154,28 @@
       "pos": "名詞",
       "definition": "皇室、貴族或者宗教領袖所居住嘅豪華建築",
       "register": "written"
+    },
+    {
+      "word": "文化大革命",
+      "pos": "名詞",
+      "definition": "文化大革命",
+      "register": "written"
+    },
+    {
+      "word": "高速鐵路",
+      "pos": "名詞",
+      "definition": "高速鐵路",
+      "register": "written"
     }
   ],
-  "description": "名詞候選：只留書面語（口語已剔除）"
+  "description": "名詞候選：剔除 short form（如超市→超級市場），只留書面全稱",
+  "short_forms_removed": {
+    "超市": "超級市場",
+    "科研": "科學研究",
+    "人大": "人民代表大會",
+    "中共": "中國共產黨",
+    "政體": "政治體制",
+    "文革": "文化大革命",
+    "高鐵": "高速鐵路"
+  }
 }

@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw31"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw32"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -307,11 +307,12 @@
         localStorage.setItem('hw_player_id', playerId);
         authReady = true;
         await Promise.all([
-          HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json'),
+          HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json?v=20261129-hw32'),
           HiddenWords.loadLexicon(
             './data/hidden-words/seed_words.csv',
             './data/hidden-words/seed_aliases.csv',
           ),
+          HiddenWords.loadShortForms('./data/hidden-words/short_forms.json?v=20261129-hw32').catch(() => null),
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw30').catch(() => null),
           HiddenWords.loadHybridIndex('./data/hidden-words/hybrid_index.json').catch((e) => {
             console.warn('hybrid_index', e);
@@ -1332,6 +1333,11 @@
       if (!text) return;
       if (HiddenWords.isColloquialWord && HiddenWords.isColloquialWord(text)) {
         alert('請用書面語名詞（口語詞已過濾，例如唔好用「屋企」「叮叮車」）');
+        return;
+      }
+      if (HiddenWords.isShortForm && HiddenWords.isShortForm(text)) {
+        const full = HiddenWords.expandShortForm(text);
+        alert(`請用書面全稱「${full}」，唔好用短稱「${text}」`);
         return;
       }
       if (!HiddenWords.isNounWord(text, { writtenOnly: true })) {
