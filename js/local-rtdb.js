@@ -16,10 +16,20 @@
     }
 
     const listeners = new Map();
-    let uid = localStorage.getItem(UID_KEY);
-    if (!uid) {
-      uid = "u_" + Math.random().toString(36).slice(2, 12);
-      localStorage.setItem(UID_KEY, uid);
+    // sessionStorage：每個分頁獨立玩家身分；localStorage 仍共享房況資料
+    let uid = null;
+    try {
+      uid = sessionStorage.getItem(UID_KEY);
+      if (!uid) {
+        uid = "u_" + Math.random().toString(36).slice(2, 12);
+        sessionStorage.setItem(UID_KEY, uid);
+      }
+    } catch (_) {
+      uid = localStorage.getItem(UID_KEY);
+      if (!uid) {
+        uid = "u_" + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(UID_KEY, uid);
+      }
     }
 
     function persist() {

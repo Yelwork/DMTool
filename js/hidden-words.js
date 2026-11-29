@@ -12,7 +12,7 @@
 (function (global) {
   const HW = {
     FB_ROOT: 'hiddenWords',
-    DEFAULT_ROOM: '', // 唔再用固定公共房；由玩家開房／輸入代碼
+    DEFAULT_ROOM: 'HW1', // 全場共用一間預設房；玩家唔使揀房間
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
     MAX_STAGES: 3, // 每出題者最多 3 個提示階段
@@ -653,11 +653,31 @@
     });
   }
 
-  /** 匿名登入；若 Firebase Anonymous 未開／失敗 → 本機房後備 */
+  function withTimeout(promise, ms, label) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(promise).finally(() => clearTimeout(timer)),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error((label || 'timeout') + ' after ' + ms + 'ms')),
+          ms,
+        );
+      }),
+    ]);
+  }
+
+  /** 匿名登入；若 Firebase Anonymous 未開／失敗／逾時 → 本機房後備 */
   async function ensureFirebaseAuth() {
     async function tryCloud() {
       if (typeof firebase === 'undefined' || !firebase.auth) {
         throw new Error('Firebase Auth 未載入');
+      }
+      // 已係本機 shim
+      if (global.__DMTOOL_LOCAL_RTDB__) {
+        const auth = firebase.auth();
+        if (auth.currentUser) return auth.currentUser;
+        const cred = await auth.signInAnonymously();
+        return cred.user;
       }
       const auth = firebase.auth();
       if (auth.currentUser) return auth.currentUser;
@@ -665,7 +685,8 @@
       return cred.user;
     }
     try {
-      return await tryCloud();
+      // configuration-not-found 有時會 hang；唔好無限等
+      return await withTimeout(tryCloud(), 5000, 'Firebase Auth');
     } catch (err) {
       await loadLocalRtdbScript();
       if (typeof global.DmtoolLocalRtdb?.install !== 'function') throw err;

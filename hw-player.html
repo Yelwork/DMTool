@@ -15,7 +15,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw18"></script>
+  <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
+  <script src="./js/local-rtdb.js?v=20261129-hw23"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw23"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -43,7 +45,7 @@
       <div>
         <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-400/80">Devil's Plan · Hidden Words</p>
         <h1 class="text-2xl font-black tracking-tight">隱藏詞語</h1>
-        <p class="text-sm text-slate-400 mt-1">2 大回合 · 每題最多 3 階段 · 皮斯加答</p>
+        <p class="text-sm text-slate-400 mt-1">輸入暱稱即可加入 · 2 大回合 · 皮斯加答</p>
       </div>
       <a href="./player.html" class="text-xs font-bold text-slate-400 underline shrink-0">地圖</a>
     </header>
@@ -52,20 +54,13 @@
     <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
 
     <section id="join-panel" class="card rounded-2xl p-4 space-y-3 relative z-20">
-      <label for="room-code" class="block text-sm font-bold">房間代碼</label>
-      <div class="flex gap-2">
-        <input id="room-code" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="characters"
-          spellcheck="false" placeholder="例如 K7M2QX" maxlength="8"
-          class="hw-input flex-1 min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold tracking-widest uppercase outline-none focus:ring-2 focus:ring-amber-400" />
-        <button type="button" id="btn-new-room" onclick="makeRoomCode()" class="min-h-[48px] px-3 rounded-xl border border-slate-500 text-slate-200 text-sm font-bold shrink-0">開新房</button>
-      </div>
       <label for="player-name" class="block text-sm font-bold">你的暱稱</label>
       <input id="player-name" type="text" lang="zh-HK" inputmode="text" enterkeyhint="done"
         autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false"
         placeholder="例如 阿鋼"
         class="hw-input w-full min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
-      <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
-      <p class="text-[11px] text-slate-500">用「開新房」產生代碼再分享；第一位進入者為房主。暱稱最多 16 字。</p>
+      <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">開始玩</button>
+      <p class="text-[11px] text-slate-500">全場共用一間房；輸入暱稱即可加入。第一位進入者為房主。暱稱最多 16 字。</p>
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
@@ -164,9 +159,24 @@
       messagingSenderId: "7240565044",
       appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
     };
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    let db = firebase.database();
+    let db = null;
     let usingLocalFallback = false;
+    function initFirebaseOrLocal() {
+      try {
+        if (typeof firebase !== 'undefined' && firebase.app) {
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          db = firebase.database();
+          return 'cloud';
+        }
+      } catch (e) {
+        console.warn('Firebase init failed', e);
+      }
+      return null;
+    }
+    if (!initFirebaseOrLocal()) {
+      // CDN 被擋／未載入：稍後 ensureFirebaseAuth 會裝本機 shim
+      usingLocalFallback = true;
+    }
 
     if (typeof HiddenWords === 'undefined' || !HiddenWords.HW) {
       document.getElementById('asset-status').textContent = '腳本載入失敗，請強制重新整理';
@@ -203,7 +213,8 @@
     const PRESENCE_TIMEOUT_MS = HW.PRESENCE_TIMEOUT_MS || 120000;
     const HEARTBEAT_MS = HW.HEARTBEAT_MS || 15000;
 
-    let roomCode = (localStorage.getItem('hw_room_code') || '').toUpperCase();
+    const DEFAULT_ROOM = (HW.DEFAULT_ROOM || 'HW1').toUpperCase();
+    let roomCode = DEFAULT_ROOM;
     let playerId = null; // Firebase Auth uid
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
@@ -226,19 +237,11 @@
     nameEl.removeAttribute('disabled');
     nameEl.readOnly = false;
     nameEl.disabled = false;
-    const roomEl = document.getElementById('room-code');
-    if (roomEl) roomEl.value = roomCode;
+    localStorage.setItem('hw_room_code', roomCode);
     // 等一幀再 focus，避免被其他腳本搶焦點
     setTimeout(() => {
       try { nameEl.focus({ preventScroll: false }); } catch (_) { nameEl.focus(); }
     }, 50);
-
-    window.makeRoomCode = () => {
-      const code = (HiddenWords.roomCode && HiddenWords.roomCode(6)) || Math.random().toString(36).slice(2, 8).toUpperCase();
-      roomCode = String(code).toUpperCase();
-      localStorage.setItem('hw_room_code', roomCode);
-      if (roomEl) roomEl.value = roomCode;
-    };
 
     const phaseLabel = {
       lobby: '大廳',
@@ -250,10 +253,11 @@
     };
 
     function bindConnectedStatus() {
+      if (!db) return;
       db.ref('.info/connected').on('value', (snap) => {
         const ok = !!snap.val() && authReady;
         const el = document.getElementById('fb-status');
-        const mode = usingLocalFallback ? '本機房' : '已連線';
+        const mode = usingLocalFallback || globalThis.__DMTOOL_LOCAL_RTDB__ ? '本機房' : '已連線';
         el.textContent = !authReady ? '登入中…' : (ok ? `${mode} · ${roomCode || '—'}` : '斷線');
         el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
       });
@@ -263,6 +267,13 @@
     (async function boot() {
       const st = document.getElementById('asset-status');
       try {
+        // Firebase CDN 失敗時頂層唔好 throw；呢度先確保有可用 db
+        if (typeof firebase === 'undefined' || !db) {
+          await HiddenWords.ensureFirebaseAuth(); // 會裝 local-rtdb
+          usingLocalFallback = true;
+          db = firebase.database();
+          bindConnectedStatus();
+        }
         const user = await HiddenWords.ensureFirebaseAuth();
         if (user.__localFallback || globalThis.__DMTOOL_LOCAL_RTDB__) {
           usingLocalFallback = true;
@@ -566,12 +577,6 @@
 
     window.joinRoom = async () => {
       const name = (document.getElementById('player-name').value || '').trim();
-      const codeRaw = (document.getElementById('room-code')?.value || '').trim().toUpperCase();
-      if (!codeRaw || !/^[A-Z0-9]{4,8}$/.test(codeRaw)) {
-        alert('請輸入 4–8 位房間代碼，或按「開新房」');
-        document.getElementById('room-code')?.focus();
-        return;
-      }
       if (!name) {
         alert('請輸入暱稱');
         document.getElementById('player-name').focus();
@@ -585,7 +590,7 @@
         alert('仍在登入 Firebase，請稍候再試');
         return;
       }
-      roomCode = codeRaw;
+      roomCode = DEFAULT_ROOM;
       localStorage.setItem('hw_room_code', roomCode);
       const btn = document.getElementById('btn-join');
       if (btn) { btn.disabled = true; btn.textContent = '進入中…'; }
@@ -642,7 +647,7 @@
           return cur;
         });
       } catch (e) {
-        if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+        if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
         alert('加入失敗：' + e.message);
         return;
       }
@@ -652,7 +657,7 @@
       joined = true;
       localSecret = '';
       myVault = null;
-      if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+      if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
 
       // 硬斷線：離開頁面時移除自己
       const pRef = ref().child('players/' + playerId);
@@ -744,7 +749,7 @@
       localSecret = '';
       alert(msg || '你已離開房間');
       const btn = document.getElementById('btn-join');
-      if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
+      if (btn) { btn.disabled = false; btn.textContent = '開始玩'; }
       document.getElementById('game-panel').classList.add('hidden');
       document.getElementById('join-panel').classList.remove('hidden');
     }
@@ -1030,16 +1035,21 @@
         const preferRankings = !!(HW.puzzle?.target_word &&
           HiddenWords.normalizeText(HW.puzzle.target_word) ===
             HiddenWords.normalizeText(HiddenWords.canonicalize(secret)));
-        // 長開 embedding：每次計分都走語意模型（未載入會先等 ensureEmbedder）
+        // 長開 embedding；CDN 失敗就退回釋義／字面計分，唔阻提示
         document.getElementById('hint-status').textContent = '語意計分中…';
         if (!HW.embedder) {
-          await HiddenWords.ensureEmbedder((m) => {
-            document.getElementById('hint-status').textContent = m;
-          });
+          try {
+            await HiddenWords.ensureEmbedder((m) => {
+              document.getElementById('hint-status').textContent = m;
+            });
+          } catch (embedErr) {
+            console.warn('embedder unavailable', embedErr);
+            document.getElementById('hint-status').textContent = 'Embedding 不可用，改用釋義計分…';
+          }
         }
         const scored = await HiddenWords.scoreSimilarity(text, secret, {
           preferRankings,
-          preferEmbed: true,
+          preferEmbed: !!HW.embedder,
           onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
         const percent = Math.round(scored.percent || 0);
@@ -1334,7 +1344,7 @@
     });
 
     // 唔再自動加入：每次都俾玩家確認／改名（避免以為輸入唔到）
-    // 若要快速重進，名稱會預填，撳「進入房間」即可
+    // 預設共用 HW1；名稱會預填，撳「開始玩」即可
   </script>
 </body>
 </html>
