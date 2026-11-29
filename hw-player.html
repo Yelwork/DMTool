@@ -13,8 +13,9 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw12"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw17"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -51,13 +52,20 @@
     <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
 
     <section id="join-panel" class="card rounded-2xl p-4 space-y-3 relative z-20">
+      <label for="room-code" class="block text-sm font-bold">房間代碼</label>
+      <div class="flex gap-2">
+        <input id="room-code" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="characters"
+          spellcheck="false" placeholder="例如 K7M2QX" maxlength="8"
+          class="hw-input flex-1 min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold tracking-widest uppercase outline-none focus:ring-2 focus:ring-amber-400" />
+        <button type="button" id="btn-new-room" onclick="makeRoomCode()" class="min-h-[48px] px-3 rounded-xl border border-slate-500 text-slate-200 text-sm font-bold shrink-0">開新房</button>
+      </div>
       <label for="player-name" class="block text-sm font-bold">你的暱稱</label>
       <input id="player-name" type="text" lang="zh-HK" inputmode="text" enterkeyhint="done"
         autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false"
         placeholder="例如 阿鋼"
         class="hw-input w-full min-h-[48px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
       <button type="button" id="btn-join" onclick="joinRoom()" class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black text-lg">進入房間</button>
-      <p class="text-[11px] text-slate-500">房間 HW1 · 第一位進入者為房主。名稱送出時再檢查長度（最多 16 字）。</p>
+      <p class="text-[11px] text-slate-500">用「開新房」產生代碼再分享；第一位進入者為房主。暱稱最多 16 字。</p>
     </section>
 
     <section id="game-panel" class="hidden space-y-4">
@@ -171,7 +179,9 @@
           DEFAULT_ROOM: 'HW1', TARGET_PERCENT: 95, MAX_HINTS: 10, MAX_STAGES: 3,
           BIG_ROUNDS: 2, HINT_SECONDS: 900, GUESS_SECONDS: 300, START_PIECES: 3, MIN_PLAYERS: 2,
         },
-        roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase()),
+        roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/public'),
+        vaultRef: (db, code, uid) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/vault/' + uid),
+        ensureFirebaseAuth: async () => { throw new Error('Auth missing'); },
         publicStateFromSnap: () => null,
         loadCandidates: async () => null,
         loadCultureLinks: async () => null,
@@ -180,7 +190,6 @@
     }
 
     const HW = HiddenWords.HW;
-    const ROOM = HW.DEFAULT_ROOM || 'HW1';
     const TARGET = HW.TARGET_PERCENT;
     const MAX_HINTS = HW.MAX_HINTS;
     const MAX_STAGES = HW.MAX_STAGES;
@@ -193,12 +202,15 @@
     const PRESENCE_TIMEOUT_MS = HW.PRESENCE_TIMEOUT_MS || 120000;
     const HEARTBEAT_MS = HW.HEARTBEAT_MS || 15000;
 
-    let roomCode = ROOM;
-    let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
+    let roomCode = (localStorage.getItem('hw_room_code') || '').toUpperCase();
+    let playerId = null; // Firebase Auth uid
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
+    let vaultUnsub = null;
     let state = null;
     let raw = null;
+    let myVault = null;
+    let localSecret = '';
     let joined = false;
     let assetsReady = false;
     let scoringBusy = false;
@@ -206,18 +218,26 @@
     let localPieceUsed = false;
     let heartbeatIv = null;
     let lastPurgeAt = 0;
-
-    localStorage.setItem('hw_player_id', playerId);
+    let authReady = false;
     const nameEl = document.getElementById('player-name');
     nameEl.value = playerName;
     nameEl.removeAttribute('readonly');
     nameEl.removeAttribute('disabled');
     nameEl.readOnly = false;
     nameEl.disabled = false;
+    const roomEl = document.getElementById('room-code');
+    if (roomEl) roomEl.value = roomCode;
     // 等一幀再 focus，避免被其他腳本搶焦點
     setTimeout(() => {
       try { nameEl.focus({ preventScroll: false }); } catch (_) { nameEl.focus(); }
     }, 50);
+
+    window.makeRoomCode = () => {
+      const code = (HiddenWords.roomCode && HiddenWords.roomCode(6)) || Math.random().toString(36).slice(2, 8).toUpperCase();
+      roomCode = String(code).toUpperCase();
+      localStorage.setItem('hw_room_code', roomCode);
+      if (roomEl) roomEl.value = roomCode;
+    };
 
     const phaseLabel = {
       lobby: '大廳',
@@ -229,26 +249,47 @@
     };
 
     db.ref('.info/connected').on('value', (snap) => {
-      const ok = !!snap.val();
+      const ok = !!snap.val() && authReady;
       const el = document.getElementById('fb-status');
-      el.textContent = ok ? '已連線 · ' + roomCode : '斷線';
+      el.textContent = !authReady ? '登入中…' : (ok ? '已連線 · ' + roomCode : '斷線');
       el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
     });
 
     (async function boot() {
       const st = document.getElementById('asset-status');
       try {
+        const user = await HiddenWords.ensureFirebaseAuth();
+        playerId = user.uid;
+        localStorage.setItem('hw_player_id', playerId);
+        authReady = true;
         await Promise.all([
           HiddenWords.loadCandidates('./data/hidden-words/target_candidates.json'),
+          HiddenWords.loadLexicon(
+            './data/hidden-words/seed_words.csv',
+            './data/hidden-words/seed_aliases.csv',
+          ),
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json').catch(() => null),
           HiddenWords.loadPuzzle('./data/hidden-words/puzzles/latest.json').catch(() => null),
         ]);
         assetsReady = true;
-        st.textContent = '詞庫就緒（粵語名詞）';
-        st.className = 'text-xs text-emerald-400';
+        const nLex = HiddenWords.HW.lexicon?.size || 0;
+        st.textContent = `詞庫就緒（${nLex} 詞）· 載入語意模型中…`;
+        st.className = 'text-xs text-amber-300';
         if (joined) render();
+        // 長開 embedding：開頁即載入，計分時一律使用
+        HiddenWords.ensureEmbedder((m) => {
+          st.textContent = `語意模型：${m}`;
+          st.className = 'text-xs text-amber-300';
+        }).then(() => {
+          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開 · 已登入`;
+          st.className = 'text-xs text-emerald-400';
+          if (joined) render();
+        }).catch((err) => {
+          st.textContent = `詞庫就緒 · Embedding 載入失敗（改用釋義）：${err.message || err}`;
+          st.className = 'text-xs text-rose-400';
+        });
       } catch (e) {
-        st.textContent = '詞庫失敗：' + e.message;
+        st.textContent = '初始化失敗：' + e.message + '（請喺 Firebase 開 Anonymous Auth）';
         st.className = 'text-xs text-rose-400';
         if (joined) render();
       }
@@ -258,6 +299,7 @@
       return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
     function ref() { return HiddenWords.roomRef(db, roomCode); }
+    function vault(uid) { return HiddenWords.vaultRef(db, roomCode, uid || playerId); }
     function playerIds() {
       return (state?.players || []).map(p => p.id);
     }
@@ -280,21 +322,23 @@
     function mult() { return HiddenWords.scoreMultiplier(state?.bigRound || 1); }
 
     function myEnvelope() {
-      const env = state?.envelopes?.[playerId];
-      return Array.isArray(env) ? env.slice() : [];
+      return HiddenWords.asArray(myVault?.envelope);
     }
     function myPickKey() {
       const br = state?.pickRound || state?.bigRound || 1;
       return br === 1 ? 'r1' : 'r2';
     }
     function myPicked() {
-      return state?.picks?.[playerId]?.[myPickKey()] || null;
+      return myVault?.picks?.[myPickKey()] || null;
     }
     function remainingEnvelope() {
       const all = myEnvelope();
-      const picks = state?.picks?.[playerId] || {};
+      const picks = myVault?.picks || {};
       const used = new Set([picks.r1, picks.r2].filter(Boolean));
       return all.filter(w => !used.has(w));
+    }
+    function activeSecret() {
+      return localSecret || myVault?.secret || '';
     }
 
     function render() {
@@ -403,16 +447,16 @@
           });
         }
         const key2 = key;
-        const nDone = (state.players || []).filter(p => state.picks?.[p.id]?.[key2]).length;
+        const nDone = (state.players || []).filter(p => state.pickReady?.[p.id]?.[key2]).length;
         document.getElementById('pick-status').textContent = `${nDone}/${(state.players || []).length} 人已選`;
       }
 
-      // secret for hinter
+      // secret for hinter — 只來自本機 vault，唔經公開 state
       const secretBox = document.getElementById('secret-box');
       const showSecret = amHinter() && (state.phase === 'hinting' || state.phase === 'guessing' || state.phase === 'resolve');
       secretBox.classList.toggle('hidden', !showSecret);
       if (showSecret) {
-        document.getElementById('secret-word').textContent = state._secretTarget || '—';
+        document.getElementById('secret-word').textContent = localSecret || myVault?.secret || '—';
         document.getElementById('secret-stage').textContent = `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`;
       }
 
@@ -479,7 +523,7 @@
               const ok = g.correct ? '✅' : '❌';
               return `<div class="flex justify-between gap-2 rounded-lg bg-slate-900/60 px-2 py-1"><span class="font-bold">${escapeHtml(g.name || g.id)}</span><span>${escapeHtml(texts.join(' / ') || '—')} ${ok}</span></div>`;
             }).join('') +
-            `<div class="text-xs text-slate-400 mt-2">隱藏詞：${state.phase === 'resolve' || state.revealWord ? escapeHtml(state.revealWord || state._secretTarget || '（未揭）') : '（結算後揭曉）'}</div>`
+            `<div class="text-xs text-slate-400 mt-2">隱藏詞：${state.phase === 'resolve' || state.revealWord ? escapeHtml(state.revealWord || '（未揭）') : '（結算後揭曉）'}</div>`
           : '<div class="text-slate-500">無人提交</div>';
       }
 
@@ -509,36 +553,14 @@
       el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
     }
 
-    async function ensureRoom() {
-      const snap = await ref().once('value');
-      if (snap.exists()) return;
-      await ref().set({
-        code: roomCode,
-        phase: 'lobby',
-        bigRound: 1,
-        stage: 1,
-        hostId: null,
-        players: {},
-        scores: {},
-        pieces: {},
-        envelopes: {},
-        picks: {},
-        hints: {},
-        guessMap: {},
-        turnOrder: [],
-        turnIndex: 0,
-        maxHints: MAX_HINTS,
-        maxStages: MAX_STAGES,
-        targetPercent: TARGET,
-        hintSeconds: HINT_SECS,
-        guessSeconds: GUESS_SECS,
-        secret: { target: '' },
-        updatedAt: firebase.database.ServerValue.TIMESTAMP,
-      });
-    }
-
     window.joinRoom = async () => {
       const name = (document.getElementById('player-name').value || '').trim();
+      const codeRaw = (document.getElementById('room-code')?.value || '').trim().toUpperCase();
+      if (!codeRaw || !/^[A-Z0-9]{4,8}$/.test(codeRaw)) {
+        alert('請輸入 4–8 位房間代碼，或按「開新房」');
+        document.getElementById('room-code')?.focus();
+        return;
+      }
       if (!name) {
         alert('請輸入暱稱');
         document.getElementById('player-name').focus();
@@ -548,17 +570,24 @@
         alert(`暱稱最多 ${NAME_MAX} 個字`);
         return;
       }
+      if (!authReady || !playerId) {
+        alert('仍在登入 Firebase，請稍候再試');
+        return;
+      }
+      roomCode = codeRaw;
+      localStorage.setItem('hw_room_code', roomCode);
       const btn = document.getElementById('btn-join');
       if (btn) { btn.disabled = true; btn.textContent = '進入中…'; }
       playerName = name;
       localStorage.setItem('hw_player_name', name);
-      try { await ensureRoom(); } catch (e) {
-        if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
-        alert(e.message);
-        return;
-      }
 
       try {
+        // 先寫入自己嘅 players/$uid（規則允許），先成為房成員先可以讀寫局況
+        await ref().child('players/' + playerId).set({
+          name: playerName,
+          joinedAt: Date.now(),
+          lastSeen: Date.now(),
+        });
         await ref().transaction((cur) => {
           if (!cur) {
             return {
@@ -567,11 +596,11 @@
               players: { [playerId]: { name: playerName, joinedAt: Date.now(), lastSeen: Date.now() } },
               scores: { [playerId]: 0 },
               pieces: { [playerId]: START_PIECES },
-              envelopes: {}, picks: {}, hints: {}, guessMap: {},
+              pickReady: {}, hints: {}, guessMap: {},
               turnOrder: [], turnIndex: 0,
               maxHints: MAX_HINTS, maxStages: MAX_STAGES,
               targetPercent: TARGET, hintSeconds: HINT_SECS, guessSeconds: GUESS_SECS,
-              secret: { target: '' }, updatedAt: Date.now(),
+              updatedAt: Date.now(),
             };
           }
           if (!cur.players) cur.players = {};
@@ -585,14 +614,14 @@
           };
           if (cur.scores[playerId] == null) cur.scores[playerId] = 0;
           if (cur.pieces[playerId] == null) cur.pieces[playerId] = START_PIECES;
+          cur.code = roomCode;
 
           const online = Object.keys(cur.players);
-          // 無房主、或舊房主已唔喺玩家名單 → 接管
           if (!cur.hostId || !online.includes(cur.hostId)) {
             cur.hostId = playerId;
             cur.hostName = playerName;
           }
-          // 舊局卡喺 ended → 自動返大廳方便再開
+          if (!cur.phase) cur.phase = 'lobby';
           if (cur.phase === 'ended') {
             cur.phase = 'lobby';
             cur.hintDeadline = null;
@@ -608,7 +637,10 @@
       }
 
       if (unsub) unsub();
+      if (vaultUnsub) vaultUnsub();
       joined = true;
+      localSecret = '';
+      myVault = null;
       if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
 
       // 硬斷線：離開頁面時移除自己
@@ -616,6 +648,8 @@
       pRef.onDisconnect().remove();
       ref().child('scores/' + playerId).onDisconnect().remove();
       ref().child('pieces/' + playerId).onDisconnect().remove();
+      ref().child('pickReady/' + playerId).onDisconnect().remove();
+      vault().onDisconnect().remove();
 
       startHeartbeat();
 
@@ -630,16 +664,46 @@
           return;
         }
 
+        maybeLoadLocalSecret();
         render();
         maybeHostTick();
         maybePurgeStale();
+      });
+      const vHandler = vault().on('value', (snap) => {
+        myVault = snap.val() || null;
+        if (myVault?.secret) localSecret = String(myVault.secret);
+        maybeLoadLocalSecret();
+        if (joined) render();
       });
       unsub = () => {
         ref().off('value', handler);
         stopHeartbeat();
       };
+      vaultUnsub = () => {
+        vault().off('value', vHandler);
+      };
       render();
     };
+
+    /** 出題者從自己 vault 取隱藏詞，永不寫入公開局況 */
+    async function maybeLoadLocalSecret() {
+      if (!joined || !amHinter()) return;
+      if (!(state?.phase === 'hinting' || state?.phase === 'guessing' || state?.phase === 'resolve')) return;
+      if (localSecret) return;
+      try {
+        const pickKey = Number(state.bigRound) === 2 ? 'r2' : 'r1';
+        let word = myVault?.picks?.[pickKey] || myVault?.secret || '';
+        if (!word) {
+          const snap = await vault().child('picks/' + pickKey).once('value');
+          word = snap.val() || '';
+        }
+        if (!word) return;
+        localSecret = String(word);
+        await vault().update({ secret: localSecret });
+      } catch (_) {
+        /* ignore */
+      }
+    }
 
     function startHeartbeat() {
       stopHeartbeat();
@@ -661,9 +725,12 @@
     function handleRemovedFromRoom(msg) {
       stopHeartbeat();
       if (unsub) { try { unsub(); } catch (_) {} unsub = null; }
+      if (vaultUnsub) { try { vaultUnsub(); } catch (_) {} vaultUnsub = null; }
       joined = false;
       state = null;
       raw = null;
+      myVault = null;
+      localSecret = '';
       alert(msg || '你已離開房間');
       const btn = document.getElementById('btn-join');
       if (btn) { btn.disabled = false; btn.textContent = '進入房間'; }
@@ -677,8 +744,7 @@
       if (cur.players) delete cur.players[pid];
       if (cur.scores) delete cur.scores[pid];
       if (cur.pieces) delete cur.pieces[pid];
-      if (cur.envelopes) delete cur.envelopes[pid];
-      if (cur.picks) delete cur.picks[pid];
+      if (cur.pickReady) delete cur.pickReady[pid];
       if (cur.guessMap) delete cur.guessMap[pid];
       const order = HiddenWords.asArray(cur.turnOrder).map(String).filter((id) => id !== pid);
       cur.turnOrder = order;
@@ -694,7 +760,6 @@
         cur.turnIndex = 0;
         cur.hintDeadline = null;
         cur.guessDeadline = null;
-        cur.secret = { target: '' };
       } else if (order.length) {
         const idx = Math.min(Number(cur.turnIndex) || 0, order.length - 1);
         cur.turnIndex = idx;
@@ -761,6 +826,9 @@
         return;
       }
       if (!confirm('確定重置房間到大廳？進行中進度會清掉。')) return;
+      localSecret = '';
+      const ids = Object.keys(raw?.players || {});
+      await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
         phase: 'lobby',
         bigRound: 1,
@@ -769,12 +837,10 @@
         turnOrder: [],
         turnIndex: 0,
         hinterId: null,
-        envelopes: {},
-        picks: {},
+        pickReady: {},
         hints: {},
         guessMap: {},
         guessesRevealed: false,
-        secret: { target: '' },
         revealWord: null,
         winners: [],
         bestHintPercent: 0,
@@ -788,8 +854,7 @@
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
-      await ref().child('envelopes').set({});
-      await ref().child('picks').set({});
+      await ref().child('pickReady').set({});
     };
 
     window.startGame = async () => {
@@ -829,6 +894,12 @@
         pieces[id] = Number(state.pieces?.[id]) || START_PIECES;
       });
       try {
+        // 信封只寫入各玩家 vault，唔上公開局況
+        await Promise.all(ids.map((id) => vault(id).set({
+          envelope: envelopes[id],
+          picks: {},
+          secret: null,
+        })));
         await ref().update({
           phase: 'pick_word',
           pickRound: 1,
@@ -837,7 +908,7 @@
           turnOrder: order,
           turnIndex: 0,
           hinterId: order[0],
-          envelopes,
+          pickReady: {},
           scores,
           pieces,
           guessesRevealed: false,
@@ -846,7 +917,6 @@
           finalClue: null,
           revealWord: null,
           winners: [],
-          secret: { target: '' },
           hintDeadline: null,
           guessDeadline: null,
           turnLog: [],
@@ -854,10 +924,9 @@
           hostName: playerName,
           updatedAt: firebase.database.ServerValue.TIMESTAMP,
         });
-        // 分開清 map，避免 update 合併殘留
-        await ref().child('picks').set({});
         await ref().child('hints').set({});
         await ref().child('guessMap').set({});
+        localSecret = '';
       } catch (e) {
         alert('開始失敗：' + e.message);
       }
@@ -866,10 +935,11 @@
     window.pickWord = async (word) => {
       if (state?.phase !== 'pick_word' || !word) return;
       const key = state.pickRound === 2 ? 'r2' : 'r1';
-      if (state.picks?.[playerId]?.[key]) return;
+      if (myVault?.picks?.[key] || state.pickReady?.[playerId]?.[key]) return;
       const allowed = state.pickRound === 1 ? myEnvelope() : remainingEnvelope();
       if (!allowed.includes(word)) { alert('唔喺你嘅信封'); return; }
-      await ref().child(`picks/${playerId}/${key}`).set(word);
+      await vault().child('picks/' + key).set(word);
+      await ref().child(`pickReady/${playerId}/${key}`).set(true);
     };
 
     async function beginHinterTurn(turnIndex, bigRound, stage) {
@@ -880,20 +950,13 @@
         console.warn('beginHinterTurn: no hinter', turnIndex, order);
         return;
       }
-      const pickKey = bigRound === 2 ? 'r2' : 'r1';
-      const secret = snap.picks?.[hid]?.[pickKey];
-      if (!secret) {
-        console.warn('beginHinterTurn: missing secret', hid, pickKey, snap.picks);
-        alert('出題者尚未選詞，請等待選完');
-        return;
-      }
+      // 公開局況唔帶 secret；出題者稍後由 vault 載入
       await ref().update({
         phase: 'hinting',
         bigRound,
         stage,
         turnIndex,
         hinterId: hid,
-        secret: { target: secret },
         guessesRevealed: false,
         bestHintPercent: 0,
         bestHintText: null,
@@ -906,6 +969,10 @@
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
+      if (playerId === hid) {
+        localSecret = '';
+        await maybeLoadLocalSecret();
+      }
     }
 
     async function openGuessing(opts = {}) {
@@ -933,11 +1000,16 @@
       const text = (document.getElementById('hint-input').value || '').trim();
       if (!text) return;
       if (!HiddenWords.isNounWord(text)) {
-        alert('提示詞必須係名詞（詞庫內普通名詞）');
+        alert('提示詞請用 2–4 個漢字（普通名詞為佳）');
         return;
       }
       if ((state.hintCount || 0) >= MAX_HINTS) return;
-      const secret = raw?.secret?.target || '';
+      await maybeLoadLocalSecret();
+      const secret = activeSecret();
+      if (!secret) {
+        alert('未能載入隱藏詞，請重試');
+        return;
+      }
       if (HiddenWords.normalizeText(text) === HiddenWords.normalizeText(secret)) {
         alert('唔可以輸入隱藏詞本身');
         return;
@@ -945,12 +1017,23 @@
       scoringBusy = true; render();
       try {
         const preferRankings = !!(HW.puzzle?.target_word &&
-          HiddenWords.normalizeText(HW.puzzle.target_word) === HiddenWords.normalizeText(secret));
+          HiddenWords.normalizeText(HW.puzzle.target_word) ===
+            HiddenWords.normalizeText(HiddenWords.canonicalize(secret)));
+        // 長開 embedding：每次計分都走語意模型（未載入會先等 ensureEmbedder）
+        document.getElementById('hint-status').textContent = '語意計分中…';
+        if (!HW.embedder) {
+          await HiddenWords.ensureEmbedder((m) => {
+            document.getElementById('hint-status').textContent = m;
+          });
+        }
         const scored = await HiddenWords.scoreSimilarity(text, secret, {
           preferRankings,
-          preferEmbed: false,
+          preferEmbed: true,
+          onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
         const percent = Math.round(scored.percent || 0);
+        document.getElementById('hint-status').textContent =
+          `計分：${percent}%（${scored.mode || '?'}）`;
         const hintId = 'h_' + Date.now();
         const best = Math.max(Number(raw?.bestHintPercent) || 0, percent);
         const bestText = percent >= (Number(raw?.bestHintPercent) || 0) ? (scored.display || text) : (raw?.bestHintText || text);
@@ -1032,13 +1115,16 @@
     }
 
     async function resolveGuesses() {
-      if (!isHost() || advancing) return;
+      // 只有出題者持有 secret，由出題者結算（唔再由公開 RTDB 讀詞）
+      if (!amHinter() || advancing) return;
+      await maybeLoadLocalSecret();
+      const secret = activeSecret();
+      if (!secret) return;
       advancing = true;
       try {
         await ref().transaction((cur) => {
           if (!cur || cur.phase !== 'guessing') return cur;
           if (cur.guessesRevealed && cur.phase === 'resolve') return cur;
-          const secret = cur.secret?.target || '';
           const m = HiddenWords.scoreMultiplier(cur.bigRound || 1);
           if (!cur.scores) cur.scores = {};
           if (!cur.guessMap) cur.guessMap = {};
@@ -1103,6 +1189,7 @@
 
         // 本大回合完
         if (bigRound < BIG_ROUNDS) {
+          localSecret = '';
           await ref().update({
             phase: 'pick_word',
             pickRound: 2,
@@ -1110,10 +1197,10 @@
             stage: 1,
             turnIndex: 0,
             hinterId: order[0],
+            pickReady: {},
             hints: {},
             guessMap: {},
             guessesRevealed: false,
-            secret: { target: '' },
             revealWord: null,
             winners: [],
             bestHintPercent: 0,
@@ -1142,7 +1229,7 @@
       const key = Number(pickRound) === 2 ? 'r2' : 'r1';
       const players = Object.keys(raw?.players || {});
       if (!players.length) return false;
-      return players.every(id => !!(raw?.picks?.[id] && raw.picks[id][key]));
+      return players.every(id => !!(raw?.pickReady?.[id] && raw.pickReady[id][key]));
     }
 
     function allGuessersLocked() {
@@ -1153,7 +1240,18 @@
     }
 
     function maybeHostTick() {
-      if (!joined || !state || !isHost() || !raw) return;
+      if (!joined || !state || !raw) return;
+
+      // 出題者結算（持有 vault secret；唔限房主）
+      if (amHinter() && state.phase === 'guessing') {
+        const timeUp = state.guessDeadline && Date.now() >= state.guessDeadline;
+        if ((timeUp || allGuessersLocked()) && !raw.guessesRevealed) {
+          resolveGuesses();
+          return;
+        }
+      }
+
+      if (!isHost()) return;
 
       // 全員選詞完 → 開始第一位出題
       if (state.phase === 'pick_word' && allPicked(raw?.pickRound || state.pickRound || 1)) {
@@ -1184,15 +1282,6 @@
         return;
       }
 
-      // guess: all locked or timer
-      if (state.phase === 'guessing') {
-        const timeUp = state.guessDeadline && Date.now() >= state.guessDeadline;
-        if ((timeUp || allGuessersLocked()) && !raw.guessesRevealed) {
-          resolveGuesses();
-          return;
-        }
-      }
-
       // resolve linger then advance
       if (state.phase === 'resolve') {
         const at = raw.resolveAt || 0;
@@ -1202,14 +1291,16 @@
 
     window.resetToLobby = async () => {
       if (!isHost()) return;
+      localSecret = '';
+      const ids = Object.keys(raw?.players || {});
+      await Promise.all(ids.map((id) => vault(id).set({ envelope: [], picks: {}, secret: null })));
       await ref().update({
         phase: 'lobby',
         bigRound: 1, stage: 1, pickRound: 1,
         turnOrder: [], turnIndex: 0, hinterId: null,
-        envelopes: {}, picks: {},
+        pickReady: {},
         hints: {}, guessMap: {},
         guessesRevealed: false,
-        secret: { target: '' },
         revealWord: null, winners: [],
         bestHintPercent: 0, finalClue: null,
         hintDeadline: null, guessDeadline: null,

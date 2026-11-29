@@ -1,0 +1,62 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "campaign": {
+      "dmUid": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.val() === auth.uid)"
+      }
+    },
+    "tokens": {
+      "$tokenId": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)))"
+      }
+    },
+    "maps": {
+      "$mapId": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('campaign').child('dmUid').val() === auth.uid"
+      }
+    },
+    "zones": {
+      "$zoneId": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('campaign').child('dmUid').val() === auth.uid"
+      }
+    },
+    "areas": {
+      "$areaId": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('campaign').child('dmUid').val() === auth.uid"
+      }
+    },
+    "entities": {
+      "$entityId": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('campaign').child('dmUid').val() === auth.uid"
+      }
+    },
+    "hiddenWords": {
+      "$code": {
+        "public": {
+          ".read": "auth != null && data.child('players').child(auth.uid).exists()",
+          ".write": "auth != null && data.child('players').child(auth.uid).exists()",
+          "players": {
+            "$pid": {
+              ".read": "auth != null",
+              ".write": "auth != null && auth.uid === $pid"
+            }
+          }
+        },
+        "vault": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && (auth.uid === $uid || (root.child('hiddenWords').child($code).child('public').child('hostId').val() === auth.uid && root.child('hiddenWords').child($code).child('public').child('players').child(auth.uid).exists()))"
+          }
+        }
+      }
+    }
+  }
+}

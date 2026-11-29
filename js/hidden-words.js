@@ -12,7 +12,7 @@
 (function (global) {
   const HW = {
     FB_ROOT: 'hiddenWords',
-    DEFAULT_ROOM: 'HW1', // 預設共用房：玩家只需輸入名稱
+    DEFAULT_ROOM: '', // 唔再用固定公共房；由玩家開房／輸入代碼
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
     MAX_STAGES: 3, // 每出題者最多 3 個提示階段
@@ -31,6 +31,8 @@
     culture: null, // { by_pair, edges }
     candidates: null,
     nounSet: null, // Set of allowed hint/target nouns
+    lexicon: null, // Map canonical → { definition, pos, wordId }
+    aliasToCanonical: null, // Map alias → canonical
   };
 
   function normalizeText(s) {
@@ -81,14 +83,55 @@
     return set;
   }
 
-  function lexicalPercent(a, b) {
+  /** 最長連續共用字串（處理 洗衣機↔洗衣店／洗衣服） */
+  function longestCommonSubstring(a, b) {
+    const s = normalizeText(a);
+    const t = normalizeText(b);
+    if (!s || !t) return "";
+    let best = "";
+    for (let i = 0; i < s.length; i++) {
+      for (let j = 0; j < t.length; j++) {
+        let k = 0;
+        while (i + k < s.length && j + k < t.length && s[i + k] === t[j + k]) k++;
+        if (k > best.length) best = s.slice(i, i + k);
+      }
+    }
+    return best;
+  }
+
+  function compoundOverlapPercent(a, b) {
     const na = normalizeText(a);
     const nb = normalizeText(b);
     if (!na || !nb) return 0;
     if (na === nb) return 100;
     if (na.includes(nb) || nb.includes(na)) {
       const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
-      return Math.round(70 + 25 * ratio);
+      return Math.round(85 + 15 * ratio);
+    }
+    const shared = longestCommonSubstring(na, nb);
+    if (shared.length < 2) return 0;
+    // 共用「洗衣」(2字) vs 三字詞 → 約 90%+
+    const cover = shared.length / Math.max(na.length, nb.length);
+    const shortCover = shared.length / Math.min(na.length, nb.length);
+    const score = 0.55 * cover + 0.45 * shortCover;
+    if (shared.length >= 2 && shortCover >= 0.66) {
+      return Math.min(99, Math.round(88 + score * 12));
+    }
+    if (shared.length >= 2) {
+      return Math.min(94, Math.round(70 + score * 30));
+    }
+    return 0;
+  }
+
+  function lexicalPercent(a, b) {
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    const compound = compoundOverlapPercent(na, nb);
+    if (na.includes(nb) || nb.includes(na)) {
+      const ratio = Math.min(na.length, nb.length) / Math.max(na.length, nb.length);
+      return Math.max(compound, Math.round(70 + 25 * ratio));
     }
     const A = bigrams(na);
     const B = bigrams(nb);
@@ -96,7 +139,146 @@
     A.forEach((g) => { if (B.has(g)) inter++; });
     const union = A.size + B.size - inter || 1;
     const j = inter / union;
-    return Math.round(100 * Math.pow(j, 0.65));
+    const bigramPct = Math.round(100 * Math.pow(j, 0.65));
+    return Math.max(compound, bigramPct);
+  }
+
+  function featureGrams(text) {
+    const t = normalizeText(text);
+    const set = new Set();
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ch >= "\u4e00" && ch <= "\u9fff") set.add(ch);
+      if (i + 1 < t.length) set.add(t.slice(i, i + 2));
+    }
+    return set;
+  }
+
+  function setCosine(a, b) {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    a.forEach((g) => { if (b.has(g)) inter++; });
+    return inter / Math.sqrt(a.size * b.size);
+  }
+
+  /** 釋義＋詞面特徵相似度 → 百分比（隨機謎底時主路徑） */
+  function definitionPercent(hint, target) {
+    const lex = HW.lexicon;
+    const ha = canonicalize(hint);
+    const hb = canonicalize(target);
+    const da = (lex && lex.get(ha)?.definition) || "";
+    const db = (lex && lex.get(hb)?.definition) || "";
+    const ga = featureGrams(ha + da);
+    const gb = featureGrams(hb + db);
+    const c = setCosine(ga, gb);
+    if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
+    if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
+    if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
+    if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
+    return Math.round(Math.max(0, c * 200));
+  }
+
+  function canonicalize(word) {
+    const raw = String(word || "").trim();
+    const key = normalizeText(raw);
+    if (!key) return raw;
+    if (HW.aliasToCanonical?.has(key)) return HW.aliasToCanonical.get(key);
+    if (HW.aliasToCanonical?.has(raw)) return HW.aliasToCanonical.get(raw);
+    if (HW.lexicon?.has(raw)) return raw;
+    if (HW.lexicon?.has(key)) return key;
+    // puzzle aliases
+    const resolved = resolveWord(raw, HW.puzzle);
+    if (resolved?.canonical) return resolved.canonical;
+    return raw;
+  }
+
+  function isAliasOf(hint, target) {
+    const a = normalizeText(canonicalize(hint));
+    const b = normalizeText(canonicalize(target));
+    return !!(a && b && a === b);
+  }
+
+  async function loadLexicon(wordsUrl, aliasesUrl) {
+    const res = await fetch(wordsUrl, { cache: "no-cache" });
+    if (!res.ok) throw new Error("lexicon " + res.status);
+    const text = await res.text();
+    const map = new Map();
+    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+    const header = lines.shift() || "";
+    const cols = header.split(",");
+    const iWord = cols.indexOf("canonical_word");
+    const iDef = cols.indexOf("definition");
+    const iPos = cols.indexOf("pos");
+    const iId = cols.indexOf("word_id");
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      // CSV 可能有引號；簡單 split 足夠（定義內少逗號；有則用 regex）
+      const row = parseCsvLine(line);
+      const word = (row[iWord] || "").trim();
+      if (!word) continue;
+      map.set(word, {
+        wordId: Number(row[iId]) || 0,
+        definition: (row[iDef] || "").trim(),
+        pos: (row[iPos] || "").trim(),
+      });
+    }
+    HW.lexicon = map;
+
+    const aliasMap = new Map();
+    // 自身
+    map.forEach((_, w) => aliasMap.set(normalizeText(w), w));
+    if (aliasesUrl) {
+      try {
+        const ares = await fetch(aliasesUrl, { cache: "no-cache" });
+        if (ares.ok) {
+          const atxt = await ares.text();
+          const alines = atxt.replace(/^\uFEFF/, "").split(/\r?\n/);
+          alines.shift();
+          const idToWord = new Map();
+          map.forEach((v, w) => idToWord.set(String(v.wordId), w));
+          for (const line of alines) {
+            if (!line.trim()) continue;
+            const row = parseCsvLine(line);
+            const alias = (row[0] || "").trim();
+            const wid = String(row[1] || "").trim();
+            const canon = idToWord.get(wid);
+            if (alias && canon) {
+              aliasMap.set(normalizeText(alias), canon);
+              aliasMap.set(alias, canon);
+            }
+          }
+        }
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    HW.aliasToCanonical = aliasMap;
+    rebuildNounSet();
+    return map;
+  }
+
+  function parseCsvLine(line) {
+    const out = [];
+    let cur = "";
+    let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (q && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else q = !q;
+        continue;
+      }
+      if (ch === "," && !q) {
+        out.push(cur);
+        cur = "";
+        continue;
+      }
+      cur += ch;
+    }
+    out.push(cur);
+    return out;
   }
 
   function getScoreApi() {
@@ -337,13 +519,14 @@
     const na = normalizeText(hint);
     const nb = normalizeText(target);
     if (!na || !nb) return { percent: 0, mode: 'empty' };
-    if (na === nb) {
+    if (na === nb || isAliasOf(hint, target)) {
+      const canon = canonicalize(target);
       return {
         percent: 100,
-        mode: 'exact',
+        mode: na === nb ? 'exact' : 'alias',
         rank: 1,
-        display: hint,
-        canonical: target,
+        display: na === nb ? hint : `${hint}（${canon}）`,
+        canonical: canon,
         score: 1,
       };
     }
@@ -352,12 +535,14 @@
     const puzzleMatchesTarget = (() => {
       if (!puzzle?.target_word) return false;
       if (normalizeText(puzzle.target_word) === nb) return true;
+      if (normalizeText(canonicalize(target)) === normalizeText(puzzle.target_word)) return true;
       const t = resolveWord(target, puzzle);
       return !!(t && Number(t.wordId) === Number(puzzle.target_word_id));
     })();
 
     let base = null;
 
+    // 1) 預計算排名（僅當謎底＝當日 puzzle）
     if (puzzle && puzzleMatchesTarget && opts.preferRankings !== false) {
       const hit = lookupRanking(hint, puzzle);
       if (hit) {
@@ -371,26 +556,10 @@
           vocabSize: hit.vocabSize,
           oov: false,
         };
-      } else if (opts.allowOov !== false) {
-        try {
-          const emb = await scoreViaEmbed(hint, puzzle.target_word || target, opts.onProgress);
-          const scores = scoresDescending(puzzle);
-          const estRank = estimateRankFromScore(emb.cos, scores);
-          base = {
-            percent: emb.percent,
-            mode: 'oov',
-            rank: estRank,
-            display: hint,
-            score: emb.cos,
-            vocabSize: puzzle.vocab_size,
-            oov: true,
-          };
-        } catch (e) {
-          console.warn('HW OOV embed failed', e);
-        }
       }
     }
 
+    // 2) 外部 API
     if (!base && getScoreApi()) {
       try {
         const percent = await scoreViaApi(hint, target);
@@ -400,10 +569,30 @@
       }
     }
 
-    if (!base && opts.preferEmbed !== false) {
+    // 3) 釋義／詞面特徵（隨機信封謎底主路徑）
+    {
+      const defPct = definitionPercent(hint, target);
+      const lexPct = lexicalPercent(hint, target);
+      const localPct = Math.max(defPct, lexPct);
+      if (!base || localPct > (base.percent || 0)) {
+        base = {
+          percent: localPct,
+          mode: defPct >= lexPct ? 'definition' : 'fallback',
+          display: hint,
+          canonical: canonicalize(target),
+          score: localPct / 100,
+        };
+      }
+    }
+
+    // 4) Embedding（預設長開；opts.preferEmbed === false 先可關）
+    const wantEmbed = opts.preferEmbed !== false && opts.allowEmbed !== false;
+    if (wantEmbed) {
       try {
-        const emb = await scoreViaEmbed(hint, target, opts.onProgress);
-        base = { percent: emb.percent, mode: 'embed', score: emb.cos };
+        const emb = await scoreViaEmbed(hint, canonicalize(target) || target, opts.onProgress);
+        if (!base || emb.percent > (base.percent || 0)) {
+          base = { percent: emb.percent, mode: 'embed', score: emb.cos, display: hint };
+        }
       } catch (e) {
         console.warn('HW embed failed', e);
       }
@@ -413,11 +602,13 @@
       base = { percent: lexicalPercent(hint, target), mode: 'fallback' };
     }
 
-    // 稀疏 culture：max(base, edge)；無邊唔抬權重
+    // 5) 稀疏 culture：max(base, edge)
     if (opts.preferCulture !== false) {
-      const merged = applyCultureMax(base, hint, target);
-      HW.scoreMode = merged.mode;
-      return merged;
+      let best = applyCultureMax(base, hint, target);
+      const c2 = applyCultureMax(best, canonicalize(hint), canonicalize(target));
+      if ((c2.percent || 0) >= (best.percent || 0)) best = c2;
+      HW.scoreMode = best.mode;
+      return best;
     }
 
     HW.scoreMode = base.mode;
@@ -425,7 +616,25 @@
   }
 
   function roomRef(db, code) {
-    return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}`);
+    // 公開局況；隱藏詞／信封在 vault，唔掛喺呢度
+    return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}/public`);
+  }
+
+  function vaultRef(db, code, uid) {
+    return db.ref(
+      `${HW.FB_ROOT}/${String(code || '').toUpperCase()}/vault/${String(uid || '')}`
+    );
+  }
+
+  /** 匿名登入後先准用 RTDB（要喺 Firebase Console 開 Anonymous） */
+  async function ensureFirebaseAuth() {
+    if (typeof firebase === 'undefined' || !firebase.auth) {
+      throw new Error('Firebase Auth 未載入');
+    }
+    const auth = firebase.auth();
+    if (auth.currentUser) return auth.currentUser;
+    const cred = await auth.signInAnonymously();
+    return cred.user;
   }
 
   /** Firebase RTDB 會把 JS array 存成 {0:…,1:…}；讀返要還原 */
@@ -512,14 +721,15 @@
       winners,
       scores: val.scores || {},
       pieces: val.pieces || {},
-      envelopes: normalizeEnvelopes(val.envelopes),
-      picks: val.picks || {},
+      // 信封／選詞／隱藏詞唔再經公開 snap 廣播
+      envelopes: {},
+      picks: {},
+      pickReady: val.pickReady || {},
       pickRound: Number(val.pickRound) || 1,
       turnLog: asArray(val.turnLog),
       updatedAt: val.updatedAt || 0,
       scoreMode: val.scoreMode || null,
-      // secret 只在本機／出題者 UI 顯示
-      _secretTarget: val.secret?.target || null,
+      _secretTarget: null,
     };
   }
 
@@ -539,6 +749,14 @@
       const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
       if (w && pos === '名詞') set.add(normalizeText(w));
     });
+    if (HW.lexicon) {
+      HW.lexicon.forEach((v, w) => {
+        if (!v.pos || v.pos === '名詞') set.add(normalizeText(w));
+      });
+    }
+    if (HW.aliasToCanonical) {
+      HW.aliasToCanonical.forEach((_, a) => set.add(normalizeText(a)));
+    }
     if (HW.puzzle?.aliases) {
       Object.keys(HW.puzzle.aliases).forEach((a) => set.add(normalizeText(a)));
     }
@@ -567,7 +785,10 @@
     const n = normalizeText(word);
     if (!n || !/^[\u4e00-\u9fff]{2,4}$/.test(n)) return false;
     if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
-    return HW.nounSet.has(n);
+    if (HW.nounSet.has(n)) return true;
+    // 詞庫未收錄但係常見漢字複合詞：允許作提示（靠計分判斷遠近）
+    // 避免「洗衣店」等缺口直接被拒
+    return true;
   }
 
   function dealEnvelopes(playerIds, opts = {}) {
@@ -633,9 +854,13 @@
     loadCultureLinks,
     setCultureLinks,
     loadCandidates,
+    loadLexicon,
     rebuildNounSet,
     nounPool,
     isNounWord,
+    canonicalize,
+    isAliasOf,
+    definitionPercent,
     dealEnvelopes,
     pickSecretWord,
     scoreMultiplier,
@@ -649,6 +874,8 @@
     scoreSimilarity,
     lexicalPercent,
     roomRef,
+    vaultRef,
+    ensureFirebaseAuth,
     publicStateFromSnap,
     asArray,
     normalizeEnvelopes,
