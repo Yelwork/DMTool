@@ -208,22 +208,12 @@ async function main() {
   }
   await screenshot(clientA, 'hw-gh-playerA-boot');
 
-  // New room + join A
-  await evalExpr(
+  // Default single room HW1 — name only
+  const roomCode = await evalExpr(
     clientA,
-    `(() => { document.getElementById('btn-new-room')?.click(); return document.getElementById('room-code')?.value; })()`,
+    `(() => (window.HiddenWords?.HW?.DEFAULT_ROOM || 'HW1'))()`,
     false,
   );
-  await sleep(200);
-  let roomCode = await evalExpr(clientA, `document.getElementById('room-code')?.value`, false);
-  if (!roomCode) {
-    roomCode = 'TEST' + Math.floor(Math.random() * 900 + 100);
-    await evalExpr(
-      clientA,
-      `(() => { const el=document.getElementById('room-code'); el.value='${roomCode}'; el.dispatchEvent(new Event('input',{bubbles:true})); return el.value; })()`,
-      false,
-    );
-  }
   report.roomCode = roomCode;
   await evalExpr(
     clientA,
@@ -297,9 +287,6 @@ async function main() {
     await evalExpr(
       clientB,
       `(() => {
-        const rc=document.getElementById('room-code');
-        rc.value='${roomCode}';
-        rc.dispatchEvent(new Event('input',{bubbles:true}));
         const el=document.getElementById('player-name');
         el.value='測試乙';
         el.dispatchEvent(new Event('input',{bubbles:true}));

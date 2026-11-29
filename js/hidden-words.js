@@ -12,7 +12,7 @@
 (function (global) {
   const HW = {
     FB_ROOT: 'hiddenWords',
-    DEFAULT_ROOM: '', // 唔再用固定公共房；由玩家開房／輸入代碼
+    DEFAULT_ROOM: 'HW1', // 全場共用一間預設房；玩家唔使揀房間
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
     MAX_STAGES: 3, // 每出題者最多 3 個提示階段
