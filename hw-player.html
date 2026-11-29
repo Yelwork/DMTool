@@ -643,6 +643,8 @@
         finalClue.classList.add('hidden');
       }
       const hist = state.stageHistory || [];
+      const curStage = Number(state.stage) || 1;
+      const histCoversCurrent = hist.some((e) => Number(e.stage) === curStage);
       const histEl = document.getElementById('stage-history');
       histEl.innerHTML = hist.map((entry) => {
         const hintsHtml = (entry.hints || []).length
@@ -657,13 +659,22 @@
         </div>`;
       }).join('');
       const list = document.getElementById('hint-list');
-      const stageLabel = hist.length
-        ? `<div class="text-[11px] font-black text-slate-400 mb-1">第 ${state.stage} 階段提示</div>`
-        : '';
-      if (!state.hints.length) {
-        list.innerHTML = stageLabel + '<div class="text-sm text-slate-500 py-4 text-center">尚未有提示</div>';
+      // 結算中若已寫入 stageHistory，唔重複畫同一輪提示；否則仍顯示而家 hints
+      if (state.phase === 'resolve' && histCoversCurrent) {
+        list.innerHTML = '';
       } else {
-        list.innerHTML = stageLabel + state.hints.map((h, i) => hintRowHtml(h, i)).join('');
+        const stageLabel = hist.length
+          ? `<div class="text-[11px] font-black text-slate-400 mb-1">第 ${curStage} 階段提示</div>`
+          : (state.phase === 'resolve'
+            ? `<div class="text-[11px] font-black text-slate-400 mb-1">第 ${curStage} 階段提示</div>`
+            : '');
+        if (!state.hints.length) {
+          list.innerHTML = stageLabel + (hist.length
+            ? ''
+            : '<div class="text-sm text-slate-500 py-4 text-center">尚未有提示</div>');
+        } else {
+          list.innerHTML = stageLabel + state.hints.map((h, i) => hintRowHtml(h, i)).join('');
+        }
       }
 
       const hinterBox = document.getElementById('hinter-box');
@@ -705,16 +716,16 @@
           revHtml += `<div class="text-[11px] font-black text-slate-400 mt-1">第 ${entry.stage} 階段答案</div>`;
           revHtml += guessRowsHtml(entry.guesses || []);
         });
-        if (showCurRev || state.phase === 'resolve') {
+        // 若本階段已喺 history，唔重複畫而家 guessMap
+        if ((showCurRev || state.phase === 'resolve') && !histCoversCurrent) {
           if (hist.length) {
-            revHtml += `<div class="text-[11px] font-black text-slate-400 mt-2">第 ${state.stage} 階段答案</div>`;
+            revHtml += `<div class="text-[11px] font-black text-slate-400 mt-2">第 ${curStage} 階段答案</div>`;
           }
           revHtml += guessRowsHtml(curRows);
         }
+        // 仍有下一階段：完全唔顯示隱藏詞；回合完結先揭曉
         if (state.revealWord) {
           revHtml += `<div class="text-xs text-slate-400 mt-2">隱藏詞：${escapeHtml(state.revealWord)}</div>`;
-        } else if (state.phase === 'resolve' || showHistRev) {
-          revHtml += `<div class="text-xs text-slate-500 mt-2">隱藏詞暫不揭曉（下一階段繼續）</div>`;
         }
         document.getElementById('guess-reveal-list').innerHTML = revHtml || '<div class="text-slate-500">無人提交</div>';
       } else {
@@ -1227,12 +1238,17 @@
         console.warn('beginHinterTurn: no hinter', turnIndex, order);
         return;
       }
-      // 同一隱藏詞進入下一階段：先存檔上階段提示＋各人答案；換出題者則清空
+      // 同一隱藏詞進入下一階段：保留已存檔提示；若結算未寫入則補存。換出題者則清空
       let stageHistory = HiddenWords.asArray(snap.stageHistory);
       if (Number(stage) === 1) {
         stageHistory = [];
-      } else if (snap.phase === 'resolve' || snap.guessesRevealed) {
-        stageHistory = stageHistory.concat([snapshotStageForHistory(snap)]);
+      } else {
+        const prevStage = Number(snap.stage) || 1;
+        const last = stageHistory[stageHistory.length - 1];
+        if ((!last || Number(last.stage) !== prevStage)
+          && (snap.phase === 'resolve' || snap.guessesRevealed)) {
+          stageHistory = stageHistory.concat([snapshotStageForHistory(snap)]);
+        }
       }
       // 公開局況唔帶 secret；出題者稍後由 vault 載入
       await ref().update({
@@ -1441,6 +1457,14 @@
           cur.phase = 'resolve';
           cur.resolveAt = Date.now();
           cur.updatedAt = Date.now();
+
+          // 結算即時存檔本階段提示＋各人答案（下一階段仍睇到；唔靠之後先 archive）
+          const hist = HiddenWords.asArray(cur.stageHistory);
+          const last = hist[hist.length - 1];
+          if (!last || Number(last.stage) !== stageNum) {
+            hist.push(snapshotStageForHistory(cur));
+            cur.stageHistory = hist;
+          }
 
           if (!winners.length) {
             // 防守分
