@@ -426,6 +426,28 @@
     return db.ref(`${HW.FB_ROOT}/${String(code || '').toUpperCase()}`);
   }
 
+  /** Firebase RTDB 會把 JS array 存成 {0:…,1:…}；讀返要還原 */
+  function asArray(val) {
+    if (val == null) return [];
+    if (Array.isArray(val)) return val.slice();
+    if (typeof val === 'object') {
+      return Object.keys(val)
+        .filter((k) => /^\d+$/.test(k))
+        .sort((a, b) => Number(a) - Number(b))
+        .map((k) => val[k]);
+    }
+    return [];
+  }
+
+  function normalizeEnvelopes(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach((pid) => {
+      out[pid] = asArray(raw[pid]).map(String);
+    });
+    return out;
+  }
+
   function publicStateFromSnap(val) {
     if (!val) return null;
     const hints = val.hints
@@ -444,14 +466,20 @@
       });
       players.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
     }
-    const turnOrder = Array.isArray(val.turnOrder) ? val.turnOrder.slice() : [];
+    const turnOrder = asArray(val.turnOrder).map(String);
     const turnIndex = Number(val.turnIndex) || 0;
     const guessMap = {};
     if (val.guessMap) {
       Object.keys(val.guessMap).forEach((id) => {
-        guessMap[id] = { id, ...val.guessMap[id] };
+        const g = val.guessMap[id] || {};
+        guessMap[id] = {
+          id,
+          ...g,
+          texts: asArray(g.texts).map(String),
+        };
       });
     }
+    const winners = asArray(val.winners);
     return {
       code: val.code || '',
       phase: val.phase || 'lobby',
@@ -479,13 +507,13 @@
       bestHintText: val.bestHintText || null,
       finalClue: val.finalClue || null,
       revealWord: val.revealWord || null,
-      winners: val.winners || [],
+      winners,
       scores: val.scores || {},
       pieces: val.pieces || {},
-      envelopes: val.envelopes || {},
+      envelopes: normalizeEnvelopes(val.envelopes),
       picks: val.picks || {},
       pickRound: Number(val.pickRound) || 1,
-      turnLog: val.turnLog || [],
+      turnLog: asArray(val.turnLog),
       updatedAt: val.updatedAt || 0,
       scoreMode: val.scoreMode || null,
       // secret 只在本機／出題者 UI 顯示
@@ -620,5 +648,7 @@
     lexicalPercent,
     roomRef,
     publicStateFromSnap,
+    asArray,
+    normalizeEnvelopes,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
