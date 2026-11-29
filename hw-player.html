@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw47"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw48"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -371,8 +371,7 @@
           HiddenWords.loadCultureLinks('./data/hidden-words/culture_links.json?v=20261129-hw40')
             .then(() => HiddenWords.loadBrandLinks('./data/hidden-words/brand_links.json?v=20261129-hw40'))
             .catch(() => null),
-          HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw46').catch(() => null),
-          HiddenWords.loadBlockedHints('./data/hidden-words/blocked_hints.json?v=20261129-hw47').catch(() => null),
+          HiddenWords.loadTitleAuthors('./data/hidden-words/title_authors.json?v=20261129-hw48').catch(() => null),
           HiddenWords.loadHybridIndex('./data/hidden-words/hybrid_index.json').catch((e) => {
             console.warn('hybrid_index', e);
             return null;
@@ -1741,10 +1740,6 @@
       if (HiddenWords.isShortForm && HiddenWords.isShortForm(text)) {
         const full = HiddenWords.expandShortForm(text);
         alert(`請用書面全稱「${full}」，唔好用短稱「${text}」`);
-        return;
-      }
-      if (HiddenWords.isBlockedHintWord && HiddenWords.isBlockedHintWord(text)) {
-        alert('「' + text + '」太泛，唔可以當提示（例如麵包／食物／嘢）。請用更具體嘅詞。');
         return;
       }
       const hintOk = HiddenWords.isHintWord
