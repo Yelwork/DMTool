@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "hidden-words"
 
-ALLOWED_POS = {"名詞", "動詞", "形容詞", "副詞"}
+# 隱藏詞／提示詞／遊戲詞庫：只用名詞
+ALLOWED_POS = {"名詞"}
 EXCLUDED_LABELS = {"文言", "古語", "粗俗", "忌諱", "專有名詞", "人名"}
 GENERIC_ALIASES = {"東西", "地方", "時候", "事情", "意思"}
 CJK = re.compile(r"^[\u4e00-\u9fff]{2,4}$")
@@ -33,12 +34,10 @@ SYNONYM_PATTERN = re.compile(
 # clean_def 去 # 後：「同埋單」
 SAME_AS = re.compile(r"(?:^|；)同([\u4e00-\u9fff]{2,4})")
 
-# 港式主詞優先：書面／大陸詞降為 alias
+# 港式主詞優先：書面／大陸詞降為 alias（均為名詞）
 PREFER_CANONICAL = {
     "冰箱": "雪櫃",
     "空調": "冷氣",
-    "結賬": "埋單",
-    "結帳": "埋單",
 }
 
 
@@ -101,7 +100,7 @@ def parse_entries(path: Path) -> list[dict]:
 
 
 def is_target(word: str, pos: str) -> bool:
-    return 2 <= len(word) <= 3 and pos in {"名詞", "動詞"}
+    return 2 <= len(word) <= 3 and pos == "名詞"
 
 
 def load_seed(path: Path) -> list[dict]:

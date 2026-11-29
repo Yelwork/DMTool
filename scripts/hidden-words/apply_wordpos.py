@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "hidden-words"
-ALLOWED_POS = ("名詞", "動詞", "形容詞", "副詞")
+ALLOWED_POS = ("名詞",)
 CJK = re.compile(r"^[\u4e00-\u9fff]{2,4}$")
 
 

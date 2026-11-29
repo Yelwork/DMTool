@@ -13,7 +13,8 @@
     `python3 scripts/hidden-words/generate_rankings.py --target 茶餐廳 --lexical-only`
 
 ## 產出
-- `seed_words.csv` / `db_words.csv`：清洗後核心詞（名／動／形／副 + 釋義）
+- `seed_words.csv` / `db_words.csv`：清洗後核心詞（**只用名詞** + 釋義）
 - `seed_aliases.csv` / `db_word_aliases.csv`：同義／書面語映射（如 冰箱→雪櫃）
+- 隱藏詞／提示詞候選亦限名詞
 
 請標註來源：words.hk（Non-Commercial Open Data）。

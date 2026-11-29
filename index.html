@@ -4423,29 +4423,36 @@ const db = window.db;
 
   function hwFilteredPool() {
     const fallback = [
-      { word: '茶餐廳', register: 'written' },
-      { word: '雪櫃', register: 'written' },
-      { word: '的士', register: 'written' },
-      { word: '八達通', register: 'written' },
-      { word: '港鐵', register: 'written' },
-      { word: '點心', register: 'written' },
-      { word: '冷氣', register: 'written' },
-      { word: '電腦', register: 'written' },
-      { word: '醫院', register: 'written' },
-      { word: '埋單', register: 'colloquial' },
-      { word: '打機', register: 'colloquial' },
+      { word: '茶餐廳', register: 'written', pos: '名詞' },
+      { word: '雪櫃', register: 'written', pos: '名詞' },
+      { word: '的士', register: 'written', pos: '名詞' },
+      { word: '八達通', register: 'written', pos: '名詞' },
+      { word: '港鐵', register: 'written', pos: '名詞' },
+      { word: '點心', register: 'written', pos: '名詞' },
+      { word: '冷氣', register: 'written', pos: '名詞' },
+      { word: '電腦', register: 'written', pos: '名詞' },
+      { word: '醫院', register: 'written', pos: '名詞' },
+      { word: '伙記', register: 'written', pos: '名詞' },
+      { word: '菠蘿油', register: 'written', pos: '名詞' },
     ];
     const pool = hwCandidatePool.length ? hwCandidatePool : fallback;
-    if (!hwWrittenOnly()) return pool.slice();
-    const written = pool.filter((c) => (c.register || 'written') === 'written');
-    return written.length ? written : pool.filter((c) => c.word);
+    // 隱藏詞／提示詞：只用名詞
+    const nouns = pool.filter((c) => {
+      const pos = typeof c === 'string' ? '名詞' : (c.pos || '名詞');
+      return pos === '名詞';
+    });
+    const base = nouns.length ? nouns : pool.filter((c) => c.word || typeof c === 'string');
+    if (!hwWrittenOnly()) return base.slice();
+    const written = base.filter((c) => (c.register || 'written') === 'written');
+    return written.length ? written : base;
   }
 
   function hwIsAllowedTarget(word) {
     const w = String(word || '').trim();
     if (!w) return false;
-    if (!hwWrittenOnly()) return true;
     const hit = hwCandidatePool.find((c) => c.word === w);
+    if (hit && hit.pos && hit.pos !== '名詞') return false;
+    if (!hwWrittenOnly()) return true;
     if (hit) return (hit.register || 'written') === 'written';
     // 唔喺候選表：書面語模式下仍允許人手輸入，但會提示
     return true;
@@ -4689,9 +4696,13 @@ const db = window.db;
     localStorage.setItem('hw_dm_room', code);
 
     let target = getTarget();
-    if (hwWrittenOnly() && target) {
+    if (target) {
       const hit = hwCandidatePool.find((c) => c.word === target);
-      if (hit && hit.register === 'colloquial') {
+      if (hit && hit.pos && hit.pos !== '名詞') {
+        if (!opts.quiet) alert(`「${target}」唔係名詞。隱藏詞只可以用名詞。`);
+        throw new Error('non-noun target blocked');
+      }
+      if (hwWrittenOnly() && hit && hit.register === 'colloquial') {
         if (!opts.quiet) alert(`「${target}」偏口語。請換書面詞，或取消「只用香港書面語」。`);
         throw new Error('colloquial target blocked');
       }
