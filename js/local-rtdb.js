@@ -224,11 +224,15 @@
     const authApi = {
       currentUser: { uid },
       signInAnonymously() {
-        this.currentUser = { uid };
-        return Promise.resolve({ user: { uid } });
+        if (!this.currentUser) this.currentUser = { uid };
+        return Promise.resolve({ user: this.currentUser });
+      },
+      signOut() {
+        this.currentUser = null;
+        return Promise.resolve();
       },
       onAuthStateChanged(cb) {
-        cb({ uid });
+        cb(this.currentUser);
         return () => {};
       },
     };
