@@ -1325,6 +1325,25 @@
     return !!(n && set.has(n));
   }
 
+  async function loadBlockedHints(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('blocked_hints ' + res.status);
+    const data = await res.json();
+    const set = new Set();
+    (data.words || []).forEach((w) => {
+      const n = stripHintMarks(w);
+      if (n) set.add(n);
+    });
+    HW.blockedHintSet = set;
+    return set;
+  }
+
+  function isBlockedHintWord(word) {
+    const n = stripHintMarks(word);
+    if (!n || !HW.blockedHintSet || !HW.blockedHintSet.size) return false;
+    return HW.blockedHintSet.has(n);
+  }
+
   async function loadTitleAuthors(url) {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('title_authors ' + res.status);
@@ -1405,6 +1424,7 @@
   function isHintWord(word, opts = {}) {
     const n = stripHintMarks(word);
     if (!hintShapeOk(n)) return false;
+    if (isBlockedHintWord(n)) return false;
     // 預設仍擋已標口語嘅信封詞（屋企／叮叮車）；可用 allowColloquial 放寬
     if (opts.allowColloquial !== true && isColloquialWord(n)) return false;
     // 詞表未載入時寬鬆；載入後必須係已知真實詞
@@ -1514,6 +1534,8 @@
     isCharAnagram,
     loadHintVocab,
     loadTitleAuthors,
+    loadBlockedHints,
+    isBlockedHintWord,
     stripHintMarks,
     isColloquialWord,
     wordRegister,
