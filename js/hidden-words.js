@@ -543,10 +543,8 @@
       }
     }
 
-    // 4) Embedding（已載入模型或明確要求時）
-    const wantEmbed =
-      opts.preferEmbed === true ||
-      (opts.preferEmbed !== false && HW.embedder && opts.allowEmbed !== false);
+    // 4) Embedding（預設長開；opts.preferEmbed === false 先可關）
+    const wantEmbed = opts.preferEmbed !== false && opts.allowEmbed !== false;
     if (wantEmbed) {
       try {
         const emb = await scoreViaEmbed(hint, canonicalize(target) || target, opts.onProgress);

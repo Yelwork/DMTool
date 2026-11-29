@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw13"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw14"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -249,11 +249,21 @@
         ]);
         assetsReady = true;
         const nLex = HiddenWords.HW.lexicon?.size || 0;
-        st.textContent = `詞庫就緒（${nLex} 詞 · 釋義計分）`;
-        st.className = 'text-xs text-emerald-400';
+        st.textContent = `詞庫就緒（${nLex} 詞）· 載入語意模型中…`;
+        st.className = 'text-xs text-amber-300';
         if (joined) render();
-        // 背景預熱 embedding（失敗無妨）
-        HiddenWords.ensureEmbedder(() => {}).catch(() => {});
+        // 長開 embedding：開頁即載入，計分時一律使用
+        HiddenWords.ensureEmbedder((m) => {
+          st.textContent = `語意模型：${m}`;
+          st.className = 'text-xs text-amber-300';
+        }).then(() => {
+          st.textContent = `詞庫就緒（${nLex} 詞）· Embedding 已開`;
+          st.className = 'text-xs text-emerald-400';
+          if (joined) render();
+        }).catch((err) => {
+          st.textContent = `詞庫就緒 · Embedding 載入失敗（改用釋義）：${err.message || err}`;
+          st.className = 'text-xs text-rose-400';
+        });
       } catch (e) {
         st.textContent = '詞庫失敗：' + e.message;
         st.className = 'text-xs text-rose-400';
@@ -954,10 +964,16 @@
         const preferRankings = !!(HW.puzzle?.target_word &&
           HiddenWords.normalizeText(HW.puzzle.target_word) ===
             HiddenWords.normalizeText(HiddenWords.canonicalize(secret)));
+        // 長開 embedding：每次計分都走語意模型（未載入會先等 ensureEmbedder）
+        document.getElementById('hint-status').textContent = '語意計分中…';
+        if (!HW.embedder) {
+          await HiddenWords.ensureEmbedder((m) => {
+            document.getElementById('hint-status').textContent = m;
+          });
+        }
         const scored = await HiddenWords.scoreSimilarity(text, secret, {
           preferRankings,
-          // 有預熱模型就用；未載入則靠釋義／culture，唔阻遊戲
-          preferEmbed: !!HW.embedder,
+          preferEmbed: true,
           onProgress: (m) => { document.getElementById('hint-status').textContent = m; },
         });
         const percent = Math.round(scored.percent || 0);
