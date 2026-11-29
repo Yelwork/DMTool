@@ -63,13 +63,16 @@
     return dot / (Math.sqrt(na) * Math.sqrt(nb));
   }
 
+  /** Embedding cosine → 遊戲百分比（中段語意相關要夠高，唔好廿幾分） */
   function calibratePercent(cos) {
     const c = Math.max(0, Math.min(1, Number(cos) || 0));
-    if (c >= 0.92) return 100;
-    if (c >= 0.78) return Math.round(95 + ((c - 0.78) / 0.14) * 4);
-    if (c >= 0.55) return Math.round(55 + ((c - 0.55) / 0.23) * 39);
-    const x = Math.max(0, Math.min(1, (c - 0.12) / 0.43));
-    return Math.round(55 * Math.pow(x, 0.85));
+    if (c >= 0.88) return 100;
+    if (c >= 0.72) return Math.round(92 + ((c - 0.72) / 0.16) * 8);
+    if (c >= 0.52) return Math.round(70 + ((c - 0.52) / 0.2) * 22);
+    if (c >= 0.35) return Math.round(45 + ((c - 0.35) / 0.17) * 25);
+    if (c >= 0.2) return Math.round(20 + ((c - 0.2) / 0.15) * 25);
+    const x = Math.max(0, Math.min(1, c / 0.2));
+    return Math.round(20 * Math.pow(x, 0.9));
   }
 
   function bigrams(s) {
@@ -161,21 +164,49 @@
     return inter / Math.sqrt(a.size * b.size);
   }
 
-  /** 釋義＋詞面特徵相似度 → 百分比（隨機謎底時主路徑） */
+  function defContainsWord(definition, word) {
+    const d = normalizeText(definition);
+    const w = normalizeText(word);
+    if (!d || !w || w.length < 2) return false;
+    return d.includes(w);
+  }
+
+  function mapDefCosine(c) {
+    if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
+    if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
+    if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
+    if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
+    return Math.round(Math.max(0, c * 200));
+  }
+
+  /**
+   * 釋義＋詞面特徵 → 百分比（隨機謎底主路徑）
+   * 重要：對方釋義若直接寫出提示詞（如「軌道」釋義有「火車」），要高分；
+   * 唔好只用「詞+長釋義」雙向 bag，否則長釋義會稀釋到只得十幾廿分。
+   */
   function definitionPercent(hint, target) {
     const lex = HW.lexicon;
     const ha = canonicalize(hint);
     const hb = canonicalize(target);
     const da = (lex && lex.get(ha)?.definition) || "";
     const db = (lex && lex.get(hb)?.definition) || "";
+
+    let best = 0;
+    // A) 謎底釋義直接寫出提示詞 → 強相關（「軌道」釋義有「火車／路軌」）
+    //    反向（提示詞釋義提到謎底）只輕推，避免「行星」釋義講天文軌道誤抬到 90+
+    if (defContainsWord(db, ha)) best = Math.max(best, 93);
+    if (defContainsWord(da, hb)) best = Math.max(best, 58);
+
+    // B) 詞面 vs 對方釋義（唔塞自己長釋義，避免稀釋）
+    const hintVsTargetDef = db ? setCosine(featureGrams(ha), featureGrams(db)) : 0;
+    const targetVsHintDef = da ? setCosine(featureGrams(hb), featureGrams(da)) : 0;
+    best = Math.max(best, mapDefCosine(Math.max(hintVsTargetDef, targetVsHintDef)));
+
+    // C) 保留舊：雙向 詞+釋義（互補）
     const ga = featureGrams(ha + da);
     const gb = featureGrams(hb + db);
-    const c = setCosine(ga, gb);
-    if (c >= 0.42) return Math.min(100, Math.round(95 + ((c - 0.42) / 0.58) * 5));
-    if (c >= 0.28) return Math.round(80 + ((c - 0.28) / 0.14) * 15);
-    if (c >= 0.18) return Math.round(55 + ((c - 0.18) / 0.1) * 25);
-    if (c >= 0.1) return Math.round(30 + ((c - 0.1) / 0.08) * 25);
-    return Math.round(Math.max(0, c * 200));
+    best = Math.max(best, mapDefCosine(setCosine(ga, gb)));
+    return best;
   }
 
   function canonicalize(word) {

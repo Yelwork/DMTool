@@ -838,6 +838,114 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "同義"
+    },
+    {
+      "from": "軌道",
+      "to": "鐵路",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔鐵路"
+    },
+    {
+      "from": "軌道",
+      "to": "路軌",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔路軌"
+    },
+    {
+      "from": "軌道",
+      "to": "火車",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車"
+    },
+    {
+      "from": "軌道",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔地鐵"
+    },
+    {
+      "from": "軌道",
+      "to": "列車",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔列車"
+    },
+    {
+      "from": "軌道",
+      "to": "電車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔電車"
+    },
+    {
+      "from": "軌道",
+      "to": "港鐵",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔港鐵"
+    },
+    {
+      "from": "軌道",
+      "to": "高鐵",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔高鐵"
+    },
+    {
+      "from": "軌道",
+      "to": "火車站",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車站"
+    },
+    {
+      "from": "鐵路",
+      "to": "路軌",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔路軌"
+    },
+    {
+      "from": "鐵路",
+      "to": "火車",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔火車"
+    },
+    {
+      "from": "鐵路",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔地鐵"
     }
   ],
   "by_pair": {
@@ -2514,6 +2622,222 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "同義"
+    },
+    "軌道\t鐵路": {
+      "from": "軌道",
+      "to": "鐵路",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔鐵路"
+    },
+    "鐵路\t軌道": {
+      "from": "鐵路",
+      "to": "軌道",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔鐵路"
+    },
+    "軌道\t路軌": {
+      "from": "軌道",
+      "to": "路軌",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔路軌"
+    },
+    "路軌\t軌道": {
+      "from": "路軌",
+      "to": "軌道",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔路軌"
+    },
+    "軌道\t火車": {
+      "from": "軌道",
+      "to": "火車",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車"
+    },
+    "火車\t軌道": {
+      "from": "火車",
+      "to": "軌道",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車"
+    },
+    "軌道\t地鐵": {
+      "from": "軌道",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔地鐵"
+    },
+    "地鐵\t軌道": {
+      "from": "地鐵",
+      "to": "軌道",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔地鐵"
+    },
+    "軌道\t列車": {
+      "from": "軌道",
+      "to": "列車",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔列車"
+    },
+    "列車\t軌道": {
+      "from": "列車",
+      "to": "軌道",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔列車"
+    },
+    "軌道\t電車": {
+      "from": "軌道",
+      "to": "電車",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔電車"
+    },
+    "電車\t軌道": {
+      "from": "電車",
+      "to": "軌道",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔電車"
+    },
+    "軌道\t港鐵": {
+      "from": "軌道",
+      "to": "港鐵",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔港鐵"
+    },
+    "港鐵\t軌道": {
+      "from": "港鐵",
+      "to": "軌道",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔港鐵"
+    },
+    "軌道\t高鐵": {
+      "from": "軌道",
+      "to": "高鐵",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔高鐵"
+    },
+    "高鐵\t軌道": {
+      "from": "高鐵",
+      "to": "軌道",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔高鐵"
+    },
+    "軌道\t火車站": {
+      "from": "軌道",
+      "to": "火車站",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車站"
+    },
+    "火車站\t軌道": {
+      "from": "火車站",
+      "to": "軌道",
+      "score": 0.92,
+      "percent": 92.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：軌道↔火車站"
+    },
+    "鐵路\t路軌": {
+      "from": "鐵路",
+      "to": "路軌",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔路軌"
+    },
+    "路軌\t鐵路": {
+      "from": "路軌",
+      "to": "鐵路",
+      "score": 0.97,
+      "percent": 97.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔路軌"
+    },
+    "鐵路\t火車": {
+      "from": "鐵路",
+      "to": "火車",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔火車"
+    },
+    "火車\t鐵路": {
+      "from": "火車",
+      "to": "鐵路",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔火車"
+    },
+    "鐵路\t地鐵": {
+      "from": "鐵路",
+      "to": "地鐵",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔地鐵"
+    },
+    "地鐵\t鐵路": {
+      "from": "地鐵",
+      "to": "鐵路",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "主題強關聯：鐵路↔地鐵"
     }
   }
 }
