@@ -946,6 +946,96 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "主題強關聯：鐵路↔地鐵"
+    },
+    {
+      "from": "無間道",
+      "to": "天台",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔天台"
+    },
+    {
+      "from": "無間道",
+      "to": "臥底",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔臥底"
+    },
+    {
+      "from": "菠蘿油",
+      "to": "邪惡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "茶餐廳暗號：菠蘿油邪惡"
+    },
+    {
+      "from": "八達通",
+      "to": "嘟",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活擬聲：八達通↔嘟"
+    },
+    {
+      "from": "炒魷魚",
+      "to": "老細",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔老細"
+    },
+    {
+      "from": "炒魷魚",
+      "to": "執包袱",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔執包袱"
+    },
+    {
+      "from": "雪櫃",
+      "to": "冰箱",
+      "score": 0.98,
+      "percent": 98.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "口語／書面：雪櫃↔冰箱"
+    },
+    {
+      "from": "雪櫃",
+      "to": "凍飲",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔凍飲"
+    },
+    {
+      "from": "雪櫃",
+      "to": "可樂",
+      "score": 0.88,
+      "percent": 88.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔可樂"
+    },
+    {
+      "from": "冷氣",
+      "to": "空調",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "口語／書面：冷氣↔空調"
     }
   ],
   "by_pair": {
@@ -1422,36 +1512,36 @@
       "to": "冰箱",
       "score": 0.98,
       "percent": 98.0,
-      "tag": "cantonese_slang",
+      "tag": "hk_cluster",
       "bidirectional": true,
-      "note": "港式（亦在 aliases；雙保險）"
+      "note": "口語／書面：雪櫃↔冰箱"
     },
     "冰箱\t雪櫃": {
       "from": "冰箱",
       "to": "雪櫃",
       "score": 0.98,
       "percent": 98.0,
-      "tag": "cantonese_slang",
+      "tag": "hk_cluster",
       "bidirectional": true,
-      "note": "港式（亦在 aliases；雙保險）"
+      "note": "口語／書面：雪櫃↔冰箱"
     },
     "冷氣\t空調": {
       "from": "冷氣",
       "to": "空調",
-      "score": 0.94,
-      "percent": 94.0,
-      "tag": "cantonese_slang",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
       "bidirectional": true,
-      "note": "港式"
+      "note": "口語／書面：冷氣↔空調"
     },
     "空調\t冷氣": {
       "from": "空調",
       "to": "冷氣",
-      "score": 0.94,
-      "percent": 94.0,
-      "tag": "cantonese_slang",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
       "bidirectional": true,
-      "note": "港式"
+      "note": "口語／書面：冷氣↔空調"
     },
     "士多啤梨\t草莓": {
       "from": "士多啤梨",
@@ -2838,6 +2928,150 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "主題強關聯：鐵路↔地鐵"
+    },
+    "無間道\t天台": {
+      "from": "無間道",
+      "to": "天台",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔天台"
+    },
+    "天台\t無間道": {
+      "from": "天台",
+      "to": "無間道",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔天台"
+    },
+    "無間道\t臥底": {
+      "from": "無間道",
+      "to": "臥底",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔臥底"
+    },
+    "臥底\t無間道": {
+      "from": "臥底",
+      "to": "無間道",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_film",
+      "bidirectional": true,
+      "note": "港產片：無間道↔臥底"
+    },
+    "菠蘿油\t邪惡": {
+      "from": "菠蘿油",
+      "to": "邪惡",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "茶餐廳暗號：菠蘿油邪惡"
+    },
+    "邪惡\t菠蘿油": {
+      "from": "邪惡",
+      "to": "菠蘿油",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "茶餐廳暗號：菠蘿油邪惡"
+    },
+    "八達通\t嘟": {
+      "from": "八達通",
+      "to": "嘟",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活擬聲：八達通↔嘟"
+    },
+    "嘟\t八達通": {
+      "from": "嘟",
+      "to": "八達通",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活擬聲：八達通↔嘟"
+    },
+    "炒魷魚\t老細": {
+      "from": "炒魷魚",
+      "to": "老細",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔老細"
+    },
+    "老細\t炒魷魚": {
+      "from": "老細",
+      "to": "炒魷魚",
+      "score": 0.93,
+      "percent": 93.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔老細"
+    },
+    "炒魷魚\t執包袱": {
+      "from": "炒魷魚",
+      "to": "執包袱",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔執包袱"
+    },
+    "執包袱\t炒魷魚": {
+      "from": "執包袱",
+      "to": "炒魷魚",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_idiom",
+      "bidirectional": true,
+      "note": "俗語：炒魷魚↔執包袱"
+    },
+    "雪櫃\t凍飲": {
+      "from": "雪櫃",
+      "to": "凍飲",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔凍飲"
+    },
+    "凍飲\t雪櫃": {
+      "from": "凍飲",
+      "to": "雪櫃",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔凍飲"
+    },
+    "雪櫃\t可樂": {
+      "from": "雪櫃",
+      "to": "可樂",
+      "score": 0.88,
+      "percent": 88.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔可樂"
+    },
+    "可樂\t雪櫃": {
+      "from": "可樂",
+      "to": "雪櫃",
+      "score": 0.88,
+      "percent": 88.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "生活聯想：雪櫃↔可樂"
     }
   }
 }
