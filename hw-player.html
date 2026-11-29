@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw38"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw39"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -176,6 +176,29 @@
         <div id="answer-reveal-note" class="text-xs text-slate-400"></div>
       </div>
 
+      <!-- 亮牌／揭曉後：全員撳 OK 或等 1 分鐘先繼續 -->
+      <div id="resolve-ack-box" class="hidden card rounded-2xl p-4 space-y-2 text-center">
+        <div class="text-sm font-black text-slate-200">結果已顯示</div>
+        <div id="resolve-ack-note" class="text-xs text-slate-400"></div>
+        <button type="button" id="btn-resolve-ack" onclick="ackResolve()"
+          class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black">OK · 繼續</button>
+      </div>
+
+      <!-- 聊天室 -->
+      <div id="chat-box" class="card rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-black">聊天室</h2>
+          <span class="text-[10px] text-slate-500">房間內可見</span>
+        </div>
+        <div id="chat-list" class="max-h-36 overflow-y-auto space-y-1.5 text-sm"></div>
+        <div class="flex gap-2">
+          <input id="chat-input" type="text" lang="zh-HK" inputmode="text" autocomplete="off" maxlength="80"
+            placeholder="說句嘢…"
+            class="hw-input flex-1 min-h-[40px] rounded-xl bg-slate-900 border border-slate-600 px-3 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+          <button type="button" id="btn-chat" onclick="sendChat()" class="min-h-[40px] px-3 rounded-xl border border-amber-400/60 text-amber-200 text-sm font-black">送出</button>
+        </div>
+      </div>
+
       <div id="ended-box" class="hidden card rounded-2xl p-4 space-y-2">
         <div class="text-lg font-black text-emerald-300">本局結束</div>
         <div id="final-scores" class="space-y-1"></div>
@@ -224,7 +247,8 @@
       window.HiddenWords = {
         HW: {
           DEFAULT_ROOM: 'HW1', TARGET_PERCENT: 95, MAX_HINTS: 10, MAX_STAGES: 3,
-          BIG_ROUNDS: 2, HINT_SECONDS: 900, GUESS_SECONDS: 300, START_PIECES: 3, MIN_PLAYERS: 2,
+          BIG_ROUNDS: 2, HINT_SECONDS: 120, HINT_EXTEND_SECONDS: 120, GUESS_SECONDS: 300,
+          RESOLVE_ACK_MS: 60000, START_PIECES: 3, MIN_PLAYERS: 2,
         },
         roomRef: (db, code) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/public'),
         vaultRef: (db, code, uid) => db.ref('hiddenWords/' + String(code || '').toUpperCase() + '/vault/' + uid),
@@ -244,7 +268,9 @@
     const RESOLVE_REVEAL_MISS_MS = 10000; // 三階段都估唔中：答案顯示 10 秒
     const BIG_ROUNDS = HW.BIG_ROUNDS;
     const HINT_SECS = HW.HINT_SECONDS;
+    const HINT_EXTEND_SECS = HW.HINT_EXTEND_SECONDS || HINT_SECS;
     const GUESS_SECS = HW.GUESS_SECONDS;
+    const RESOLVE_ACK_MS = HW.RESOLVE_ACK_MS || 60000;
     const START_PIECES = HW.START_PIECES;
     const MIN_PLAYERS = HW.MIN_PLAYERS;
     const NAME_MAX = 16;
@@ -425,6 +451,14 @@
       return localSecret || myVault?.secret || '';
     }
 
+    /** 顯示名：自己永遠用本機暱稱，避免斷線後只剩 lastSeen 變成「?」 */
+    function displayName(p) {
+      if (!p) return '?';
+      if (p.id === playerId && playerName) return playerName;
+      const n = (p.name || '').trim();
+      return n || '?';
+    }
+
     /** 本機備份：Firebase 斷線／重新整理唔好令隱藏詞變「—」 */
     function secretBackupKey() {
       return `hw_vault_${String(roomCode || '').toUpperCase()}_${playerId || ''}`;
@@ -527,7 +561,7 @@
           <div class="w-7 shrink-0 text-center text-sm font-black tabular-nums ${me ? 'text-amber-300' : 'text-slate-500'}">#${rank}</div>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-black text-sm truncate ${me ? 'text-amber-100' : 'text-slate-200'}">${escapeHtml(p.name || '?')}</span>
+              <span class="font-black text-sm truncate ${me ? 'text-amber-100' : 'text-slate-200'}">${escapeHtml(displayName(p))}</span>
               ${badges.join('')}
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-0.5">${orderLabel}</div>
@@ -630,7 +664,7 @@
       const map = pmap();
       const hinter = map[state.hinterId];
       const order = (state.turnOrder || []).map((id, i) => {
-        const n = map[id]?.name || '?';
+        const n = displayName(map[id] || { id });
         return (i === state.turnIndex ? '▶ ' : '') + n;
       }).join(' → ');
 
@@ -714,7 +748,7 @@
         const shown = localSecret || myVault?.secret || '';
         document.getElementById('secret-word').textContent = shown || '—';
         document.getElementById('secret-stage').textContent = shown
-          ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · ${HINT_SECS / 60} 分鐘`
+          ? `第 ${state.bigRound} 回合 · 第 ${state.stage} 階段 · 最多 ${MAX_HINTS} 個提示 · 時限 ${HINT_SECS / 60} 分鐘（每提示 +${HINT_EXTEND_SECS / 60} 分）`
           : '隱藏詞載入中…若一直係 —，請撳下方重試';
         let retry = document.getElementById('secret-retry');
         if (!shown) {
@@ -784,7 +818,7 @@
       document.getElementById('btn-hint').disabled = !canHint || scoringBusy;
       document.getElementById('hint-input').disabled = !canHint || scoringBusy;
       document.getElementById('hint-status').textContent = canHint
-        ? `最多 ${MAX_HINTS} 個提示（1–4 字；名詞／動詞／形容詞均可，例如「炒」「脆」「邪惡」）。≥${TARGET}% 即停並開猜；滿 ${MAX_HINTS} 個仍未達標 → 出題者 −1 分，並用最高分線索開猜。`
+        ? `時限 ${HINT_SECS / 60} 分鐘（每送出一個提示 +${HINT_EXTEND_SECS / 60} 分鐘）。最多 ${MAX_HINTS} 個（名／動／形均可）。≥${TARGET}% 即停並開猜；逾時或滿 ${MAX_HINTS} 仍未達標 → 出題者 −1 分。`
         : '';
 
       // guess UI — not for hinter
@@ -846,20 +880,37 @@
       if (showAnswer) {
         document.getElementById('answer-reveal-word').textContent = state.revealWord;
         const allMiss = !(state.winners || []).length;
-        const at = Number(raw?.resolveAt) || 0;
-        const linger = allMiss ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS;
-        const left = at ? Math.max(0, Math.ceil((linger - (Date.now() - at)) / 1000)) : Math.ceil(linger / 1000);
         document.getElementById('answer-reveal-note').textContent = allMiss
-          ? `三階段都估唔中 · 顯示約 ${left} 秒`
-          : `有人估中 · ${left} 秒後繼續`;
+          ? '三階段都估唔中'
+          : '有人估中';
       }
+
+      // 結算確認：全員 OK 或 1 分鐘
+      const ackBox = document.getElementById('resolve-ack-box');
+      const inResolve = state.phase === 'resolve';
+      ackBox.classList.toggle('hidden', !inResolve);
+      if (inResolve) {
+        const acks = raw?.resolveAck || {};
+        const ids = Object.keys(raw?.players || {});
+        const done = ids.filter((id) => acks[id]).length;
+        const at = Number(raw?.resolveAt) || 0;
+        const left = at ? Math.max(0, Math.ceil((RESOLVE_ACK_MS - (Date.now() - at)) / 1000)) : Math.ceil(RESOLVE_ACK_MS / 1000);
+        const iAcked = !!acks[playerId];
+        document.getElementById('resolve-ack-note').textContent =
+          `確認 ${done}/${ids.length} · ${left} 秒後自動繼續`;
+        const btnAck = document.getElementById('btn-resolve-ack');
+        btnAck.disabled = iAcked;
+        btnAck.textContent = iAcked ? '已確認 · 等候其他人' : 'OK · 繼續';
+      }
+
+      renderChat();
 
       const ended = document.getElementById('ended-box');
       ended.classList.toggle('hidden', state.phase !== 'ended');
       if (state.phase === 'ended') {
         const ranked = (state.players || []).slice().sort((a, b) => scoreOf(b.id) - scoreOf(a.id));
         document.getElementById('final-scores').innerHTML = ranked.map((p, i) =>
-          `<div class="flex justify-between font-bold"><span>${i + 1}. ${escapeHtml(p.name)}</span><span>${scoreOf(p.id)} 分 · ${piecesOf(p.id)} 皮斯</span></div>`
+          `<div class="flex justify-between font-bold"><span>${i + 1}. ${escapeHtml(displayName(p))}</span><span>${scoreOf(p.id)} 分 · ${piecesOf(p.id)} 皮斯</span></div>`
         ).join('');
         document.getElementById('btn-again').classList.toggle('hidden', !isHost());
       }
@@ -881,20 +932,73 @@
         el.className = 'text-right tabular-nums text-2xl font-black ' + (left <= 30 ? 'text-rose-400' : 'text-amber-300');
       }
 
-      // 揭曉答案倒數（三階段估唔中 10 秒）
-      const note = document.getElementById('answer-reveal-note');
-      const box = document.getElementById('answer-reveal-box');
-      if (note && box && state?.phase === 'resolve' && state.revealWord && !box.classList.contains('hidden')) {
-        const allMiss = !(state.winners || []).length;
-        const at = Number(raw?.resolveAt) || 0;
-        const linger = Number(raw?.resolveLingerMs)
-          || (allMiss ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS);
-        const left = at ? Math.max(0, Math.ceil((linger - (Date.now() - at)) / 1000)) : Math.ceil(linger / 1000);
-        note.textContent = allMiss
-          ? `三階段都估唔中 · 顯示約 ${left} 秒`
-          : `有人估中 · ${left} 秒後繼續`;
+      // 結算確認倒數
+      if (state?.phase === 'resolve') {
+        const note = document.getElementById('resolve-ack-note');
+        if (note) {
+          const acks = raw?.resolveAck || {};
+          const ids = Object.keys(raw?.players || {});
+          const done = ids.filter((id) => acks[id]).length;
+          const at = Number(raw?.resolveAt) || 0;
+          const left = at ? Math.max(0, Math.ceil((RESOLVE_ACK_MS - (Date.now() - at)) / 1000)) : Math.ceil(RESOLVE_ACK_MS / 1000);
+          note.textContent = `確認 ${done}/${ids.length} · ${left} 秒後自動繼續`;
+        }
       }
     }
+
+    function renderChat() {
+      const list = document.getElementById('chat-list');
+      if (!list) return;
+      const chat = raw?.chat || {};
+      const rows = Object.keys(chat)
+        .map((id) => ({ id, ...(chat[id] || {}) }))
+        .sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0))
+        .slice(-40);
+      if (!rows.length) {
+        list.innerHTML = '<div class="text-xs text-slate-500 py-2 text-center">未有訊息</div>';
+        return;
+      }
+      const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+      list.innerHTML = rows.map((m) => {
+        const mine = m.by === playerId;
+        return `<div class="rounded-lg px-2 py-1 ${mine ? 'bg-amber-500/10' : 'bg-slate-900/50'}">
+          <span class="text-[10px] font-black ${mine ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(m.name || '?')}</span>
+          <span class="text-slate-200 ml-1">${escapeHtml(m.text || '')}</span>
+        </div>`;
+      }).join('');
+      if (atBottom) list.scrollTop = list.scrollHeight;
+    }
+
+    window.sendChat = async () => {
+      if (!joined || !playerId) return;
+      const input = document.getElementById('chat-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      if ([...text].length > 80) {
+        alert('訊息太長（最多 80 字）');
+        return;
+      }
+      input.value = '';
+      try {
+        await ref().child('chat').push({
+          text,
+          name: playerName || '玩家',
+          by: playerId,
+          at: firebase.database.ServerValue.TIMESTAMP,
+        });
+      } catch (e) {
+        alert('傳送失敗：' + (e.message || e));
+      }
+    };
+
+    window.ackResolve = async () => {
+      if (!joined || state?.phase !== 'resolve') return;
+      try {
+        await ref().child('resolveAck/' + playerId).set(true);
+      } catch (e) {
+        alert('確認失敗：' + (e.message || e));
+      }
+    };
 
     window.joinRoom = async () => {
       const name = (document.getElementById('player-name').value || '').trim();
@@ -1088,8 +1192,12 @@
     function startHeartbeat() {
       stopHeartbeat();
       const beat = () => {
-        if (!joined) return;
-        ref().child('players/' + playerId + '/lastSeen').set(Date.now()).catch(() => {});
+        if (!joined || !playerId) return;
+        // 一定帶埋 name，避免 onDisconnect 清走後只寫 lastSeen 令暱稱變「?」
+        ref().child('players/' + playerId).update({
+          name: playerName || localStorage.getItem('hw_player_name') || '玩家',
+          lastSeen: Date.now(),
+        }).catch(() => {});
       };
       beat();
       heartbeatIv = setInterval(beat, HEARTBEAT_MS);
@@ -1432,10 +1540,12 @@
         winners: [],
         hintDeadline: Date.now() + HINT_SECS * 1000,
         guessDeadline: null,
+        resolveAck: {},
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
       });
       await ref().child('hints').set({});
       await ref().child('guessMap').set({});
+      await ref().child('resolveAck').set({});
       localPieceUsed = false;
       lastPieceGuessKey = '';
       // 唔好先清空 localSecret：vault 慢／斷線時會顯示「—」
@@ -1469,15 +1579,20 @@
         hintDeadline: null,
         updatedAt: firebase.database.ServerValue.TIMESTAMP,
       };
-      // 滿 10 個提示仍未達 95%：出題者 −1 分（× 大回合倍率）
-      if (opts.hintCapPenalty) {
+      // 滿 10 個／提示逾時：出題者 −1 分（× 大回合倍率）
+      if (opts.hintCapPenalty || opts.hintTimeoutPenalty) {
         const hid = snap.hinterId || (HiddenWords.asArray(snap.turnOrder).map(String)[Number(snap.turnIndex) || 0]);
         const m = HiddenWords.scoreMultiplier(snap.bigRound || 1);
         const penalty = 1 * m;
         const scores = { ...(snap.scores || {}) };
         if (hid) scores[hid] = (Number(scores[hid]) || 0) - penalty;
         updates.scores = scores;
-        updates.lastHintCapPenalty = { hinterId: hid || null, points: penalty, at: Date.now() };
+        updates.lastHintCapPenalty = {
+          hinterId: hid || null,
+          points: penalty,
+          at: Date.now(),
+          reason: opts.hintTimeoutPenalty ? 'timeout' : 'hint_cap',
+        };
       } else {
         updates.lastHintCapPenalty = null;
       }
@@ -1486,7 +1601,11 @@
       // 本機亦立即取消；其他玩家靠 syncPieceRoundState（新 guessDeadline）
       localPieceUsed = false;
       lastPieceGuessKey = '';
-      if (opts.hintCapPenalty) {
+      if (opts.hintTimeoutPenalty) {
+        const pts = updates.lastHintCapPenalty?.points || 1;
+        document.getElementById('hint-status').textContent =
+          `提示時限到：出題者 −${pts} 分，進入猜題`;
+      } else if (opts.hintCapPenalty) {
         const pts = updates.lastHintCapPenalty?.points || 1;
         document.getElementById('hint-status').textContent =
           `已用盡 ${MAX_HINTS} 個提示仍未達 ${TARGET}%：出題者 −${pts} 分，進入猜題`;
@@ -1567,9 +1686,14 @@
           rank: scored.rank ?? null, mode: scored.mode || 'fallback',
           by: playerId, at: firebase.database.ServerValue.TIMESTAMP,
         });
+        // 每送出一個提示：時限 +2 分鐘
+        const prevDeadline = Number(raw?.hintDeadline) || Date.now();
+        const base = Math.max(prevDeadline, Date.now());
+        const nextDeadline = base + HINT_EXTEND_SECS * 1000;
         await ref().update({
           bestHintPercent: best,
           bestHintText: bestText,
+          hintDeadline: nextDeadline,
           updatedAt: firebase.database.ServerValue.TIMESTAMP,
         });
         document.getElementById('hint-input').value = '';
@@ -1760,7 +1884,8 @@
           const willContinue = !winners.length && stageNum < MAX_STAGES;
           const allMissFinal = !winners.length && stageNum >= MAX_STAGES;
           cur.revealWord = willContinue ? null : secret;
-          cur.resolveLingerMs = allMissFinal ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS;
+          cur.resolveLingerMs = RESOLVE_ACK_MS;
+          cur.resolveAck = {};
           cur.phase = 'resolve';
           cur.resolveAt = Date.now();
           cur.updatedAt = Date.now();
@@ -1898,28 +2023,26 @@
         return;
       }
 
-      // hint timer
+      // hint timer：2 分鐘到 → 即刻扣分並開猜
       if (state.phase === 'hinting' && state.hintDeadline && Date.now() >= state.hintDeadline) {
         if (advancing) return;
         (async () => {
           advancing = true;
           try {
-            const best = Number(raw.bestHintPercent) || 0;
-            await openGuessing({ keepBest: best < TARGET });
+            await openGuessing({ keepBest: true, hintTimeoutPenalty: true });
           } finally { advancing = false; }
         })();
         return;
       }
 
-      // resolve linger then advance（三階段都估唔中：答案停留 10 秒）
+      // 結算：全員撳 OK，或最多等 1 分鐘先進入下一部分
       if (state.phase === 'resolve') {
-        const at = raw.resolveAt || 0;
-        const allMissFinal = !(state.winners || []).length
-          && (Number(state.stage) || 1) >= MAX_STAGES
-          && !!state.revealWord;
-        const linger = Number(raw.resolveLingerMs)
-          || (allMissFinal ? RESOLVE_REVEAL_MISS_MS : RESOLVE_LINGER_MS);
-        if (at && Date.now() - at >= linger) advanceAfterResolve();
+        const at = Number(raw.resolveAt) || 0;
+        const acks = raw.resolveAck || {};
+        const ids = Object.keys(raw.players || {});
+        const allAcked = ids.length > 0 && ids.every((id) => acks[id]);
+        const timedOut = at && Date.now() - at >= RESOLVE_ACK_MS;
+        if (allAcked || timedOut) advanceAfterResolve();
       }
     }
 
@@ -1948,6 +2071,9 @@
 
     document.getElementById('hint-input').addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitHint();
+    });
+    document.getElementById('chat-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) sendChat();
     });
     // 唔喺 composition 期間攔截；亦唔用 keypress（會影響 IME）
     document.getElementById('player-name').addEventListener('keydown', e => {
