@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw5"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw6"></script>
   <style>
     body { font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; }
   </style>
@@ -24,27 +24,24 @@
     <header class="flex items-start justify-between gap-3">
       <div>
         <h1 class="text-2xl font-black tracking-tight">隱藏詞語</h1>
-        <p class="text-sm text-slate-400 mt-1">玩家答題 · 睇提示同相似度</p>
+        <p class="text-sm text-slate-400 mt-1">輸入名稱即可加入</p>
       </div>
       <a href="./player.html" class="text-xs font-bold text-slate-400 underline">地圖</a>
     </header>
 
-    <div id="fb-status" class="text-xs text-slate-500">Firebase：檢查中…</div>
+    <div id="fb-status" class="text-xs text-slate-500">連線中…</div>
 
-    <section class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4 space-y-3">
-      <label class="block text-sm font-bold">房間碼</label>
-      <div class="flex gap-2">
-        <input id="room-code" maxlength="6" placeholder="例如 K7PQ" class="flex-1 min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-black tracking-widest uppercase outline-none focus:ring-2 focus:ring-amber-400" />
-        <button type="button" onclick="joinRoom()" class="min-h-[44px] px-4 rounded-xl bg-amber-500 text-slate-900 font-black">加入</button>
-      </div>
+    <section id="join-panel" class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4 space-y-3">
       <label class="block text-sm font-bold">你的暱稱</label>
-      <input id="player-name" maxlength="16" placeholder="例如 阿鋼" class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+      <input id="player-name" type="text" lang="zh-HK" maxlength="16" placeholder="例如 阿鋼" class="w-full min-h-[44px] rounded-xl bg-slate-900 border border-slate-600 px-3 font-bold outline-none focus:ring-2 focus:ring-amber-400" />
+      <button type="button" onclick="joinRoom()" class="w-full min-h-[44px] rounded-xl bg-amber-500 text-slate-900 font-black">開始玩</button>
+      <p class="text-[11px] text-slate-500">自動加入預設房間 HW1</p>
     </section>
 
     <section id="game-panel" class="hidden rounded-2xl bg-slate-800/80 border border-slate-700 p-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="text-xs text-slate-400">房間 <span id="view-code" class="font-black text-amber-300"></span></div>
+          <div class="text-xs text-slate-400">你好，<span id="view-name" class="font-black text-amber-300"></span></div>
           <div id="view-phase" class="text-sm font-bold mt-0.5"></div>
         </div>
         <div id="view-meta" class="text-xs text-slate-400 text-right"></div>
@@ -85,21 +82,21 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
+    const DEFAULT_ROOM = (HiddenWords.HW && HiddenWords.HW.DEFAULT_ROOM) || 'HW1';
     const _hwParams = new URLSearchParams(location.search);
-    let roomCode = (_hwParams.get('room') || localStorage.getItem('hw_player_room') || '').toUpperCase();
+    let roomCode = (_hwParams.get('room') || DEFAULT_ROOM).toUpperCase().replace(/[^A-Z0-9]/g, '') || DEFAULT_ROOM;
     let playerId = localStorage.getItem('hw_player_id') || ('p_' + Math.random().toString(36).slice(2, 10));
     let playerName = localStorage.getItem('hw_player_name') || '';
     let unsub = null;
     let state = null;
+    let joined = false;
 
     localStorage.setItem('hw_player_id', playerId);
-    document.getElementById('room-code').value = roomCode;
+    localStorage.setItem('hw_player_room', roomCode);
     document.getElementById('player-name').value = playerName;
 
     db.ref('.info/connected').on('value', (snap) => {
-      document.getElementById('fb-status').textContent = snap.val()
-        ? 'Firebase：已連線'
-        : 'Firebase：斷線';
+      document.getElementById('fb-status').textContent = snap.val() ? '已連線' : '斷線';
       document.getElementById('fb-status').className = snap.val()
         ? 'text-xs text-emerald-400'
         : 'text-xs text-rose-400';
@@ -115,14 +112,17 @@
 
     function render() {
       const panel = document.getElementById('game-panel');
-      if (!state) {
+      const join = document.getElementById('join-panel');
+      if (!joined || !state) {
         panel.classList.add('hidden');
+        join.classList.remove('hidden');
         return;
       }
+      join.classList.add('hidden');
       panel.classList.remove('hidden');
-      document.getElementById('view-code').textContent = state.code;
+      document.getElementById('view-name').textContent = playerName || '玩家';
       document.getElementById('view-phase').textContent = phaseLabel[state.phase] || state.phase;
-      document.getElementById('view-meta').innerHTML = `提示 ${state.hintCount}/${state.maxHints}<br>目標 ≥${state.targetPercent}%`;
+      document.getElementById('view-meta').innerHTML = `提示 ${state.hintCount}/${state.maxHints}`;
 
       const list = document.getElementById('hint-list');
       if (!state.hints.length) {
@@ -152,7 +152,7 @@
       const myGuess = (state.guesses || []).filter(g => g.playerId === playerId).pop();
       document.getElementById('guess-status').textContent = myGuess
         ? `已提交：${myGuess.text}${myGuess.correct === true ? ' ✅' : myGuess.correct === false ? ' ❌' : '（等候評分）'}`
-        : (canGuess ? '可隨時提交；截止後由 DM 揭曉。' : '現階段不能提交。');
+        : (canGuess ? '輸入猜測後提交' : '等候 DM 出題');
 
       const reveal = document.getElementById('reveal-box');
       if (state.phase === 'reveal' || state.phase === 'ended') {
@@ -171,33 +171,56 @@
       return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    window.joinRoom = () => {
-      const code = HiddenWords.normalizeText(document.getElementById('room-code').value).toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const name = (document.getElementById('player-name').value || '').trim() || '玩家';
-      if (code.length < 3) {
-        alert('請輸入有效房間碼');
+    async function ensureRoomExists() {
+      const ref = HiddenWords.roomRef(db, roomCode);
+      const snap = await ref.once('value');
+      if (snap.exists()) return;
+      // 玩家先到：建立空預設房，等 DM 填隱藏詞
+      await ref.set({
+        code: roomCode,
+        phase: 'lobby',
+        round: 1,
+        hostName: 'DM',
+        maxHints: HiddenWords.HW.MAX_HINTS,
+        targetPercent: HiddenWords.HW.TARGET_PERCENT,
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        hints: {},
+        guesses: {},
+        players: {},
+        winners: [],
+        revealWord: null,
+        secret: { target: '' },
+        defaultRoom: true,
+      });
+    }
+
+    window.joinRoom = async () => {
+      const name = (document.getElementById('player-name').value || '').trim();
+      if (!name) {
+        alert('請輸入暱稱');
+        document.getElementById('player-name').focus();
         return;
       }
-      roomCode = code;
       playerName = name;
+      roomCode = DEFAULT_ROOM;
       localStorage.setItem('hw_player_room', roomCode);
       localStorage.setItem('hw_player_name', playerName);
-      document.getElementById('room-code').value = roomCode;
+
+      try {
+        await ensureRoomExists();
+      } catch (e) {
+        alert('連線失敗：' + e.message);
+        return;
+      }
 
       if (unsub) { unsub(); unsub = null; }
       const ref = HiddenWords.roomRef(db, roomCode);
-      ref.once('value').then(snap => {
-        if (!snap.exists()) {
-          alert('找不到房間，請確認 DM 已開房');
-          state = null;
-          render();
-          return;
-        }
-        ref.child('players/' + playerId).update({
-          name: playerName,
-          joinedAt: firebase.database.ServerValue.TIMESTAMP,
-        });
+      await ref.child('players/' + playerId).update({
+        name: playerName,
+        joinedAt: firebase.database.ServerValue.TIMESTAMP,
       });
+      joined = true;
       const handler = ref.on('value', snap => {
         const val = snap.val();
         state = HiddenWords.publicStateFromSnap(val);
@@ -205,10 +228,11 @@
         render();
       });
       unsub = () => ref.off('value', handler);
+      render();
     };
 
     window.submitGuess = () => {
-      if (!roomCode || !state) return;
+      if (!roomCode || !state || !joined) return;
       const text = (document.getElementById('guess-input').value || '').trim();
       if (!text) return;
       const guessId = playerId + '_' + Date.now();
@@ -226,8 +250,12 @@
     document.getElementById('guess-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) submitGuess();
     });
+    document.getElementById('player-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) joinRoom();
+    });
 
-    if (roomCode) joinRoom();
+    // 已有暱稱：自動加入預設房
+    if (playerName) joinRoom();
   </script>
 </body>
 </html>
