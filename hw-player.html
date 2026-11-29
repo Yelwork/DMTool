@@ -70,12 +70,53 @@
       </div>
       <div class="flex flex-col items-end gap-2 shrink-0">
         <a href="./player.html" class="text-xs font-bold text-slate-400 underline">地圖</a>
+        <button type="button" id="btn-feedback" onclick="openFeedback()"
+          class="min-h-[36px] px-3 rounded-lg border border-amber-500/50 text-xs font-black text-amber-200 active:scale-95">
+          收集意見
+        </button>
         <button type="button" id="btn-logout" onclick="logout()"
           class="hidden min-h-[36px] px-3 rounded-lg border border-slate-500 text-xs font-black text-slate-200 active:scale-95">
           登出
         </button>
       </div>
     </header>
+
+    <!-- 收集意見 -->
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60">
+      <div class="card w-full max-w-lg rounded-2xl p-4 space-y-3 shadow-2xl border border-amber-500/30"
+        role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 id="feedback-title" class="text-base font-black text-amber-200">收集意見</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">歡迎講改善建議、計分感覺、介面問題——幫我哋做得更好</p>
+          </div>
+          <button type="button" onclick="closeFeedback()" class="text-slate-400 text-sm font-bold px-2 py-1">關閉</button>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-slate-400 mb-1.5">類型（可選）</div>
+          <div id="feedback-cats" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="玩法" class="fb-cat min-h-[32px] px-2.5 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">玩法</button>
+            <button type="button" data-cat="計分" class="fb-cat min-h-[32px] px-2.5 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">計分</button>
+            <button type="button" data-cat="介面" class="fb-cat min-h-[32px] px-2.5 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">介面</button>
+            <button type="button" data-cat="詞庫" class="fb-cat min-h-[32px] px-2.5 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">詞庫</button>
+            <button type="button" data-cat="其他" class="fb-cat min-h-[32px] px-2.5 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">其他</button>
+          </div>
+        </div>
+        <div>
+          <label for="feedback-text" class="block text-sm font-bold mb-1">你的意見</label>
+          <textarea id="feedback-text" rows="4" maxlength="300" lang="zh-HK"
+            placeholder="例如：某啲詞關聯太低、倒數難睇、想加某某功能…"
+            class="hw-input w-full rounded-xl bg-slate-900 border border-slate-600 px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-400 resize-y"></textarea>
+          <div class="flex justify-between mt-1">
+            <span id="feedback-count" class="text-[10px] text-slate-500">0 / 300</span>
+            <span class="text-[10px] text-slate-500">可匿名；會連暱稱一齊送出（如有）</span>
+          </div>
+        </div>
+        <button type="button" id="btn-feedback-send" onclick="submitFeedback()"
+          class="w-full min-h-[48px] rounded-xl bg-amber-500 text-slate-900 font-black">送出意見</button>
+        <p id="feedback-status" class="text-[11px] text-slate-400 text-center"></p>
+      </div>
+    </div>
 
     <div id="fb-status" class="text-xs text-slate-500">連線中…</div>
     <div id="asset-status" class="text-xs text-slate-500">載入詞庫…</div>
@@ -133,6 +174,9 @@
         <div id="lobby-tools" class="hidden space-y-2">
           <button type="button" id="btn-claim-host" onclick="claimHost()" class="w-full min-h-[40px] rounded-xl border border-amber-400/50 text-amber-200 text-sm font-black">接管房主</button>
           <button type="button" id="btn-reset-lobby" onclick="forceLobby()" class="w-full min-h-[40px] rounded-xl border border-slate-500 text-slate-300 text-sm font-bold">重置房間到大廳</button>
+          <button type="button" id="btn-feedback-inbox" onclick="toggleFeedbackInbox()"
+            class="hidden w-full min-h-[40px] rounded-xl border border-amber-400/40 text-amber-100 text-sm font-bold">睇收集意見</button>
+          <div id="feedback-inbox" class="hidden rounded-xl border border-slate-700 bg-slate-950/60 p-2 max-h-48 overflow-y-auto space-y-1.5 text-xs"></div>
           <p id="lobby-hint" class="text-[11px] text-slate-500"></p>
         </div>
         <div class="pt-1">
@@ -466,6 +510,148 @@
       render();
     }
     window.toggleSecretMask = toggleSecretMask;
+
+    const FEEDBACK_MAX = 300;
+    let feedbackCat = '';
+
+    function feedbackDbRef() {
+      const code = (roomCode || DEFAULT_ROOM || 'HW1').toUpperCase();
+      if (!db) return null;
+      return db.ref(`hiddenWords/${code}/public/feedback`);
+    }
+
+    function syncFeedbackCats() {
+      document.querySelectorAll('.fb-cat').forEach((btn) => {
+        const on = btn.getAttribute('data-cat') === feedbackCat;
+        btn.classList.toggle('border-amber-400', on);
+        btn.classList.toggle('bg-amber-500/15', on);
+        btn.classList.toggle('text-amber-200', on);
+        btn.classList.toggle('border-slate-600', !on);
+        btn.classList.toggle('text-slate-300', !on);
+      });
+    }
+
+    window.openFeedback = () => {
+      const modal = document.getElementById('feedback-modal');
+      const text = document.getElementById('feedback-text');
+      const status = document.getElementById('feedback-status');
+      if (status) status.textContent = '';
+      if (text && !text.value) {
+        // keep previous draft if any
+      }
+      feedbackCat = feedbackCat || '';
+      syncFeedbackCats();
+      updateFeedbackCount();
+      modal.classList.remove('hidden');
+      setTimeout(() => text?.focus(), 50);
+    };
+
+    window.closeFeedback = () => {
+      document.getElementById('feedback-modal')?.classList.add('hidden');
+    };
+
+    function updateFeedbackCount() {
+      const text = document.getElementById('feedback-text');
+      const count = document.getElementById('feedback-count');
+      const n = [...(text?.value || '')].length;
+      if (count) count.textContent = `${n} / ${FEEDBACK_MAX}`;
+    }
+
+    document.getElementById('feedback-text')?.addEventListener('input', updateFeedbackCount);
+    document.getElementById('feedback-cats')?.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.fb-cat');
+      if (!btn) return;
+      const cat = btn.getAttribute('data-cat') || '';
+      feedbackCat = feedbackCat === cat ? '' : cat;
+      syncFeedbackCats();
+    });
+    document.getElementById('feedback-modal')?.addEventListener('click', (ev) => {
+      if (ev.target.id === 'feedback-modal') closeFeedback();
+    });
+
+    window.toggleFeedbackInbox = async () => {
+      const box = document.getElementById('feedback-inbox');
+      if (!box) return;
+      const opening = box.classList.contains('hidden');
+      if (!opening) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="text-slate-500 text-center py-2">載入中…</div>';
+      try {
+        const snap = await feedbackDbRef().limitToLast(30).once('value');
+        const val = snap.val() || {};
+        const rows = Object.keys(val)
+          .map((id) => ({ id, ...(val[id] || {}) }))
+          .sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0))
+          .reverse();
+        if (!rows.length) {
+          box.innerHTML = '<div class="text-slate-500 text-center py-2">未有意見</div>';
+          return;
+        }
+        box.innerHTML = rows.map((r) => {
+          const when = formatChatTime(r.at);
+          return `<div class="rounded-lg px-2 py-1.5 bg-slate-900/70 border border-slate-800">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-black text-amber-200">${escapeHtml(r.name || '匿名')} · ${escapeHtml(r.category || '未分類')}</span>
+              <span class="tabular-nums text-slate-500 shrink-0">${escapeHtml(when)}</span>
+            </div>
+            <div class="text-slate-200 mt-0.5 whitespace-pre-wrap">${escapeHtml(r.text || '')}</div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="text-rose-300 text-center py-2">載入失敗：${escapeHtml(e.message || e)}</div>`;
+      }
+    };
+
+    window.submitFeedback = async () => {
+      const textEl = document.getElementById('feedback-text');
+      const status = document.getElementById('feedback-status');
+      const sendBtn = document.getElementById('btn-feedback-send');
+      const text = (textEl?.value || '').trim();
+      if (!text) {
+        alert('請先寫意見');
+        textEl?.focus();
+        return;
+      }
+      if ([...text].length > FEEDBACK_MAX) {
+        alert(`意見最多 ${FEEDBACK_MAX} 字`);
+        return;
+      }
+      if (!db) {
+        alert('仍未連上資料庫，請稍候再試');
+        return;
+      }
+      const name = (playerName || document.getElementById('player-name')?.value || '').trim() || '匿名';
+      const payload = {
+        text,
+        category: feedbackCat || '未分類',
+        name,
+        by: playerId || localStorage.getItem('hw_player_id') || 'anon',
+        room: (roomCode || DEFAULT_ROOM || 'HW1').toUpperCase(),
+        phase: state?.phase || (joined ? 'in_game' : 'lobby_join'),
+        at: firebase.database.ServerValue.TIMESTAMP,
+        ua: (navigator.userAgent || '').slice(0, 120),
+      };
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '送出中…'; }
+      if (status) status.textContent = '傳送中…';
+      try {
+        await feedbackDbRef().push(payload);
+        if (textEl) textEl.value = '';
+        feedbackCat = '';
+        syncFeedbackCats();
+        updateFeedbackCount();
+        if (status) status.textContent = '收到！多謝你嘅意見';
+        setTimeout(() => closeFeedback(), 900);
+      } catch (e) {
+        const msg = String(e && e.message || e);
+        if (status) status.textContent = '送出失敗';
+        alert('送出失敗：' + msg);
+      } finally {
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '送出意見'; }
+      }
+    };
     function canControlLobby() {
       // 房主，或房主已唔喺房內時任何人都可接管／重置
       return isHost() || (state && !hostPresent());
@@ -770,14 +956,20 @@
       const tools = document.getElementById('lobby-tools');
       const btnClaim = document.getElementById('btn-claim-host');
       const btnReset = document.getElementById('btn-reset-lobby');
+      const btnFbInbox = document.getElementById('btn-feedback-inbox');
       const hint = document.getElementById('lobby-hint');
       // 大廳：非房主可隨時接管（舊房主可能已關分頁但仍留在名單）
       const showClaim = !isHost() && inLobby;
       const showReset = (isHost() || !hostPresent()) && !inLobby;
       const showWait = !isHost() && inLobby;
-      tools.classList.toggle('hidden', !(showClaim || showReset || showWait));
+      const showFbInbox = isHost() && inLobby;
+      tools.classList.toggle('hidden', !(showClaim || showReset || showWait || showFbInbox));
       btnClaim.classList.toggle('hidden', !showClaim);
       btnReset.classList.toggle('hidden', !showReset);
+      if (btnFbInbox) btnFbInbox.classList.toggle('hidden', !showFbInbox);
+      if (!showFbInbox) {
+        document.getElementById('feedback-inbox')?.classList.add('hidden');
+      }
       if (showWait && !isHost()) {
         hint.textContent = `等候房主「${state.hostName || '—'}」開始。若對方已離開，可「接管房主」。`;
       } else if (showReset) {
