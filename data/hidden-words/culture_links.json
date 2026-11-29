@@ -1126,6 +1126,69 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "傳媒主題：報紙↔日報"
+    },
+    {
+      "from": "超級市場",
+      "to": "惠康",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔惠康"
+    },
+    {
+      "from": "超級市場",
+      "to": "百佳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔百佳"
+    },
+    {
+      "from": "超級市場",
+      "to": "吉之島",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔吉之島"
+    },
+    {
+      "from": "超級市場",
+      "to": "一田",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔一田"
+    },
+    {
+      "from": "超級市場",
+      "to": "華潤",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔華潤"
+    },
+    {
+      "from": "超級市場",
+      "to": "商場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔商場"
+    },
+    {
+      "from": "超級市場",
+      "to": "購物",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔購物"
     }
   ],
   "by_pair": {
@@ -3342,6 +3405,132 @@
       "tag": "hk_cluster",
       "bidirectional": true,
       "note": "傳媒主題：報紙↔日報"
+    },
+    "超級市場\t惠康": {
+      "from": "超級市場",
+      "to": "惠康",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔惠康"
+    },
+    "惠康\t超級市場": {
+      "from": "惠康",
+      "to": "超級市場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔惠康"
+    },
+    "超級市場\t百佳": {
+      "from": "超級市場",
+      "to": "百佳",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔百佳"
+    },
+    "百佳\t超級市場": {
+      "from": "百佳",
+      "to": "超級市場",
+      "score": 0.96,
+      "percent": 96.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔百佳"
+    },
+    "超級市場\t吉之島": {
+      "from": "超級市場",
+      "to": "吉之島",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔吉之島"
+    },
+    "吉之島\t超級市場": {
+      "from": "吉之島",
+      "to": "超級市場",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔吉之島"
+    },
+    "超級市場\t一田": {
+      "from": "超級市場",
+      "to": "一田",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔一田"
+    },
+    "一田\t超級市場": {
+      "from": "一田",
+      "to": "超級市場",
+      "score": 0.95,
+      "percent": 95.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔一田"
+    },
+    "超級市場\t華潤": {
+      "from": "超級市場",
+      "to": "華潤",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔華潤"
+    },
+    "華潤\t超級市場": {
+      "from": "華潤",
+      "to": "超級市場",
+      "score": 0.94,
+      "percent": 94.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "超市品牌：超級市場↔華潤"
+    },
+    "超級市場\t商場": {
+      "from": "超級市場",
+      "to": "商場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔商場"
+    },
+    "商場\t超級市場": {
+      "from": "商場",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔商場"
+    },
+    "超級市場\t購物": {
+      "from": "超級市場",
+      "to": "購物",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔購物"
+    },
+    "購物\t超級市場": {
+      "from": "購物",
+      "to": "超級市場",
+      "score": 0.9,
+      "percent": 90.0,
+      "tag": "hk_cluster",
+      "bidirectional": true,
+      "note": "購物場景：超級市場↔購物"
     }
   }
 }
