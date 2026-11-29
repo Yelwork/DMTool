@@ -12,10 +12,8 @@
     if (window.caches) caches.keys().then(names => names.forEach(n => caches.delete(n)));
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw17"></script>
+  <script src="./js/local-rtdb.js"></script>
+<script src="./js/hidden-words.js?v=20261129-hw17"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -155,15 +153,8 @@
   </div>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
-      authDomain: "dmtool-map.firebaseapp.com",
-      databaseURL: "https://dmtool-map-default-rtdb.firebaseio.com",
-      projectId: "dmtool-map",
-      storageBucket: "dmtool-map.firebasestorage.app",
-      messagingSenderId: "7240565044",
-      appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
-    };
+    const firebaseConfig = { local: true }; // Cursor host: no cloud credentials
+
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
@@ -251,7 +242,7 @@
     db.ref('.info/connected').on('value', (snap) => {
       const ok = !!snap.val() && authReady;
       const el = document.getElementById('fb-status');
-      el.textContent = !authReady ? '登入中…' : (ok ? '已連線 · ' + roomCode : '斷線');
+      el.textContent = !authReady ? '登入中…' : (ok ? '本機房 · ' + roomCode : '斷線');
       el.className = ok ? 'text-xs text-emerald-400' : 'text-xs text-rose-400';
     });
 

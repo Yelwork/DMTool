@@ -19,10 +19,8 @@
     }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-    <style>
+    <script src="./js/local-rtdb.js"></script>
+<style>
         body { background: #1a1a2e; color: #eee; touch-action: manipulation; }
         .vision-circle {
             position: absolute;
@@ -135,15 +133,8 @@
     </div>
 
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyDJcXYO2uj6OrFbi99THRcgeDLEWfJxEXI",
-            authDomain: "dmtool-map.firebaseapp.com",
-            databaseURL: "https://dmtool-map-default-rtdb.firebaseio.com",
-            projectId: "dmtool-map",
-            storageBucket: "dmtool-map.firebasestorage.app",
-            messagingSenderId: "7240565044",
-            appId: "1:7240565044:web:0089ad4813c5ec6ec92561"
-        };
+        const firebaseConfig = { local: true }; // Cursor host: no cloud credentials
+
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
         let authReady = false;
