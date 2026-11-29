@@ -174,12 +174,14 @@
         <div id="lobby-tools" class="hidden space-y-2">
           <button type="button" id="btn-claim-host" onclick="claimHost()" class="w-full min-h-[40px] rounded-xl border border-amber-400/50 text-amber-200 text-sm font-black">接管房主</button>
           <button type="button" id="btn-reset-lobby" onclick="forceLobby()" class="w-full min-h-[40px] rounded-xl border border-slate-500 text-slate-300 text-sm font-bold">重置房間到大廳</button>
-          <button type="button" id="btn-feedback-inbox" onclick="toggleFeedbackInbox()"
-            class="hidden w-full min-h-[40px] rounded-xl border border-amber-400/40 text-amber-100 text-sm font-bold">睇收集意見</button>
-          <div id="feedback-inbox" class="hidden rounded-xl border border-slate-700 bg-slate-950/60 p-2 max-h-48 overflow-y-auto space-y-1.5 text-xs"></div>
           <p id="lobby-hint" class="text-[11px] text-slate-500"></p>
         </div>
-        <div class="pt-1">
+        <div class="pt-1 space-y-2">
+          <button type="button" id="btn-feedback-inbox" onclick="toggleFeedbackInbox()"
+            class="w-full min-h-[40px] rounded-xl border border-amber-400/40 text-amber-100 text-sm font-bold">
+            睇收集意見（需密碼）
+          </button>
+          <div id="feedback-inbox" class="hidden rounded-xl border border-slate-700 bg-slate-950/60 p-2 max-h-56 overflow-y-auto space-y-1.5 text-xs"></div>
           <button type="button" id="btn-admin-reset" onclick="adminResetGame()"
             class="w-full min-h-[40px] rounded-xl border border-rose-500/50 text-rose-200 text-sm font-black">
             重設整個遊戲（需密碼）
@@ -512,6 +514,8 @@
     window.toggleSecretMask = toggleSecretMask;
 
     const FEEDBACK_MAX = 300;
+    /** 睇意見／重設遊戲：只有你（管理員）先知 */
+    const ADMIN_PASSWORD = 'admin';
     let feedbackCat = '';
 
     function feedbackDbRef() {
@@ -569,6 +573,22 @@
       if (ev.target.id === 'feedback-modal') closeFeedback();
     });
 
+    /** 管理員先睇得到意見（同重設遊戲同一密碼；本 session 解鎖一次） */
+    let feedbackOwnerUnlocked = sessionStorage.getItem('hw_feedback_owner') === '1';
+
+    function requireFeedbackOwner() {
+      if (feedbackOwnerUnlocked) return true;
+      const pw = window.prompt('請輸入管理員密碼以睇收集意見：');
+      if (pw === null) return false;
+      if (String(pw) !== ADMIN_PASSWORD) {
+        alert('密碼錯誤');
+        return false;
+      }
+      feedbackOwnerUnlocked = true;
+      try { sessionStorage.setItem('hw_feedback_owner', '1'); } catch (_) { /* ignore */ }
+      return true;
+    }
+
     window.toggleFeedbackInbox = async () => {
       const box = document.getElementById('feedback-inbox');
       if (!box) return;
@@ -577,10 +597,11 @@
         box.classList.add('hidden');
         return;
       }
+      if (!requireFeedbackOwner()) return;
       box.classList.remove('hidden');
       box.innerHTML = '<div class="text-slate-500 text-center py-2">載入中…</div>';
       try {
-        const snap = await feedbackDbRef().limitToLast(30).once('value');
+        const snap = await feedbackDbRef().limitToLast(40).once('value');
         const val = snap.val() || {};
         const rows = Object.keys(val)
           .map((id) => ({ id, ...(val[id] || {}) }))
@@ -956,20 +977,14 @@
       const tools = document.getElementById('lobby-tools');
       const btnClaim = document.getElementById('btn-claim-host');
       const btnReset = document.getElementById('btn-reset-lobby');
-      const btnFbInbox = document.getElementById('btn-feedback-inbox');
       const hint = document.getElementById('lobby-hint');
       // 大廳：非房主可隨時接管（舊房主可能已關分頁但仍留在名單）
       const showClaim = !isHost() && inLobby;
       const showReset = (isHost() || !hostPresent()) && !inLobby;
       const showWait = !isHost() && inLobby;
-      const showFbInbox = isHost() && inLobby;
-      tools.classList.toggle('hidden', !(showClaim || showReset || showWait || showFbInbox));
+      tools.classList.toggle('hidden', !(showClaim || showReset || showWait));
       btnClaim.classList.toggle('hidden', !showClaim);
       btnReset.classList.toggle('hidden', !showReset);
-      if (btnFbInbox) btnFbInbox.classList.toggle('hidden', !showFbInbox);
-      if (!showFbInbox) {
-        document.getElementById('feedback-inbox')?.classList.add('hidden');
-      }
       if (showWait && !isHost()) {
         hint.textContent = `等候房主「${state.hostName || '—'}」開始。若對方已離開，可「接管房主」。`;
       } else if (showReset) {
@@ -1894,8 +1909,6 @@
       await ref().child('pickReady').set({});
     };
 
-    const ADMIN_RESET_PASSWORD = 'admin';
-
     /** 密碼保護：清晒分數／皮斯／局況，整場由零開始（保留在場玩家） */
     window.adminResetGame = async () => {
       if (!joined || !playerId) {
@@ -1904,7 +1917,7 @@
       }
       const pw = window.prompt('請輸入管理員密碼以重設整個遊戲：');
       if (pw === null) return;
-      if (String(pw) !== ADMIN_RESET_PASSWORD) {
+      if (String(pw) !== ADMIN_PASSWORD) {
         alert('密碼錯誤');
         return;
       }
