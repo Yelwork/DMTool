@@ -15,7 +15,12 @@
     DEFAULT_ROOM: 'HW1', // 預設共用房：玩家只需輸入名稱
     TARGET_PERCENT: 95,
     MAX_HINTS: 10,
-    HINT_SECONDS: 60, // 提供詞時限（秒）
+    MAX_STAGES: 3, // 每出題者最多 3 個提示階段
+    BIG_ROUNDS: 2, // 兩大回合
+    ENVELOPE_SIZE: 5, // 每人信封詞數
+    HINT_SECONDS: 15 * 60, // 每階段提供詞時限
+    GUESS_SECONDS: 5 * 60, // 猜題時限
+    START_PIECES: 3, // 開局皮斯
     MIN_PLAYERS: 2,
     embedder: null,
     embedCache: new Map(),
@@ -23,6 +28,7 @@
     puzzle: null,
     culture: null, // { by_pair, edges }
     candidates: null,
+    nounSet: null, // Set of allowed hint/target nouns
   };
 
   function normalizeText(s) {
@@ -105,11 +111,13 @@
     if (!res.ok) throw new Error('puzzle ' + res.status);
     const data = await res.json();
     HW.puzzle = data;
+    rebuildNounSet();
     return data;
   }
 
   function setPuzzle(data) {
     HW.puzzle = data || null;
+    rebuildNounSet();
     return HW.puzzle;
   }
 
@@ -438,33 +446,49 @@
     }
     const turnOrder = Array.isArray(val.turnOrder) ? val.turnOrder.slice() : [];
     const turnIndex = Number(val.turnIndex) || 0;
+    const guessMap = {};
+    if (val.guessMap) {
+      Object.keys(val.guessMap).forEach((id) => {
+        guessMap[id] = { id, ...val.guessMap[id] };
+      });
+    }
     return {
       code: val.code || '',
       phase: val.phase || 'lobby',
-      round: val.round || 1,
+      bigRound: Number(val.bigRound) || 1,
+      stage: Number(val.stage) || 1,
       hostId: val.hostId || null,
       hostName: val.hostName || '',
       maxHints: val.maxHints || HW.MAX_HINTS,
+      maxStages: val.maxStages || HW.MAX_STAGES,
       targetPercent: val.targetPercent || HW.TARGET_PERCENT,
       hintSeconds: val.hintSeconds || HW.HINT_SECONDS,
+      guessSeconds: val.guessSeconds || HW.GUESS_SECONDS,
       hintDeadline: val.hintDeadline || null,
+      guessDeadline: val.guessDeadline || null,
       hintCount: hints.length,
       hints,
       guesses,
+      guessMap,
+      guessesRevealed: !!val.guessesRevealed,
       players,
       turnOrder,
       turnIndex,
       hinterId: turnOrder[turnIndex] || val.hinterId || null,
       bestHintPercent: Number(val.bestHintPercent) || 0,
+      bestHintText: val.bestHintText || null,
+      finalClue: val.finalClue || null,
       revealWord: val.revealWord || null,
       winners: val.winners || [],
       scores: val.scores || {},
+      pieces: val.pieces || {},
+      envelopes: val.envelopes || {},
+      picks: val.picks || {},
+      pickRound: Number(val.pickRound) || 1,
       turnLog: val.turnLog || [],
       updatedAt: val.updatedAt || 0,
       scoreMode: val.scoreMode || null,
-      puzzleDate: val.puzzleDate || null,
-      puzzleUrl: val.puzzleUrl || null,
-      // secret 只在本機需要時讀；UI 唔應直接展示
+      // secret 只在本機／出題者 UI 顯示
       _secretTarget: val.secret?.target || null,
     };
   }
@@ -474,10 +498,27 @@
     if (!res.ok) throw new Error('candidates ' + res.status);
     const data = await res.json();
     HW.candidates = data;
+    rebuildNounSet();
     return data;
   }
 
-  function pickSecretWord(opts = {}) {
+  function rebuildNounSet() {
+    const set = new Set();
+    (HW.candidates?.candidates || []).forEach((c) => {
+      const w = typeof c === 'string' ? c : c.word;
+      const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
+      if (w && pos === '名詞') set.add(normalizeText(w));
+    });
+    if (HW.puzzle?.aliases) {
+      Object.keys(HW.puzzle.aliases).forEach((a) => set.add(normalizeText(a)));
+    }
+    if (HW.puzzle?.rankings_by_word) {
+      Object.keys(HW.puzzle.rankings_by_word).forEach((w) => set.add(normalizeText(w)));
+    }
+    HW.nounSet = set;
+  }
+
+  function nounPool(opts = {}) {
     const list = (HW.candidates?.candidates || []).filter((c) => {
       const w = typeof c === 'string' ? c : c.word;
       const pos = typeof c === 'string' ? '名詞' : c.pos || '名詞';
@@ -487,11 +528,51 @@
       const len = String(w).length;
       return len >= 2 && len <= 3;
     });
-    const pool = list.length
-      ? list
-      : [{ word: '茶餐廳' }, { word: '雪櫃' }, { word: '點心' }, { word: '冷氣' }];
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    return typeof pick === 'string' ? pick : pick.word;
+    return list.length
+      ? list.map((c) => (typeof c === 'string' ? c : c.word))
+      : ['茶餐廳', '雪櫃', '點心', '冷氣', '醫院', '電腦', '的士', '港鐵', '菠蘿油', '奶茶'];
+  }
+
+  function isNounWord(word) {
+    const n = normalizeText(word);
+    if (!n || !/^[\u4e00-\u9fff]{2,4}$/.test(n)) return false;
+    if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
+    return HW.nounSet.has(n);
+  }
+
+  function dealEnvelopes(playerIds, opts = {}) {
+    const pool = shuffle(nounPool(opts));
+    const size = opts.size || HW.ENVELOPE_SIZE;
+    const out = {};
+    let i = 0;
+    playerIds.forEach((pid) => {
+      const words = [];
+      while (words.length < size && i < pool.length) {
+        words.push(pool[i++]);
+      }
+      // 若詞庫唔夠，循環補
+      while (words.length < size) {
+        words.push(pool[words.length % pool.length]);
+      }
+      out[pid] = words;
+    });
+    return out;
+  }
+
+  function pickSecretWord(opts = {}) {
+    const pool = nounPool(opts);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  /** 大回合倍率：R1=1，R2=2 */
+  function scoreMultiplier(bigRound) {
+    return Number(bigRound) >= 2 ? 2 : 1;
+  }
+
+  /** 該階段防守分（未倍率） */
+  function defensePointsForStage(stage) {
+    const s = Math.max(1, Math.min(3, Number(stage) || 1));
+    return s; // 1 / 2 / 3
   }
 
   function shuffle(arr) {
@@ -522,7 +603,13 @@
     loadCultureLinks,
     setCultureLinks,
     loadCandidates,
+    rebuildNounSet,
+    nounPool,
+    isNounWord,
+    dealEnvelopes,
     pickSecretWord,
+    scoreMultiplier,
+    defensePointsForStage,
     shuffle,
     lookupCultureEdge,
     resolveWord,
