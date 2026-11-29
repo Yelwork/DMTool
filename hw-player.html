@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <!-- CDN 失敗時自動提供本機 firebase shim；CDN 成功則唔覆蓋 -->
   <script src="./js/local-rtdb.js?v=20261129-hw27"></script>
-  <script src="./js/hidden-words.js?v=20261129-hw34"></script>
+  <script src="./js/hidden-words.js?v=20261129-hw35"></script>
   <style>
     body {
       font-family: "PingFang HK", "Noto Sans HK", "Segoe UI", sans-serif;
@@ -1409,8 +1409,8 @@
         alert(`請用書面全稱「${full}」，唔好用短稱「${text}」`);
         return;
       }
-      if (!HiddenWords.isNounWord(text, { writtenOnly: true })) {
-        alert('提示詞請用 1–4 個漢字書面名詞');
+      if (!HiddenWords.isNounWord(text, { writtenOnly: true, requireKnown: true })) {
+        alert('提示詞必須係詞庫入面嘅書面名詞（唔接受自創／倒序假詞，例如「覺感」）');
         return;
       }
       // 用寫入前快照計數，避免 listener 已更新 state 再 +1 導致第 9 個就開猜
@@ -1427,6 +1427,10 @@
       }
       if (HiddenWords.normalizeText(text) === HiddenWords.normalizeText(secret)) {
         alert('唔可以輸入隱藏詞本身');
+        return;
+      }
+      if (HiddenWords.isCharAnagram && HiddenWords.isCharAnagram(text, secret)) {
+        alert('唔可以將隱藏詞調轉字序當提示（例如「感覺」→「覺感」）');
         return;
       }
       scoringBusy = true; render();

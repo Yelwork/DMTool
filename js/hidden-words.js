@@ -766,6 +766,17 @@
       };
     }
 
+    // 假詞倒序／字序調轉（感覺→覺感）：唔當高相關；真詞對真詞（王國↔國王）照常計
+    if (isCharAnagram(na, nb) && !isKnownHintWord(hint)) {
+      return {
+        percent: 3,
+        mode: 'anagram_reject',
+        display: hint,
+        canonical: canonicalize(target),
+        score: 0.03,
+      };
+    }
+
     const puzzle = opts.puzzle || HW.puzzle;
     const puzzleMatchesTarget = (() => {
       if (!puzzle?.target_word) return false;
@@ -1280,6 +1291,38 @@
       : ['茶餐廳', '雪櫃', '點心', '冷氣', '醫院', '電腦', '的士', '港鐵', '菠蘿油', '奶茶'];
   }
 
+  /** 兩詞是否同一組漢字、只係次序唔同（例如 感覺↔覺感） */
+  function isCharAnagram(a, b) {
+    const na = normalizeText(a);
+    const nb = normalizeText(b);
+    if (!na || !nb || na === nb || na.length !== nb.length) return false;
+    if (na.length < 2) return false;
+    return [...na].sort().join('') === [...nb].sort().join('');
+  }
+
+  function isBrandWord(word) {
+    const brands = HW.brandLinks?.brands;
+    if (!brands) return false;
+    const n = normalizeText(word);
+    if (!n) return false;
+    if (brands[word] || brands[n]) return true;
+    return Object.keys(brands).some((b) => normalizeText(b) === n);
+  }
+
+  /** 提示必須係詞庫／別名／品牌入面嘅真實詞，唔收「覺感」呢類假詞 */
+  function isKnownHintWord(word) {
+    const n = normalizeText(word);
+    if (!n) return false;
+    if (HW.nounSet?.has(n)) return true;
+    const canon = canonicalize(word);
+    if (HW.lexicon?.has(canon) || HW.lexicon?.has(word) || HW.lexicon?.has(n)) return true;
+    if (HW.aliasToCanonical?.has(n) || HW.aliasToCanonical?.has(word) || HW.aliasToCanonical?.has(canon)) {
+      return true;
+    }
+    if (isBrandWord(word)) return true;
+    return false;
+  }
+
   function isNounWord(word, opts = {}) {
     const n = normalizeText(word);
     // 提示詞：1–4 個漢字
@@ -1287,8 +1330,11 @@
     if (opts.writtenOnly !== false && isColloquialWord(n)) return false;
     if (!HW.nounSet || HW.nounSet.size < 50) return true; // 詞庫未載入時寬鬆
     if (HW.nounSet.has(n)) return true;
-    // 詞庫未收錄但係常見漢字複合詞：允許作提示（靠計分判斷遠近）
-    // 避免「洗衣店」等缺口直接被拒
+    // 出題提示：必須係已知詞／品牌（唔好收「覺感」）
+    if (opts.requireKnown !== false) {
+      return isKnownHintWord(word);
+    }
+    // 兼容舊呼叫：允許 OOV
     return true;
   }
 
@@ -1368,6 +1414,9 @@
     rebuildNounSet,
     nounPool,
     isNounWord,
+    isKnownHintWord,
+    isBrandWord,
+    isCharAnagram,
     isColloquialWord,
     wordRegister,
     loadShortForms,
